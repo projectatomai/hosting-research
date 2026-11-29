@@ -9,3 +9,4 @@ Project ATOM plans to run its own web hosting and ultimately operate owned data 
 - [Phased hosting plan](PLAN.md)
 - [Research and acquisition checklist](RESEARCH.md)
 - [Contribute through Jobley](https://jobley.ai/volunteer/#data-centers-power-and-manufacturing)
+- [Dry cooling, efficient chips and ATOM-owned power](ENERGY-AND-COOLING.md)
