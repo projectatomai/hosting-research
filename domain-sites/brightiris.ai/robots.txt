@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://brightiris.ai/sitemap.xml
