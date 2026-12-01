@@ -34,6 +34,22 @@ SITES = {
    points=[("Ask anything","Good questions are always welcome."),("Answers with sources","Every answer shows where it comes from."),("Learn together","Questions and answers anyone can build on.")],
    note="Field of Why is coming soon.", apply=True),
 }
+
+def soon(name, accent, tag="Coming soon.", lede=None, points=()):
+    return dict(name=name, accent=accent, tag=tag, lede=lede or f"We're building {name}. Check back soon to see what we're making.", points=list(points), note="", apply=True)
+SITES.update({
+ "brightpatchstories.com": soon("Bright Patch Stories","#c47f17","Stories that brighten the day.","We're putting together warm, hopeful stories for readers of all ages. Coming soon."),
+ "calendarley.ai": soon("Calendarley","#3b6fb6","A calm calendar, coming soon.","We're building a simple, private calendar that keeps your days clear. Check back soon."),
+ "champagnedamage.com": soon("Champagne Damage","#a8324a"),
+ "neverwastv.com": soon("Neverwas TV","#5a3e8c","Stories that never were.","We're making original shows and stories. Check back soon."),
+ "noctvrne.ai": soon("Noctvrne","#26324d"),
+ "otherworldvision.com": soon("Otherworld Vision","#2f7a77"),
+ "quillflow.ai": soon("Quillflow","#7a4b2a","Writing that flows.","We're building a calm, private place to write. Check back soon."),
+ "tradenook.ai": soon("Tradenook","#4f6d2f","A friendly local marketplace.","We're building a simple place for neighbors to find, swap and pass along good things. Coming soon."),
+ "trendii.ai": soon("Trendii","#b3367a"),
+ "vexley.ai": soon("Vexley","#3d5a80"),
+ "jotkey.ai": soon("Jotkey","#556270"),
+})
 CSS="""*{box-sizing:border-box}:root{--a:ACCENT;--bg:#fbfaf7;--fg:#1c1b19;--mut:#5f5b54;--card:#fff;--line:#e7e3db}
 @media (prefers-color-scheme:dark){:root{--bg:#121211;--fg:#f2efe9;--mut:#aaa59b;--card:#1b1b19;--line:#2c2b28}}
 body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}

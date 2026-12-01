@@ -1,10 +1,23 @@
 // One Cloudflare Pages project serves every small domain site: the request's host picks the folder.
 // evenharbor.ai/x -> /evenharbor.ai/x. www. is redirected to the bare domain.
+// Brand aliases: these domains 301 to their main site.
+const ALIASES = {
+  'inkspring.si': 'inkspring.ai',
+  'jotley.si': 'jotley.ai',
+  'lumenandgesso.com': 'lumengesso.com',
+  'noctvrne.si': 'noctvrne.ai',
+  'protomota.ai': 'protomota.com',
+};
+
 export async function onRequest({ request, env, next }) {
   const url = new URL(request.url);
   let host = url.hostname.toLowerCase();
   if (host.startsWith('www.')) {
     url.hostname = host.slice(4);
+    return Response.redirect(url.toString(), 301);
+  }
+  if (ALIASES[host]) {
+    url.hostname = ALIASES[host];
     return Response.redirect(url.toString(), 301);
   }
   if (host.endsWith('.pages.dev') || host === 'localhost') return next();
