@@ -1,0 +1,6 @@
+# Common Grocer
+
+> A grocery store with low prices and high quality food. We sell only our own products: produce, meat, dairy, eggs and pantry staples sourced directly from local farmers. Getting ready to open. Farmers can reach us at farmers@commongrocer.ai.
+
+- [Home](https://commongrocer.ai/)
+- [Privacy](https://commongrocer.ai/privacy/)
