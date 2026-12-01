@@ -14,11 +14,11 @@ nav{display:flex;gap:20px;flex-wrap:wrap}nav a{color:var(--mut);text-decoration:
 h1{font-size:clamp(40px,6.4vw,70px);line-height:1.03;margin:0 0 18px;letter-spacing:-.035em}
 .lede{font-size:20px;color:var(--mut);max-width:530px;margin:0 0 28px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-block;padding:13px 24px;border-radius:999px;background:var(--a);color:var(--bg);text-decoration:none;font-weight:600}.btn.o{background:transparent;color:var(--fg);border:1px solid var(--line)}
-.art{background:#e6f2f6;border-radius:28px;padding:28px}
+.art{border-radius:28px;overflow:hidden}.art img{width:100%;aspect-ratio:3/2;object-fit:cover}
 h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.025em;line-height:1.1;margin:0 0 12px}
 .sec{padding:56px 0;border-top:1px solid var(--line)}.sub{color:var(--mut);max-width:640px;margin:0 0 32px;font-size:18px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.frame{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}.frame .pic{background:#e6f2f6;padding:30px 26px}.frame .t{padding:20px 22px 24px}.frame h3{margin:0 0 4px;font-size:21px}.k{margin:0 0 8px;font-size:13px;color:var(--ac);text-transform:uppercase;letter-spacing:.1em;font-weight:700}.frame p{margin:0;color:var(--mut)}
+.frame{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}.frame .pic{background:#dfe5ea}.frame .pic img{width:100%;aspect-ratio:3/2;object-fit:cover}.photo{border-radius:22px;overflow:hidden;margin-top:18px}.photo img{width:100%;aspect-ratio:3/2;object-fit:cover}.frame .t{padding:20px 22px 24px}.frame h3{margin:0 0 4px;font-size:21px}.k{margin:0 0 8px;font-size:13px;color:var(--ac);text-transform:uppercase;letter-spacing:.1em;font-weight:700}.frame p{margin:0;color:var(--mut)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}.card h3{font-size:19px;margin:0 0 6px}.card p{margin:0;color:var(--mut)}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
@@ -32,28 +32,14 @@ section.priv{padding:40px 0 56px;max-width:720px}section.priv h2{font-size:24px;
 <section class="hero"><div><h1>See your world clearly.</h1>
 <p class="lede">We make good-looking, well-made glasses to your prescription, and we connect you with qualified surgeons for LASIK when it's right for you.</p>
 <div class="btns"><a class="btn" href="#glasses">Explore glasses</a><a class="btn o" href="#lasik">About LASIK</a></div></div>
-<div class="art"><svg viewBox="0 0 480 360" role="img" aria-label="A bright blue eye">
-<defs><radialGradient id="ir" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#0e2a3a"/><stop offset=".28" stop-color="#0e2a3a"/><stop offset=".32" stop-color="#2a8fb0"/><stop offset=".7" stop-color="#5cc3e3"/><stop offset=".95" stop-color="#1e6f8c"/><stop offset="1" stop-color="#0e2a3a"/></radialGradient>
-<clipPath id="eye"><path d="M30 180 Q240 10 450 180 Q240 350 30 180Z"/></clipPath></defs><path d="M30 180 Q240 10 450 180 Q240 350 30 180Z" fill="#fff" stroke="#0e2a3a" stroke-width="6"/><g clip-path="url(#eye)"><circle cx="240" cy="170" r="104" fill="url(#ir)"/>
-<g stroke="#bfeaf6" stroke-opacity=".35" stroke-width="2"><line x1="240" y1="170" x2="340.0" y2="170.0"/><line x1="240" y1="170" x2="336.6" y2="195.9"/><line x1="240" y1="170" x2="326.6" y2="220.0"/><line x1="240" y1="170" x2="310.7" y2="240.7"/><line x1="240" y1="170" x2="290.0" y2="256.6"/><line x1="240" y1="170" x2="265.9" y2="266.6"/><line x1="240" y1="170" x2="240.0" y2="270.0"/><line x1="240" y1="170" x2="214.1" y2="266.6"/><line x1="240" y1="170" x2="190.0" y2="256.6"/><line x1="240" y1="170" x2="169.3" y2="240.7"/><line x1="240" y1="170" x2="153.4" y2="220.0"/><line x1="240" y1="170" x2="143.4" y2="195.9"/><line x1="240" y1="170" x2="140.0" y2="170.0"/><line x1="240" y1="170" x2="143.4" y2="144.1"/><line x1="240" y1="170" x2="153.4" y2="120.0"/><line x1="240" y1="170" x2="169.3" y2="99.3"/><line x1="240" y1="170" x2="190.0" y2="83.4"/><line x1="240" y1="170" x2="214.1" y2="73.4"/><line x1="240" y1="170" x2="240.0" y2="70.0"/><line x1="240" y1="170" x2="265.9" y2="73.4"/><line x1="240" y1="170" x2="290.0" y2="83.4"/><line x1="240" y1="170" x2="310.7" y2="99.3"/><line x1="240" y1="170" x2="326.6" y2="120.0"/><line x1="240" y1="170" x2="336.6" y2="144.1"/></g>
-<circle cx="240" cy="170" r="40" fill="#0b1c26"/><circle cx="268" cy="140" r="16" fill="#fff" fill-opacity=".9"/><circle cx="214" cy="196" r="6" fill="#fff" fill-opacity=".5"/></g><path d="M30 180 Q240 10 450 180 Q240 350 30 180Z" fill="none" stroke="#0e2a3a" stroke-width="6"/>
-</svg></div></section>
+<div class="art"><img src="/img/hero.webp" width="1200" height="800" alt="A smiling woman in thin black rectangular glasses by a bright window" fetchpriority="high"></div></section>
 
 <section class="sec" id="glasses"><h2>Glasses</h2>
 <p class="sub">Frames that fit your face and your day, with lenses made to the prescription your eye doctor writes for you.</p>
 <div class="grid3">
-<article class="frame"><div class="pic"><svg viewBox="0 0 320 150" role="img" aria-label="The Harbor, a classic rectangular frame in black"><g fill="rgba(160,215,235,.22)" stroke="#10222d" stroke-width="9" stroke-linejoin="round"><rect x="16.0" y="30.0" width="124" height="80" rx="17.6"/><rect x="180.0" y="30.0" width="124" height="80" rx="17.6"/></g>
-<path d="M138.0 62 Q160 40 182.0 62" fill="none" stroke="#10222d" stroke-width="8" stroke-linecap="round"/>
-<path d="M16.0 56 L4 46 M304.0 56 L316 46" stroke="#10222d" stroke-width="7" stroke-linecap="round"/>
-<path d="M40 50 l18 -10 M204 50 l18 -10" stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/></svg></div><div class="t"><p class="k">Everyday</p><h3>The Harbor</h3><p>A classic rectangle that suits most faces. Light, sturdy and easy to forget you're wearing.</p></div></article>
-<article class="frame"><div class="pic"><svg viewBox="0 0 320 150" role="img" aria-label="The Willow, a round frame in warm tortoise"><g fill="rgba(160,215,235,.22)" stroke="#8a5a2b" stroke-width="9" stroke-linejoin="round"><circle cx="78" cy="70" r="55.0"/><circle cx="242" cy="70" r="55.0"/></g>
-<path d="M131.0 62 Q160 40 189.0 62" fill="none" stroke="#8a5a2b" stroke-width="8" stroke-linecap="round"/>
-<path d="M23.0 56 L4 46 M297.0 56 L316 46" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"/>
-<path d="M40 50 l18 -10 M204 50 l18 -10" stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/></svg></div><div class="t"><p class="k">Round</p><h3>The Willow</h3><p>A soft round shape in warm tortoise. Friendly, timeless and comfortable all day.</p></div></article>
-<article class="frame"><div class="pic"><svg viewBox="0 0 320 150" role="img" aria-label="The Lumen, an upswept frame in deep blue"><g fill="rgba(160,215,235,.22)" stroke="#1f8fb3" stroke-width="9" stroke-linejoin="round"><path d="M16.0 36.0 Q16.0 26.0 30.0 28.0 L134.0 20.0 Q144.0 20.0 140.0 34.0 L132.0 98.0 Q126.0 110.0 112.0 110.0 L32.0 110.0 Q16.0 110.0 16.0 94.0 Z"/><g transform="translate(320 0) scale(-1 1)"><path d="M16.0 36.0 Q16.0 26.0 30.0 28.0 L134.0 20.0 Q144.0 20.0 140.0 34.0 L132.0 98.0 Q126.0 110.0 112.0 110.0 L32.0 110.0 Q16.0 110.0 16.0 94.0 Z"/></g></g>
-<path d="M138.0 62 Q160 40 182.0 62" fill="none" stroke="#1f8fb3" stroke-width="8" stroke-linecap="round"/>
-<path d="M16.0 56 L4 46 M304.0 56 L316 46" stroke="#1f8fb3" stroke-width="7" stroke-linecap="round"/>
-<path d="M40 50 l18 -10 M204 50 l18 -10" stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/></svg></div><div class="t"><p class="k">Statement</p><h3>The Lumen</h3><p>An upswept frame with a little lift at the corners, for when you want your glasses to be noticed.</p></div></article>
+<article class="frame"><div class="pic"><img src="/img/harbor.webp" width="900" height="600" alt="The Harbor, classic black rectangular glasses" loading="lazy"></div><div class="t"><p class="k">Everyday</p><h3>The Harbor</h3><p>A classic rectangle that suits most faces. Light, sturdy and easy to forget you're wearing.</p></div></article>
+<article class="frame"><div class="pic"><img src="/img/willow.webp" width="900" height="600" alt="The Willow, round tortoiseshell glasses" loading="lazy"></div><div class="t"><p class="k">Round</p><h3>The Willow</h3><p>A soft round shape in warm tortoise. Friendly, timeless and comfortable all day.</p></div></article>
+<article class="frame"><div class="pic"><img src="/img/lumen.webp" width="900" height="600" alt="The Lumen, deep blue upswept glasses" loading="lazy"></div><div class="t"><p class="k">Statement</p><h3>The Lumen</h3><p>An upswept frame with a little lift at the corners, for when you want your glasses to be noticed.</p></div></article>
 </div>
 <div class="cards" style="margin-top:18px">
 <div class="card"><h3>Single vision</h3><p>One prescription across the whole lens, for distance or for reading.</p></div>
@@ -64,7 +50,7 @@ section.priv{padding:40px 0 56px;max-width:720px}section.priv h2{font-size:24px;
 
 <section class="sec" id="lasik"><div class="split"><div><h2>LASIK, through qualified surgeons</h2>
 <p class="sub">LASIK is eye surgery that reshapes the cornea to correct how light focuses. We don't perform it ourselves. We connect you with licensed, experienced eye surgeons who do.</p>
-<div class="callout">LASIK isn't right for everyone. Whether you're a good candidate, and what results you can expect, is something only your surgeon can decide with you after a full eye exam. We'll never promise an outcome.</div></div>
+<div class="callout">LASIK isn't right for everyone. Whether you're a good candidate, and what results you can expect, is something only your surgeon can decide with you after a full eye exam. We'll never promise an outcome.</div><div class="photo"><img src="/img/lasik.webp" width="1200" height="800" alt="An eye doctor talking with a patient beside an eye exam instrument" loading="lazy"></div></div>
 <ol class="steps">
 <li><b>A full eye exam</b><span>Your surgeon checks your eyes, your prescription history and your overall eye health.</span></li>
 <li><b>An honest conversation</b><span>You talk through whether LASIK fits you, the alternatives, and the risks, at your own pace.</span></li>
