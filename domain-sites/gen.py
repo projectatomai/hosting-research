@@ -70,7 +70,7 @@ def page(d,dom,body,title,desc):
 <style>{CSS.replace('ACCENT',d['accent'])}</style></head><body><div class="wrap">
 <header><a class="brand" href="/"><span class="dot"></span>{e(d['name'])}</a></header>
 {body}
-<footer><span>&copy; 2026 {e(d['name'])}</span><span><a href="/privacy">Privacy</a> &middot; Hosted on Cloudflare</span></footer>
+<footer><span>&copy; {e(d["name"])}</span></footer>
 </div></body></html>"""
 for dom,d in SITES.items():
     out=pathlib.Path(dom); out.mkdir(exist_ok=True); (out/"privacy").mkdir(exist_ok=True)
