@@ -1,0 +1,7 @@
+# Clothworks
+
+> Tailored everyday clothes soft enough to sleep in. Gray and black pants, shirts and slip-on shoes, made from thread and fabric we are developing ourselves. Everyday Pants (tailored, tapered), Short Sleeve and Long Sleeve Shirts, and the Everyday Slip-On, each in gray and black. Concepts in development.
+
+- [Home](https://clothworks.ai/)
+- [Fabric](https://clothworks.ai/fabric/)
+- [Privacy](https://clothworks.ai/privacy/)
