@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://laceless.ai/sitemap.xml
