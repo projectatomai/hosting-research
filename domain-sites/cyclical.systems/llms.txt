@@ -1,0 +1,11 @@
+# Cyclical
+
+> Cyclical finds, requests, downloads, organizes and plays movies, TV and music in one Rust desktop app.
+
+- Requests and discovery (movies, TV, music), monitoring with quality profiles, Torznab and Newznab indexers, a built-in BitTorrent engine plus qBittorrent, Transmission, SABnzbd and NZBGet, organized library folders, and an in-app player with on-the-fly conversion.
+- Optional public library through a Cloudflare Tunnel: visitors browse, play and request; only the owner downloads or changes settings.
+
+## Pages
+- [Home](https://cyclical.systems/)
+- [Public library](https://media.cyclical.systems/)
+- [Privacy](https://cyclical.systems/privacy/)
