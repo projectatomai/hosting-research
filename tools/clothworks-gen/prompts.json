@@ -1,16 +1,65 @@
 {
-"common": "Photorealistic premium apparel catalog photograph, soft even natural studio light, calm minimal styling, warm light-gray seamless backdrop, crisp fabric texture detail, no text, no logos, no labels, no watermark.",
-"items": [
- {"id":"pants-gray","size":"1024x1536","prompt":"Product photo of a pair of heather gray tailored trousers on an invisible mannequin, full length, front view. Slim tailored fit with a clean, sharp taper from the thigh all the way down to a narrow ankle opening, flat front, soft knit-woven fabric with a subtle natural drape, a smooth flat waistband, slanted side pockets. Looks polished enough for the office, never baggy, never sweatpants, no cuffs, no drawstring visible."},
- {"id":"pants-black","size":"1024x1536","prompt":"Product photo of a pair of black tailored trousers on an invisible mannequin, full length, front view. Slim tailored fit with a clean, sharp taper from the thigh down to a narrow ankle opening, flat front, matte soft stretch fabric with gentle drape, smooth flat waistband, slanted side pockets. Elegant and sharp, never baggy, never sweatpants, no cuffs, no drawstring visible."},
- {"id":"tee-gray","size":"1024x1024","prompt":"Product photo of a heather gray short-sleeve crew neck shirt on an invisible mannequin, front view. Clean modern fitted cut, smooth fine-gauge soft fabric with a quiet matte finish, neat collar, sleeves ending mid-bicep, refined and minimal."},
- {"id":"tee-black","size":"1024x1024","prompt":"Product photo of a black short-sleeve crew neck shirt on an invisible mannequin, front view. Clean modern fitted cut, smooth fine-gauge soft fabric with a quiet matte finish, neat collar, sleeves ending mid-bicep, refined and minimal."},
- {"id":"long-gray","size":"1024x1024","prompt":"Product photo of a heather gray long-sleeve crew neck shirt on an invisible mannequin, front view. Clean modern fitted cut, smooth soft fine-gauge fabric, slim sleeves with neat cuffs at the wrist, refined and minimal."},
- {"id":"long-black","size":"1024x1024","prompt":"Product photo of a black long-sleeve crew neck shirt on an invisible mannequin, front view. Clean modern fitted cut, smooth soft fine-gauge fabric, slim sleeves with neat cuffs at the wrist, refined and minimal."},
- {"id":"shoe-gray","size":"1536x1024","prompt":"Product photo of a single heather gray slip-on shoe, three-quarter side view. Seamless soft knit upper, no laces, elastic stretch collar, padded heel tab, smooth light gray cushioned sole. Minimal, modern, comfortable everyday shoe."},
- {"id":"shoe-black","size":"1536x1024","prompt":"Product photo of a single black slip-on shoe, three-quarter side view. Seamless soft knit upper, no laces, elastic stretch collar, padded heel tab, matte black cushioned sole. Minimal, modern, comfortable everyday shoe."},
- {"id":"hero","size":"1536x1024","prompt":"Lifestyle photograph, early morning in a calm, sunlit minimal bedroom with linen bedding. An adult stands beside a neatly made bed, ready to start the day, wearing a heather gray long-sleeve crew neck shirt and black slim tailored trousers that taper cleanly to the ankle, gray knit slip-on shoes on the floor beside them. The outfit looks sharp and ready to go out, yet soft enough to have slept in. Warm natural window light, quiet and serene, editorial feel. Face turned away from camera."},
- {"id":"sleep","size":"1536x1024","prompt":"Lifestyle photograph of an adult peacefully asleep on top of a bed with white linen sheets in soft late-night lamp light, wearing a black long-sleeve crew neck shirt and heather gray slim tailored trousers that taper cleanly to the ankle, barefoot. The clothes look neat and polished, not pajamas. Calm, warm, restful, editorial feel. Face softly turned away."},
- {"id":"thread","size":"1536x1024","prompt":"Extreme macro photograph of fine gray and black yarns being spun and twisted together into a single smooth thread, individual soft fibers glowing in raking light, shallow depth of field, a clean modern textile lab feel, scientific yet warm."},
- {"id":"weave","size":"1536x1024","prompt":"Macro photograph of a soft gray knit-woven fabric swatch gently stretching between two hands in a bright textile lab, showing the tight, smooth structure and how it springs back, with folded black and gray fabric samples and a small fabric testing frame softly out of focus behind. Clean, modern, warm natural light."}
-]}
+  "common": "Photorealistic premium apparel catalog photograph, soft even natural studio light, calm minimal styling, warm light-gray seamless backdrop, crisp fabric texture detail, no text, no logos, no labels, no watermark.",
+  "items": [
+    {
+      "id": "pants-gray",
+      "size": "1024x1536",
+      "prompt": "Product photo of a pair of heather gray tailored trousers on an invisible mannequin, full length, front view. Slim tailored fit with a clean, sharp taper from the thigh all the way down to a narrow ankle opening, flat front, soft knit-woven fabric with a subtle natural drape, a smooth flat waistband, slanted side pockets. Looks polished enough for the office, never baggy, never sweatpants, no cuffs, no drawstring visible. The trousers are precisely tailored, with a pronounced, continuous taper that narrows well down the leg through the knee and calf to a close, slim ankle; crisp clean lines, no excess fabric, never frumpy, loose, wide or straight-legged."
+    },
+    {
+      "id": "pants-black",
+      "size": "1024x1536",
+      "prompt": "Product photo of a pair of black tailored trousers on an invisible mannequin, full length, front view. Slim tailored fit with a clean, sharp taper from the thigh down to a narrow ankle opening, flat front, matte soft stretch fabric with gentle drape, smooth flat waistband, slanted side pockets. Elegant and sharp, never baggy, never sweatpants, no cuffs, no drawstring visible. The trousers are precisely tailored, with a pronounced, continuous taper that narrows well down the leg through the knee and calf to a close, slim ankle; crisp clean lines, no excess fabric, never frumpy, loose, wide or straight-legged."
+    },
+    {
+      "id": "tee-gray",
+      "size": "1024x1024",
+      "prompt": "Product photo of a heather gray short-sleeve crew neck shirt on an invisible mannequin, front view. Clean modern fitted cut, smooth fine-gauge soft fabric with a quiet matte finish, neat collar, sleeves ending mid-bicep, refined and minimal."
+    },
+    {
+      "id": "tee-black",
+      "size": "1024x1024",
+      "prompt": "Product photo of a black short-sleeve crew neck shirt on an invisible mannequin, front view. Clean modern fitted cut, smooth fine-gauge soft fabric with a quiet matte finish, neat collar, sleeves ending mid-bicep, refined and minimal."
+    },
+    {
+      "id": "long-gray",
+      "size": "1024x1024",
+      "prompt": "Product photo of a heather gray long-sleeve crew neck shirt on an invisible mannequin, front view. Clean modern fitted cut, smooth soft fine-gauge fabric, slim sleeves with neat cuffs at the wrist, refined and minimal."
+    },
+    {
+      "id": "long-black",
+      "size": "1024x1024",
+      "prompt": "Product photo of a black long-sleeve crew neck shirt on an invisible mannequin, front view. Clean modern fitted cut, smooth soft fine-gauge fabric, slim sleeves with neat cuffs at the wrist, refined and minimal."
+    },
+    {
+      "id": "shoe-gray",
+      "size": "1536x1024",
+      "prompt": "Product photo of a single heather gray slip-on shoe, three-quarter side view. Seamless soft knit upper, no laces, elastic stretch collar, padded heel tab, smooth light gray cushioned sole. Minimal, modern, comfortable everyday shoe."
+    },
+    {
+      "id": "shoe-black",
+      "size": "1536x1024",
+      "prompt": "Product photo of a single black slip-on shoe, three-quarter side view. Seamless soft knit upper, no laces, elastic stretch collar, padded heel tab, matte black cushioned sole. Minimal, modern, comfortable everyday shoe."
+    },
+    {
+      "id": "hero",
+      "size": "1536x1024",
+      "prompt": "Lifestyle photograph, early morning in a calm, sunlit minimal bedroom with linen bedding. An adult stands beside a neatly made bed, ready to start the day, wearing a heather gray long-sleeve crew neck shirt and black slim tailored trousers that taper cleanly to the ankle, gray knit slip-on shoes on the floor beside them. The outfit looks sharp and ready to go out, yet soft enough to have slept in. Warm natural window light, quiet and serene, editorial feel. Face turned away from camera. The trousers are precisely tailored, with a pronounced, continuous taper that narrows well down the leg through the knee and calf to a close, slim ankle; crisp clean lines, no excess fabric, never frumpy, loose, wide or straight-legged."
+    },
+    {
+      "id": "sleep",
+      "size": "1536x1024",
+      "prompt": "Lifestyle photograph of an adult peacefully asleep on top of a bed with white linen sheets in soft late-night lamp light, wearing a black long-sleeve crew neck shirt and heather gray slim tailored trousers that taper cleanly to the ankle, barefoot. The clothes look neat and polished, not pajamas. Calm, warm, restful, editorial feel. Face softly turned away. The trousers are precisely tailored, with a pronounced, continuous taper that narrows well down the leg through the knee and calf to a close, slim ankle; crisp clean lines, no excess fabric, never frumpy, loose, wide or straight-legged."
+    },
+    {
+      "id": "thread",
+      "size": "1536x1024",
+      "prompt": "Extreme macro photograph of fine gray and black yarns being spun and twisted together into a single smooth thread, individual soft fibers glowing in raking light, shallow depth of field, a clean modern textile lab feel, scientific yet warm."
+    },
+    {
+      "id": "weave",
+      "size": "1536x1024",
+      "prompt": "Macro photograph of a soft gray knit-woven fabric swatch gently stretching between two hands in a bright textile lab, showing the tight, smooth structure and how it springs back, with folded black and gray fabric samples and a small fabric testing frame softly out of focus behind. Clean, modern, warm natural light."
+    }
+  ]
+}
