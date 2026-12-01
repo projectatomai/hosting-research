@@ -75,7 +75,7 @@ def page(d,dom,body,title,desc):
 for dom,d in SITES.items():
     out=pathlib.Path(dom); out.mkdir(exist_ok=True); (out/"privacy").mkdir(exist_ok=True)
     cards="".join(f'<div class="card"><h2>{e(h)}</h2><p>{e(p)}</p></div>' for h,p in d["points"])
-    cta=f'<a class="btn" href="https://projectatom.ai/jobs?from={dom}#apply">Help us build it</a>' if d["apply"] else ""
+    cta=""
     body=f'<section class="hero"><h1>{e(d["tag"])}</h1><p class="lede">{e(d["lede"])}</p>{cta}</section>'+(f'<section class="grid">{cards}</section>' if cards else '')+(f'<p class="note">{e(d["note"])}</p>' if d["note"] else '')
     (out/"index.html").write_text(page(d,dom,body,f'{d["name"]} | {d["tag"].rstrip(".")}' if d["tag"]!="Coming soon." else f'{d["name"]} | Coming soon',d["lede"]))
     priv=f'<section class="priv"><h1>Privacy</h1><p class="lede">This website has no accounts, no forms, no cookies and no tracking. We don\'t collect personal information when you visit.</p><h2>Where we host</h2><p>This site is hosted on Cloudflare, which processes basic request data (such as IP addresses) to deliver pages and keep the site secure.</p><p><a href="/">Back home</a></p></section>'

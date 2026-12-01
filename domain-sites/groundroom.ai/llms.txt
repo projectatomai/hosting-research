@@ -7,4 +7,3 @@ Groundroom is exploring editable 3D layouts for indoor and outdoor spaces. The s
 - [Project overview](https://groundroom.ai/)
 - [Questions and current availability](https://groundroom.ai/help/)
 - [Privacy](https://groundroom.ai/privacy/)
-- [Community contribution roles](https://projectatom.ai/jobs?from=groundroom.ai#apply)
