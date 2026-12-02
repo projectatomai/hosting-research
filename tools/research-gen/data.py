@@ -423,15 +423,15 @@ SITES['neverwastv.com'] = dict(
      "A replication study from Raymond Mar's lab on the links between how much fiction people take in and how well they understand others."),
   ])
 
-SITES['paygrove.ai'] = dict(
-  intro="Paygrove pays a guaranteed wage plus daily Bitcoin bonuses and replaces tips with ratings. Here is the public research and rules behind that design.",
+SITES['paywell.company'] = dict(
+  intro="Paywell pays a guaranteed wage plus daily Bitcoin bonuses and replaces tips with ratings. Here is the public research and rules behind that design.",
   items=[
     ("Tipping culture in America: public sees a changed landscape", "Pew Research Center", "2023", "https://www.pewresearch.org/2023/11/09/tipping-culture-in-america-public-sees-a-changed-landscape/",
      "Most Americans say tipping is expected in more places than it used to be, and many are unsure how much to tip or feel pressured by tip screens."),
     ("Race differences in tipping", "Michael Lynn, Cornell University", "2020", "https://ecommons.cornell.edu/bitstream/handle/1813/71090/Lynn_202006_20Race_20differences.pdf",
      "Decades of research by Cornell's tipping expert show that tips depend on many things besides service quality, including the race of customers and workers. Ratings tied to a fair wage avoid that."),
     ("Minimum wages for tipped employees", "U.S. Department of Labor", "", "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped",
-     "The federal and state rules that let employers pay tipped workers a lower cash wage and count tips toward the minimum wage. Paygrove does not use a tip credit."),
+     "The federal and state rules that let employers pay tipped workers a lower cash wage and count tips toward the minimum wage. Paywell does not use a tip credit."),
     ("IRS virtual currency guidance (Notice 2014-21)", "Internal Revenue Service", "2014", "https://www.irs.gov/pub/irs-news/IR-14-036.pdf",
      "The IRS says virtual currency paid to employees counts as wages and is taxed like wages, with normal withholding and reporting. That is how our Bitcoin bonuses are handled."),
   ])
@@ -561,14 +561,14 @@ SITES['moontrace.ai'] = dict(
   ])
 
 
-# Home technology brand (name pending). Sources mirror tools/hometech-gen/build.py.
+# Swapwell home equipment (pool system + hub; solar/battery moved to Sunlaid 2026-12-02). Sources mirror tools/hometech-gen/build.py.
 import importlib.util as _ilu, os as _os
 _spec = _ilu.spec_from_file_location("_ht", _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "hometech-gen", "build.py"))
 _ht_src = open(_spec.origin).read().split("# ---------- pages ----------")[0]
 _ht = {}; exec(_ht_src, _ht)
 SITES['swapwell.ai'] = dict(
-  intro="We design solar panels, home batteries and pool systems that are built to be repaired. Here is the public research behind every design choice.",
-  items=[(t, who, "", u, why) for t, who, u, why in _ht["SRC_SOLAR"] + _ht["SRC_BATTERY"] + _ht["SRC_POOL"]])
+  intro="We design home equipment built to be repaired, starting with an all-in-one electric pool system. Here is the public research behind every design choice.",
+  items=[(t, who, "", u, why) for t, who, u, why in _ht["SRC_POOL"]])
 SITES['stridewell.ai'] = dict(
   intro="We design prosthetic legs and robotic legs. Here is the public research on limb loss, prosthetic and powered legs, exoskeletons and the new science of restoring walking. This is not medical advice.",
   items=[
@@ -588,4 +588,54 @@ SITES['stridewell.ai'] = dict(
      "A man paralyzed for more than ten years walked again using implants that read his intention to move in the brain and stimulated his spinal cord to carry it out. He could stand, walk and climb stairs, and regained some movement even with the system off."),
     ("Manufacturing guidelines: trans-tibial prosthesis", "International Committee of the Red Cross", "", "https://www.icrc.org/eng/assets/files/other/eng-transtibial.pdf",
      "The ICRC's free step-by-step guide to making a durable below-knee leg from polypropylene in a small workshop. It is one of the most widely used open manuals in the world for making legs where resources are limited."),
+  ])
+SITES['everbuilt.ai'] = dict(
+  intro="We are designing whole homes made in our own factory from recycled and renewed synthetic materials: framing, rafters, wall and interior panels, roof, windows, plumbing, electrical, heating and cooling, all pre-cut, pre-assembled and joined on site with nothing cut there. Here is the public research behind our plans, including the hard parts: fire, creep, moisture, codes and what recycling can and cannot do. Nothing here is built or certified yet.",
+  items=[
+    ("Recycled plastics in infrastructure", "National Academies of Sciences, Engineering, and Medicine", "2023", "https://nap.nationalacademies.org/read/27172",
+     "A major report on recycled plastics in roads, bridges and structures. It sees real promise and asks for more research on long-term performance, microplastic release and end of life, the same open questions we face."),
+    ("Full-scale testing of thermoplastic composite I-beams for bridges", "U.S. Army Engineer Research and Development Center (via DTIC)", "", "https://apps.dtic.mil/sti/html/tr/AD1049228/index.html",
+     "Full-size recycled thermoplastic composite beams tested for bridges. Hard test data like this is what each of our structural members will need."),
+    ("ASCE/SEI 74-23: design of pultruded FRP structures", "American Society of Civil Engineers", "2023", "https://webstore.ansi.org/standards/asce/ascesei742023",
+     "A recognized design method for structures built from pultruded glass-fiber composite shapes, the family our framing belongs to."),
+    ("Modular construction: from projects to products", "McKinsey & Company", "2019", "https://www.mckinsey.com/industries/engineering-construction-and-building-materials/our-insights/modular-construction-from-projects-to-products",
+     "Why factory building can cut build time a lot, and why it has boomed and busted before. Gains depend on steady demand, standard designs and well-run factories."),
+    ("ICC and MBI release standards for off-site construction", "International Code Council", "2021", "https://www.iccsafe.org/building-safety-journal/press-releases/international-code-council-and-modular-building-institute-release-new-standards-for-off-site-construction",
+     "ICC/MBI 1200 and 1205 set out how homes made off-site are designed, built, inspected and approved."),
+    ("Assessment of alternate materials and methods", "International Code Council", "", "https://www.iccsafe.org/wp-content/uploads/Assessment-of-Alternate-Materials-and-Methods-of-Construction.pdf",
+     "How a material the code does not name gets approved. The maker must prove it is at least as safe, and that burden is ours."),
+    ("Home fire sprinkler myths and facts", "NFPA (via Home Fire Sprinkler Coalition)", "2024", "https://homefiresprinkler.org/wp-content/uploads/2024/06/NFPA-Sprinkler-Myths-and-Facts-Updated-6-2024.pdf",
+     "Home sprinklers sharply cut the risk of dying in a home fire. Every Everbuilt home has them."),
+    ("Natural vs synthetic home furnishings", "UL Fire Safety Research Institute", "", "https://fsri.org/research/new-comparison-natural-and-synthetic-home-furnishings",
+     "Rooms full of synthetic materials reach deadly conditions faster. This is the main reason fire is the first thing we design for."),
+    ("Core and manifold plumbing", "Building America Solution Center (PNNL, for DOE)", "", "https://basc.pnnl.gov/resource-guides/core-and-manifold-plumbing",
+     "Group wet rooms around a central manifold to cut hot-water wait and waste. Our service core is built on it."),
+    ("Understanding vapor barriers (BSD-106)", "Building Science Corporation", "2013", "https://buildingscience.com/sites/default/files/migrate/pdf/BSD-106_Understanding Vapor Barriers_2013.pdf",
+     "Plastic skins block vapor, so walls must still be able to dry. Our wall has a ventilated rainscreen gap for this reason."),
+    ("Plastics: material-specific data", "U.S. Environmental Protection Agency", "", "https://www.epa.gov/facts-and-figures-about-materials-waste-and-recycling/plastics-material-specific-data",
+     "Only a small share of U.S. plastic waste is recycled. Our feedstock is real but limited, and we will not overstate how much waste we remove."),
+    ("What Katerra's demise means for modular", "Construction Dive", "2021", "https://www.constructiondive.com/news/what-does-katerras-demise-mean-for-the-contech-and-modular-industries/608037/",
+     "A large factory builder that tried to own every step shut down in 2021. We do the same thing on purpose, so we grow slowly and keep one product line."),
+  ])
+SITES['platewell.ai'] = dict(
+  intro="We are building a restaurant chain with a dining room, a pickup-only drive-through and our own delivery, cooked from scratch with food sourced locally from our partner farms. Here is the public research on food and health, food safety, restaurant and drive-through operations, delivery and local farms behind our plans. Guests order and pay ahead on our website, there is no cash at the restaurant, and our team works only inside. This is not medical advice.",
+  items=[
+    ("Ultra-processed diets cause excess calorie intake and weight gain", "Hall et al., Cell Metabolism (NIH news release)", "2019", "https://www.nih.gov/news-events/news-releases/nih-study-finds-heavily-processed-foods-cause-overeating-weight-gain",
+     "In a tightly controlled NIH study, 20 adults ate about 500 more calories a day and gained weight on an ultra-processed diet compared with a whole-food diet matched for sugar, fat, salt and fiber. It is a small study, but the clearest evidence yet that processing itself changes how much people eat. It is why we cook from whole foods."),
+    ("Healthy Eating Plate", "Harvard T.H. Chan School of Public Health, The Nutrition Source", "", "https://nutritionsource.hsph.harvard.edu/healthy-eating-plate/",
+     "A simple guide to a healthy meal: half the plate vegetables and fruit, a quarter whole grains, a quarter healthy protein, healthy oils and water to drink. Our bowls and plates are built on this shape."),
+    ("Primary prevention of cardiovascular disease with a Mediterranean diet supplemented with extra-virgin olive oil or nuts", "Estruch et al., New England Journal of Medicine (PREDIMED, republished)", "2018", "https://pubmed.ncbi.nlm.nih.gov/29549354/",
+     "In a large Spanish trial of people at high heart risk, a Mediterranean diet with extra olive oil or nuts led to fewer heart attacks, strokes and heart deaths than advice to eat a low-fat diet. It is part of why we cook with olive oil and lean on vegetables, beans and fish."),
+    ("Salt reduction fact sheet", "World Health Organization", "", "https://www.who.int/news-room/fact-sheets/detail/salt-reduction",
+     "Most adults eat about twice the salt the WHO recommends, raising blood pressure and the risk of heart disease and stroke. Much of it comes from processed and restaurant food, so cutting salt in kitchens helps everyone who eats there."),
+    ("Food Code 2022", "U.S. Food and Drug Administration", "2022", "https://www.fda.gov/food/fda-food-code/food-code-2022",
+     "The FDA's model rules for restaurants and food stores, adopted by most states and counties: safe temperatures, cooking, cooling, hand washing, sick-worker rules and allergen awareness. Our kitchens, drive-through and delivery plans are written to meet it."),
+    ("HACCP principles and application guidelines", "U.S. Food and Drug Administration", "", "https://www.fda.gov/food/hazard-analysis-critical-control-point-haccp/haccp-principles-application-guidelines",
+     "The seven HACCP steps for preventing foodborne illness: find hazards, set critical control points and limits, monitor them, fix problems, verify the system works and keep records. Our food safety plan follows these steps from the farm delivery to your door."),
+    ("Market phase-out of grease-proofing substances containing PFAS", "U.S. Food and Drug Administration", "2024", "https://www.fda.gov/food/process-contaminants-food/market-phase-out-grease-proofing-substances-containing-pfas",
+     "The FDA announced that PFAS grease-proofing agents used in fast-food wrappers, bags and boxes are no longer being sold for food contact in the U.S. We specify packaging with no PFAS grease-proofing at all."),
+    ("California Supreme Court upholds Prop 22", "CalMatters", "2024", "https://calmatters.org/economy/2024/07/prop-22-california-gig-work-law-upheld/",
+     "California's top court upheld the 2020 ballot measure that lets app-based delivery companies treat drivers as independent contractors rather than employees. It shows the model most delivery runs on today, and why we chose a different one: every Platewell driver is our employee."),
+    ("Regional Food Hub Resource Guide", "U.S. Department of Agriculture, Agricultural Marketing Service", "2012", "https://www.ams.usda.gov/sites/default/files/media/Regional%20Food%20Hub%20Resource%20Guide.pdf",
+     "USDA's guide to food hubs: local groups that gather, store and deliver food from many small and mid-sized farms so restaurants, schools and stores can buy local food in volume. A key piece of how a chain can source locally."),
   ])

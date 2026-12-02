@@ -42,9 +42,9 @@ P = {
   'A small pet care team gathered with several dogs on leashes in a sunny outdoor yard',
   'Close-up of a cozy overnight pet suite with a soft bed, a blanket and a water bowl'],
  'swapwell.ai': [
-  'A modern Florida home at golden hour with all-black solar panels on the roof and a glowing pool, seen from the yard',
-  'An engineering lab where prototype solar panels, battery modules and a pool pump drawer sit on test benches with measuring equipment',
-  'Three engineers in plain shirts testing a prototype home battery module on a bright lab bench',
+  'A modern Florida home at golden hour with a glowing pool and a slim, tidy pool equipment cabinet beside the house, seen from the yard, no solar panels',
+  'An engineering lab where a prototype pool pump drawer, a heat-pump heater module and a water filter cartridge sit on test benches with measuring equipment',
+  'Three engineers in plain shirts testing a prototype pool pump motor on a bright lab bench',
   'Close-up of hands sliding a small matte module out of a precise aluminum rail with a stainless thumb latch'],
  'homegrove.ai': [
   'A tidy Florida home exterior with a freshly painted front door, trimmed hedges and a service van parked out front without markings',
@@ -56,6 +56,16 @@ P = {
   'An installer kneeling to connect the water line of a bidet toilet in a bright bathroom',
   'Two installers carrying a boxed toilet up the front walk of a home',
   'Close-up of a bidet toilet side control knob and a clean white ceramic edge'],
+ 'everbuilt.ai': [
+  'A family carrying boxes up the porch steps of their new single-story modern modular home with matte stone-gray composite siding on moving day, candid, golden hour',
+  'Inside a bright factory, a crew guiding a closed-in house module down an assembly line past workstations, other modules at earlier stages behind',
+  'A small team of builders, an electrician and a plumber reviewing a large printed floor plan together at a standing table inside a bright factory',
+  'Close-up of gloved hands snapping together two quick-connect water couplings at the joint between two house modules'],
+ 'platewell.ai': [
+  'A family of four eating dinner together at a wooden table in a warm, bright neighborhood restaurant, candid',
+  'A chef and a farmer planning a seasonal menu at a farm table covered with fresh vegetables and a notebook',
+  'A restaurant crew of cooks, servers and delivery drivers having a short team meeting at the kitchen pass before service',
+  'Close-up of hands sealing a kraft paper takeout bag with a paper tab next to an insulated delivery box'],
  'stridewell.ai': [
   'A young man with a below-knee prosthetic leg jogging along a waterfront path at sunrise, candid',
   'A small prosthetics lab: a prosthetic knee on a bench test rig with sensors and cables, a carbon foot and tools on the table',
@@ -96,7 +106,7 @@ P = {
   'An agent explaining a plain-language policy to a family at their kitchen table',
   'A small insurance team reviewing storm preparedness photos together in an office',
   'Close-up of house keys and car keys on a kitchen counter beside a folded paper form'],
- 'paygrove.ai': [
+ 'paywell.company': [
   'A cheerful cafe team behind the counter at the start of a shift, laughing together',
   'A team member checking a phone with a friendly expression on a break outside a shop',
   'A small crew gathered around a table for a weekly check-in, giving each other high fives',

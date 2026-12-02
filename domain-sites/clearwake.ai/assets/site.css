@@ -38,3 +38,7 @@ footer a{text-decoration:none}
 .prose{max-width:720px;padding:60px 20px}
 .prose h1{font-size:44px}
 @media (max-width:560px){nav a.hide-sm{display:none}.hero{padding-top:48px}.lede{font-size:18px}}
+
+.ct-main section{padding:0}
+@media (max-width:560px){nav a{margin-left:16px;white-space:nowrap}}
+@media (max-width:430px){nav a[href$="#download"]{display:none}}

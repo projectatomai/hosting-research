@@ -100,16 +100,16 @@ PLANS['homegrove.ai'] = dict(
 
 PLANS['swapwell.ai'] = dict(
     status='In design. Our products are open designs being built and tested now, not for sale yet.',
-    about=['We design and make home technology: a glass-on-glass solar panel with a power pod you swap by hand, a stackable home battery, and an all-in-one electric pool system with a variable-speed pump and a heat-pump heater.',
+    about=['We design and make home equipment, starting with an all-in-one electric pool system: a variable-speed pump, a heat-pump heater, a filter, a sanitizer and one controller, each in a slide-out drawer, run by an open home hub.',
            'Every product is built from modules with standard parts, so a worn part is replaced, never the whole machine. Old modules come back to be rebuilt or recycled.'],
     how=[('Design in the open', 'Drawings, specs and research are public as soon as they exist.'),
          ('Prototype', 'Small batches are built and tested in real homes and real weather.'),
          ('Certify', 'Independent labs test every product for safety before any sale.'),
          ('Build', 'Final assembly and module rebuilds in our own U.S. workshop.'),
          ('Care', 'Spare modules for life, public repair guides, and take-back at the end.')],
-    org=N('Our company', N('Product design', N('Solar'), N('Battery'), N('Pool')), N('Testing and certification'), N('Workshop and rebuilds'), N('Technicians and repair guides')),
-    decided=['Modular everything, standard parts, no glue where a bolt works.', 'LFP battery cells only.', 'All-electric pool heating with a natural refrigerant.', 'Works fully offline on open standards.'],
-    next=['Build first prototypes of the power pod, battery module and pump drawer.', 'Start safety certification.', 'Publish full repair guides.'])
+    org=N('Our company', N('Product design', N('Pool system'), N('Home hub'), N('Water heater and next products')), N('Testing and certification'), N('Workshop and rebuilds'), N('Technicians and repair guides')),
+    decided=['Modular everything, standard parts, no glue where a bolt works.', 'All-electric pool heating with a natural refrigerant.', 'Works fully offline on open standards.'],
+    next=['Build first prototypes of the pump drawer, heater cassette and hub.', 'Start safety certification.', 'Publish full repair guides.'])
 
 PLANS['pureloo.ai'] = dict(
     status='In design. Pureloo toilets are not available yet.',
@@ -122,6 +122,35 @@ PLANS['pureloo.ai'] = dict(
     org=N('Pureloo', N('Product design'), N('Making and quality'), N('Installation and service by licensed plumbers')),
     decided=['One complete toilet, not an add-on seat.', 'Installed and serviced by licensed plumbers only.'],
     next=['Finish the design and first samples.', 'Safety and water-efficiency testing.'])
+
+PLANS['everbuilt.ai'] = dict(
+    status='In design. No Everbuilt home has been built, tested or approved by any building authority yet.',
+    about=['Everbuilt designs and builds whole homes in our own factory. Every part is made from recycled and renewed synthetic materials: glass-fiber composite framing and rafters, sandwich wall panels, smooth interior panels instead of drywall, composite roofs and window frames. No wood, no drywall, no reclaimed old parts.',
+           'We make the entire house end to end, including the plumbing, electrical, heating, cooling, fresh air and fire sprinklers. Every piece is cut by machine, pre-drilled and pre-assembled in the factory. On site, a crane sets the finished modules and our crew joins them with plug-together connectors. Nothing is cut on site.'],
+    how=[('Recover', 'Sorted, cleaned recycled plastic, glass fiber and metal arrive at our plant.'),
+         ('Make', 'We turn them into our own profiles, panels, pipes, harnesses and fittings.'),
+         ('Cut', 'Machines cut and drill every part to the drawing. Nothing is cut later.'),
+         ('Assemble', 'Modules are framed, closed in and fitted with every system on our line.'),
+         ('Test', 'Every module is pressure, air and electrical tested and inspected before it leaves.'),
+         ('Set', 'A crane sets the modules; our crew snaps the connections together in a day or two.'),
+         ('Keep', 'Every part can be swapped, and every module can be taken apart and remade.')],
+    org=N('Everbuilt', N('Materials plant', N('Recovery and sorting'), N('Profiles and panels')), N('Systems shop', N('Plumbing'), N('Electrical'), N('Heating, cooling and air')), N('Module line', N('Framing'), N('Envelope'), N('Interiors')), N('Quality and testing'), N('Site crews'), N('Design and engineering')),
+    decided=['We make every part of the house ourselves, systems included. Nothing is bought in finished.', 'Recycled and renewed synthetic materials only; no wood, no drywall.', 'Every part pre-cut and pre-assembled; nothing cut on site.', 'Fire sprinklers and interconnected alarms in every home.', 'All-electric: heat pump heating and cooling, induction, no gas.', 'Hot water only from our own electric tankless heater; no tanks anywhere.', 'Our first warehouse and factory is in Bradenton, Florida.', 'Every design, test and drawing public domain.'],
+    next=['Make and test the first structural profiles and wall panel.', 'Full-scale fire tests of the wall and interior panel.', 'Build one test module and run it through a year of weather.', 'Seek a code evaluation for the framing system.', 'Open our first warehouse and factory in Bradenton, Florida, and build the team there.'])
+
+PLANS['platewell.ai'] = dict(
+    status='In planning. The first Platewell restaurant is not open yet.',
+    about=['Platewell is a restaurant chain with three ways to eat: a sit-down dining room, a pickup-only drive-through and our own delivery. One kitchen in the middle of each restaurant cooks for all three, from scratch.', 'Guests order and pay ahead on our website, from their own phone. We take no cash and no cards at the restaurant. Our team works only inside the restaurant: nobody takes orders or payments outside, and the drive-through is pickup only.',
+           'Every cook, server, drive-through crew member and delivery driver works for Platewell. Nothing is outsourced and we never use delivery apps. All our food is made by Platewell or our partners, grown and raised by our partner farms and sourced locally.'],
+    how=[('Farms', 'Partner farms near each restaurant grow and raise our food, planned with our chefs before the season.'),
+         ('Kitchen', 'We bake, butcher, cook and make every sauce in our own all-electric kitchens.'),
+         ('Dining room', 'Servers take orders on our open Order Pads and bring food on real plates; guests pay on their phone; no tipping.'),
+         ('Drive-through', 'Pickup only: order and pay ahead on our website, drive up, and our team hands it out the window from inside.'),
+         ('Delivery', 'Our own employee drivers in our own electric vehicles, only as far as food stays hot.'),
+         ('Back to the farm', 'Scraps go back to our farms as compost; good surplus goes to food banks.')],
+    org=N('Platewell', N('Restaurants', N('Kitchen'), N('Dining room'), N('Pickup window'), N('Delivery drivers')), N('Website: ordering and payments'), N('Farm partners'), N('Menu and recipes'), N('Food safety'), N('Building and equipment')),
+    decided=['Every worker, including every driver, is a Platewell employee. Nothing outsourced.', 'No third-party delivery apps.', 'All food sourced locally from partner farms.', 'Cooked from scratch on electric kitchens; no deep fryers.', 'No tipping.', 'Staff work only inside the restaurant. Nobody takes orders outside.', 'Guests order and pay ahead on our website. No cash and no cards at the restaurant.', 'The drive-through is pickup only.', 'All plans and recipes public domain.'],
+    next=['Finish the menu in a test kitchen.', 'Sign the first partner farms.', 'Choose the first location.', 'Publish the full building and kitchen plans.', 'Test delivery zones and food temperatures.'])
 
 PLANS['stridewell.ai'] = dict(
     status='In design. No Stridewell leg is available or cleared by a regulator yet.',
@@ -236,16 +265,16 @@ PLANS['homeandroad.ai'] = dict(
     decided=['Florida first, auto and home first.', 'Plain-English policies.'],
     next=['Florida approval of our name and forms.'])
 
-PLANS['paygrove.ai'] = dict(
+PLANS['paywell.company'] = dict(
     status='Built in test mode. Nothing real moves yet.',
-    about=['Paygrove is a pay and ratings platform for teams with no tipping. Team members earn at least the legal minimum wage through normal payroll, plus a daily performance bonus, paid out automatically in Bitcoin, handled as wages with normal withholding.',
+    about=['Paywell is a pay and ratings platform for teams with no tipping. Team members earn at least the legal minimum wage through normal payroll, plus a daily performance bonus, paid out automatically in Bitcoin, handled as wages with normal withholding.',
            'The bonus comes from a score: customer reviews count for 60% and teammate reviews for 40%. Three levels, Explorer, Builder and Guide, set each person\'s share. Ratings never touch wages or bonuses already earned, and every team member can dispute a rating.'],
     how=[('Work', 'Team members are paid at least minimum wage through normal payroll.'),
          ('Rate', 'Customers rate visits; teammates review each other privately each week.'),
          ('Score', 'Scores roll over four weeks so one bad day does not matter.'),
          ('Bonus', 'Every day a performance bonus is paid out automatically in Bitcoin, on the pay stub as wages.'),
          ('Talk', 'Team chat with reactions and shout-outs keeps it friendly.')],
-    org=N('Paygrove', N('Team app', N('Pay and wallet'), N('Ratings'), N('Team chat')), N('Payroll partners'), N('Fairness review for disputes')),
+    org=N('Paywell', N('Team app', N('Pay and wallet'), N('Ratings'), N('Team chat')), N('Payroll partners'), N('Fairness review for disputes')),
     decided=['No tipping, ever.', 'Three levels: Explorer, Builder and Guide.', 'Passkey sign-in only.'],
     next=['Licensed payroll and custody partners.', 'Phone apps after the money flows are approved.'])
 
@@ -262,17 +291,17 @@ PLANS['cypressinbloom.com'] = dict(
     next=['Find an existing Seattle store license to take over.', 'Paid battery samples and safety testing.'])
 
 PLANS['sunlaid.com'] = dict(
-    status='An independent solar installer in Bradenton, Florida. Site visits opening soon.',
-    about=['Sunlaid installs Tesla solar panels, Solar Roof and Powerwall batteries for homes in Bradenton, Manatee and Sarasota. We are independent: we are not Tesla, and we do not claim to be a dealer or certified installer.',
-           'Florida sun is strong and storms are real, so every system is planned around the roof, the shade, local permits and hurricane-rated installation.'],
-    how=[('Visit', 'We look at the roof, shade and electrical panel in person.'),
-         ('Design', 'We size the system to the home and explain what it can make.'),
-         ('Permit', 'We handle permits and utility paperwork.'),
-         ('Install', 'Our crew installs to code and storm standards.'),
-         ('Check', 'We test the system and show you how to read it.')],
-    org=N('Sunlaid', N('Site visits and design'), N('Permits'), N('Install crews'), N('Service')),
-    decided=['Bradenton, Manatee and Sarasota first.', 'Honest independence: no false claims of being Tesla.'],
-    next=['Open site visits.'])
+    status='Designing our own solar roof, roof underlayment, home battery and solar carport in Bradenton, Florida. In design and not for sale yet.',
+    about=['Sunlaid makes its own open designs: glass solar roof shingles, the waterproof underlayment they sit on, a modular home battery array and a solar carport. The designs are public domain, built to be repaired and recycled.',
+           'We build the whole roof in two layers. Our own waterproof underlayment is the real roof, and our solar shingles go on top. Both layers are designed for 50 years. The battery array holds four modules in every bay, and a home adds as many bays as it needs.'],
+    how=[('Design', 'We design each part in the open and publish the research behind it.'),
+         ('Mock up', 'We build ground-level mockups before anything goes on a real roof or wall.'),
+         ('Test', 'Independent labs test wind, water, heat, fire and electrical safety before any promise.'),
+         ('Build', 'Parts are made to be repaired, swapped and recycled.'),
+         ('Install', 'Our Bradenton crew installs, checks and services what we make.')],
+    org=N('Sunlaid', N('Solar shingles and roof system'), N('Battery array'), N('Solar carport'), N('Testing'), N('Install crews and service')),
+    decided=['Bradenton, Florida as home base.', 'Our own solar shingles, never panels.', 'A two-layer roof: our waterproof underlayment with shingles on top.', 'A battery array of bays with four modules each.'],
+    next=['Ground-level roof mockup.', 'First battery bay prototype.'])
 
 PLANS['hellolightwell.com'] = dict(
     status='A lighting concept in design.',
@@ -491,9 +520,11 @@ EARN = {
     'clearmeadow.ai': 'Care is free to patients. The clinics are planned to be funded by partners and community support, with prevention keeping long-term costs low. The exact funding plan is still being decided, and we will publish it here when it is.',
     'kindpaw.ai': 'KindPaw will sell its own products directly, and sell spare parts so products last instead of being replaced.',
     'petgrove.ai': 'Families pay for daycare, grooming and overnight stays. Team members earn steady pay plus daily performance bonuses, paid out automatically from customer and teammate ratings, with no tipping.',
-    'swapwell.ai': 'Homeowners and installers buy our products and spare modules, and we rebuild returned modules. Because parts last and come back, each product keeps earning through service instead of being replaced.',
+    'swapwell.ai': 'Homeowners, pool builders and technicians buy our products and spare modules, and we rebuild returned modules. Because parts last and come back, each product keeps earning through service instead of being replaced.',
     'homegrove.ai': 'Homeowners pay for each job and for ongoing maintenance plans. Because every trade is in-house, one company earns from the whole home instead of many contractors each taking a cut.',
     'pureloo.ai': 'Pureloo earns from each toilet and its installation, and from service visits over the life of the toilet.',
+    'everbuilt.ai': 'Families buy an Everbuilt home the way they would any house. Because we make every part ourselves in one factory, with no middle layers and almost no waste, more of what they pay goes into the house. Parts and modules can be swapped or remade later, so a home keeps its value for a very long time.',
+    'platewell.ai': 'Guests pay on our website, from their own phone, for meals in the dining room, drive-through pickups and delivery. No cash or cards change hands at the restaurant. Because one kitchen cooks for all three, and we buy directly from partner farms instead of through layers of distributors and apps, more of what guests pay goes to the food and to the people who make it.',
     'stridewell.ai': 'Stridewell plans to earn from each leg it builds and fits, and from service and parts over the life of the leg. Public and private health plans usually pay for prosthetic legs when a clinician shows they are needed.',
     'clothworks.ai': 'Clothworks sells its own clothes directly. Take-back returns become yarn for new clothes, which lowers what new material costs over time.',
     'laceless.ai': 'Laceless sells its own shoes directly. Returned shoes are ground into material for new soles and foam.',
@@ -503,9 +534,9 @@ EARN = {
     'groundroom.ai': 'Groundroom is free while it is a design project. How it will sustain itself is still being decided.',
     'evenharbor.ai': 'Like any community bank, Evenharbor will earn mainly from the difference between the interest it earns on loans to neighbors and local shops and the interest it pays on deposits, plus ordinary account services. Starting capital comes from investors who buy shares, and new banks usually take a few years to break even.',
     'homeandroad.ai': 'Like any insurer, Home & Road collects premiums from policyholders, pays claims, and invests reserves held for future claims. Helping customers prevent losses keeps claims and premiums down.',
-    'paygrove.ai': 'Paygrove is planned as a service that companies use to run pay, ratings and team chat. How companies will pay for it is still being decided. Bonuses are always funded by the company, never by customers.',
+    'paywell.company': 'Paywell is planned as a service that companies use to run pay, ratings and team chat. How companies will pay for it is still being decided. Bonuses are always funded by the company, never by customers.',
     'cypressinbloom.com': 'The store earns from selling licensed cannabis products and our own Cypress One battery, under Washington rules. Team members earn steady pay plus performance bonuses.',
-    'sunlaid.com': 'Homeowners pay for each solar, Solar Roof or battery installation, and for service afterward.',
+    'sunlaid.com': 'Sunlaid is in design and earns nothing yet. Homeowners will pay for each roof, battery array or carport we install, and for service afterward.',
     'hellolightwell.com': 'Lightwell plans to sell its own fixtures directly. It is still a concept.',
     'carryspan.ai': 'Customers pay for each shipment. In the start-up phase we contract space from an established cargo operator and earn the difference between that contract and what customers pay for door-to-door service.',
     'commonwakemarine.org': 'Commonwake Marine is in design and earns nothing yet. Electric boats and underwater robots are planned to be sold or chartered first; the cruise ship is the long-term project.',

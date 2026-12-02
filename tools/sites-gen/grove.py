@@ -74,7 +74,7 @@ def page(s, title, desc, body, path="/", ld=None):
 <main id="main">
 {body}
 </main>
-<footer><span>&copy; {esc(s['name'])}</span><a href="/fair-pay/">Fair pay</a><a href="/careers/">Careers</a><a href="/privacy/">Privacy</a></footer>
+<footer><span>{esc(s['name'])}</span><a href="/fair-pay/">Fair pay</a><a href="/careers/">Careers</a><a href="/privacy/">Privacy</a></footer>
 </div></body></html>"""
     return rel(out, path)
 
@@ -88,7 +88,7 @@ def write(path, text):
     open(path, "w").write(text)
 
 # ---------- Shared: fair pay + Bitcoin education ----------
-BONUS_DIAGRAM = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "paygrove-gen", "bonus_diagram.html")).read()
+BONUS_DIAGRAM = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "paywell-gen", "bonus_diagram.html")).read()
 def fair_pay(s):
     n = s["name"]
     return f"""<section class="hero" style="grid-template-columns:1fr"><div class="prose">
@@ -107,7 +107,7 @@ def fair_pay(s):
 <section class="sec split"><div><h2>Rate your experience</h2>
 <p>After a visit you get a private rating link on your receipt, by text or email, or as a QR code. Open it, tap a rating, add a note if you like. No app and no account.</p>
 <ul class="ticks"><li>A good rating raises that person's eligible bonus.</li><li>A verified poor rating may lower a pending bonus that has not been earned yet, only where the law allows.</li><li>No rating means no change at all.</li><li>We never touch base wages, pay already earned, or anything in a wallet.</li></ul>
-<p>Pay, bonuses and ratings run on Paygrove, the pay platform our companies share. Rating links are coming as we open.</p></div>
+<p>Pay, bonuses and ratings run on Paywell, the pay platform our companies share. Rating links are coming as we open.</p></div>
 <div class="card"><h3>Fair to our team</h3><p style="margin-bottom:12px">Every team member can see each rating that affects them and can dispute it. A real person reviews every dispute, and a rating stays on hold until the review is done.</p>
 <h3>Fair to everyone</h3><p>Each rating link works once, for one visit. We check for fake, repeated or pressured ratings and remove them. Team members can never ask you for a rating in exchange for anything.</p></div></section>
 <section class="sec"><div class="prose"><span class="eyebrow">Bitcoin, in plain words</span><h2>What our team should know about Bitcoin</h2>

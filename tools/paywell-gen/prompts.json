@@ -1,0 +1,53 @@
+{
+ "common": "Photorealistic editorial photograph, natural light, warm and welcoming, real working people with natural diverse appearances, true-to-life detail, shallow depth of field. No text, no words, no letters, no numbers, no logos, no readable screens, no watermarks.",
+ "items": [
+  {
+   "site": "paywell.company",
+   "id": "hero",
+   "size": "1536x1024",
+   "prompt": "A smiling dog groomer in a teal apron taking a short break in a bright grooming salon, glancing at her phone with quiet satisfaction, a fluffy dog on the table behind her"
+  },
+  {
+   "site": "paywell.company",
+   "id": "rate",
+   "size": "1536x1024",
+   "prompt": "Close-up of a customer's hand holding a phone above a paper receipt with a small printed QR code on a wooden counter, friendly shop interior softly blurred behind"
+  },
+  {
+   "site": "paywell.company",
+   "id": "crew",
+   "size": "1536x1024",
+   "prompt": "A diverse home-repair crew of four in work clothes having a cheerful morning huddle beside a service van in a sunny suburban driveway"
+  },
+  {
+   "site": "paywell.company",
+   "id": "payday",
+   "size": "1536x1024",
+   "prompt": "A plumber sitting on the tailgate of a work truck at golden hour, looking at a phone and smiling, toolbox beside him"
+  },
+  {
+   "site": "paywell.company",
+   "id": "learn",
+   "size": "1536x1024",
+   "prompt": "A young woman at a kitchen table carefully writing on a small paper card with a pen, a phone face down beside her, morning light, calm and focused"
+  },
+  {
+   "site": "paywell.company",
+   "id": "spend",
+   "size": "1536x1024",
+   "prompt": "A person tapping a phone to a card reader to pay at a neighborhood coffee shop counter, barista smiling"
+  },
+  {
+   "site": "paywell.company",
+   "id": "secure",
+   "size": "1536x1024",
+   "prompt": "A small fireproof document box open on a wooden shelf, holding a folded paper card and a stainless steel plate, soft home lighting"
+  },
+  {
+   "site": "paywell.company",
+   "id": "dispute",
+   "size": "1536x1024",
+   "prompt": "Two coworkers sitting together at a small table in a bright break room, one listening carefully while the other explains, mugs of coffee, respectful and calm"
+  }
+ ]
+}

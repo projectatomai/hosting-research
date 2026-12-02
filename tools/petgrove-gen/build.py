@@ -42,7 +42,7 @@ def page(path, title, desc, og, body, solid=False, extra=""):
 <main id="main">
 {body}
 </main>
-<footer><div class="wrap">&copy; Petgrove <span aria-hidden="true">·</span> <a href="/careers/">Careers</a> <span aria-hidden="true">·</span> <a href="/fair-pay/">Fair pay</a> <span aria-hidden="true">·</span> <a href="/privacy/">Privacy</a></div></footer>
+<footer><div class="wrap">Petgrove <span aria-hidden="true">·</span> <a href="/careers/">Careers</a> <span aria-hidden="true">·</span> <a href="/fair-pay/">Fair pay</a> <span aria-hidden="true">·</span> <a href="/privacy/">Privacy</a></div></footer>
 </body></html>
 '''
 
@@ -163,8 +163,8 @@ live += sec(faq([
 live += '<script src="/live.js" defer></script>'
 
 # ---------- Fair pay ----------
-BONUS_DIAGRAM = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "paygrove-gen", "bonus_diagram.html")).read()
-PG = "https://paygrove.ai"
+BONUS_DIAGRAM = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "paywell-gen", "bonus_diagram.html")).read()
+PG = "https://paywell.company"
 pay = hero("team","Petgrove caregivers sitting with relaxed dogs in a sunny play room","Fair pay","Fair pay. No tipping.",
   "Everyone on our team works part-time, up to 39 hours a week, for a guaranteed wage plus daily Bitcoin bonuses based on performance, funded by us. Customers never pay extra and never see a tipping screen.",[("#policy","Our policy"),("#bitcoin","Bitcoin basics")], short=True)
 pay += sec(k("Our policy")+'<h2>How our team is paid.</h2><p class="sub">The same policy applies to every caregiver, groomer and team member.</p>' + cards([
@@ -175,7 +175,7 @@ pay += sec(k("Our policy")+'<h2>How our team is paid.</h2><p class="sub">The sam
   ("star","Free experience ratings","After a visit you can rate your experience. Great ratings raise a team member's daily bonus."),
   ("heart","Holistic health care","Team members get their health care through the holistic clinics we work with. Care outside those clinics is not covered.")]), id="policy")
 pay += sec(k("Bonuses")+'<h2>How bonuses are worked out.</h2><p class="sub">Everyone gets a bonus every day, paid out automatically. Its size comes from what customers and teammates say about someone\'s work, and from their tier. There are three tiers.</p>' + BONUS_DIAGRAM)
-pay += sec(split("lobby","A caregiver greeting a family and their beagle in the Petgrove lobby", k("Ratings")+f'<h3>Rate your visit. It\'s free.</h3><p>After each visit you\'ll get a private link on your receipt, by text or email, or from a QR code at the front desk. Open it, tap a rating, and you\'re done. No app and no account.</p>' + ticks(["Positive ratings increase a team member's eligible bonus","Verified negative ratings may reduce a pending, unearned performance bonus, where the law allows","No rating means no rating-based change at all","Guaranteed wages, earned pay and wallet balances are never reduced","Team members can dispute any rating, and a person reviews every dispute","Fraud checks catch fake, duplicate and pressured ratings"]) + f'<p>Ratings and bonuses run on Paygrove, our pay and ratings platform. <a href="{PG}/rate">paygrove.ai/rate</a> <span class="coming">Coming soon</span></p>'), cls="sec dark")
+pay += sec(split("lobby","A caregiver greeting a family and their beagle in the Petgrove lobby", k("Ratings")+f'<h3>Rate your visit. It\'s free.</h3><p>After each visit you\'ll get a private link on your receipt, by text or email, or from a QR code at the front desk. Open it, tap a rating, and you\'re done. No app and no account.</p>' + ticks(["Positive ratings increase a team member's eligible bonus","Verified negative ratings may reduce a pending, unearned performance bonus, where the law allows","No rating means no rating-based change at all","Guaranteed wages, earned pay and wallet balances are never reduced","Team members can dispute any rating, and a person reviews every dispute","Fraud checks catch fake, duplicate and pressured ratings"]) + f'<p>Ratings and bonuses run on Paywell, our pay and ratings platform. <a href="{PG}/rate">paywell.company/rate</a> <span class="coming">Coming soon</span></p>'), cls="sec dark")
 pay += sec(k("Shown in dollars")+'<h2>Dollars first, Bitcoin second.</h2><p class="sub">In the team app and dashboard, every balance and bonus is shown first in U.S. dollars, so it\'s clear what it can buy. The Bitcoin amount and exchange rate are always there as a second line for anyone who wants them. The goal is spending power, not speculation.</p>' + cards([
   ("chart","Pay history","Every paycheck, bonus and rating in one place."),("receipt","Bonus details","See exactly how each day's bonus was worked out."),
   ("key","Your wallet","Hold, send and convert your Bitcoin, with strong security."),("book","Money lessons","Short, plain guides on Bitcoin, fees, taxes and staying safe.")]), style="padding-top:24px")
@@ -186,10 +186,10 @@ pay += sec('<h2>Good to know.</h2>' + faq([
   ("Exchange fees","Converting Bitcoin to dollars, or sending it, can come with fees from the provider or the network. The app shows the fee in dollars before you confirm."),
   ("Price changes","Bitcoin's dollar value goes up and down, sometimes a lot in a single day. If you need a set amount for bills, you can convert to dollars as soon as a bonus arrives."),
   ("Taxes","Bonuses count as income and are reported like other pay. Selling or spending Bitcoin later can also have tax effects. A tax professional can help with your own situation."),
-  ("Wallet security","Turn on a passcode and two-step sign-in, keep your phone updated, and never share codes with anyone, including people who say they're from Petgrove or Paygrove."),
+  ("Wallet security","Turn on a passcode and two-step sign-in, keep your phone updated, and never share codes with anyone, including people who say they're from Petgrove or Paywell."),
   ("Recovery phrases","If you move Bitcoin to your own wallet, you'll get a list of recovery words. Anyone with those words can take your Bitcoin, and losing them can mean losing it for good. Write them down, keep them somewhere safe, and never type them into a website or share them."),
   ("Disputes and mistakes","If a rating or bonus looks wrong, open a dispute in the app. A real person reviews it, and pending bonuses are held until it's settled.")]), style="padding-top:0")
-pay += sec(f'<div class="status"><span class="dot" aria-hidden="true"></span><div><h3>Where we are today</h3><p>This is the pay policy we\'ll use from our first day open. The team app, ratings and wallets will run on Paygrove (<a href="{PG}">paygrove.ai</a>), which is still being built. Want to join the team? <a href="/careers/">Send us a request</a>.</p></div></div>', style="padding-top:0")
+pay += sec(f'<div class="status"><span class="dot" aria-hidden="true"></span><div><h3>Where we are today</h3><p>This is the pay policy we\'ll use from our first day open. The team app, ratings and wallets will run on Paywell (<a href="{PG}">paywell.company</a>), which is still being built. Want to join the team? <a href="/careers/">Send us a request</a>.</p></div></div>', style="padding-top:0")
 
 # ---------- Careers ----------
 careers = sec('<div class="cr"><h1>Careers</h1><p>We\'re always glad to hear from people who love animals and want to care for them well: caregivers, groomers, overnight team members, facility and cooling technicians, and more. Tell us what kind of work you\'d like to do and how we can reach you.</p><p class="cr-bonus">All our roles are part-time, up to 39 hours a week. Team members get a Bitcoin bonus every day, paid out automatically, that grows with performance, and get their health care through the holistic clinics we work with. Care outside those clinics is not covered.</p><p>Every team member earns a guaranteed wage plus performance bonuses, and we never ask our team to rely on tips. <a href="/fair-pay/">Read how our fair pay works</a>.</p>'

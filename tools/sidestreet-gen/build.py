@@ -70,7 +70,7 @@ MARK = ('<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32
         '<path d="M9 8h3v15H9zM14 8h3v15h-3zM19 8h3v15h-3zM7 17h18v3H7z" fill="#f3efe6"/></svg>')
 
 NAV = '<nav><a href="/#chair">The Lowline chair</a><a href="/#lanai">Lanai collection</a><a href="/#hardware">Hardware</a><a href="/bed/">Bed</a><a href="/#bradenton">Bradenton</a><a href="/#factory">Factory</a></nav>'
-FOOT = f'<footer>&copy; {NAME} <span aria-hidden="true">·</span> <a href="/privacy/">Privacy</a> <span aria-hidden="true">·</span> <a href="/careers/">Careers</a></footer>'
+FOOT = f'<footer>{NAME} <span aria-hidden="true">·</span> <a href="/privacy/">Privacy</a> <span aria-hidden="true">·</span> <a href="/careers/">Careers</a></footer>'
 DESC = "Low outdoor lounge furniture built around solid recycled-plastic lumber, replaceable boards, and removable cushions. Designed for Florida lanais."
 
 def head(title, desc, path, extra=""):

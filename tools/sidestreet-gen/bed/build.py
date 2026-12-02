@@ -204,7 +204,7 @@ body = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 <p><a class="btn" href="/bed/lowline-bed-open-design.md" download>Download the open design (text)</a></p>
 <p class="status">Lowline bed and mattress are in development. These are concept images and target specs; prototypes, lab tests and certification are still ahead. Ordering is not open.</p></section>
 </main>
-<footer>&copy; {NAME} <span aria-hidden="true">·</span> <a href="/privacy/">Privacy</a> <span aria-hidden="true">·</span> <a href="/careers/">Careers</a></footer>
+<footer>{NAME} <span aria-hidden="true">·</span> <a href="/privacy/">Privacy</a> <span aria-hidden="true">·</span> <a href="/careers/">Careers</a></footer>
 </div></body></html>"""
 
 def md_table(head, rows):

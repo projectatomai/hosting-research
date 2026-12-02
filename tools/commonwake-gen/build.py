@@ -32,7 +32,7 @@ def page(path, title, desc, og, body):
 </head><body>
 <header class="top"><div class="wrap"><a class="brand" href="/">{LOGO}Commonwake Marine</a><nav>{nav}</nav></div></header>
 {body}
-<footer><div class="wrap">&copy; Commonwake Marine <span aria-hidden="true">·</span> <a href="/careers/">Careers</a></div></footer>
+<footer><div class="wrap">Commonwake Marine <span aria-hidden="true">·</span> <a href="/careers/">Careers</a></div></footer>
 </body></html>
 '''
 def sec(inner, cls="sec", id="", style=""):

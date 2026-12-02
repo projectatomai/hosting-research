@@ -42,7 +42,7 @@ def head(title, desc, path):
 <link rel="stylesheet" href="/style.css">"""
 
 NAV = '<nav aria-label="Main"><a href="/#gum">Chew gum</a><a href="/#why">Why it works</a><a href="/#routine">Daily routine</a><a href="/#cautions">Cautions</a><a href="/research/">Research</a></nav>'
-FOOT = '<footer><span>&copy; Chew &amp; Rinse</span><a href="/research/">Research</a><a href="/careers/">Careers</a><a href="/privacy/">Privacy</a></footer>'
+FOOT = '<footer><span>Chew &amp; Rinse</span><a href="/research/">Research</a><a href="/careers/">Careers</a><a href="/privacy/">Privacy</a></footer>'
 
 def shell(body):
     return f'<body><div class="shell"><header><a class="logo" href="/">Chew &amp; Rinse</a>{NAV}</header><main id="main">\n{body}\n</main>{FOOT}</div></body></html>\n'
