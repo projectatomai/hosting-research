@@ -5,7 +5,7 @@ import { clearwakeFetch } from './clearwake-fetch.js';
 import { paygroveApi } from './paygrove-api.js';
 
 // Branch previews (<branch>.atom-domain-sites.pages.dev) for sites whose domain isn't attached yet.
-const PREVIEWS = { paygrove: 'paygrove.ai' };
+const PREVIEWS = { paygrove: 'paygrove.ai', sidestreet: 'sidestreetmakers.com' };
 
 const ALIASES = {
   'inkspring.si': 'inkspring.ai',
