@@ -73,7 +73,7 @@ SITES = {
  'paywell.company': ('Start your own branch',
    'Anyone can start their own branch of Paywell without asking us, and can give it a different name. ' + PD, False),
  'pureloo.ai': ('Start your own branch',
-   'Anyone can start their own branch of Pureloo, building toilets where they live, without asking us. Keep our name or choose your own. ' + PD, False),
+   'Anyone can start their own branch of Pureloo, making bidets where they live, without asking us. Keep our name or choose your own. ' + PD, False),
  'quillflow.ai': ('Make your own branch',
    'Anyone can make their own branch of Quillflow without asking us, and can give it a different name. ' + PD, False),
  'rootwardgardens.ai': ('Open your own branch',

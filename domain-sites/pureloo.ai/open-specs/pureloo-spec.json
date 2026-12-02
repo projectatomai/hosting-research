@@ -1,0 +1,106 @@
+{
+  "name": "Pureloo bidet attachment",
+  "status": "In design. Design targets, not tested ratings.",
+  "license": "CC0 1.0 (public domain)",
+  "system": {
+    "seat": "Bidet seat and soft-close lid that replace your current seat on the same two bolt holes",
+    "tank_unit": "Slim freestanding unit behind the toilet: removable water bottle, pump, warm-water cell, battery bay and controller",
+    "line": "One thin braided line from the tank unit to the seat hinge, carrying water and low-voltage power, with quick-connect ends",
+    "packs": "Two swappable battery packs and a small charging dock"
+  },
+  "fit": {
+    "toilets": "Most floor-standing and wall-hung toilets with two seat bolt holes",
+    "bowl_shapes": "Round and elongated (two seat sizes)",
+    "bolt_spacing_mm": [
+      120,
+      190
+    ],
+    "plumbing_needed": false,
+    "outlet_needed": false,
+    "tools": "One screwdriver"
+  },
+  "water": {
+    "bottle_liters": 7,
+    "water_per_wash_liters": [
+      0.3,
+      0.45
+    ],
+    "washes_per_fill": "about 20",
+    "default_temperature": "Room temperature",
+    "warm_mode": "Heats only the water for one wash in a 0.35 L cell, just before use; never stores warm water",
+    "warm_mode_max_c": 40,
+    "fill": "Lift the bottle out by its handle, fill at any tap, set it back. Optional auto-fill kit for homes that want it.",
+    "filter": "Washable mesh screen in the bottle cap",
+    "freshness": "Tank light reminds you to empty and refill water that has sat for 48 hours"
+  },
+  "power": {
+    "pack_chemistry": "Lithium iron phosphate (LFP)",
+    "pack_nominal_v": 12.8,
+    "pack_wh": 90,
+    "packs_included": 2,
+    "room_temp_washes_per_pack": "about 1,000 (pump about 0.07 Wh per wash; standby about 1 Wh a day)",
+    "everyday_use_per_pack": "about one month for a household of four on room-temperature water",
+    "warm_washes_per_pack": "about 10 (about 8 Wh per warm wash)",
+    "charging": "USB-C wall dock, about 2 hours per pack; a pack can also charge in place over USB-C",
+    "voltage_at_seat": "Low voltage only. No mains power in the bathroom.",
+    "pack_cycle_life": "2,000 or more full cycles (LFP design target)"
+  },
+  "seat": {
+    "nozzle": "Stainless steel, retractable, rinses itself before and after every wash; snap-out cartridge and replaceable tip",
+    "modes": [
+      "Rear wash",
+      "Front wash",
+      "Gentle",
+      "Oscillate"
+    ],
+    "control": "One side dial: turn for pressure, push to change mode, hold for warm mode; raised dots for touch",
+    "sensor": "Seat sensor: water runs only while someone is seated",
+    "finishes": [
+      "Chalk white",
+      "Graphite"
+    ],
+    "lid": "Soft-close; seat lifts off its plate for cleaning",
+    "left_out": "No heated seat and no warm-air dryer. They would drain a battery in days. A warm-touch seat material is used instead."
+  },
+  "ratings_targets": {
+    "seat": "IPX5 (water jets)",
+    "tank_unit": "IPX4 (splashes)",
+    "standards": [
+      "ASME A112.4.2 / CSA B45.16 (personal hygiene devices for water closets)",
+      "IEC 62133-2 and UL 2054 (battery packs)",
+      "UN 38.3 (battery transport)",
+      "Food-contact grade materials for every wetted part"
+    ]
+  },
+  "dimensions_targets": {
+    "tank_unit_cm": {
+      "width": 38,
+      "depth": 13,
+      "height": 42
+    },
+    "seat_rear_housing_depth_cm": 5,
+    "weights_kg": {
+      "seat": 2.2,
+      "tank_unit_empty": 2.4,
+      "pack": 0.9
+    }
+  },
+  "replaceable_parts": [
+    "Seat ring",
+    "Lid",
+    "Nozzle cartridge",
+    "Nozzle tip",
+    "Mount plate and bolts",
+    "Braided line",
+    "Water bottle",
+    "Bottle cap and filter screen",
+    "Tank shell",
+    "Pump module",
+    "Warm-water cell",
+    "Controller board",
+    "Side dial",
+    "Seat sensor",
+    "Battery pack",
+    "Charging dock"
+  ]
+}

@@ -112,16 +112,17 @@ PLANS['swapwell.ai'] = dict(
     next=['Build first prototypes of the pump drawer, heater cassette and hub.', 'Start safety certification.', 'Publish full repair guides.'])
 
 PLANS['pureloo.ai'] = dict(
-    status='In design. Pureloo toilets are not available yet.',
-    about=['Pureloo is a complete toilet with the bidet built in: warm adjustable water, a heated seat, warm-air drying, self-cleaning nozzles and efficient flushing, in one clean design rather than a seat bolted on.',
-           'Pureloo toilets are installed and serviced only by the Homegrove plumbing team, so every install is done right and every repair has a known contact.'],
-    how=[('Design whole', 'Water, power and controls are designed into the toilet from the start.'),
-         ('Build', 'We work with an established maker to build to our design.'),
-         ('Install', 'Licensed plumbers install each toilet and check it on site.'),
-         ('Service', 'The same team handles care and repairs.')],
-    org=N('Pureloo', N('Product design'), N('Making and quality'), N('Installation and service by licensed plumbers')),
-    decided=['One complete toilet, not an add-on seat.', 'Installed and serviced by licensed plumbers only.'],
-    next=['Finish the design and first samples.', 'Safety and water-efficiency testing.'])
+    status='In design. Pureloo is not available yet, and every number is a design target.',
+    about=['Pureloo turns almost any toilet into a bidet with no plumbing and no outlet. A bidet seat bolts on where the old seat was. A slim tank unit stands behind the toilet with its own refillable water bottle, a quiet pump, a small warm-water cell and a swappable battery pack. One braided line joins the two.',
+           'Two 90 Wh lithium iron phosphate packs take turns, one running the bidet and one on a USB-C dock. Warm water is made one wash at a time and never stored. Every one of the sixteen parts can be removed and replaced at home, and every design is public domain.'],
+    how=[('Design in the open', 'Specs, drawings and the numbers behind them are published as they are made.'),
+         ('Prototype', 'Small batches tested on many kinds of toilets in real homes.'),
+         ('Certify', 'Independent testing against bidet seat and battery standards before any sale.'),
+         ('Build', 'Final assembly and pack building in our own U.S. workshop.'),
+         ('Parts for life', 'Every part sold on its own; worn parts and packs come back to be rebuilt or recycled.')],
+    org=N('Pureloo', N('Product design', N('Seat and nozzle'), N('Tank unit and water'), N('Battery packs and charging'), N('Open firmware')), N('Testing and certification'), N('Workshop and pack building'), N('Parts and take-back')),
+    decided=['An attachment for any toilet, not a new toilet.', 'Its own water, never the home supply: no plumbing and no backflow risk.', 'Battery power only, low voltage at the seat.', 'Warm water one wash at a time; no heated seat or dryer.', 'Every part replaceable and every design public.'],
+    next=['Build the first seats and tank units.', 'Test fit on as many toilets as we can find.', 'Start bidet seat and battery safety testing.'])
 
 PLANS['everbuilt.ai'] = dict(
     status='In design. No Everbuilt home has been built, tested or approved by any building authority yet.',
@@ -550,7 +551,7 @@ EARN = {
     'petgrove.ai': 'Families pay for daycare, grooming and overnight stays. Team members earn steady pay plus daily performance bonuses, paid out automatically from customer and teammate ratings, with no tipping.',
     'swapwell.ai': 'Homeowners, pool builders and technicians buy our products and spare modules, and we rebuild returned modules. Because parts last and come back, each product keeps earning through service instead of being replaced.',
     'homegrove.ai': 'Homeowners pay for each job and for ongoing maintenance plans. Because every trade is in-house, one company earns from the whole home instead of many contractors each taking a cut.',
-    'pureloo.ai': 'Pureloo earns from each toilet and its installation, and from service visits over the life of the toilet.',
+    'pureloo.ai': 'Pureloo plans to earn from each bidet it sells, and from replacement parts and battery packs over the life of the product. Every part is sold on its own, and worn packs come back to be rebuilt or recycled.',
     'everbuilt.ai': 'Families buy an Everbuilt home the way they would any house. Because we make every part ourselves in one factory, with no middle layers and almost no waste, more of what they pay goes into the house. Parts and modules can be swapped or remade later, so a home keeps its value for a very long time.',
     'platewell.ai': 'Guests pay on our website, from their own phone, for meals in the dining room, drive-through pickups and delivery. No cash or cards change hands at the restaurant. Because one kitchen cooks for all three, and we buy directly from partner farms instead of through layers of distributors and apps, more of what guests pay goes to the food and to the people who make it.',
     'stridewell.ai': 'Stridewell plans to earn from each leg it builds and fits, and from service and parts over the life of the leg. Public and private health plans usually pay for prosthetic legs when a clinician shows they are needed.',

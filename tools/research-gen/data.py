@@ -502,14 +502,28 @@ SITES['petgrove.ai'] = dict(
   ])
 
 SITES['pureloo.ai'] = dict(
-  intro="We make complete toilets with the bidet built in. Here is the public research on bidets, hygiene and water use. This is not medical advice.",
+  intro="We are designing a bidet that fits almost any toilet with no plumbing: its own water bottle, swappable batteries and replaceable parts. Here is the public research behind the design. This is not medical advice.",
   items=[
     ("Be kind to your behind: a systematic review of the habitual use of bidets in benign perianal disease", "Systematic review, PMC", "2022", "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9173983/",
-     "A review of the medical studies on regular bidet use found the evidence is still limited and mixed. We think gentle, adjustable water pressure is the sensible design, and that is what we build."),
+     "A review of the medical studies on regular bidet use found the evidence is still limited and mixed, and that very strong pressure may irritate. Our default is gentle, and the pressure is always in your hand."),
     ("Bidet toilet use and incidence of hemorrhoids or urogenital infections: a one-year follow-up", "Follow-up web survey study (PMC)", "2017", "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5345955/",
      "A large Japanese follow-up survey did not find that regular bidet toilet use raised the risk of hemorrhoids or urogenital infections."),
+    ("Bidet toilet seats with warm-water tanks: residual chlorine, microbial community, and structural analyses", "Journal of Water and Health", "2016", "https://doi.org/10.2166/wh.2015.057",
+     "Warm-water tanks in bidet seats lost their chlorine and could grow bacteria. That is why we never keep warm water waiting: we warm one wash at a time, and keep stored water cool, dark and fresh."),
+    ("Public health and healthcare-associated risk of electric, warm-water bidet toilets", "Journal of Hospital Infection", "2017", "https://pubmed.ncbi.nlm.nih.gov/28756169/",
+     "A review of bidet toilets in hospitals points to nozzles and warm-water parts as places germs can live. Our nozzle rinses itself before and after every wash and snaps out to be cleaned or replaced."),
+    ("Safe water storage", "U.S. Centers for Disease Control and Prevention", "", "https://www.cdc.gov/global-water-sanitation-hygiene/about/about-safe-water-storage.html",
+     "Covered containers that are cleaned often keep stored water cleaner. Our bottle is closed, opaque, wide-mouthed for washing and dishwasher safe."),
+    ("The potential of wash-and-dry toilets to improve the toileting experience for nursing home residents", "The Gerontologist", "2005", "https://pubmed.ncbi.nlm.nih.gov/16199405/",
+     "Wash-and-dry toilets helped some nursing home residents use the toilet more independently, so our controls work by touch."),
+    ("Wipe or wash? Do bidets save forest and water resources?", "Scientific American", "", "https://www.scientificamerican.com/article/earth-talks-bidets/",
+     "Making toilet paper takes trees, water and energy. A bidet uses a small amount of water per wash and can cut paper use sharply."),
+    ("Airline passengers and batteries", "U.S. Federal Aviation Administration", "", "https://www.faa.gov/hazmat/packsafe/airline-passengers-and-batteries",
+     "Lithium-ion batteries of 100 watt-hours or less are the easiest to carry and ship, so our packs stay at 90 watt-hours."),
+    ("ASME A112.4.2 / CSA B45.16: personal hygiene devices for water closets", "ASME and CSA Group", "2021", "https://webstore.ansi.org/standards/asme/asmea1122021csab451621",
+     "The North American standard for bidet seats and similar devices. We are designing to be tested against it before anything is sold."),
     ("Residential toilets", "U.S. EPA WaterSense", "", "https://www.epa.gov/watersense/residential-toilets",
-     "Toilets are the largest use of water inside most homes. Efficient toilets use much less water per flush while still clearing the bowl."),
+     "Toilets are the largest use of water inside most homes. Keeping the toilet you have, and adding a bidet to it, avoids making and shipping a new one."),
   ])
 
 SITES['quillflow.ai'] = dict(

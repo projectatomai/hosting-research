@@ -52,10 +52,10 @@ P = {
   'A home services crew of four in plain work shirts standing in front of a clean house',
   'Close-up of well-kept tools: a pipe wrench, a voltage tester and a paint brush on a canvas drop cloth'],
  'pureloo.ai': [
-  'A clean, modern bathroom with a white bidet toilet and soft morning light',
-  'An installer kneeling to connect the water line of a bidet toilet in a bright bathroom',
-  'Two installers carrying a boxed toilet up the front walk of a home',
-  'Close-up of a bidet toilet side control knob and a clean white ceramic edge'],
+  'A bidet seat on an ordinary white toilet with a slim white water tank unit standing behind it in a bright, clean bathroom',
+  'Hands sliding a compact white battery pack into the top of a slim white bidet tank unit behind a toilet',
+  'A small design team gathered around a workbench examining a bidet seat prototype and a slim tank unit',
+  'Close-up of a stainless steel bidet nozzle cartridge and a small round water filter cap on a clean white ceramic edge'],
  'everbuilt.ai': [
   'A family carrying boxes up the porch steps of their new single-story modern modular home with matte stone-gray composite siding on moving day, candid, golden hour',
   'Inside a bright factory, a crew guiding a closed-in house module down an assembly line past workstations, other modules at earlier stages behind',

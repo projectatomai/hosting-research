@@ -46,6 +46,11 @@ async function route({ request, env, next }) {
   if (host.endsWith('.pages.dev') && PREVIEWS[host.split('.')[0]]) host = PREVIEWS[host.split('.')[0]];
   // Local testing: `wrangler pages dev --binding DEV_HOST=tradenook.ai` serves that site on localhost.
   if (host === 'localhost' && env.DEV_HOST) host = env.DEV_HOST;
+  // Pureloo moved from a whole toilet to a bidet attachment (2026-12-02): old pages point to the new ones.
+  if (host === 'pureloo.ai' && /^\/(toilet|installation)\/?$/.test(url.pathname)) {
+    url.pathname = url.pathname.startsWith('/toilet') ? '/bidet/' : '/setup/';
+    return Response.redirect(url.toString(), 301);
+  }
   if (host === 'paywell.company') {
     if (/^\/api\/(rate|vault|app|chain)\//.test(url.pathname)) return paywellApi(request, env, url.pathname);
     if (/^\/r\/[A-Za-z0-9_.-]+\/?$/.test(url.pathname)) url.pathname = '/rate/';
