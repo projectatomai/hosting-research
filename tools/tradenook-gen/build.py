@@ -104,7 +104,7 @@ good += sec(split("table","Neighbors sorting kitchen goods together at a long ta
 good += status("Tradenook is being built now. These rules are how we plan to run every nook from day one.")
 
 # ---------- Careers ----------
-careers = sec('<div class="cr"><h1>Careers</h1><p>We\'re always glad to hear from people who want to build with us: in the app, in the nooks, at the repair bench and on the sorting table. Tell us what kind of work you\'d like to do and how we can reach you.</p><p class="cr-bonus">Our team members can earn crypto bonuses.</p>'
+careers = sec('<div class="cr"><h1>Careers</h1><p>We\'re always glad to hear from people who want to build with us: in the app, in the nooks, at the repair bench and on the sorting table. Tell us what kind of work you\'d like to do and how we can reach you.</p><p class="cr-bonus">All our roles are part-time, up to 39 hours a week. Team members can earn Bitcoin bonuses based on performance, and get their health care through the holistic clinics we work with. Care outside those clinics is not covered.</p>'
   '<form id="cr-form" novalidate><label for="cr-request">Your request for employment</label><textarea id="cr-request" name="request" required maxlength="4000" placeholder="What work would you like to do with us? Add an email or phone number so we can reply."></textarea>'
   '<div class="cr-hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div><button type="submit">Send request</button><p id="cr-msg" class="cr-msg" role="status" aria-live="polite"></p></form></div>')
 careers += '<script src="/careers/careers.js" defer></script>'

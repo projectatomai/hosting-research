@@ -92,13 +92,15 @@ def fair_pay(s):
     n = s["name"]
     return f"""<section class="hero" style="grid-template-columns:1fr"><div class="prose">
 <span class="eyebrow">Fair pay. No tipping.</span><h1 class="sm">How we pay our team</h1>
-<p class="lede">Everyone who works at {esc(n)} earns a guaranteed, livable wage, plus weekly Bitcoin bonuses paid by us. You will never see a tip jar, a tip screen or a tip line. If someone did great work, you can say so with a free rating, and that rating helps their bonus.</p>
+<p class="lede">Everyone who works at {esc(n)} works part-time, up to 39 hours a week, for a guaranteed wage plus weekly Bitcoin bonuses based on performance, paid by us. You will never see a tip jar, a tip screen or a tip line. If someone did great work, you can say so with a free rating, and that rating helps their bonus.</p>
 </div></section>
 <section class="sec"><h2>Our pay promise</h2><div class="cards">
-<div class="card"><h3>A livable base wage</h3><p>Every team member earns a guaranteed wage that meets or beats every wage law where they work. It is paid in U.S. dollars, on time, every time.</p></div>
-<div class="card"><h3>Weekly Bitcoin bonuses</h3><p>On top of that wage, team members earn weekly bonuses in Bitcoin. We fund every bonus ourselves. It never comes from customers.</p></div>
+<div class="card"><h3>Part-time roles</h3><p>All our roles are part-time, up to 39 hours a week. You choose your hours within that, and we plan schedules together.</p></div>
+<div class="card"><h3>A guaranteed base wage</h3><p>Every team member earns a guaranteed wage that meets or beats every wage law where they work. It is paid in U.S. dollars, on time, every time.</p></div>
+<div class="card"><h3>Weekly Bitcoin bonuses</h3><p>On top of that wage, team members earn weekly bonuses in Bitcoin, based on how well they perform. We fund every bonus ourselves. It never comes from customers.</p></div>
 <div class="card"><h3>No tips, ever</h3><p>Our team does not ask for or accept tips. You will never see a tipping prompt from us, at the door, on a receipt or in a text.</p></div>
 <div class="card"><h3>Praise that counts</h3><p>You can reward great service by rating your visit. It costs you nothing, and positive ratings raise the bonus that person can earn.</p></div>
+<div class="card"><h3>Holistic health care</h3><p>Team members get their health care through the holistic clinics we work with. Care outside those clinics is not covered.</p></div>
 </div></section>
 <section class="sec"><h2>How bonuses are worked out</h2><p>Each week's bonus comes from what customers and teammates say about someone's work, and from their tier. There are three tiers.</p>{BONUS_DIAGRAM}</section>
 <section class="sec split"><div><h2>Rate your experience</h2>
@@ -126,7 +128,7 @@ def careers(s):
     return f"""<section class="hero" style="grid-template-columns:1fr"><div class="prose">
 <span class="eyebrow">Careers</span><h1 class="sm">Work with us</h1>
 <p class="lede">{esc(s['careers'])}</p>
-<p><b>Our team members can earn crypto bonuses.</b> <a href="/fair-pay/">How our pay works</a></p>
+<p><b>All our roles are part-time, up to 39 hours a week. Team members can earn Bitcoin bonuses based on performance, and get their health care through the holistic clinics we work with. Care outside those clinics is not covered.</b> <a href="/fair-pay/">How our pay works</a></p>
 <form id="cr-form" novalidate style="max-width:640px">
 <label for="cr-request" style="font-weight:700;display:block;margin:0 0 8px">Your request</label>
 <textarea id="cr-request" name="request" required maxlength="4000" rows="6" style="width:100%;font:inherit;padding:14px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--fg)" placeholder="What work would you like to do with us? Add an email or phone number so we can reply."></textarea>
@@ -138,7 +140,7 @@ def careers(s):
 CAREERS_JS = open(os.path.join(ROOT, "commongrocer.ai", "careers", "careers.js")).read()
 
 def common(s, out, pages_list):
-    write(os.path.join(out, "fair-pay", "index.html"), page(s, f"Fair pay and Bitcoin bonuses | {s['name']}", f"How {s['name']} pays its team: a guaranteed livable wage, weekly Bitcoin bonuses, no tipping, free customer ratings, and plain-language Bitcoin education.", fair_pay(s), "/fair-pay/"))
+    write(os.path.join(out, "fair-pay", "index.html"), page(s, f"Fair pay and Bitcoin bonuses | {s['name']}", f"How {s['name']} pays its team: part-time roles, a guaranteed wage, weekly Bitcoin bonuses, no tipping, free customer ratings, and plain-language Bitcoin education.", fair_pay(s), "/fair-pay/"))
     write(os.path.join(out, "careers", "index.html"), page(s, f"Careers | {s['name']}", f"Careers at {s['name']}. Send us a short request to work with us.", careers(s), "/careers/"))
     write(os.path.join(out, "careers", "careers.js"), CAREERS_JS)
     open(os.path.join(out, "careers", "index.html"), "a").write('<script src="careers.js" defer></script>\n')
@@ -255,7 +257,7 @@ def homegrove():
 <section class="sec split flip"><div>{img("toilet-install", "A plumber installing a modern toilet")}</div><div><h2>We install what our partners make</h2>
 <p>Our plumbers install and maintain Pureloo toilets with fully integrated bidets: removing the old toilet, setting the new one, and handling service and repairs for years after.</p>
 <a class="btn ghost" href="/products/">Products we install</a></div></section>
-<section class="sec"><div class="band"><div><h2>Fair pay. No tipping.</h2><p>Our team earns a guaranteed livable wage plus weekly Bitcoin bonuses we pay ourselves. You'll never see a tip prompt. Loved the work? A free rating helps their bonus.</p><a class="btn" href="/fair-pay/">How our pay works</a></div>{img("van", "Homegrove work vans")}</div></section>"""
+<section class="sec"><div class="band"><div><h2>Fair pay. No tipping.</h2><p>Our part-time team earns a guaranteed wage plus weekly Bitcoin bonuses for great work, paid by us. You'll never see a tip prompt. Loved the work? A free rating helps their bonus.</p><a class="btn" href="/fair-pay/">How our pay works</a></div>{img("van", "Homegrove work vans")}</div></section>"""
     ld = {"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": "Homegrove", "url": "https://homegrove.ai/", "slogan": "One company. Everything your home needs.", "image": "https://homegrove.ai/img/og.jpg"}
     write(os.path.join(out, "index.html"), page(s, "Homegrove | One company. Everything your home needs.", s["desc"], home, "/", ld))
     # services index
@@ -345,7 +347,7 @@ def pureloo():
 <section class="sec"><h2>Everything you want, nothing bolted on</h2><p class="sub">Bidet seats are add-ons. Pureloo is designed as one whole toilet from the start, so the water, power and controls are hidden, and every part fits and lasts.</p><div class="cards">{fc}</div></section>
 <section class="sec split"><div>{img("nozzle", "The Pureloo self-cleaning stainless nozzle with a gentle water spray")}</div><div><h2>Clean, gentle and simple</h2><p>Warm water cleans better and more gently than paper alone. One dial on the side of the seat sets pressure and temperature. Press once to wash, again to dry.</p><a class="btn ghost" href="/how-it-works/">How it works</a></div></section>
 <section class="sec split flip"><div>{img("install", "A plumber installing a Pureloo toilet")}</div><div><h2>Installed by professional plumbers</h2><p>Every Pureloo is installed by Homegrove's licensed plumbing team. They remove your old toilet, set the new one, connect water and power, and come back for maintenance and repairs whenever you need them.</p><a class="btn" href="/installation/">Installation details</a></div></section>
-<section class="sec"><div class="band"><div><h2>Fair pay. No tipping.</h2><p>Everyone at Pureloo earns a guaranteed livable wage plus weekly Bitcoin bonuses that we fund. No tip prompts, ever.</p><a class="btn" href="/fair-pay/">How our pay works</a></div>{img("family", "A Pureloo toilet in a warm family bathroom")}</div></section>"""
+<section class="sec"><div class="band"><div><h2>Fair pay. No tipping.</h2><p>Everyone at Pureloo works part-time for a guaranteed wage plus weekly Bitcoin bonuses for great work, funded by us. No tip prompts, ever.</p><a class="btn" href="/fair-pay/">How our pay works</a></div>{img("family", "A Pureloo toilet in a warm family bathroom")}</div></section>"""
     ld = {"@context": "https://schema.org", "@type": "Organization", "name": "Pureloo", "url": "https://pureloo.ai/", "slogan": "The toilet, with the bidet built in.", "logo": "https://pureloo.ai/img/og.jpg"}
     write(os.path.join(out, "index.html"), page(s, "Pureloo | The toilet, with the bidet built in", s["desc"], home, "/", ld))
     toilet = f"""<section class="hero"><div><span class="eyebrow">The toilet</span><h1 class="sm">One toilet. Every comfort.</h1><p class="lede">A complete replacement for your current toilet, with a bidet, heated seat and dryer designed in from the start.</p>{pre}</div>{img("studio", "The Pureloo integrated bidet toilet, three-quarter view", True)}</section>

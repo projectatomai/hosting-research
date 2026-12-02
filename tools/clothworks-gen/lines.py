@@ -110,11 +110,13 @@ page('custom/', 'Custom printing', 'Custom printed Clothworks stretch tees for t
 
 BONUS_DIAGRAM = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "paygrove-gen", "bonus_diagram.html")).read()
 # ---- Fair pay
-page('fair-pay/', 'Fair pay and Bitcoin basics', 'How Clothworks pays its team: a guaranteed livable wage, weekly Bitcoin bonuses and no tipping. Plus Bitcoin basics: fees, price changes, taxes and wallet safety.', '''
+page('fair-pay/', 'Fair pay and Bitcoin basics', 'How Clothworks pays its team: part-time roles, a guaranteed wage, weekly Bitcoin bonuses and no tipping. Plus Bitcoin basics: fees, price changes, taxes and wallet safety.', '''
 <section class="hero" style="grid-template-columns:1fr"><div><h1>Fair pay. No tipping.</h1><p class="lede" style="max-width:720px">How we pay the people who make and deliver our clothes, and what everyone on our team should know about Bitcoin.</p></div></section>
 <section class="sec prose"><h2 style="margin-top:0">Our pay policy</h2><ul class="ticks">
-<li>Every team member earns a guaranteed livable wage that meets or beats every wage law where they work.</li>
-<li>On top of that, team members can earn weekly bonuses paid in Bitcoin.</li>
+<li>All our roles are part-time, up to 39 hours a week.</li>
+<li>Every team member earns a guaranteed wage that meets or beats every wage law where they work.</li>
+<li>On top of that, team members can earn weekly bonuses paid in Bitcoin, based on performance.</li>
+<li>Team members get their health care through the holistic clinics we work with. Care outside those clinics is not covered.</li>
 <li>We don't ask for tips and our team doesn't accept them. You'll never see a tipping prompt from us.</li>
 <li>Bonuses are paid by us, never by customers.</li></ul>
 <h2>How bonuses are worked out</h2><p>Each week's bonus comes from what customers and teammates say about someone's work, and from their tier. There are three tiers.</p>

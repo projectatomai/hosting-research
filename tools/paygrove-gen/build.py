@@ -152,7 +152,7 @@ write("index.html", head("/", "Paygrove | Fair pay you can see", "Paygrove pays 
 <div>
 <p class="eyebrow">Fair pay. No tipping.</p>
 <h2>One policy, every company.</h2>
-<p class="sub">Every company that pays through Paygrove follows the same promise: a livable guaranteed wage, weekly bonuses funded by the company, and no tips asked for or accepted. Customers never see a tip prompt.</p>
+<p class="sub">Every company that pays through Paygrove follows the same promise: part-time roles up to 39 hours a week, a guaranteed wage, weekly performance bonuses funded by the company, and no tips asked for or accepted. Customers never see a tip prompt.</p>
 <p><a class="btn o" href="/fair-pay/">Read the fair pay policy</a></p>
 </div>
 </div></section>
@@ -247,7 +247,7 @@ write("how-it-works/index.html", head("/how-it-works/", "How Paygrove works | Wa
 ''' + FOOT)
 
 # ---------------- Fair pay ----------------
-write("fair-pay/index.html", head("/fair-pay/", "Fair pay. No tipping. | Paygrove", "The fair pay policy every Paygrove company follows: a guaranteed livable wage, weekly company-funded Bitcoin bonuses, and no tips.") + f'''<div class="wrap">
+write("fair-pay/index.html", head("/fair-pay/", "Fair pay. No tipping. | Paygrove", "The fair pay policy every Paygrove company follows: part-time roles, a guaranteed wage, weekly company-funded Bitcoin bonuses, and no tips.") + f'''<div class="wrap">
 <section class="hero" style="padding-bottom:40px">
 <div>
 <p class="eyebrow">Our employment policy</p>
@@ -260,14 +260,16 @@ write("fair-pay/index.html", head("/fair-pay/", "Fair pay. No tipping. | Paygrov
 <section class="sec"><div class="wrap prose">
 <h2>The policy</h2>
 <div class="never yes">
-<div>A guaranteed livable wage</div><div>Weekly Bitcoin bonuses</div><div>Rewards paid by the company</div><div>Thanks through ratings</div>
+<div>Part-time, up to 39 hours</div><div>A guaranteed wage</div><div>Weekly Bitcoin bonuses</div><div>Rewards paid by the company</div><div>Thanks through ratings</div>
 </div>
 <ol class="steps">
+<li><b>Part-time roles.</b><span>Every role is part-time, up to 39 hours a week.</span></li>
 <li><b>A guaranteed wage.</b><span>Every team member gets a steady hourly wage that meets or beats every wage law where they work, paid through normal payroll.</span></li>
 <li><b>Weekly Bitcoin bonuses.</b><span>On top of that wage, team members get a bonus every week, shown in dollars and paid in Bitcoin. It grows with customer reviews, peer reviews and tier (there are three).</span></li>
 <li><b>No tips.</b><span>Team members don’t ask for or accept tips. Customers never see a tip jar, tip line or tip screen.</span></li>
 <li><b>Thanks without spending.</b><span>Customers who loved the service can leave a rating. Great ratings raise that person’s bonus.</span></li>
 <li><b>The company pays the reward.</b><span>Every bonus comes from the company. Customers never pay extra for good service.</span></li>
+<li><b>Holistic health care.</b><span>Team members get their health care through the holistic clinics we work with. Care outside those clinics is not covered.</span></li>
 </ol>
 <h2>What it means for customers</h2>
 <p>The price you see is the whole price. Nobody will hand you a screen asking for 20%. If someone did a great job, a quick rating is the best way to thank them, and it costs you nothing.</p>
@@ -369,7 +371,7 @@ write("privacy/index.html", head("/privacy/", "Privacy | Paygrove", "How Paygrov
 write("careers/index.html", head("/careers/", "Careers | Paygrove", "Careers at Paygrove. Send us a short request to work with us.", '<link rel="stylesheet" href="/careers/careers.css">\n') + '''<div class="cr">
 <h1>Careers</h1>
 <p>We’re always glad to hear from people who want to build with us. Tell us what kind of work you’d like to do and how we can reach you.</p>
-<p class="cr-bonus">Our team members can earn crypto bonuses.</p>
+<p class="cr-bonus">All our roles are part-time, up to 39 hours a week. Team members can earn Bitcoin bonuses based on performance, and get their health care through the holistic clinics we work with. Care outside those clinics is not covered.</p>
 <form id="cr-form" novalidate>
 <label for="cr-request">Your request</label>
 <textarea id="cr-request" name="request" required maxlength="4000" placeholder="What work would you like to do with us? Add an email or phone number so we can reply."></textarea>
