@@ -14,3 +14,4 @@ After changing any research (data.py, apps.py, extra.py, or protomota-com lib/re
 `python3 tools/research-gen/glimmer.py ../protomota-com > ../protomota-com/d1/glimmer/0092_site_research.sql`
 and apply that file to D1 `glimmer-social` (wrangler d1 execute glimmer-social --remote --file …, or the D1 query API).
 Statements are upserts with stable ids, so re-running updates in place. Bright Iris research lives in data.py like the rest.
+- Each item gets an anchor id `s1`, `s2`, ... in list order. chewandrinse.com's home page links to these numbers (tools/chewandrinse-gen/build.py), so append new chewandrinse items at the end.

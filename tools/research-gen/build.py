@@ -60,9 +60,9 @@ def research_main(domain, name, site):
            f'<p class="rs-intro">{e(site["intro"])}</p>',
            '<p class="rs-note">We summarize public research in our own words and link every original source so you can read it yourself. Our summaries are public domain (<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener" target="_blank">CC0</a>): copy and share them freely. Each original source belongs to its authors. Nothing here is medical, legal or financial advice.</p>',
            '<ol class="rs-list">']
-    for title, source, year, url, summary in site['items']:
+    for i, (title, source, year, url, summary) in enumerate(site['items'], 1):
         meta = e(source) + (f' · {e(year)}' if year else '')
-        out.append(f'<li class="rs-item"><h2><a href="{e(url)}" rel="noopener" target="_blank">{e(title)}</a></h2>'
+        out.append(f'<li class="rs-item" id="s{i}"><h2><a href="{e(url)}" rel="noopener" target="_blank">{e(title)}</a></h2>'
                    f'<p class="rs-src">{meta}</p><p>{e(summary)}</p></li>')
     out += ['</ol>', f'<p class="rs-updated">Updated {UPDATED}.</p>', '</main>']
     return '\n'.join(out)
