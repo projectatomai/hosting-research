@@ -107,17 +107,30 @@
     e.preventDefault(); var msg = document.getElementById('repo-msg');
     post('/api/repos', { owner: nr.owner.value, name: nr.repo.value.trim(), description: nr.description.value }).then(function (r) { location.href = '/' + r.name; }).catch(fail(msg));
   });
-  // Careers
+  // Careers (tech roles need a GitHub or Branchwell profile and their own website)
   var f = document.getElementById('cr-form');
-  if (f) f.addEventListener('submit', function (e) {
-    e.preventDefault(); var m = document.getElementById('cr-msg'); var nm = f.name.value.trim(), em = f.email.value.trim(), msg = f.request.value.trim();
-    if (!nm || !em || !msg) { m.textContent = 'Please fill in your name, email and message.'; return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { m.textContent = 'Please check your email address.'; return; }
-    var t = 'Name: ' + nm + '\nEmail: ' + em + '\n\n' + msg;
-    var b = f.querySelector('button'); b.disabled = true; m.textContent = 'Sending…';
-    fetch('/api/request', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ request: t, site: location.hostname, website: f.website.value }) })
-      .then(function (r) { if (!r.ok) throw 0; f.reset(); m.textContent = 'Thanks. We got your request.'; })
-      .catch(function () { m.textContent = 'That didn’t go through. Please try again in a minute.'; })
-      .then(function () { b.disabled = false; });
-  });
+  if (f) {
+    var kind = f.kind, techBox = document.getElementById('cr-tech');
+    var sync = function () { var on = kind && kind.value === 'tech'; if (techBox) techBox.hidden = !on; if (f.github) f.github.required = on; if (f.homepage) f.homepage.required = on; };
+    if (kind) { kind.addEventListener('change', sync); sync(); }
+    var url = function (v) { v = (v || '').trim(); if (v && !/^https?:\/\//i.test(v)) v = 'https://' + v; return v; };
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); var m = document.getElementById('cr-msg'); var nm = f.name.value.trim(), em = f.email.value.trim(), msg = f.request.value.trim();
+      var k = kind ? kind.value : '', gh = '', hp = '';
+      if (!nm || !em || !msg) { m.textContent = 'Please fill in your name, email and message.'; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { m.textContent = 'Please check your email address.'; return; }
+      if (kind && !k) { m.textContent = 'Please choose what kind of work.'; return; }
+      if (k === 'tech') {
+        gh = url(f.github.value); hp = url(f.homepage.value);
+        if (!/^https?:\/\/(www\.)?(github\.com|branchwell\.ai)\/[A-Za-z0-9_.-]+/i.test(gh)) { m.textContent = 'Tech roles need your GitHub or Branchwell profile link.'; return; }
+        if (!/^https?:\/\/[^\s\/]+\.[^\s\/]{2,}/i.test(hp) || /^https?:\/\/(www\.)?(github\.com|branchwell\.ai)(\/|$)/i.test(hp)) { m.textContent = 'Tech roles need a link to your own website too.'; return; }
+      }
+      var t = 'Name: ' + nm + '\nEmail: ' + em + (k ? '\nKind of work: ' + (k === 'tech' ? 'Tech' : 'Everything else') : '') + (gh ? '\nGitHub/Branchwell: ' + gh : '') + (hp ? '\nWebsite: ' + hp : '') + '\n\n' + msg;
+      var b = f.querySelector('button'); b.disabled = true; m.textContent = 'Sending…';
+      fetch('/api/request', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ request: t, name: nm, email: em, message: msg, kind: k, github: gh, homepage: hp, site: location.hostname, website: f.website.value }) })
+        .then(function (r) { if (!r.ok) throw 0; f.reset(); sync(); m.textContent = 'Thanks. We got your request.'; })
+        .catch(function () { m.textContent = 'That didn’t go through. Please try again in a minute.'; })
+        .then(function () { b.disabled = false; });
+    });
+  }
 })();

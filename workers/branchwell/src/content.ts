@@ -187,6 +187,15 @@ export const careers = `<section class="hero" style="grid-template-columns:1fr">
 <input id="cr-name" name="name" required maxlength="120" autocomplete="name" style="width:100%;font:inherit;padding:14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);margin-bottom:14px">
 <label for="cr-email" style="font-weight:700;display:block;margin:0 0 8px">Email</label>
 <input id="cr-email" name="email" type="email" required maxlength="200" autocomplete="email" style="width:100%;font:inherit;padding:14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);margin-bottom:14px">
+<label for="cr-kind" style="font-weight:700;display:block;margin:0 0 8px">What kind of work?</label>
+<select id="cr-kind" name="kind" required style="width:100%;font:inherit;padding:14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);margin-bottom:14px"><option value="">Choose one</option><option value="tech">Tech: software, engineering, IT or data</option><option value="other">Everything else</option></select>
+<div id="cr-tech" hidden>
+<p class="muted" style="margin:0 0 12px">Tech roles need both: a GitHub or Branchwell profile, and your own website. We don't hire for tech roles without them.</p>
+<label for="cr-github" style="font-weight:700;display:block;margin:0 0 8px">GitHub or Branchwell profile</label>
+<input id="cr-github" name="github" type="url" maxlength="300" placeholder="https://branchwell.ai/yourname" style="width:100%;font:inherit;padding:14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);margin-bottom:14px">
+<label for="cr-homepage" style="font-weight:700;display:block;margin:0 0 8px">Your website</label>
+<input id="cr-homepage" name="homepage" type="url" maxlength="300" placeholder="https://yourwebsite.com" style="width:100%;font:inherit;padding:14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);margin-bottom:14px">
+</div>
 <label for="cr-request" style="font-weight:700;display:block;margin:0 0 8px">Message</label>
 <textarea id="cr-request" name="request" required maxlength="4000" rows="6" style="width:100%;font:inherit;padding:14px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--fg)" placeholder="What work would you like to do with us?"></textarea>
 <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
