@@ -35,7 +35,59 @@ async function verify(env, token) {
 }
 const pub = (v) => ({ brand: v.b || '', service: v.s || '', person: v.p, date: v.d || '', sample: !!v.t });
 
+// Lets the Paygrove Android app use passkeys for this site (test signing key; swap for the release key at launch).
+const ASSET_LINKS = [{
+  relation: ['delegate_permission/common.handle_all_urls', 'delegate_permission/common.get_login_creds'],
+  target: { namespace: 'android_app', package_name: 'ai.paygrove.wallet', sha256_cert_fingerprints: ['63:FC:73:8C:41:5E:32:1E:B8:9B:F1:17:8D:0E:71:FB:EA:F5:1A:86:BA:48:54:8C:A2:D2:42:A0:A0:AD:97:07'] },
+}];
+
+// Wallet vault (paygrove.ai/api/vault/*): keeps each person's wallet backup so they never write down recovery words.
+// The phone encrypts the backup with a key that only their passkey can produce (WebAuthn PRF), so we store a locked box
+// we cannot open. `auth` is a second value from the same passkey; we keep only its SHA-256, and it is needed to read,
+// replace or delete the box. Needs only the D1 binding PAYGROVE_DB.
+const B64U = /^[A-Za-z0-9_-]+$/;
+async function sha(s) { return b64u(new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(s)))); }
+async function vault(request, env, path) {
+  if (!env.PAYGROVE_DB) return json({ error: 'Backups are not switched on yet.' }, 503);
+  if (request.method !== 'POST') return json({ error: 'method' }, 405);
+  const db = env.PAYGROVE_DB, now = Date.now();
+  const ipHash = (await sha((request.headers.get('cf-connecting-ip') || '') + (env.PAYGROVE_LINK_KEY || TEST_KEY))).slice(0, 16);
+  const hits = await db.prepare('SELECT COUNT(*) AS n FROM vault_hits WHERE ip_hash=? AND at>?').bind(ipHash, now - 6e5).first();
+  if (hits && hits.n >= 30) return json({ error: 'Too many tries. Wait a few minutes and try again.' }, 429);
+  await db.batch([
+    db.prepare('INSERT INTO vault_hits (ip_hash, at) VALUES (?,?)').bind(ipHash, now),
+    db.prepare('DELETE FROM vault_hits WHERE at<?').bind(now - 864e5),
+  ]);
+  let b = {};
+  try { b = await request.json(); } catch {}
+  const cred = String(b.cred || ''), auth = String(b.auth || '');
+  if (!B64U.test(cred) || cred.length < 16 || cred.length > 400 || !B64U.test(auth) || auth.length !== 43) return json({ error: 'bad request' }, 400);
+  const authHash = await sha(auth);
+  const row = await db.prepare('SELECT auth, blob, salt, updated FROM vault WHERE cred=?').bind(cred).first();
+  const owns = row && row.auth === authHash;
+  if (path === '/api/vault/get') {
+    if (!owns) return json({ error: 'No backup found for this passkey.' }, 404);
+    return json({ blob: row.blob, salt: row.salt, updated: row.updated });
+  }
+  if (path === '/api/vault/save') {
+    const blob = String(b.blob || ''), salt = String(b.salt || '');
+    if (!B64U.test(blob) || blob.length > 4096 || !B64U.test(salt) || salt.length > 64) return json({ error: 'bad request' }, 400);
+    if (row && !owns) return json({ error: 'This passkey already has a different backup.' }, 409);
+    await db.prepare('INSERT INTO vault (cred, auth, blob, salt, created, updated) VALUES (?,?,?,?,?,?) ON CONFLICT(cred) DO UPDATE SET blob=excluded.blob, salt=excluded.salt, updated=excluded.updated')
+      .bind(cred, authHash, blob, salt, now, now).run();
+    return json({ ok: true, updated: now });
+  }
+  if (path === '/api/vault/delete') {
+    if (!owns) return json({ error: 'No backup found for this passkey.' }, 404);
+    await db.prepare('DELETE FROM vault WHERE cred=?').bind(cred).run();
+    return json({ ok: true });
+  }
+  return json({ error: 'not found' }, 404);
+}
+
 export async function paygroveApi(request, env, path) {
+  if (path === '/.well-known/assetlinks.json') return new Response(JSON.stringify(ASSET_LINKS), { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=300' } });
+  if (path.startsWith('/api/vault/')) return vault(request, env, path);
   const isLive = !!live(env);
   if (path === '/api/rate/price') {
     // USD per BTC, cached at the edge for a minute so pages never call third parties from the browser.

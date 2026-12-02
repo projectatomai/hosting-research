@@ -10,7 +10,7 @@ import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
-/** Keeps the recovery words encrypted with a key that never leaves this phone's secure hardware. */
+/** Keeps the wallet words on this phone, encrypted with a key that never leaves its secure hardware. The backup copy lives with us, locked by the passkey (see PasskeyVault). */
 class SecretStore(ctx: Context) {
     private val prefs = ctx.getSharedPreferences("paygrove_secure", Context.MODE_PRIVATE)
     private val alias = "paygrove_wallet_key"

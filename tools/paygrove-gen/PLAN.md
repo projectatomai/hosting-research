@@ -42,6 +42,20 @@ Where things live
 - Compliance: taking customer payments in Bitcoin = merchant payment processing. Use a licensed processor/custodian to receive and settle (and to convert to USD if the company wants), with sales tax and receipts as usual. Paygrove itself must not hold customer funds.
 - Preview: "Take payment" tab simulates the tap, shows the QR fallback and the customer's rating prompt. Nothing moves.
 
+## Paygrove Android app: person-to-person Bitcoin by tapping phones (built 2026-12-02)
+- Code: apps/paygrove-android (Kotlin, Compose, BDK 3.2.0). CI: .github/workflows/paygrove-android.yml builds the APK and an emulator smoke test; APK + screenshots on release `paygrove-android-test`. Move to its own repo (projectatomai/paygrove) when one can be created.
+- Wallet backup locked by the passkey (Brad 2026-12-02): nobody writes down recovery words. On create, the app makes a passkey
+  (Credential Manager, RP ID paygrove.atom-domain-sites.pages.dev until paygrove.ai is ours) with the WebAuthn PRF extension.
+  HKDF(PRF) gives an AES-256-GCM key that encrypts the wallet words on the phone, plus an access value whose SHA-256 the server keeps.
+  The locked box goes to D1 `vault` via POST /api/vault/save|get|delete (30 calls / 10 min per IP). We can't open it: non-custodial.
+  New phone: sign in with the synced passkey, fetch, decrypt. No passkey/PRF available: wallet still works, Home shows "Backup is off".
+  assetlinks.json (served by paygrove-api.js) pins the committed TEST signing key app/paygrove-test.keystore; swap for a private release key at launch.
+  Daily use: words also kept on the phone under an Android Keystore key. Face/fingerprint to open and to confirm every payment.
+- Signet only (test coins, no value) while TEST_MODE = true. Mainnet needs the checks below.
+- Tap to pay: the payee's phone emulates an NFC Forum Type 4 tag (HostApduService) holding https://paygrove.ai/pay?u=<BIP21>&r=<rating link>. The payer's app reads it in reader mode, shows dollars first, confirms with face/fingerprint, sends. A phone without the app (including iPhone, which reads NFC URL tags natively) opens paygrove.ai/pay and pays from any wallet. QR shows the same link.
+- After paying, if the request carries a rating link, the payer is asked to rate (company-funded bonus, never a tip).
+- Next: Lightning for instant small payments (e.g. LDK Node) so the payee sees "paid" in seconds; iPhone app with Apple's NFC entitlement; mainnet switch.
+
 ## Customer rating links
 - Token = base64url(JSON {v visit id, b brand, s service, p first name, d date, x expiry}) + "." + HMAC-SHA256 (12 bytes).
 - One rating per visit (D1 primary key), 14-day expiry, honeypot, IP hashed with the secret for fraud review.

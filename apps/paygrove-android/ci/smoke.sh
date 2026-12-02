@@ -22,10 +22,13 @@ PY
   done
   echo "not found: $1"; return 1
 }
+hasText() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml ui.xml >/dev/null 2>&1; grep -q "text=\"$1\"" ui.xml; }
 adb exec-out screencap -p > shots/1-welcome.png
-tapText "Create my wallet"; sleep 8
-adb exec-out screencap -p > shots/2-recovery-words.png
-tapText "I wrote them down"; sleep 35
+tapText "Create my wallet"; sleep 10
+# The emulator has no Google account, so the passkey sheet can't finish; close it and the wallet opens without backup.
+adb exec-out screencap -p > shots/2-passkey.png
+for i in 1 2 3; do hasText "Get paid" && break; adb shell input keyevent 4; sleep 5; done
+sleep 30
 adb exec-out screencap -p > shots/3-home.png
 tapText "Get paid"; sleep 3
 tapText "Amount in dollars (optional)"; adb shell input text "12.50"; sleep 1

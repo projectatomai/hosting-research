@@ -30,7 +30,7 @@ export async function onRequest({ request, env, next }) {
   if (url.pathname === '/fetch' && host === 'clearwake.ai') return clearwakeFetch(request);
   if (host.endsWith('.pages.dev') && PREVIEWS[host.split('.')[0]]) host = PREVIEWS[host.split('.')[0]];
   if (host === 'paygrove.ai') {
-    if (url.pathname.startsWith('/api/rate/')) return paygroveApi(request, env, url.pathname);
+    if (url.pathname.startsWith('/api/rate/') || url.pathname.startsWith('/api/vault/') || url.pathname === '/.well-known/assetlinks.json') return paygroveApi(request, env, url.pathname);
     if (/^\/r\/[A-Za-z0-9_.-]+\/?$/.test(url.pathname)) url.pathname = '/rate/';
   }
   if (host.endsWith('.pages.dev') || host === 'localhost') return next();
