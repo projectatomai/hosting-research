@@ -105,13 +105,15 @@
   var nr = document.getElementById('new-repo');
   if (nr) nr.addEventListener('submit', function (e) {
     e.preventDefault(); var msg = document.getElementById('repo-msg');
-    post('/api/repos', { name: nr.repo.value.trim(), description: nr.description.value }).then(function (r) { location.href = '/' + r.name; }).catch(fail(msg));
+    post('/api/repos', { owner: nr.owner.value, name: nr.repo.value.trim(), description: nr.description.value }).then(function (r) { location.href = '/' + r.name; }).catch(fail(msg));
   });
   // Careers
   var f = document.getElementById('cr-form');
   if (f) f.addEventListener('submit', function (e) {
-    e.preventDefault(); var m = document.getElementById('cr-msg'); var t = f.request.value.trim();
-    if (!t) { m.textContent = 'Please write a few words first.'; return; }
+    e.preventDefault(); var m = document.getElementById('cr-msg'); var nm = f.name.value.trim(), em = f.email.value.trim(), msg = f.request.value.trim();
+    if (!nm || !em || !msg) { m.textContent = 'Please fill in your name, email and message.'; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { m.textContent = 'Please check your email address.'; return; }
+    var t = 'Name: ' + nm + '\nEmail: ' + em + '\n\n' + msg;
     var b = f.querySelector('button'); b.disabled = true; m.textContent = 'Sending…';
     fetch('/api/request', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ request: t, site: location.hostname, website: f.website.value }) })
       .then(function (r) { if (!r.ok) throw 0; f.reset(); m.textContent = 'Thanks. We got your request.'; })

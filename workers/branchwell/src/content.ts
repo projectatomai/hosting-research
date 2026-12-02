@@ -17,8 +17,7 @@ export const DIAGRAM = `<div class="diagram"><svg viewBox="0 0 520 330" role="im
 <circle cx="270" cy="32" r="10" fill="none" stroke="#c4532d" stroke-width="3" stroke-dasharray="4 3"/><text class="s" x="288" y="37">taken back out</text></g>
 </svg></div>`;
 
-export function home(stats: { repos: number; research?: { sources: number; sites: number } }) {
-  const r = stats.research;
+export function home(stats: { repos: number; companies: number }) {
   return `<section class="hero"><div>
 <div class="counter" data-visitor-odometer data-visitor-site="branchwell"></div>
 <span class="eyebrow">Open Git hosting</span><h1>Every branch grows in the open.</h1>
@@ -32,17 +31,17 @@ export function home(stats: { repos: number; research?: { sources: number; sites
 <li><b>Checks</b><span>Every push is checked first: no secrets, no huge files, valid data. If it passes, it lands.</span></li>
 <li><b>Vote</b><span>Each new commit is open to votes. 3 up keeps it for good. 3 down takes it back out.</span></li>
 </ol></section>
-<section class="sec grid2"><div><h2>Our first repository: research</h2>
-<p class="sub">${r ? `${r.sources.toLocaleString('en-US')} public sources from ${r.sites} research pages, ` : 'Hundreds of public sources, '}each summarized in plain words with a link to the original, plus the full plan behind each one. It is all public domain. Pull it, read it, add to it.</p>
-<div class="copy"><code id="clone-research">git clone https://branchwell.ai/research.git</code><button class="btn sm" type="button" data-copy="clone-research">Copy</button></div>
-<p><a href="/research">Browse the research</a></p></div>
+<section class="sec grid2"><div><h2>Every company, in the open</h2>
+<p class="sub">${stats.companies ? stats.companies + ' companies' : 'Each company'} ha${stats.companies === 1 ? 's' : 've'} an account here, with projects inside. Every one starts with its research: the full plan, and every public source summarized in plain words with a link to the original. It is all public domain. Pull it, read it, add to it.</p>
+<div class="copy"><code id="clone-research">git clone https://branchwell.ai/sunlaid/research.git</code><button class="btn sm" type="button" data-copy="clone-research">Copy</button></div>
+<p><a href="/companies">See every company</a> · <a href="/research">All the research</a></p></div>
 <div class="cards"><div class="card"><h3>No pull requests</h3><p>Your commit goes in as soon as it passes the checks. The people who use a branch decide what stays.</p></div>
 <div class="card"><h3>Passkeys only</h3><p>Sign in with your face, fingerprint or device PIN. No passwords to steal or forget.</p></div>
 <div class="card"><h3>History stays honest</h3><p>Nothing is rewritten. A voted-down commit is taken back out with a new commit anyone can see.</p></div></div></section>
 <section class="sec"><div class="band"><div><h2>New features, voted in</h2><p>Apps built on our platform mark every new feature with a small New badge and thumbs up and down. 3 thumbs up and the feature stays for good. 3 thumbs down and it goes away.</p></div>
 <div><a class="btn" href="/features">Add it to an app</a></div></div></section>
 <section class="sec" id="branch"><h2>Open your own branch</h2><p class="sub">Anyone can open a branch here without asking, under any name they like. Our code, designs and research are public domain and free to use.</p>
-<div class="btns"><a class="btn ghost" href="/branchwell">See our source</a><a class="btn ghost" href="/repos">All repositories (${stats.repos})</a></div></section>`;
+<div class="btns"><a class="btn ghost" href="/branchwell/source">See our source</a><a class="btn ghost" href="/repos">All projects (${stats.repos})</a></div></section>`;
 }
 
 export const howToPull = `<section class="hero" style="grid-template-columns:1fr"><div class="prose">
@@ -51,14 +50,14 @@ export const howToPull = `<section class="hero" style="grid-template-columns:1fr
 <h2>1. Get Git</h2>
 <p>Mac: open Terminal and type <code>git --version</code>. If it isn't there, your Mac offers to install it. Windows: install Git from <a href="https://git-scm.com/downloads" rel="noopener">git-scm.com</a>. Linux: use your package manager, for example <code>sudo apt install git</code>.</p>
 <h2>2. Clone</h2>
-<pre><code>git clone https://branchwell.ai/research.git
+<pre><code>git clone https://branchwell.ai/sunlaid/research.git
 cd research</code></pre>
-<p>Swap <code>research</code> for any repository's name. You'll find every one on the <a href="/repos">repositories page</a>.</p>
+<p>Every project lives inside its owner, so the address is <code>branchwell.ai/owner/project.git</code>. Swap in any one you like. You'll find them all on the <a href="/companies">companies page</a> and the <a href="/repos">projects page</a>.</p>
 <h2>3. Stay up to date</h2>
 <pre><code>git pull</code></pre>
 <p>Run it any time to get the newest commits, including any that votes have taken back out.</p>
 <h2>Want just one branch?</h2>
-<pre><code>git clone --branch your-idea --single-branch https://branchwell.ai/research.git</code></pre>
+<pre><code>git clone --branch your-idea --single-branch https://branchwell.ai/sunlaid/research.git</code></pre>
 <h2>No Git?</h2>
 <p>You can read every file right on the site. Open a repository, click through its folders, and use <b>Raw</b> on any file to download it.</p>
 <p class="btns"><a class="btn" href="/how-to-contribute">Next: how to contribute</a></p>
@@ -80,9 +79,9 @@ git config --global credential.helper manager
 git config --global credential.helper store</code></pre>
 <p>The first time you push, Git asks for a username and password. Type your Branchwell name and paste the push key as the password.</p>
 <h2>4. Edit, commit, push</h2>
-<pre><code>git clone https://branchwell.ai/research.git
+<pre><code>git clone https://branchwell.ai/stridewell/research.git
 cd research
-# edit a file, for example sites/stridewell.ai/README.md
+# edit a file, for example README.md
 git add -A
 git commit -m "Add a study on socket fit"
 git push</code></pre>
@@ -91,9 +90,9 @@ git push</code></pre>
 <pre><code>git switch -c your-idea
 git push -u origin your-idea</code></pre>
 <p>Anyone can open a branch, under any name. Branches follow the same voting rule as commits.</p>
-<h2>Start a new repository</h2>
-<p>Make one on the <a href="/new">new repository page</a>, or just push to a new name and it is made for you:</p>
-<pre><code>git remote add origin https://branchwell.ai/my-project.git
+<h2>Start a new project</h2>
+<p>Make one on the <a href="/new">new project page</a>, under your own name or a company you belong to. Or just push to a new name and it is made for you:</p>
+<pre><code>git remote add origin https://branchwell.ai/your-name/my-project.git
 git push -u origin main</code></pre>
 <h2>What every push is checked for</h2>
 <ul>${CHECKS_TEXT.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
@@ -172,7 +171,7 @@ export function research() {
 <p class="small muted">Everyone on the team grows through the same three levels: Explorer (starting out), Builder (growing) and Guide (on the way to mastery).</p>
 <h3>What we've decided</h3><ul><li>No pull requests and no reviews.</li><li>3 votes decide: down removes, up keeps.</li><li>Passkeys only.</li><li>History is never rewritten.</li></ul>
 <h3>What comes next</h3><ul><li>Download any branch as a zip.</li><li>Search across repositories.</li><li>Sites that rebuild straight from their research here.</li></ul>
-<h3>Start your own</h3><ol><li><b>Clone our source.</b> <code>git clone https://branchwell.ai/branchwell.git</code></li><li><b>Deploy it.</b> It runs as one Cloudflare Worker with a D1 database and Durable Objects.</li><li><b>Pick your own rules.</b> Change the vote threshold or the checks in a few lines.</li></ol>
+<h3>Start your own</h3><ol><li><b>Clone our source.</b> <code>git clone https://branchwell.ai/branchwell/source.git</code></li><li><b>Deploy it.</b> It runs as one Cloudflare Worker with a D1 database and Durable Objects.</li><li><b>Pick your own rules.</b> Change the vote threshold or the checks in a few lines.</li></ol>
 <h2 id="sources">The research</h2>
 ${S.map(([t, s, y, u, sum]) => `<p><b><a href="${u}" rel="noopener">${esc(t)}</a></b><br><span class="small muted">${esc(s)}${y ? ', ' + y : ''}</span><br>${esc(sum)}</p>`).join('\n')}
 <p class="small muted">Our summaries are public domain (CC0): copy and share them freely. Each original source belongs to its authors.</p>
@@ -181,13 +180,17 @@ ${S.map(([t, s, y, u, sum]) => `<p><b><a href="${u}" rel="noopener">${esc(t)}</a
 
 export const careers = `<section class="hero" style="grid-template-columns:1fr"><div class="prose">
 <span class="eyebrow">Careers</span><h1 class="sm">Work with us</h1>
-<p class="lede">We're building a team of software engineers, people who know Git and storage inside out, researchers who love a good source, writers and community guides. Tell us what you do and how we can reach you.</p>
-<p><b>All our roles are part-time, up to 39 hours a week. Team members can earn Bitcoin bonuses based on performance, and get their health care through the holistic clinics we work with. Care outside those clinics is not covered.</b></p>
+<p class="lede">Join our team. We're looking for software engineers, people who know Git and storage inside out, researchers who love a good source, writers and community guides. Tell us what you do and how we can reach you.</p>
+<p><b>All our roles are part-time, up to 39 hours a week. Every team member earns a daily, automatic Bitcoin bonus based on performance, and get their health care through the holistic clinics we work with. Care outside those clinics is not covered.</b></p>
 <form id="cr-form" novalidate style="max-width:640px">
-<label for="cr-request" style="font-weight:700;display:block;margin:0 0 8px">Your request</label>
-<textarea id="cr-request" name="request" required maxlength="4000" rows="6" style="width:100%;font:inherit;padding:14px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--fg)" placeholder="What work would you like to do with us? Add an email or phone number so we can reply."></textarea>
+<label for="cr-name" style="font-weight:700;display:block;margin:0 0 8px">Name</label>
+<input id="cr-name" name="name" required maxlength="120" autocomplete="name" style="width:100%;font:inherit;padding:14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);margin-bottom:14px">
+<label for="cr-email" style="font-weight:700;display:block;margin:0 0 8px">Email</label>
+<input id="cr-email" name="email" type="email" required maxlength="200" autocomplete="email" style="width:100%;font:inherit;padding:14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);margin-bottom:14px">
+<label for="cr-request" style="font-weight:700;display:block;margin:0 0 8px">Message</label>
+<textarea id="cr-request" name="request" required maxlength="4000" rows="6" style="width:100%;font:inherit;padding:14px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--fg)" placeholder="What work would you like to do with us?"></textarea>
 <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
-<p><button type="submit" class="btn">Send request</button></p>
+<p><button type="submit" class="btn">Join our team</button></p>
 <p id="cr-msg" role="status" aria-live="polite"></p>
 </form></div></section>`;
 

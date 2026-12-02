@@ -10,23 +10,43 @@ import { isText } from './repo';
 
 export { RepoDO } from './repo';
 
-const REPO_RE = /^[a-z0-9][a-z0-9._-]{0,62}$/;
-const GIT_RE = /^\/([a-z0-9][a-z0-9._-]{0,62}?)(?:\.git)?\/(info\/refs|git-upload-pack|git-receive-pack)$/;
+// Every repository lives under an owner: a company account (org) or a person, as owner/project.
+const OWNER_RE = /^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$/;
+const PROJ_RE = /^[a-z0-9][a-z0-9._-]{0,62}$/;
+const FULL_RE = /^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?\/[a-z0-9][a-z0-9._-]{0,62}$/;
+const VIEWS = new Set(['tree', 'blob', 'raw', 'commits', 'commit', 'branches']);
+const GIT_RE = /^\/([a-z0-9][a-z0-9-]{0,39})\/([a-z0-9][a-z0-9._-]{0,62}?)(?:\.git)?\/(info\/refs|git-upload-pack|git-receive-pack)$/;
+const OLD_GIT_RE = /^\/([a-z0-9][a-z0-9._-]{0,62}?)(?:\.git)?\/(info\/refs|git-upload-pack|git-receive-pack)$/;
 const json = (b: unknown, s = 200, h: Record<string, string> = {}) => new Response(JSON.stringify(b), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', ...h } });
-const stub = (env: Env, name: string) => env.REPO.get(env.REPO.idFromName(name.toLowerCase()));
+// do_name is the storage key. Older repos keep the flat name they were first pushed under.
+const stub = (env: Env, doName: string) => env.REPO.get(env.REPO.idFromName(doName.toLowerCase()));
+type RepoRow = { name: string; owner: string; do_name: string; description: string; created_by: string; created_at: number; updated_at: number };
+type Org = { handle: string; name: string; domain: string | null; about: string | null; created_at: number };
 const asset = (body: string, type: string) => new Response(body, { headers: { 'content-type': type, 'cache-control': 'public, max-age=3600', 'access-control-allow-origin': '*' } });
 const APP = ['/assets/app.js'];
 
 async function repoRow(env: Env, name: string) {
-  return env.DB.prepare('SELECT name, description, created_by, created_at, updated_at FROM repos WHERE name = ?').bind(name.toLowerCase()).first<{ name: string; description: string; created_by: string; created_at: number; updated_at: number }>();
+  return env.DB.prepare('SELECT name, owner, COALESCE(do_name, name) AS do_name, description, created_by, created_at, updated_at FROM repos WHERE name = ?').bind(name.toLowerCase()).first<RepoRow>();
 }
-async function createRepo(env: Env, name: string, description: string, by: Account): Promise<string | null> {
-  name = name.toLowerCase().replace(/\.git$/, '');
-  if (!REPO_RE.test(name) || RESERVED.has(name)) return 'Use 1 to 63 lowercase letters, numbers, dots, dashes or underscores.';
+const orgRow = (env: Env, handle: string) => env.DB.prepare('SELECT handle, name, domain, about, created_at FROM orgs WHERE handle = ?').bind(handle.toLowerCase()).first<Org>();
+async function myOrgs(env: Env, me: Account) {
+  return (await env.DB.prepare('SELECT o.handle, o.name, o.domain, o.about, o.created_at FROM org_members m JOIN orgs o ON o.handle = m.org WHERE m.account_id = ? ORDER BY o.name').bind(me.id).all<Org>()).results;
+}
+async function canCreateUnder(env: Env, owner: string, by: Account) {
+  if (owner === by.handle.toLowerCase()) return true;
+  return !!(await env.DB.prepare('SELECT 1 AS x FROM org_members WHERE org = ? AND account_id = ?').bind(owner, by.id).first('x'));
+}
+async function createRepo(env: Env, owner: string, project: string, description: string, by: Account): Promise<string | null> {
+  owner = owner.toLowerCase(); project = project.toLowerCase().replace(/\.git$/, '');
+  if (!PROJ_RE.test(project) || VIEWS.has(project)) return 'Use 1 to 63 lowercase letters, numbers, dots, dashes or underscores.';
+  if (!(await canCreateUnder(env, owner, by))) return `You can start projects under your own name, or under a company you belong to. ${owner} isn't one of those.`;
+  const name = owner + '/' + project;
   if (await repoRow(env, name)) return 'That name is taken.';
-  const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM repos WHERE created_by = ? AND created_at > ?').bind(by.handle, Date.now() - 864e5).first<number>('n');
-  if ((n || 0) >= 5) return 'You can make 5 repositories a day. Try again tomorrow.';
-  await env.DB.prepare('INSERT INTO repos (name, description, created_by, created_at) VALUES (?, ?, ?, ?)').bind(name, description.slice(0, 300), by.handle, Date.now()).run();
+  if (owner === by.handle.toLowerCase()) {
+    const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM repos WHERE created_by = ? AND owner = ? AND created_at > ?').bind(by.handle, owner, Date.now() - 864e5).first<number>('n');
+    if ((n || 0) >= 5) return 'You can make 5 projects a day. Try again tomorrow.';
+  }
+  await env.DB.prepare('INSERT INTO repos (name, owner, do_name, description, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?)').bind(name, owner, name, description.slice(0, 300), by.handle, Date.now()).run();
   await stub(env, name).init(name);
   return null;
 }
@@ -39,7 +59,14 @@ export default {
     try {
       // ---------- Git over HTTPS ----------
       const g = url.pathname.match(GIT_RE);
-      if (g) return await git(req, env, ctx, g[1], g[2], url);
+      if (g) return await git(req, env, ctx, g[1] + '/' + g[2], g[3], url);
+      const og = url.pathname.match(OLD_GIT_RE);
+      if (og) {
+        // Old one-part addresses (branchwell.ai/sunlaid.git) now live at the company's research project.
+        const to = await repoRow(env, og[1].toLowerCase() + '/research');
+        if (to) return Response.redirect(`${SITE}/${to.name}.git/${og[2]}${url.search}`, 301);
+        return new Response(`Repositories now live under an owner, like https://branchwell.ai/sunlaid/research.git\n`, { status: 404, headers: { 'content-type': 'text/plain' } });
+      }
 
       // ---------- assets and APIs ----------
       if (path === '/assets/app.js') return asset(APP_JS, 'text/javascript; charset=utf-8');
@@ -67,8 +94,8 @@ export default {
       switch (path.replace(/\/$/, '') || '/') {
         case '/': {
           const repos = await env.DB.prepare('SELECT COUNT(*) AS n FROM repos').first<number>('n');
-          const rs = await researchStats(env);
-          return P('Branchwell: open Git hosting where votes decide', C.home({ repos: repos || 0, research: rs }), {
+          const companies = await env.DB.prepare('SELECT COUNT(*) AS n FROM orgs').first<number>('n');
+          return P('Branchwell: open Git hosting where votes decide', C.home({ repos: repos || 0, companies: companies || 0 }), {
             head: '<link rel="stylesheet" href="/assets/visitor-odometer.v1.css"><script src="/assets/visitor-odometer.v1.js" defer></script>' + ORG_LD,
             description: 'Branchwell hosts open Git repositories. Anyone can pull, anyone signed in can push straight to a branch, and 3 votes keep or remove each commit.' });
         }
@@ -76,22 +103,28 @@ export default {
         case '/how-to-contribute': return P('How to contribute', C.howToContribute, { current: '/how-to-contribute', description: 'Sign in with a passkey, make a push key and push straight to a branch. No pull requests.' });
         case '/rules': return P('How votes work', C.rules, { current: '/rules', description: '3 votes down removes a commit or branch. 3 votes up keeps it for good. Everything else stays.' });
         case '/features': return P('New features, voted in', C.features, { current: '/features', description: 'Add a New badge with thumbs up and down to any app. 3 up keeps a feature, 3 down switches it off.' });
-        case '/careers': return P('Careers', C.careers, { description: 'Careers at Branchwell. Send us a short request to work with us.' });
+        case '/careers': return P('Careers', C.careers, { current: '/careers', description: 'Careers at Branchwell. Send us a short request to work with us.' });
         case '/privacy': return P('Privacy', C.privacy, { description: 'What Branchwell keeps and what it never does.' });
-        case '/source': return Response.redirect(SITE + '/branchwell', 302);
+        case '/source': return Response.redirect(SITE + '/branchwell/source', 302);
         case '/repos': return reposPage(env, P);
+        case '/companies': return companiesPage(env, P);
+        case '/research': return researchPage(env, P);
         case '/signin': return P('Sign in', signinBody(me), { noindex: true });
         case '/account': return me ? accountPage(env, me, P) : Response.redirect(SITE + '/signin?back=/account', 302);
-        case '/new': return P('New repository', newRepoBody(me), { noindex: true });
+        case '/new': return P('New project', newRepoBody(me, me ? await myOrgs(env, me) : []), { noindex: true });
         case '/feature-vote': return featureVotePage(env, url, me, P);
       }
 
       // ---------- repository pages ----------
-      const m = url.pathname.match(/^\/([a-z0-9][a-z0-9._-]{0,62})(?:\/(tree|blob|raw|commits|commit|branches)(?:\/(.*))?)?\/?$/);
+      const o = url.pathname.match(/^\/([a-z0-9][a-z0-9-]{0,39})\/?$/);
+      if (o && !RESERVED.has(o[1])) {
+        const r = await ownerPage(env, o[1], me, P);
+        if (r) return r;
+      }
+      const m = url.pathname.match(/^\/([a-z0-9][a-z0-9-]{0,39})\/([a-z0-9][a-z0-9._-]{0,62}?)(?:\.git)?(?:\/(tree|blob|raw|commits|commit|branches)(?:\/(.*))?)?\/?$/);
       if (m && !RESERVED.has(m[1])) {
-        const name = m[1].replace(/\.git$/, '');
-        const row = await repoRow(env, name);
-        if (row) return await repoPage(env, req, url, me, row, m[2] || '', m[3] ? decodeURIComponent(m[3]) : '', P);
+        const row = await repoRow(env, m[1] + '/' + m[2]);
+        if (row) return await repoPage(env, req, url, me, row, m[3] || '', m[4] ? decodeURIComponent(m[4]) : '', P);
       }
       return page({ title: 'Not found', path: url.pathname, me, noindex: true, body: '<section class="hero" style="grid-template-columns:1fr"><div class="prose"><h1 class="sm">We couldn\'t find that page</h1><p class="lede">It may have moved, or a vote may have removed it.</p><p class="btns"><a class="btn" href="/">Home</a><a class="btn ghost" href="/repos">All repositories</a></p></div></section>' }).then404();
     } catch (e) {
@@ -118,13 +151,15 @@ async function git(req: Request, env: Env, ctx: ExecutionContext, name: string, 
   let row = await repoRow(env, name);
   if (!row) {
     if (!write || !pusher) return new Response(`Repository ${name} not found on Branchwell.\n`, { status: 404, headers: { 'content-type': 'text/plain' } });
-    const err = await createRepo(env, name, '', pusher);
+    const [owner, project] = name.split('/');
+    const err = await createRepo(env, owner, project, '', pusher);
     if (err) return new Response(err + '\n', { status: 403, headers: { 'content-type': 'text/plain' } });
     row = await repoRow(env, name);
   }
+  if (!row) return new Response('Not found\n', { status: 404 });
   const target = new URL('https://repo/' + (op === 'info/refs' ? 'info/refs' : op) + url.search);
   const headers = new Headers({ 'content-type': req.headers.get('content-type') || '' });
-  headers.set('x-repo', name);
+  headers.set('x-repo', row.name);
   if (pusher) headers.set('x-pusher', JSON.stringify({ id: pusher.id, handle: pusher.handle }));
   let body: BodyInit | null = null;
   if (req.method === 'POST') {
@@ -132,7 +167,7 @@ async function git(req: Request, env: Env, ctx: ExecutionContext, name: string, 
     if ((req.headers.get('content-encoding') || '').includes('gzip')) buf = new Uint8Array(await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
     body = buf;
   }
-  const res = await stub(env, name).fetch(new Request(target, { method: req.method, headers, body }));
+  const res = await stub(env, row.do_name).fetch(new Request(target, { method: req.method, headers, body }));
   if (write && req.method === 'POST') ctx.waitUntil(env.DB.prepare('UPDATE repos SET updated_at = ? WHERE name = ?').bind(Date.now(), name).run());
   return res;
 }
@@ -143,41 +178,33 @@ async function vote(req: Request, env: Env): Promise<Response> {
   const me = await currentAccount(req, env);
   if (!me) return json({ error: 'Sign in with your passkey to vote.' }, 401);
   const b = await req.json<{ repo: string; kind: string; target: string; value: number }>().catch(() => null);
-  if (!b || !REPO_RE.test(b.repo || '') || (b.kind !== 'commit' && b.kind !== 'branch') || !b.target) return json({ error: 'Bad vote.' }, 400);
-  if (!(await repoRow(env, b.repo))) return json({ error: 'No such repository.' }, 404);
-  const r = await stub(env, b.repo).vote(b.kind, String(b.target).slice(0, 120), { id: me.id, handle: me.handle, canVote: canVote(me) }, Number(b.value) || 0);
+  if (!b || !FULL_RE.test(b.repo || '') || (b.kind !== 'commit' && b.kind !== 'branch') || !b.target) return json({ error: 'Bad vote.' }, 400);
+  const row = await repoRow(env, b.repo);
+  if (!row) return json({ error: 'No such repository.' }, 404);
+  const r = await stub(env, row.do_name).vote(b.kind, String(b.target).slice(0, 120), { id: me.id, handle: me.handle, canVote: canVote(me) }, Number(b.value) || 0);
   return json(r);
 }
 async function apiCreateRepo(req: Request, env: Env): Promise<Response> {
   if (req.headers.get('origin') !== new URL(req.url).origin) return json({ error: 'Bad origin.' }, 403);
   const me = await currentAccount(req, env);
   if (!me) return json({ error: 'Sign in first.' }, 401);
-  const b = await req.json<{ name: string; description: string }>().catch(() => ({ name: '', description: '' }));
-  const err = await createRepo(env, String(b.name || ''), String(b.description || ''), me);
+  const b = await req.json<{ owner: string; name: string; description: string }>().catch(() => ({ owner: '', name: '', description: '' }));
+  const owner = String(b.owner || me.handle).toLowerCase(), project = String(b.name || '').toLowerCase();
+  if (!OWNER_RE.test(owner)) return json({ error: 'Pick who owns it.' }, 400);
+  const err = await createRepo(env, owner, project, String(b.description || ''), me);
   if (err) return json({ error: err }, 400);
-  return json({ ok: true, name: String(b.name).toLowerCase() });
-}
-
-let statsCache: { at: number; v?: { sources: number; sites: number } } = { at: 0 };
-async function researchStats(env: Env) {
-  if (Date.now() - statsCache.at < 300_000) return statsCache.v;
-  statsCache = { at: Date.now() };
-  try {
-    const r = await stub(env, 'research').readBlob('main', 'README.md');
-    if (r) { const t = new TextDecoder().decode(r.data); const m = t.match(/([\d,]+) public sources from (\d+) sites/); if (m) statsCache.v = { sources: +m[1].replace(/,/g, ''), sites: +m[2] }; }
-  } catch { /* empty repo */ }
-  return statsCache.v;
+  return json({ ok: true, name: owner + '/' + project });
 }
 
 // ---------------- pages ----------------
 type PFn = (title: string, body: string, extra?: Record<string, unknown>) => Response;
 
 async function reposPage(env: Env, P: PFn) {
-  const rows = (await env.DB.prepare('SELECT name, description, created_by, created_at, updated_at FROM repos ORDER BY COALESCE(updated_at, created_at) DESC LIMIT 500').all<{ name: string; description: string; created_by: string; created_at: number; updated_at: number }>()).results;
+  const rows = (await env.DB.prepare('SELECT name, description, created_by, created_at, updated_at FROM repos ORDER BY COALESCE(updated_at, created_at) DESC LIMIT 1000').all<{ name: string; description: string; created_by: string; created_at: number; updated_at: number }>()).results;
   const list = rows.length ? `<table class="list"><thead><tr><th>Repository</th><th class="hide">About</th><th class="r">Updated</th></tr></thead><tbody>${rows.map((r) =>
     `<tr><td><a href="/${esc(r.name)}">${esc(r.name)}</a></td><td class="m hide">${esc(r.description || '')}</td><td class="r m">${ago(r.updated_at || r.created_at)}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">No repositories yet.</p>';
   return P('Repositories', `<section class="hero" style="grid-template-columns:1fr;padding-bottom:20px"><div><span class="eyebrow">Repositories</span><h1 class="sm">Everything here is open</h1>
-<p class="lede">Pull any of these with plain Git. Sign in to push, vote, or start your own.</p><div class="btns"><a class="btn" href="/new">New repository</a></div></div></section>${list}`, { current: '/repos', description: 'Every repository on Branchwell. All public, all open to pull.' });
+<p class="lede">Pull any of these with plain Git. Sign in to push, vote, or start your own.</p><div class="btns"><a class="btn" href="/new">New project</a><a class="btn ghost" href="/companies">Companies</a></div></div></section>${list}`, { current: '/repos', description: 'Every repository on Branchwell. All public, all open to pull.' });
 }
 
 function signinBody(me: Account | null) {
@@ -196,6 +223,7 @@ function signinBody(me: Account | null) {
 
 async function accountPage(env: Env, me: Account, P: PFn) {
   const keys = (await env.DB.prepare('SELECT id, name, created_at, last_used FROM push_keys WHERE account_id = ? ORDER BY created_at DESC').bind(me.id).all<{ id: string; name: string; created_at: number; last_used: number }>()).results;
+  const orgs = await myOrgs(env, me);
   const pks = (await env.DB.prepare('SELECT created_at, last_used FROM passkeys WHERE account_id = ? ORDER BY created_at').bind(me.id).all<{ created_at: number; last_used: number }>()).results;
   const wait = canVote(me) ? '<p class="muted">You can vote.</p>' : `<p class="muted">You can vote from ${new Date(me.created_at + 864e5).toUTCString().slice(0, 22)} UTC. New accounts wait a day so votes stay fair.</p>`;
   return P('Your account', `<section class="hero" style="grid-template-columns:1fr;padding-bottom:12px"><div><span class="eyebrow">Your account</span><h1 class="sm">${esc(me.handle)}</h1>${wait}</div></section>
@@ -207,19 +235,21 @@ ${keys.length ? `<table class="list" style="margin-top:14px"><tbody>${keys.map((
 </div><div>
 <h2 style="font-size:28px">Passkeys</h2><p class="muted">${pks.length} passkey${pks.length === 1 ? '' : 's'} on this account. Add one for each device you use.</p>
 <p><button class="btn ghost" id="add-passkey" type="button">Add a passkey</button></p><p id="pk-msg" role="status" aria-live="polite"></p>
-<h2 style="font-size:28px;margin-top:30px">Get started</h2><pre><code>git clone https://branchwell.ai/research.git</code></pre>
+${orgs.length ? `<h2 style="font-size:28px;margin-top:30px">Your companies</h2><p>${orgs.map((o) => `<a href="/${esc(o.handle)}">${esc(o.name)}</a>`).join(' · ')}</p>` : ''}
+<h2 style="font-size:28px;margin-top:30px">Get started</h2><pre><code>git clone https://branchwell.ai/sunlaid/research.git</code></pre>
 <p><a href="/how-to-contribute">How to contribute</a> · <a href="/new">New repository</a></p>
 <p><button class="btn ghost sm" id="signout" type="button">Sign out</button></p></div></div>`, { noindex: true });
 }
 
-function newRepoBody(me: Account | null) {
-  if (!me) return `<section class="hero" style="grid-template-columns:1fr"><div class="prose"><h1 class="sm">Start a repository</h1><p class="lede">Sign in with your passkey first.</p><p class="btns"><a class="btn" href="/signin?back=/new">Sign in</a></p></div></section>`;
-  return `<section class="hero" style="grid-template-columns:1fr"><div class="prose"><span class="eyebrow">New repository</span><h1 class="sm">Start a repository</h1>
-<p class="lede">Every repository is public. Anyone can pull it and anyone signed in can push to it.</p>
-<form id="new-repo" class="stack"><label for="repo">Name</label><input id="repo" name="repo" required maxlength="63" pattern="[a-z0-9][a-z0-9._-]{0,62}" autocapitalize="none" spellcheck="false" placeholder="my-project">
+function newRepoBody(me: Account | null, orgs: Org[]) {
+  if (!me) return `<section class="hero" style="grid-template-columns:1fr"><div class="prose"><h1 class="sm">Start a project</h1><p class="lede">Sign in with your passkey first.</p><p class="btns"><a class="btn" href="/signin?back=/new">Sign in</a></p></div></section>`;
+  return `<section class="hero" style="grid-template-columns:1fr"><div class="prose"><span class="eyebrow">New project</span><h1 class="sm">Start a project</h1>
+<p class="lede">Every project is public. Anyone can pull it and anyone signed in can push to it.</p>
+<form id="new-repo" class="stack"><label for="owner">Owner</label><select id="owner" name="owner" style="font:inherit;border-radius:999px;padding:12px 16px;border:1.5px solid var(--line);background:var(--card);color:var(--fg)"><option value="${esc(me.handle)}">${esc(me.handle)} (you)</option>${orgs.map((o) => `<option value="${esc(o.handle)}">${esc(o.name)}</option>`).join('')}</select>
+<label for="repo">Name</label><input id="repo" name="repo" required maxlength="63" pattern="[a-z0-9][a-z0-9._-]{0,62}" autocapitalize="none" spellcheck="false" placeholder="my-project">
 <label for="description">What it's for (optional)</label><input id="description" name="description" maxlength="300">
 <button class="btn" type="submit">Make it</button><p id="repo-msg" role="status" aria-live="polite"></p></form>
-<p class="muted">Or just push to a new name: <code>git push https://branchwell.ai/my-project.git main</code></p></div></section>`;
+<p class="muted">Or just push to a new name: <code>git push https://branchwell.ai/${esc(me.handle)}/my-project.git main</code></p></div></section>`;
 }
 
 async function featureVotePage(env: Env, url: URL, me: Account | null, P: PFn) {
@@ -236,14 +266,49 @@ async function featureVotePage(env: Env, url: URL, me: Account | null, P: PFn) {
   return P('Vote on a new feature', `<section class="hero" style="grid-template-columns:1fr;padding-top:0"><div class="prose"><span class="eyebrow">New feature</span><h1 class="xs">${esc(feature.replace(/[-_.]/g, ' '))}</h1><p class="muted">in ${esc(app)}</p>${body}</div></section>`, { noindex: true });
 }
 
+// ---------------- owners and companies ----------------
+type ProjRow = { name: string; description: string; updated_at: number; created_at: number };
+const projTable = (rows: ProjRow[], showOwner = false) => rows.length ? `<table class="list"><tbody>${rows.map((r) =>
+  `<tr><td><a href="/${esc(r.name)}">${esc(showOwner ? r.name : r.name.split('/')[1])}</a>${r.description ? `<br><span class="small muted">${esc(r.description)}</span>` : ''}</td><td class="r m">${ago(r.updated_at || r.created_at)}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">No projects yet.</p>';
+
+async function ownerPage(env: Env, handle: string, me: Account | null, P: PFn): Promise<Response | null> {
+  const org = await orgRow(env, handle);
+  const person = org ? null : await env.DB.prepare('SELECT handle, created_at FROM accounts WHERE handle = ?').bind(handle).first<{ handle: string; created_at: number }>();
+  if (!org && !person) return null;
+  const rows = (await env.DB.prepare('SELECT name, description, updated_at, created_at FROM repos WHERE owner = ? ORDER BY name').bind(handle).all<ProjRow>()).results;
+  const member = !!(me && (await canCreateUnder(env, handle, me)));
+  const title = org ? org.name : handle;
+  const site = org?.domain ? `<p class="small"><a href="https://${esc(org.domain)}" rel="noopener">${esc(org.domain)}</a></p>` : '';
+  return P(title, `<section class="hero" style="grid-template-columns:1fr;padding-bottom:20px"><div><span class="eyebrow">${org ? 'Company' : 'Person'}</span><h1 class="sm">${esc(title)}</h1>
+${org?.about ? `<p class="lede">${esc(org.about)}</p>` : ''}${site}<p class="small muted">${rows.length} project${rows.length === 1 ? '' : 's'}. Every one is public: pull it with plain Git, push to it once you sign in.</p>
+${member ? '<div class="btns"><a class="btn" href="/new">New project</a></div>' : ''}</div></section>
+<h2 style="font-size:28px">Projects</h2>${projTable(rows)}`, { description: org ? `${org.name} on Branchwell: every project, open to pull and to push.` : `${handle} on Branchwell.` });
+}
+
+async function companiesPage(env: Env, P: PFn) {
+  const orgs = (await env.DB.prepare('SELECT o.handle, o.name, o.domain, o.about, (SELECT COUNT(*) FROM repos r WHERE r.owner = o.handle) AS n FROM orgs o ORDER BY o.name COLLATE NOCASE').all<Org & { n: number }>()).results;
+  const cards = orgs.map((o) => `<a class="card" href="/${esc(o.handle)}" style="text-decoration:none;color:inherit;display:block"><h3 style="font-size:20px;margin:0 0 4px">${esc(o.name)}</h3><p class="small muted" style="margin:0">${o.domain ? esc(o.domain) + ' · ' : ''}${o.n} project${o.n === 1 ? '' : 's'}</p></a>`).join('');
+  return P('Companies', `<section class="hero" style="grid-template-columns:1fr;padding-bottom:20px"><div><span class="eyebrow">Companies</span><h1 class="sm">Every company, in the open</h1>
+<p class="lede">Each company has its own account here, and its projects live inside it. Everything is public: pull any project, or sign in and push.</p></div></section>
+<div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">${cards}</div>`, { current: '/companies', description: 'Every company on Branchwell, each with its own account and open projects.' });
+}
+
+async function researchPage(env: Env, P: PFn) {
+  const rows = (await env.DB.prepare("SELECT r.name, o.name AS org, o.domain, r.updated_at, r.created_at FROM repos r JOIN orgs o ON o.handle = r.owner WHERE r.name LIKE '%/research' ORDER BY o.name COLLATE NOCASE").all<{ name: string; org: string; domain: string; updated_at: number; created_at: number }>()).results;
+  const list = `<table class="list"><thead><tr><th>Company</th><th>Clone</th></tr></thead><tbody>${rows.map((r) => `<tr><td><a href="/${esc(r.name)}">${esc(r.org)}</a>${r.domain ? `<br><span class="small muted">${esc(r.domain)}</span>` : ''}</td><td class="m"><code style="word-break:break-all">git clone https://branchwell.ai/${esc(r.name)}.git</code></td></tr>`).join('')}</tbody></table>`;
+  return P('Research', `<section class="hero" style="grid-template-columns:1fr;padding-bottom:20px"><div><span class="eyebrow">Research</span><h1 class="sm">Every company's research</h1>
+<p class="lede">Each company keeps its research in its own project: the full plan behind it, and every public source summarized in plain words with a link to the original. It is all public domain. Pull it, read it, add to it.</p></div></section>${list}`,
+    { current: '/research', description: 'The research behind every company on Branchwell, one open project each. Public domain.' });
+}
+
 // ---------------- repository views ----------------
 const voteBox = (repo: string, kind: string, target: string, up: number, down: number, mine?: number) =>
   `<div class="votes" data-repo="${esc(repo)}" data-kind="${kind}" data-target="${esc(target)}"><button type="button" data-vote="1" aria-pressed="${mine === 1}" aria-label="Vote up">&#128077; <span>${up}</span></button><button type="button" data-vote="-1" aria-pressed="${mine === -1}" aria-label="Vote down">&#128078; <span>${down}</span></button></div>`;
 const statusTag = (s?: string) => s ? `<span class="tag ${esc(s)}">${s === 'system' ? 'removal' : esc(s)}</span>` : '';
 const MIME: Record<string, string> = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', avif: 'image/avif', pdf: 'application/pdf', json: 'application/json; charset=utf-8', mp4: 'video/mp4', webm: 'video/webm', mp3: 'audio/mpeg', zip: 'application/zip' };
 
-async function repoPage(env: Env, req: Request, url: URL, me: Account | null, row: { name: string; description: string; created_by: string }, view: string, rest: string, P: PFn): Promise<Response> {
-  const s = stub(env, row.name);
+async function repoPage(env: Env, req: Request, url: URL, me: Account | null, row: RepoRow, view: string, rest: string, P: PFn): Promise<Response> {
+  const s = stub(env, row.do_name);
   const ov = await s.overview();
   const branchNames = (ov.branches as { name: string; status: string }[]).filter((b) => b.status !== 'removed').map((b) => b.name);
   // Split "<ref>/<path>" where ref may contain slashes.
@@ -255,13 +320,15 @@ async function repoPage(env: Env, req: Request, url: URL, me: Account | null, ro
   const R = esc(row.name);
   const tabs = (cur: string, ref: string) => `<div class="tabs"><a href="/${R}/tree/${esc(ref)}"${cur === 'files' ? ' aria-current="page"' : ''}>Files</a><a href="/${R}/commits/${esc(ref)}"${cur === 'commits' ? ' aria-current="page"' : ''}>Commits</a><a href="/${R}/branches"${cur === 'branches' ? ' aria-current="page"' : ''}>Branches (${branchNames.length})</a></div>`;
   const branchPicker = (ref: string, kind: string) => branchNames.length > 1 ? `<form method="get" onsubmit="location.href='/${R}/${kind}/'+this.b.value;return false" style="display:inline-flex;gap:6px"><label class="small muted" for="b">Branch</label><select id="b" name="b" onchange="this.form.onsubmit()" style="font:inherit;border-radius:999px;padding:6px 12px;border:1.5px solid var(--line);background:var(--card);color:var(--fg)">${branchNames.map((b) => `<option${b === ref ? ' selected' : ''}>${esc(b)}</option>`).join('')}</select></form>` : `<span class="tag">${esc(ref)}</span>`;
-  const head = (title: string) => `<p class="crumbs"><a href="/${R}">${R}</a>${title}</p>`;
+  const ownerName = row.name.split('/')[0];
+  const org = await orgRow(env, ownerName);
+  const head = (title: string) => `<p class="crumbs"><a href="/${esc(ownerName)}">${esc(org?.name || ownerName)}</a> / <a href="/${R}">${esc(row.name.split('/')[1])}</a>${title}</p>`;
   const cloneBox = `<div class="copy"><code id="clone">git clone https://branchwell.ai/${R}.git</code><button class="btn sm" type="button" data-copy="clone">Copy</button></div>`;
 
   if (ov.empty) {
-    return P(row.name, `<section class="hero" style="grid-template-columns:1fr"><div class="prose"><span class="eyebrow">Repository</span><h1 class="sm">${R}</h1><p class="lede">${esc(row.description || 'This repository is empty. Push the first commit.')}</p>
+    return P(row.name, `<section class="hero" style="grid-template-columns:1fr"><div class="prose">${head('')}<span class="eyebrow">Project</span><h1 class="sm">${esc(row.name.split('/')[1])}</h1><p class="lede">${esc(row.description || 'This repository is empty. Push the first commit.')}</p>
 <pre><code>git clone https://branchwell.ai/${R}.git
-cd ${R}
+cd ${esc(row.name.split('/')[1])}
 echo "# ${R}" &gt; README.md
 git add README.md
 git commit -m "First commit"
@@ -285,10 +352,10 @@ git push -u origin main</code></pre><p><a href="/how-to-contribute">How to contr
         readmeHtml = `<div class="md" style="margin-top:22px">${/\.txt$/i.test(readme.name) ? `<pre>${esc(text)}</pre>` : markdown(text, `/${row.name}/blob/${ref}/${dir}`, `/${row.name}/raw/${ref}/${dir}`)}</div>`;
       }
     }
-    const top = view === '' ? `<section style="padding:8px 0 22px"><span class="eyebrow">Repository</span><h1 class="sm" style="margin-bottom:8px">${R}</h1>${row.description ? `<p class="lede" style="margin-bottom:16px">${esc(row.description)}</p>` : ''}${cloneBox}
+    const top = view === '' ? `<section style="padding:8px 0 22px"><span class="eyebrow"><a href="/${esc(ownerName)}" style="color:inherit">${esc(org?.name || ownerName)}</a> project</span><h1 class="sm" style="margin-bottom:8px">${esc(row.name.split('/')[1])}</h1>${row.description ? `<p class="lede" style="margin-bottom:16px">${esc(row.description)}</p>` : ''}${cloneBox}
 <p class="small muted" style="margin-top:10px">${(ov.commits as { n: number }).n || 0} commit${(ov.commits as { n: number }).n === 1 ? '' : 's'} pushed here · ${(ov.commits as { open: number }).open || 0} open to votes · ${(ov.commits as { removed: number }).removed || 0} removed by votes${ov.updatedAt ? ' · updated ' + ago(ov.updatedAt) : ''}</p></section>` : head(crumbs);
     const last = t.last ? `<p class="small muted">Latest: <a href="/${R}/commit/${t.last.sha}">${esc(t.last.subject)}</a> by ${esc(t.last.author)}, ${ago(t.last.time * 1000)}</p>` : '';
-    const extra = view === '' && row.name === 'research' ? C.research() : '';
+    const extra = view === '' && row.name === 'branchwell/research' ? C.research() : '';
     return P(view === '' ? row.name : `${path || ref} · ${row.name}`, `${top}<div class="bar">${tabs('files', ref)}${branchPicker(ref, 'tree')}</div>${last}<table class="list"><tbody>${rows}</tbody></table>${readmeHtml}${extra}`,
       { description: row.description || `The ${row.name} repository on Branchwell. Open to pull and to push.`, noindex: view !== '' });
   }
@@ -373,8 +440,9 @@ ${voters.length ? `<p class="small muted">Votes: ${voters.map((v) => `${esc(v.ha
 }
 
 async function sitemap(env: Env) {
-  const rows = (await env.DB.prepare('SELECT name FROM repos ORDER BY name LIMIT 1000').all<{ name: string }>()).results;
-  const urls = ['/', '/repos', '/how-to-pull', '/how-to-contribute', '/rules', '/features', '/careers', '/privacy', ...rows.map((r) => '/' + r.name)];
+  const rows = (await env.DB.prepare('SELECT name FROM repos ORDER BY name LIMIT 5000').all<{ name: string }>()).results;
+  const orgs = (await env.DB.prepare('SELECT handle FROM orgs ORDER BY handle').all<{ handle: string }>()).results;
+  const urls = ['/', '/companies', '/research', '/repos', '/how-to-pull', '/how-to-contribute', '/rules', '/features', '/careers', '/privacy', ...orgs.map((o) => '/' + o.handle), ...rows.map((r) => '/' + r.name)];
   return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${SITE}${u}</loc></url>`).join('')}</urlset>`, { headers: { 'content-type': 'application/xml' } });
 }
 
@@ -383,12 +451,13 @@ const LLMS = `# Branchwell
 
 > Open Git hosting. Anyone can pull. Anyone signed in (passkeys only) can push straight to a branch. No pull requests, no reviews. 3 votes down removes a commit or branch; 3 votes up keeps it for good.
 
-- Clone: git clone https://branchwell.ai/<repo>.git
-- Research (public domain sources): https://branchwell.ai/research
+- Clone: git clone https://branchwell.ai/<owner>/<project>.git
+- Companies (each has its own account and projects): ${SITE}/companies
+- Research, one project per company (public domain sources): ${SITE}/research
 - How to pull: ${SITE}/how-to-pull
 - How to contribute: ${SITE}/how-to-contribute
 - How votes work: ${SITE}/rules
 - New-feature votes for apps: ${SITE}/features
-- Source code: ${SITE}/branchwell
+- Source code: ${SITE}/branchwell/source
 `;
 void SECURITY;
