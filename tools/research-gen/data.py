@@ -502,7 +502,7 @@ SITES['tradenook.ai'] = dict(
     ("Resale grew 15 times faster than retail in 2023", "ThredUp Resale Report", "2024", "https://newsroom.thredup.com/news/thredup-12th-annual-resale-report",
      "An industry report found secondhand clothing sales grew much faster than new clothing sales in 2023, as more people choose used goods."),
     ("The Prize in Economic Sciences 2012: stable matching and market design", "The Royal Swedish Academy of Sciences (Nobel Prize)", "2012", "https://www.nobelprize.org/prizes/economic-sciences/2012/popular-information/",
-     "Lloyd Shapley and Alvin Roth showed how to match people fairly when there are no prices, including trading cycles where each person gives one thing and gets another. Our trade chains build on this idea."),
+     "Lloyd Shapley and Alvin Roth showed how to match people fairly when there are no prices, including trading cycles where each person gives one thing and gets another. Our trade chains build on this idea, with one simple rule: no haggling, and the first offer that fits takes the item."),
   ])
 
 SITES['watchencyclopedia.org'] = dict(
