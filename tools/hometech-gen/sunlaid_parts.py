@@ -1,8 +1,8 @@
-"""Solar panel and home battery designs, moved from Swapwell to Sunlaid (sunlaid.com) on 2026-12-02 (Brad: Swapwell keeps pool and other home tech;
+"""Solar SHINGLE (Sunlaid never does panels, Brad 2026-12-02 20:00; carport kept) and home battery designs, moved from Swapwell to Sunlaid (sunlaid.com) on 2026-12-02 (Brad: Swapwell keeps pool and other home tech;
 solar panels and whole-house batteries belong to our solar company, Sunlaid).
 Sunlaid is served from the Mac mirror (/Volumes/Expand/Projects/Atom/site-mirrors/sunlaid), so this file only EXPORTS ready HTML fragments and images:
   python3 tools/hometech-gen/sunlaid_parts.py OUT_DIR
-writes OUT_DIR/solar.html, OUT_DIR/battery.html (page bodies, own <style>), OUT_DIR/research.json and OUT_DIR/img/*.webp. Open designs (CC0)."""
+run `python3 sunlaid_parts.py gen` first to make missing images. Export writes OUT_DIR/solar.html (the solar shingle page, serve at /our-shingle/), OUT_DIR/battery.html (page bodies, own <style>), OUT_DIR/research.json and OUT_DIR/img/*.webp. Open designs (CC0)."""
 import os, sys, json, shutil, html
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -10,22 +10,19 @@ _src = open(os.path.join(HERE, "build.py")).read().split("# ---------- diagrams"
 _ns = {}; exec(_src, _ns)
 STATUS, table, TECH_CSS, gal, sources, OPEN_NOTE = (_ns[k] for k in ("STATUS", "table", "TECH_CSS", "gal", "sources", "OPEN_NOTE"))
 
-PANEL_SVG = """<div class="diagram"><svg viewBox="0 0 960 420" role="img" aria-labelledby="pnT"><title id="pnT">Exploded view of our solar panel layers</title>
+SHINGLE_SVG = """<div class="diagram"><svg viewBox="0 0 960 430" role="img" aria-labelledby="shT"><title id="shT">Side view of our solar shingle roof: overlapping glass shingles on a vented batten, with the power unit off the roof</title>
 <g fill="none" stroke="currentColor" stroke-width="2">
-<path d="M120 60l300-30 180 40-300 30z" fill="var(--soft)"/>
-<path d="M120 120l300-30 180 40-300 30z"/>
-<path d="M120 180l300-30 180 40-300 30z" stroke-dasharray="6 5"/>
-<path d="M120 240l300-30 180 40-300 30z"/>
-<path d="M120 300l300-30 180 40-300 30z" stroke-width="5"/>
-<rect x="340" y="335" width="70" height="44" rx="8" fill="var(--a)" stroke="none"/></g>
-<g fill="var(--a)" opacity=".5"><path d="M160 125l250-25 20 5-250 25z"/><path d="M190 140l250-25 20 5-250 25z"/></g>
-<g stroke="currentColor" stroke-width="1.2"><path d="M600 70h40"/><path d="M600 130h40"/><path d="M600 190h40"/><path d="M600 250h40"/><path d="M600 310h40"/><path d="M410 357h230"/></g>
-<text x="650" y="66">Front glass</text><text class="m" x="650" y="84">tempered, anti-reflective</text>
-<text x="650" y="126">Solar cells</text><text class="m" x="650" y="144">n-type silicon, low-silver contacts</text>
-<text x="650" y="186">Encapsulant</text><text class="m" x="650" y="204">thermoplastic, releases with heat for recycling</text>
-<text x="650" y="246">Back glass</text><text class="m" x="650" y="264">no plastic backsheet, no fluoropolymers</text>
-<text x="650" y="306">Bolted frame</text><text class="m" x="650" y="324">gasketed, no glue, unbolts in minutes</text>
-<text x="650" y="353">Power pod</text><text class="m" x="650" y="371">snap-in micro-inverter, swaps without tools</text>
+<path d="M60 360L560 110"/>
+<path d="M90 330l150-75 10 14-150 75z" fill="var(--soft)"/><path d="M190 280l150-75 10 14-150 75z" fill="var(--soft)"/><path d="M290 230l150-75 10 14-150 75z" fill="var(--soft)"/><path d="M390 180l150-75 10 14-150 75z" fill="var(--soft)"/>
+<path d="M75 372L575 122" stroke-dasharray="6 5"/>
+<rect x="640" y="300" width="90" height="70" rx="10" fill="var(--a)" stroke="none"/>
+<path d="M150 330 C 300 400, 500 380, 640 335" stroke="var(--a)" stroke-width="3"/></g>
+<g stroke="currentColor" stroke-width="1.2"><path d="M470 150h130"/><path d="M330 247h270"/><path d="M200 340h0"/><path d="M560 128h40"/></g>
+<text x="610" y="120">Ridge vent</text><text class="m" x="610" y="138">hot air leaves at the top</text>
+<text x="610" y="156">Glass solar shingles</text><text class="m" x="610" y="174">overlap like tiles, clip to battens</text>
+<text x="610" y="243">Vented batten gap</text><text class="m" x="610" y="261">air flows under every row to cool the cells</text>
+<text x="745" y="325">Power unit</text><text class="m" x="745" y="343">in the garage, not on the roof</text><text class="m" x="745" y="361">swaps on the ground</text>
+<text x="60" y="410" class="m">Waterproof underlayment and roof deck stay below, like any tile roof</text>
 </svg></div>"""
 
 BATTERY_SVG = """<div class="diagram"><svg viewBox="0 0 960 440" role="img" aria-labelledby="btT"><title id="btT">Front view of our home battery stack and what each part does</title>
@@ -43,17 +40,24 @@ BATTERY_SVG = """<div class="diagram"><svg viewBox="0 0 960 440" role="img" aria
 </svg></div>"""
 
 SRC_SOLAR = [
- ("Photovoltaic degradation rates: an analytical review", "Jordan and Kurtz, NREL", "https://www.nrel.gov/docs/fy11osti/51664.pdf",
-  "A review of about 2,000 field measurements found most silicon panels lose roughly half a percent of their output per year. That is why we design for decades, and why the parts around the glass should be replaceable."),
- ("PV module design for recycling guidelines", "IEA PVPS Task 12 (via OSTI)", "https://www.osti.gov/biblio/1832877",
-  "Guidelines for panels that come apart cleanly at end of life: avoid hard-to-separate glues and fluorinated backsheets and favor materials that can be recovered. Our bolted frame and glass back follow this."),
- ("Long-lived, highly recyclable: priorities for solar panels in a circular economy", "National Renewable Energy Laboratory", "https://www.nrel.gov/grid/news/program/2022/long-lived-highly-recyclable-priorities-for-solar-panels-in-a-circular-economy",
-  "NREL researchers argue that panels should last longer and be easier to recycle, and that repair and reuse matter as much as recycling."),
- ("Solar panel recycling", "U.S. Environmental Protection Agency", "https://www.epa.gov/hw/solar-panel-recycling",
-  "The EPA explains what is in a solar panel, how panels are recycled today and the rules that apply when they are thrown away."),
- ("Improving recycling of renewable energy waste: universal waste rules for solar panels", "U.S. Environmental Protection Agency", "https://epa.gov/hw/improving-recycling-and-management-renewable-energy-wastes-universal-waste-regulations-solar",
-  "The EPA's work on simpler rules for collecting and recycling old solar panels and batteries, which would make take-back programs like ours easier to run."),
+ ("Observations and Lessons Learned From Installing Residential Roofing-Integrated Photovoltaics", "National Renewable Energy Laboratory", "https://research-hub.nrel.gov/en/publications/observations-and-lessons-learned-from-installing-residential-roof/",
+  "Field notes from real solar roof installs: where crews lost time, where details went wrong and what designs made the job easier. It is why our shingle clips on with one motion and plugs in with one connector."),
+ ("Summary: Challenges and Opportunities for Building-Integrated Photovoltaics", "U.S. Department of Energy, Solar Energy Technologies Office", "https://www.energy.gov/eere/solar/summary-challenges-and-opportunities-building-integrated-photovoltaics-rfi",
+  "What builders, roofers and makers told the Energy Department holds solar roofs back: cost, installer training, repairs, codes and how roofers and electricians share the job."),
+ ("Building-Integrated Photovoltaics market research", "U.S. Department of Energy (SBIR)", "https://sc.osti.gov/-/media/sbir/pdf/Market-Research/SETO---Building-Integrated-Photovoltaics-July-2021-Public.pdf",
+  "A plain overview of solar roofing products, who makes them and why so few homes have them yet. It shows the gap a repairable, open solar shingle can fill."),
+ ("UL 7103: the standard for building-integrated photovoltaic roof coverings", "UL Solutions", "https://www.ul.com/markets/solar-energy-services/solar-certification/ul-7103-the-new-standard-for-building-integrated-photovoltaics/",
+  "The safety standard written for products that are both a roof and a solar generator. It tests them as roofing (fire, wind, water) and as electrical equipment. Our shingle is designed to pass it."),
+ ("Equilibrium thermal characteristics of a building integrated photovoltaic tiled roof", "University of Strathclyde (Solar Energy journal)", "https://strathprints.strath.ac.uk/id/eprint/14751",
+  "Measured how hot solar roof tiles get, and how much the air gap under them matters. Hotter cells make less power, which is why every row of our shingles sits on a vented batten."),
+ ("Performance assessment of a BIPV roofing tile in outdoor testing", "IEEE Photovoltaic Specialists Conference", "https://ieeexplore.ieee.org/document/8521509",
+  "An outdoor test of a solar roof tile over time, comparing its real output and temperature with a standard module. Useful for honest power targets."),
+ ("Florida Building Code test protocols for High-Velocity Hurricane Zones", "Florida Building Commission", "https://www.floridabuilding.org/fbc/thecode/2026_Code_Development/Analysis_Code_Changes/Analysis_of_Changes_9th_Edition-2026-FBC-Test_Protocols_HVHZ.pdf",
+  "The wind, rain and impact tests a roof covering must pass in Florida's strongest hurricane zones. Our shingle and its clips are designed to these tests from the start."),
+ ("Photovoltaic Degradation Rates - An Analytical Review", "D. Jordan and S. Kurtz, National Renewable Energy Laboratory", "https://research-hub.nrel.gov/en/publications/photovoltaic-degradation-rates-an-analytical-review-2/",
+  "Nearly 2,000 measured aging rates show silicon solar cells usually lose a little over half a percent of output a year. A glass roof should outlast its electronics, so we moved the electronics off the roof."),
 ]
+
 SRC_BATTERY = [
  ("Residential energy storage system regulations", "National Fire Protection Association", "https://nfpa.org/news-blogs-and-articles/blogs/2021/10/01/residential-energy-storage-system-regulations",
   "NFPA explains the home battery rules in NFPA 855 and the residential codes: where a battery may go, how big it may be and what safety testing it needs."),
@@ -69,24 +73,26 @@ SRC_BATTERY = [
   "An open, free standard for how inverters and batteries share data. Our hub speaks it, so our hardware works with other brands and never needs our cloud."),
 ]
 
-GROUPS = [('Solar panels: how long panels last and how fast they wear out',
+GROUPS = [('Solar roof shingles: building-integrated solar roofing',
+  [(a, b, '', c, d) for a, b, c, d in SRC_SOLAR[:7]]),
+ ('Solar cells: how long cells last and how fast they wear out',
   [('Photovoltaic Degradation Rates - An Analytical Review',
     'D. Jordan and S. Kurtz, National Renewable Energy Laboratory (Progress in Photovoltaics)',
     '2013',
     'https://research-hub.nrel.gov/en/publications/photovoltaic-degradation-rates-an-analytical-review-2/',
-    'Pulls together nearly 2,000 measured degradation rates from around the world and finds silicon panels typically lose a little over half a percent of output per year, with hot climates often '
-    'worse. It is the standard yardstick a long-life, repairable panel will be judged against.'),
+    'Pulls together nearly 2,000 measured degradation rates from around the world and finds silicon modules typically lose a little over half a percent of output per year, with hot climates often '
+    'worse. It is the standard yardstick a long-life, repairable module will be judged against.'),
    ('PV Fleet Performance Data Initiative: Final Technical Report',
     'National Renewable Energy Laboratory',
     '',
     'https://research-hub.nrel.gov/en/publications/pv-fleet-performance-data-initiative-final-technical-report-ftr/',
-    'Analyzes output data from a large number of real U.S. systems to measure how fast whole systems lose performance, not just panels. Shows that system-level losses (including electronics and '
-    'outages) matter as much as slow panel wear, which supports designing parts that can be swapped.'),
+    'Analyzes output data from a large number of real U.S. systems to measure how fast whole systems lose performance, not just modules. Shows that system-level losses (including electronics and '
+    'outages) matter as much as slow module wear, which supports designing parts that can be swapped.'),
    ('PV Lifetime Project - 2025 NLR Annual Report',
     'National Renewable Energy Laboratory',
     '2025',
     'https://research-hub.nrel.gov/en/publications/pv-lifetime-project-2025-nlr-annual-report/',
-    'A long-running study that installs current commercial panels at several U.S. sites and tracks them closely year after year. Useful as an independent check on how newer panel types actually age '
+    'A long-running study that installs current commercial modules at several U.S. sites and tracks them closely year after year. Useful as an independent check on how newer module types actually age '
     'in the field, including early losses that lab tests can miss.'),
    ('How Extreme Weather and System Aging Affect the US Photovoltaic Fleet',
     'National Renewable Energy Laboratory',
@@ -98,14 +104,14 @@ GROUPS = [('Solar panels: how long panels last and how fast they wear out',
     'Florida Solar Energy Center / University of Central Florida, with NREL',
     '',
     'https://research-hub.nrel.gov/en/publications/multi-pronged-analysis-of-degradation-rates-of-photovoltaic-modul-2/',
-    'Measures how panels and arrays installed in Florida lost power over time using several methods side by side. Shows the hot, humid climate tends to speed up wear, so Florida-style conditions '
+    'Measures how modules and arrays installed in Florida lost power over time using several methods side by side. Shows the hot, humid climate tends to speed up wear, so Florida-style conditions '
     'should be a design target, not an afterthought.')]),
- ('Solar panels: failure modes in panels, including newer n-type cells',
+ ('Solar cells and glass: failure modes in modules, including newer n-type cells',
   [('Review of Failures of Photovoltaic Modules',
     'IEA PVPS Task 13',
     '2014',
     'https://iea-pvps.org/key-topics/review-of-failures-of-photovoltaic-modules-final/',
-    'A widely used catalog of how panels fail in the field: cell cracks, hot spots, browning, delamination, junction box and diode problems, and more. A good checklist for deciding which failures a '
+    'A widely used catalog of how modules fail in the field: cell cracks, hot spots, browning, delamination, junction box and diode problems, and more. A good checklist for deciding which failures a '
     'repairable design can address by swapping a part.'),
    ('Degradation and Failure Modes in New Photovoltaic Cell and Module Technologies',
     'IEA PVPS Task 13',
@@ -117,7 +123,7 @@ GROUPS = [('Solar panels: how long panels last and how fast they wear out',
     'National Renewable Energy Laboratory',
     '',
     'https://research-hub.nrel.gov/en/publications/uv-induced-degradation-in-n-type-topcon-modules-exploring-metasta/',
-    "Studies how sunlight's ultraviolet part can reduce output in TOPCon panels and finds some of the loss can partly reverse under certain conditions, which makes it tricky to measure. A sunny "
+    "Studies how sunlight's ultraviolet part can reduce output in TOPCon modules and finds some of the loss can partly reverse under certain conditions, which makes it tricky to measure. A sunny "
     "climate like Florida's makes this an important test item for any TOPCon-based design."),
    ('Long-Term Impact of Light- and Elevated Temperature-Induced Degradation on Photovoltaic Arrays',
     'National Renewable Energy Laboratory',
@@ -129,40 +135,40 @@ GROUPS = [('Solar panels: how long panels last and how fast they wear out',
     'University of Huddersfield (White Rose eprints)',
     '',
     'https://eprints.whiterose.ac.uk/id/document/2341477',
-    'Tests panels with cracked cells and finds that many small cracks cause only modest power loss at first, but some crack types can grow and create hot spots. Supports careful handling and stiff '
-    'framing, and suggests cracked-cell panels may still be useful in second-life markets.'),
+    'Tests modules with cracked cells and finds that many small cracks cause only modest power loss at first, but some crack types can grow and create hot spots. Supports careful handling and stiff '
+    'framing, and suggests cracked-cell modules may still be useful in second-life markets.'),
    ('Comparison of the Modes and Mechanisms of Degradation of Experimental C-Si PV Modules with Various Encapsulants',
     'Florida Solar Energy Center / University of Central Florida',
     '',
     'https://stars.library.ucf.edu/fsec/131',
-    'Compares test panels built with different encapsulant materials and the different ways each one ages. Relevant to choosing a thermoplastic encapsulant that must both protect cells for decades '
+    'Compares test modules built with different encapsulant materials and the different ways each one ages. Relevant to choosing a thermoplastic encapsulant that must both protect cells for decades '
     'in heat and humidity and later release cleanly for recycling.')]),
- ('Solar panels: glass-on-glass build and two-sided (bifacial) panels',
+ ('Solar cells and glass: glass-on-glass build and two-sided (bifacial) modules',
   [('Glass/Glass Photovoltaic Module Reliability and Degradation: A Review',
     'Sandia National Laboratories and partners (Journal of Physics D)',
     '2021',
     'https://www.osti.gov/pages/biblio/1810721',
-    'Reviews field and lab evidence on panels with glass on both sides. Finds they often hold up well against moisture and backsheet cracking, but have their own risks such as glass breakage and '
+    'Reviews field and lab evidence on modules with glass on both sides. Finds they often hold up well against moisture and backsheet cracking, but have their own risks such as glass breakage and '
     'trapped moisture at the edges, which a gasketed, serviceable frame needs to manage.'),
    ('Potential Induced Degradation in c-Si Glass-Glass Modules After Extended Damp Heat Stress',
     'U.S. DOE national laboratory researchers (OSTI)',
     '',
     'https://www.osti.gov/biblio/2007050',
-    'Shows that glass-glass panels can still suffer voltage-driven power loss (PID), especially after long exposure to heat and humidity. Means the choice of encapsulant and system voltage still '
+    'Shows that glass-glass modules can still suffer voltage-driven power loss (PID), especially after long exposure to heat and humidity. Means the choice of encapsulant and system voltage still '
     'matters even with a glass back.'),
    ('Evaluation of Bifacial Module Technologies with Combined-Accelerated Stress Testing',
     'National Renewable Energy Laboratory',
     '',
     'https://research-hub.nrel.gov/en/publications/evaluation-of-bifacial-module-technologies-with-combined-accelera-2/',
-    'Puts two-sided panels through a test that applies heat, humidity, light and mechanical stress at the same time, which can reveal failures that one-at-a-time tests miss. A useful model for how '
-    'to test a new panel design before it goes on homes.'),
+    'Puts two-sided modules through a test that applies heat, humidity, light and mechanical stress at the same time, which can reveal failures that one-at-a-time tests miss. A useful model for how '
+    'to test a new module design before it goes on homes.'),
    ('Analysis of the Impact of Installation Parameters and System Size on Bifacial Gain and Energy Yield of PV Systems',
     'National Renewable Energy Laboratory',
     '',
     'https://research-hub.nrel.gov/en/publications/analysis-of-the-impact-of-installation-parameters-and-system-size/',
-    'Models how much extra energy a two-sided panel gets from light hitting its back, depending on height, tilt, ground color and array size. Suggests the bonus is real but often small for panels '
+    'Models how much extra energy a two-sided module gets from light hitting its back, depending on height, tilt, ground color and array size. Suggests the bonus is real but often small for modules '
     'mounted close to a roof, so we should not oversell it for residential use.')]),
- ('Solar panels: junction boxes, bypass diodes, micro-inverters and rapid shutdown',
+ ('Solar cells and glass: junction boxes, bypass diodes, micro-inverters and rapid shutdown',
   [('Failure Analysis of Field-Failed Bypass Diodes',
     'U.S. DOE national laboratory researchers (OSTI)',
     '',
@@ -173,44 +179,44 @@ GROUPS = [('Solar panels: how long panels last and how fast they wear out',
     'Sandia National Laboratories and partners (IEEE Journal of Photovoltaics)',
     '',
     'https://www.osti.gov/biblio/1333376',
-    'Puts micro-inverters and similar panel-mounted electronics through heat, humidity and power cycling to see how they wear out. Shows that electronics on the back of a panel face harsh conditions '
-    'and are likely to fail before the panel does, which favors a snap-in, replaceable unit.'),
+    'Puts micro-inverters and similar module-mounted electronics through heat, humidity and power cycling to see how they wear out. Shows that electronics on the back of a module face harsh conditions '
+    'and are likely to fail before the module does, which favors a snap-in, replaceable unit.'),
    ('Impact of Distributed Power Electronics on the Lifetime and Reliability of PV Systems',
     'National Renewable Energy Laboratory',
     '',
     'https://research-hub.nrel.gov/en/publications/impact-of-distributed-power-electronics-on-the-lifetime-and-relia-2/',
-    'Looks at how adding electronics to every panel changes how often a system needs service. More parts can mean more failures, but each failure affects only one panel; the balance depends on how '
+    'Looks at how adding electronics to every module changes how often a system needs service. More parts can mean more failures, but each failure affects only one module; the balance depends on how '
     'easy replacement is.'),
    ('NEC Rapid Shutdown Requirements and UL 3741',
     'IAEI Magazine (International Association of Electrical Inspectors)',
     '',
     'https://iaeimagazine.org/electrical-fundamentals/nec-rapid-shutdown-requirements-and-ul-3741/',
     'Explains what the electrical code (NEC 690.12) requires for quickly lowering voltage on rooftop arrays to protect firefighters, and how the UL 3741 listing offers another way to comply. Any '
-    'panel-mounted power unit must meet these rules to be installed on U.S. homes.'),
+    'module-mounted power unit must meet these rules to be installed on U.S. homes.'),
    ('Rapid Shutdown of PV Systems',
     'IAEI Magazine',
     '2015',
     'https://iaeimagazine.org/2015/januaryfebruary-2015/rapid-shutdown-of-pv-systems/',
     "Background on why rapid shutdown was added to the electrical code and the safety problem it solves. Helpful context for explaining our design's built-in shutdown to inspectors and "
     'installers.')]),
- ('Solar panels: storms, hail and safety standards',
+ ('Solar cells and glass: storms, hail and safety standards',
   [('PV Survivability from Hurricanes: Lessons Learned',
     'National Renewable Energy Laboratory',
     '',
     'https://nrel.gov/state-local-tribal/blog/posts/pv-survivability-from-hurricanes-lessons-learned.html',
-    'Draws lessons from systems hit by major Caribbean hurricanes: many failures started at clamps, bolts and racking rather than the panels themselves. Points to strong, well-fastened frames and '
+    'Draws lessons from systems hit by major Caribbean hurricanes: many failures started at clamps, bolts and racking rather than the modules themselves. Points to strong, well-fastened frames and '
     'hardware as key for Florida homes.'),
    ('Hail Damage Mitigation for PV Systems',
     'U.S. DOE Federal Energy Management Program',
     '',
     'https://www.energy.gov/cmei/femp/hail-damage-mitigation-pv-systems',
-    'Gives practical guidance on reducing hail damage, such as stronger glass choices and tilting panels when hail is coming. Useful when deciding glass thickness, since thinner glass-glass panels '
+    'Gives practical guidance on reducing hail damage, such as stronger glass choices and tilting modules when hail is coming. Useful when deciding glass thickness, since thinner glass-glass modules '
     'may be more fragile.'),
    ('Terrestrial Photovoltaic (PV) Modules - Design Qualification and Type Approval - Part 1: Test Requirements (IEC 61215-1:2021)',
     'European Commission Joint Research Centre (standards summary)',
     '2021',
     'https://ses.jrc.ec.europa.eu/eirie/en/standard-regulations/terrestrial-photovoltaic-pv-modules-design-qualification-and-type-approval-3',
-    'Describes the main international test series a panel must pass, including heat and humidity, temperature cycling, mechanical load and hail impact. Passing it is a minimum bar, not proof of a '
+    'Describes the main international test series a module must pass, including heat and humidity, temperature cycling, mechanical load and hail impact. Passing it is a minimum bar, not proof of a '
     'long life, so extra testing beyond it is wise.'),
    ('Photovoltaic (PV) Module Safety Qualification',
     'European Commission Joint Research Centre (standards summary)',
@@ -222,67 +228,67 @@ GROUPS = [('Solar panels: how long panels last and how fast they wear out',
     'UL (white paper)',
     '2017',
     'https://code-authorities.ul.com/wp-content/uploads/sites/40/2017/05/CS10111_IEC_Solar-WP-Web_5-30.pdf',
-    'Explains the U.S. move from the older UL 1703 safety standard to UL 61730, which lines up with international rules. Useful for planning certification of a new panel sold in the U.S.')]),
- ('Solar panels: end of life: recycling, reuse, second life and design for repair',
+    'Explains the U.S. move from the older UL 1703 safety standard to UL 61730, which lines up with international rules. Useful for planning certification of a new module sold in the U.S.')]),
+ ('Solar cells and glass: end of life: recycling, reuse, second life and design for repair',
   [('End-of-Life Management: Solar Photovoltaic Panels',
     'IRENA and IEA PVPS Task 12',
     '2016',
-    'https://iea-pvps.org/key-topics/irena-iea-pvps-end-of-life-solar-pv-panels-2016/',
-    'The first major global estimate of how much panel waste will build up in coming decades and what materials could be recovered. Makes the case that planning for end of life early, at the design '
+    'https://iea-pvps.org/key-topics/irena-iea-pvps-end-of-life-solar-pv-modules-2016/',
+    'The first major global estimate of how much module waste will build up in coming decades and what materials could be recovered. Makes the case that planning for end of life early, at the design '
     'stage, matters.'),
    ('Research and Development Priorities for Silicon Photovoltaic Module Recycling to Support a Circular Economy',
     'G. Heath et al., NREL and partners (Nature Energy)',
     '2020',
     'https://link.springer.com/article/10.1038/s41560-020-0645-2',
-    'Finds that most recycling today recovers mainly glass and aluminum, while the most valuable materials like silver and high-purity silicon are often lost. Recommends designing panels that come '
+    'Finds that most recycling today recovers mainly glass and aluminum, while the most valuable materials like silver and high-purity silicon are often lost. Recommends designing modules that come '
     'apart more easily, which is exactly the goal of a heat-releasable encapsulant.'),
    ('End-of-Life Solar Panels: Regulations and Management / Universal Waste Rulemaking',
     'U.S. Environmental Protection Agency',
     '',
     'https://epa.gov/hw/improving-recycling-and-management-renewable-energy-wastes-universal-waste-regulations-solar',
-    "Describes how U.S. rules treat old panels and EPA's work toward handling them under simpler universal waste rules. Avoiding lead and other hazardous materials can make old panels easier and "
+    "Describes how U.S. rules treat old modules and EPA's work toward handling them under simpler universal waste rules. Avoiding lead and other hazardous materials can make old modules easier and "
     'safer to collect and recycle.'),
    ('Solar Energy Technologies Office Photovoltaics End-of-Life Action Plan',
     'U.S. Department of Energy',
     '2022',
     'https://www.energy.gov/sites/default/files/2023-10/SETO-PV-End-of-Life-Action-Plan-1.pdf',
-    "Lays out DOE's plan to make reuse and recycling of panels safe, low-impact and common in the U.S. Signals government support for the kind of repairable, recyclable design we are pursuing."),
+    "Lays out DOE's plan to make reuse and recycling of modules safe, low-impact and common in the U.S. Signals government support for the kind of repairable, recyclable design we are pursuing."),
    ('Performance of Second-Life PV Modules',
     'IEA PVPS Task 13',
     '2026',
     'https://iea-pvps.org/key-topics/t13-performance-2nd-life-modules-2026/',
-    'Looks at how used panels perform when reinstalled and calls for clear test methods so buyers can trust second-life panels. Supports building in easy testing and repair so panels can move into '
+    'Looks at how used modules perform when reinstalled and calls for clear test methods so buyers can trust second-life modules. Supports building in easy testing and repair so modules can move into '
     'reuse rather than straight to recycling.'),
    ('PV Design for Recycling Guidelines (Executive Summary)',
     'IEA PVPS Task 12',
     '2021',
     'https://iea-pvps.org/wp-content/uploads/2021/10/T12_2021_PV-Design-for-Recycling-Guidelines_Executive_summary.pdf',
-    'Gives design rules that make panels easier to recycle, such as avoiding hazardous materials and using layers that separate cleanly. A useful checklist to compare our material choices against.'),
+    'Gives design rules that make modules easier to recycle, such as avoiding hazardous materials and using layers that separate cleanly. A useful checklist to compare our material choices against.'),
    ('A Circular Economy for Solar Photovoltaic System Materials: Drivers, Barriers, Enablers, and U.S. Policy Considerations',
     'National Renewable Energy Laboratory',
     '2021',
     'https://research-hub.nrel.gov/en/publications/a-circular-economy-for-solar-photovoltaic-system-materials-driver/',
-    'Maps what helps and what blocks repair, reuse and recycling of solar equipment in the U.S., including lack of standards and markets for used panels. Helpful for understanding the business and '
-    'policy hurdles a repairable panel will face.'),
+    'Maps what helps and what blocks repair, reuse and recycling of solar equipment in the U.S., including lack of standards and markets for used modules. Helpful for understanding the business and '
+    'policy hurdles a repairable module will face.'),
    ('Balancing Repairability and Technical Requirements',
     'Delft University of Technology (student thesis)',
     '',
     'https://repository.tudelft.nl/record/uuid:733d1f88-d99f-4fd2-89e0-14daa6c0fc47',
-    'Explores how to make a panel repairable while still meeting strength, sealing and safety needs. Shows the trade-offs are real: every opening for repair is also a possible path for moisture, so '
+    'Explores how to make a module repairable while still meeting strength, sealing and safety needs. Shows the trade-offs are real: every opening for repair is also a possible path for moisture, so '
     'seals and gaskets must be designed carefully.'),
    ('An Application of Solvent and Thermal Treatment to Recover Materials from Photovoltaic Module Encapsulated with Polyolefin Elastomer',
     'Peer-reviewed article (PubMed Central)',
     '',
     'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12301525/',
-    'Tests ways to separate glass, cells and metals from panels sealed with POE encapsulant using heat and solvents. Relevant because it shows POE-sealed panels can be taken apart, though the '
+    'Tests ways to separate glass, cells and metals from modules sealed with POE encapsulant using heat and solvents. Relevant because it shows POE-sealed modules can be taken apart, though the '
     'process still needs work to be clean and simple.'),
    ('PFAS and Solar',
     'Penn State Extension',
     '',
     'https://extension.psu.edu/pfas-and-solar',
-    'Explains where fluorinated chemicals show up in solar panels, mainly in some backsheets, and what is known about risks. Supports the choice of a glass back with no fluoropolymer layer, while '
-    'noting that evidence of leaching from intact panels is limited.')]),
- ('Solar panels: silver, copper, lead-free solder, supply chain and U.S. manufacturing',
+    'Explains where fluorinated chemicals show up in solar modules, mainly in some backsheets, and what is known about risks. Supports the choice of a glass back with no fluoropolymer layer, while '
+    'noting that evidence of leaching from intact modules is limited.')]),
+ ('Solar cells and glass: silver, copper, lead-free solder, supply chain and U.S. manufacturing',
   [('Design Considerations for Multi-Terawatt Scale Manufacturing of Existing and Future Photovoltaic Technologies: Challenges and Opportunities Related to Silver, Indium and Bismuth Consumption',
     'Y. Zhang, M. Kim, B. Hallam et al., UNSW (Energy & Environmental Science)',
     '2021',
@@ -304,19 +310,19 @@ GROUPS = [('Solar panels: how long panels last and how fast they wear out',
     'CALCE, University of Maryland (Progress in Photovoltaics)',
     '2010',
     'https://web.calce.umd.edu/articles/abstracts/2010/Durability_Pb-free_Solder_Copper_Silicon_Photovoltaic_abstract.html',
-    'Studies how lead-free solder joints in panels hold up under repeated heating and cooling. Finds lead-free joints can be durable but behave differently than leaded ones, so they must be tested '
+    'Studies how lead-free solder joints in modules hold up under repeated heating and cooling. Finds lead-free joints can be durable but behave differently than leaded ones, so they must be tested '
     'for the specific design and climate.'),
    ('Solar Photovoltaics: Supply Chain Deep Dive Assessment',
     'U.S. Department of Energy',
     '2022',
     'https://www.energy.gov/sites/default/files/2022-02/Solar Energy Supply Chain Report - Final.pdf',
-    'Reviews each step of making panels, from polysilicon to finished modules, and finds the U.S. relies heavily on overseas supply for most steps. Important context for any plan to build panels in '
+    'Reviews each step of making modules, from polysilicon to finished modules, and finds the U.S. relies heavily on overseas supply for most steps. Important context for any plan to build modules in '
     'the U.S.'),
    ('Annual Supply Chain for Photovoltaics (ASC-PV) in the United States: 2024 in Review',
     'National Renewable Energy Laboratory (OSTI)',
     '2025',
     'https://www.osti.gov/biblio/3022260',
-    'Tracks how U.S. solar manufacturing grew in 2024, showing module assembly expanded much faster than domestic cell and wafer making. Means a U.S.-built panel may still depend on imported cells '
+    'Tracks how U.S. solar manufacturing grew in 2024, showing module assembly expanded much faster than domestic cell and wafer making. Means a U.S.-built module may still depend on imported cells '
     'for some time.')]),
  ('Home battery: battery chemistry, aging and heat',
   [('Degradation of Commercial Lithium-Ion Cells as a Function of Chemistry and Cycling Conditions',
@@ -571,58 +577,91 @@ GROUPS = [('Solar panels: how long panels last and how fast they wear out',
     'https://www.pnnl.gov/publications/pnnl-led-grid-focused-alliance-drives-sodium-ion-battery-innovation',
     'PNNL leads a group focused on sodium-ion batteries for grid storage. Shows sodium-ion is being taken seriously for stationary use, which supports keeping the module format chemistry-neutral.')])]
 
-IMGS = ["tech-panel", "tech-panel-back", "tech-roof", "tech-battery", "tech-battery-swap", "tech-bench", "tech-recycle",
-        "c-panel-exploded", "c-power-pod", "c-junction-box", "c-frame-corner", "c-lab-test", "c-roof-tile", "c-roof-metal", "c-carport",
-        "c-battery-exploded", "c-battery-module", "c-battery-stack", "c-colorways", "c-battery-flood", "c-install", "c-lanai-solar", "c-smart-panel"]
+IMGS = ["tech-shingle-hero", "tech-shingle", "tech-shingle-swap", "c-shingle-exploded", "c-shingle-connector", "c-shingle-batten",
+        "c-shingle-match", "c-shingle-lab", "c-shingle-eave", "c-shingle-recycle", "c-carport",
+        "tech-battery", "tech-battery-swap", "tech-bench", "c-battery-exploded", "c-battery-module", "c-battery-stack", "c-colorways", "c-battery-flood", "c-install"]
+
+COMMON = "Photorealistic architectural and product photograph, natural light, warm and calm, true-to-life detail, real people with natural diverse appearances where people appear. No solar panels, no racks or rails. No text, no words, no letters, no logos, no watermarks."
+PROMPTS = {
+ "tech-shingle-hero": "A modern single-story Florida home at golden hour whose entire roof is made of sleek black glass solar roof shingles laid in neat overlapping rows like a tile roof, integrated flush into the roof, palms and a green lawn",
+ "tech-shingle": "Close-up product shot of one black tempered-glass solar roof shingle, about the size of a large roof tile, cells faintly visible through the glass, a small stainless clip and a short weatherproof connector lead at its top edge, on a light studio surface",
+ "tech-shingle-swap": "A roofer in gloves kneeling on a black glass solar shingle roof, lifting out a single shingle after releasing its stainless clip, the neighboring shingles in place, bright sky",
+ "c-shingle-exploded": "Exploded product view of a glass solar roof shingle floating apart in layers: tempered front glass, black solar cells, clear sealing layer, back glass and a stainless steel clip, studio light",
+ "c-shingle-connector": "Macro photo of two black glass solar roof shingles overlapping, with a small keyed weatherproof connector plugged between them under the overlap",
+ "c-shingle-batten": "Cutaway of a roof edge showing overlapping black glass solar shingles resting on aluminum battens with an open air gap underneath above a waterproof underlayment, daylight",
+ "c-shingle-match": "A roof where black glass solar shingles and identical-looking plain glass shingles cover the whole roof seamlessly, including around a vent and the edges, seen from a low angle",
+ "c-shingle-lab": "A testing lab where a section of black glass solar roof shingles is mounted in a wind and hail test rig, an engineer watching, bright clean lab",
+ "c-shingle-eave": "A slim matte gray power unit box mounted on a clean garage wall beside a wall-mounted home battery, a technician opening its front cover with a screwdriver",
+ "c-shingle-recycle": "A worker at a recycling bench sorting old black glass solar roof shingles into neat bins of glass and metal clips in a bright workshop",
+}
+
+
+def gen_images(out):
+    """Run on the Mac with OPENAI_API_KEY: makes any missing PROMPTS images into sunlaid-img/ (gpt-image-2.6)."""
+    import base64, io, urllib.request
+    from PIL import Image
+    key = os.environ["OPENAI_API_KEY"]; model = os.environ.get("IMG_MODEL", "gpt-image-2.6-sunburst")
+    for name, prompt in PROMPTS.items():
+        dst = os.path.join(out, name + ".webp")
+        if os.path.exists(dst):
+            continue
+        body = json.dumps({"model": model, "prompt": prompt + ". " + COMMON, "n": 1, "size": "1536x1024", "quality": "high"}).encode()
+        req = urllib.request.Request("https://api.openai.com/v1/images/generations", data=body, headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
+        r = json.load(urllib.request.urlopen(req, timeout=900))
+        im = Image.open(io.BytesIO(base64.b64decode(r["data"][0]["b64_json"]))).convert("RGB"); im.thumbnail((1600, 1600)); im.save(dst, quality=82)
+        print("ok", dst, flush=True)
 
 
 def bodies(N, img):
-    solar = f"""{TECH_CSS}<section class="hero"><div><span class="eyebrow">{N} solar panel</span><h1 class="sm">A solar panel you can fix</h1>
-    <p class="lede">A tough glass-on-glass panel that should make power for decades, with the parts that fail most often moved outside the glass where you can reach them. The power electronics live in a pod on the back that swaps by hand.</p>
-    {STATUS}<div class="btns"><a class="btn ghost" href="/">All products</a></div></div>{img("tech-panel", "The all-black {N} glass-on-glass solar panel", True)}</section>
-    <section class="sec"><h2>What's inside</h2><p class="sub">Five layers and a pod. Nothing is glued that could be bolted, and nothing is plastic that could be glass.</p>{PANEL_SVG}</section>
-    <section class="sec split"><div><h2>The power pod</h2><p>In most systems, the small electronics that turn the panel's power into household power are bolted under the panel or hidden in a box on the wall. They are also the part most likely to fail.</p>
-    <p>Ours snap into a cradle on the back of each panel. A technician can slide one out and a new one in without tools and without taking the panel off its rails. Each pod also handles the fast shut-off that firefighters need.</p></div>{img("tech-panel-back", "A gloved hand sliding the power pod out of the back of the panel")}</section>
-    <section class="sec"><h2>What the research tells us</h2><div class="facts">
-    <div class="fact"><b>Panels age slowly</b><p>Field data from thousands of systems show most silicon panels lose about half a percent of output a year. The glass can outlive the electronics on it.</p></div>
-    <div class="fact"><b>Electronics fail first</b><p>Junction boxes, diodes, connectors and inverters cause a large share of real-world failures. So we moved them where hands can reach.</p></div>
-    <div class="fact"><b>Glass on glass lasts</b><p>Glass on both sides keeps moisture out and resists cracking better than a plastic back sheet, and makes recycling cleaner.</p></div>
-    <div class="fact"><b>Glue blocks recycling</b><p>Recycling studies agree: panels that are glued and laminated with mixed plastics are the hardest to take apart. Bolts and heat-release layers help.</p></div></div>
-    <p style="margin-top:18px"><a class="btn ghost" href="/research/">All solar research</a></p></section>
-    <section class="sec"><h2>Concept drawings</h2><p class="sub">Concept images of the parts we are designing. Final parts will change as we test them.</p>{gal(img, [
-     ("c-panel-exploded", "Every layer, apart", "The panel's layers, frame pieces and power pod, pulled apart."),
-     ("c-power-pod", "The power pod", "A book-sized micro-inverter with a spring latch and a status light."),
-     ("c-junction-box", "Open junction box", "Diodes sit in clips under a screwed lid, not sealed in resin."),
-     ("c-frame-corner", "Bolted corner", "Stainless bolts and a gasket hold the glass. No glue."),
-     ("c-lab-test", "Hail testing", "Every design will be shot with ice balls and storm-tested before sale."),
-     ("c-roof-tile", "On a tile roof", "Low rails keep the panels neat on Florida tile roofs."),
-     ("c-roof-metal", "On a metal roof", "Clamps grip standing seams with no holes in the roof."),
-     ("c-carport", "As a carport", "Glass-on-glass panels let soft light through when used as a roof over a car."),
-    ])}</section>
-    <section class="sec"><h2>Design targets</h2>{table([
-     ("Cells", "N-type monocrystalline silicon, half-cut, all black, with reduced silver contacts"),
-     ("Construction", "Glass on glass, no plastic backsheet, no fluoropolymers, lead-free solder"),
-     ("Size class", "Standard residential size, about 1.7 m by 1.1 m, so it fits common racks"),
-     ("Power class", "About 430 to 450 watts per panel"),
-     ("Bifacial", "Yes. Light hitting the back adds output on bright roofs and ground mounts"),
-     ("Aging", "Designed to lose no more than about 0.4% of its output per year"),
-     ("Frame", "Anodized aluminum, bolted with stainless hardware and gaskets"),
-     ("Power pod", "Plug-in micro-inverter with rapid shutdown, sealed to IP67"),
-     ("Storm rating", "Designed for Florida wind zones and hail testing"),
-     ("Standards", "Built to pass UL 61730 and IEC 61215, and code rules for rapid shutdown"),
-    ])}</section>
-    <section class="sec"><h2>What can be replaced</h2>{table([
-     ("Power pod", "Slides out of its cradle. No tools. A few minutes per panel."),
-     ("Bypass diodes", "Live in a small bolted junction box, not sealed in resin."),
-     ("Cables and connectors", "Standard connectors that plug into the pod, not into the glass."),
-     ("Frame pieces", "Unbolt and replace a bent corner without touching the glass."),
-     ("The glass itself", "Lasts for decades. At end of life it comes apart for recycling."),
-    ], ("Part", "How it is replaced"))}</section>
-    <section class="sec split flip"><div>{img("tech-roof", "Installers clipping an all-black solar panel onto low rails")}</div><div><h2>Made for real roofs</h2><p>The panel fits standard racking, so licensed solar installers can mount it on tile, shingle or metal roofs, on carports, or on the ground.</p><p>Because the power pod is on every panel, one shaded panel never drags the others down, and the system can grow one panel at a time.</p></div></section>
-    <section class="sec split"><div><h2>At the end of its life</h2><p>Most panels today are laminated with glue and plastic and are hard to take apart. Ours unbolt. The frame comes off as clean aluminum, the glass layers release with heat because the layer between them is a thermoplastic, and the cells can be sent for material recovery.</p><p>Old panels and pods come back to us. Working pods are tested and reused.</p></div>{img("tech-recycle", "A worker unbolting the frame from an old solar panel at a recycling station")}</section>
-    <section class="sec"><h2>Research behind this design</h2>{sources(SRC_SOLAR)}</section>
-    <section class="sec">{OPEN_NOTE}</section>"""
-
+    solar = f"""{TECH_CSS}<section class="hero"><div><span class="eyebrow">{N} solar shingle</span><h1 class="sm">A solar roof you can fix one shingle at a time</h1>
+<p class="lede">Our own open design for a glass solar shingle. The roof itself makes the power: rows of tough glass shingles that look like a sleek tile roof, with no panels and no racks. If one shingle is ever damaged, it unclips and a new one clips in, and the electronics live safely off the roof.</p>
+{STATUS}<div class="btns"><a class="btn ghost" href="/">Back to home</a></div></div>{img("tech-shingle-hero", f"A Florida home with a sleek black {N} glass solar shingle roof", True)}</section>
+<section class="sec"><h2>How the roof works</h2><p class="sub">Glass shingles overlap like tiles and clip onto battens. Air flows under every row to keep the cells cool. Each shingle plugs into the one beside it, and the power runs down to one unit you can reach from the ground.</p>{SHINGLE_SVG}</section>
+<section class="sec split"><div><h2>One shingle, one clip, one plug</h2><p>Each solar shingle is a piece of tempered glass with solar cells sealed inside, about the size of a large roof tile. It hooks over the batten, locks with a stainless clip, and plugs into its neighbor with a keyed, weatherproof connector.</p>
+<p>A cracked shingle comes out from above in minutes: release the clip, unplug it, lift it out and clip a new one in. Nothing else on the roof moves.</p></div>{img("tech-shingle-swap", "A roofer unclipping a single glass solar shingle from a roof")}</section>
+<section class="sec split flip"><div>{img("c-shingle-eave", "The power unit mounted on a garage wall")}</div><div><h2>The electronics stay on the ground</h2><p>Electronics fail before glass does. On most solar roofs the small converters sit up on the roof, under the shingles, where a repair means a roof crew.</p>
+<p>We moved them to a power unit in the garage or on a side wall, with rapid shut-off for firefighters built in. Swapping it takes a technician and a screwdriver, not a ladder.</p></div></section>
+<section class="sec"><h2>What the research tells us</h2><div class="facts">
+<div class="fact"><b>Heat steals power</b><p>Solar roof tiles run hotter than open-air solar, and hotter cells make less power. A vented air gap under every row helps a lot, so we built one in.</p></div>
+<div class="fact"><b>Electronics fail first</b><p>Connectors, diodes and converters cause many real-world failures. So our roof holds only glass, cells and plugs.</p></div>
+<div class="fact"><b>Install time is the real cost</b><p>Field studies of solar roof installs found that slow, fiddly details drive the price up. One clip and one plug per shingle keeps it simple.</p></div>
+<div class="fact"><b>Florida asks the most</b><p>Roof coverings in Florida's hurricane zones must pass hard wind, rain and impact tests. We design to them from day one.</p></div></div>
+<p style="margin-top:18px"><a class="btn ghost" href="/research/">All solar research</a></p></section>
+<section class="sec"><h2>Concept drawings</h2><p class="sub">Concept images of the solar shingle we are designing. Final parts will change as we test them.</p>{gal(img, [
+ ("tech-shingle", "The shingle", "Tempered glass with the cells sealed inside, all black."),
+ ("c-shingle-exploded", "Every layer, apart", "Glass, cells, a sealed back and the stainless clip, pulled apart."),
+ ("c-shingle-connector", "The plug", "A keyed, weatherproof connector links each shingle to the next."),
+ ("c-shingle-batten", "The vented batten", "Air flows under every row to keep the cells cool."),
+ ("c-shingle-match", "Matching glass shingles", "Plain glass shingles that look the same fill the edges and shady spots."),
+ ("c-shingle-lab", "Storm testing", "Every design will be hit with ice balls and hurricane-force wind before sale."),
+ ("c-carport", "Solar carport", "A carport roofed in glass solar, letting soft light through to the car."),
+ ("c-shingle-recycle", "Back to the shop", "Old shingles come back. Glass, cells and metal are separated for recycling."),
+])}</section>
+<section class="sec split"><div><h2>Solar carport</h2><p>The same glass solar design also roofs a carport or a patio. Light glows through the glass between the cells, so the space below stays bright, while the roof charges the house battery or the car.</p></div>{img("c-carport", "A carport roofed with glass solar, with soft light coming through")}</section>
+<section class="sec"><h2>Design targets</h2>{table([
+ ("Cells", "N-type monocrystalline silicon, half-cut, all black"),
+ ("Construction", "Tempered glass front, sealed glass back, no plastic backsheet, lead-free solder"),
+ ("Size", "About the size of a large roof tile, laid in overlapping rows"),
+ ("Power", "About 70 to 80 watts per solar shingle"),
+ ("Looks", "All black or dark slate. Matching non-solar glass shingles for edges, vents and shade"),
+ ("Fastening", "Hooks over a batten and locks with one stainless clip. No glue"),
+ ("Wiring", "One keyed, weatherproof plug between neighbors. No electronics on the roof"),
+ ("Cooling", "Vented batten gap under every row, with a ridge vent"),
+ ("Power unit", "Wall-mounted converter with rapid shut-off, swappable from the ground"),
+ ("Storm rating", "Designed for Florida High-Velocity Hurricane Zone wind and impact tests, and a Class A fire rating"),
+ ("Standards", "Built to pass UL 7103 for solar roofing and Florida Product Approval"),
+])}</section>
+<section class="sec"><h2>What can be replaced</h2>{table([
+ ("One solar shingle", "Release the clip, unplug, lift out, clip a new one in. Minutes, from above."),
+ ("Plain glass shingle", "Same clip, no plug."),
+ ("Connector lead", "Plugs in and out. Standard part."),
+ ("Power unit", "On a garage or side wall. A technician swaps it from the ground."),
+ ("Battens and clips", "Stainless and aluminum, reused when a roof is redone."),
+], ("Part", "How it is replaced"))}</section>
+<section class="sec split flip"><div>{img("c-shingle-lab", "A solar shingle in a storm test rig")}</div><div><h2>Made for Florida roofs</h2><p>Our shingle goes on over a standard waterproof underlayment, just like a tile roof. Licensed roofers set the battens and shingles, and a licensed electrician connects the power unit.</p><p>A solar roof works best on a sunny roof face. On shady faces we use the matching plain glass shingles, so the whole roof looks the same.</p></div></section>
+<section class="sec split"><div><h2>At the end of its life</h2><p>Old shingles come back to us. Because the cells are sealed between two sheets of glass with a layer that releases with heat, the glass, cells and metal can be separated cleanly and sent for recycling. Clips and battens are reused.</p></div>{img("c-shingle-recycle", "A worker sorting old glass solar shingles for recycling")}</section>
+<section class="sec"><h2>Research behind this design</h2>{sources(SRC_SOLAR)}</section>
+<section class="sec">{OPEN_NOTE}</section>"""
     batt = f"""{TECH_CSS}<section class="hero"><div><span class="eyebrow">{N} home battery</span><h1 class="sm">A home battery that grows and gets fixed</h1>
     <p class="lede">Slim modules stack on a wall bracket. Start small and add more later. If one module ever has a problem, it slides out on its own, and the rest keep your lights on.</p>
     {STATUS}<div class="btns"><a class="btn ghost" href="/">All products</a></div></div>{img("tech-battery", f"The {N} modular home battery on a garage wall", True)}</section>
@@ -661,7 +700,7 @@ def bodies(N, img):
      ("Cell groups", "Cells sit in bolted carriers, not glued blocks, so worn cell groups can be swapped."),
      ("Inverter unit", "Lifts off the top of the stack as one unit. No battery work needed."),
      ("Fan cartridge", "Slides out the side. No tools."),
-     ("Display and buttons", "A small front panel that unclips."),
+     ("Display and buttons", "A small front cover that unclips."),
     ], ("Part", "How it is replaced"))}</section>
     <section class="sec"><h2>Smart, but only for you</h2><div class="cards">
     <div class="card"><h3>Storm ready</h3><p>Before a storm, the battery fills to the top so it is ready if the power goes out.</p></div>
@@ -695,4 +734,7 @@ def main(out):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "/tmp/sunlaid-export")
+    if sys.argv[1:2] == ["gen"]:
+        gen_images(os.path.join(HERE, "sunlaid-img"))
+    else:
+        main(sys.argv[1] if len(sys.argv) > 1 else "/tmp/sunlaid-export")
