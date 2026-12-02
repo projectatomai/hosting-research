@@ -150,7 +150,7 @@ write("index.html", head("/", "Paywell | Fair pay you can see", "Paywell pays te
 <div>
 <p class="eyebrow">Fair pay. No tipping.</p>
 <h2>One policy, every company.</h2>
-<p class="sub">Every company that pays through Paywell follows the same promise: part-time roles up to 39 hours a week, a guaranteed wage, daily performance bonuses, paid out automatically funded by the company, and no tips asked for or accepted. Customers never see a tip prompt.</p>
+<p class="sub">Every company that pays through Paywell follows the same promise: part-time roles paid by the hour, as much or as little as each person wants up to 39 hours a week, days off whenever they want, a guaranteed wage, daily performance bonuses, paid out automatically funded by the company, and no tips asked for or accepted. Customers never see a tip prompt.</p>
 <p><a class="btn o" href="/fair-pay/">Read the fair pay policy</a></p>
 </div>
 </div></section>
@@ -261,10 +261,10 @@ write("fair-pay/index.html", head("/fair-pay/", "Fair pay. No tipping. | Paywell
 <section class="sec"><div class="wrap prose">
 <h2>The policy</h2>
 <div class="never yes">
-<div>Part-time, up to 39 hours</div><div>A guaranteed wage</div><div>Daily Bitcoin bonuses</div><div>Rewards paid by the company</div><div>Thanks through ratings</div>
+<div>Part-time, paid hourly</div><div>Work as much or as little as you want</div><div>Days off whenever you want</div><div>A guaranteed wage</div><div>Daily Bitcoin bonuses</div><div>Rewards paid by the company</div><div>Thanks through ratings</div>
 </div>
 <ol class="steps">
-<li><b>Part-time roles.</b><span>Every role is part-time, up to 39 hours a week.</span></li>
+<li><b>Part-time roles.</b><span>Every role is part-time and paid by the hour. Team members work as much or as little as they want, up to 39 hours a week, and take days off whenever they want.</span></li>
 <li><b>A guaranteed wage.</b><span>Every team member gets a steady hourly wage that meets or beats every wage law where they work, paid through normal payroll.</span></li>
 <li><b>Daily Bitcoin bonuses.</b><span>On top of that wage, team members get a bonus every day, paid out automatically, shown in dollars and paid in Bitcoin. It grows with customer reviews, peer reviews and tier (there are three).</span></li>
 <li><b>No tips.</b><span>Team members don’t ask for or accept tips. Customers never see a tip jar, tip line or tip screen.</span></li>
@@ -372,7 +372,7 @@ write("privacy/index.html", head("/privacy/", "Privacy | Paywell", "How Paywell 
 write("careers/index.html", head("/careers/", "Careers | Paywell", "Careers at Paywell. Send us a short request to work with us.", '<link rel="stylesheet" href="/careers/careers.css">\n') + '''<div class="cr">
 <h1>Careers</h1>
 <p>We’re always glad to hear from people who want to build with us. Tell us what kind of work you’d like to do and how we can reach you.</p>
-<p class="cr-bonus">All our roles are part-time, up to 39 hours a week. Team members get a Bitcoin bonus every day, paid out automatically, that grows with performance, and get their health care through the holistic clinics we work with. Care outside those clinics is not covered.</p>
+<p class="cr-bonus">All our roles are part-time and paid by the hour. Work as much or as little as you want, up to 39 hours a week, and take days off whenever you want. Team members get a Bitcoin bonus every day, paid out automatically, that grows with performance, and get their health care through the holistic clinics we work with. Care outside those clinics is not covered.</p>
 <form id="cr-form" novalidate>
 <label for="cr-request">Your request</label>
 <textarea id="cr-request" name="request" required maxlength="4000" placeholder="What work would you like to do with us? Add an email or phone number so we can reply."></textarea>

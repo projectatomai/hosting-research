@@ -468,7 +468,7 @@ def careers_page():
     body = """<main class="cr" style="padding-top:40px"><div class="crumbs"><a href="/">Home</a> / Careers</div>
 <h1>Careers</h1>
 <p>We're always glad to hear from people who love watches and clear writing: writers, editors, illustrators, photographers, watchmakers, historians and developers. Tell us what kind of work you'd like to do and how we can reach you.</p>
-<p class="cr-bonus">All our roles are part-time, up to 39 hours a week. Team members get a Bitcoin bonus every day, paid out automatically, that grows with performance, and get their health care through the holistic clinics we work with. Care outside those clinics is not covered.</p>
+<p class="cr-bonus">All our roles are part-time and paid by the hour. Work as much or as little as you want, up to 39 hours a week, and take days off whenever you want. Team members get a Bitcoin bonus every day, paid out automatically, that grows with performance, and get their health care through the holistic clinics we work with. Care outside those clinics is not covered.</p>
 <form id="cr-form" novalidate>
 <label for="cr-request">Your request for employment</label>
 <textarea id="cr-request" name="request" required maxlength="4000" placeholder="What work would you like to do with us? Add an email or phone number so we can reply."></textarea>

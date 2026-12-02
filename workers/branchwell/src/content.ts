@@ -181,7 +181,7 @@ ${S.map(([t, s, y, u, sum]) => `<p><b><a href="${u}" rel="noopener">${esc(t)}</a
 export const careers = `<section class="hero" style="grid-template-columns:1fr"><div class="prose">
 <span class="eyebrow">Careers</span><h1 class="sm">Work with us</h1>
 <p class="lede">Join our team. We're looking for software engineers, people who know Git and storage inside out, researchers who love a good source, writers and community guides. Tell us what you do and how we can reach you.</p>
-<p><b>All our roles are part-time, up to 39 hours a week. Every team member earns a daily, automatic Bitcoin bonus based on performance, and get their health care through the holistic clinics we work with. Care outside those clinics is not covered.</b></p>
+<p><b>All our roles are part-time and paid by the hour. Work as much or as little as you want, up to 39 hours a week, and take days off whenever you want. Every team member earns a daily, automatic Bitcoin bonus based on performance, and get their health care through the holistic clinics we work with. Care outside those clinics is not covered.</b></p>
 <form id="cr-form" novalidate style="max-width:640px">
 <label for="cr-name" style="font-weight:700;display:block;margin:0 0 8px">Name</label>
 <input id="cr-name" name="name" required maxlength="120" autocomplete="name" style="width:100%;font:inherit;padding:14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);margin-bottom:14px">

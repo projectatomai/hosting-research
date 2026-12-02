@@ -269,7 +269,7 @@ PLANS['homeandroad.ai'] = dict(
 PLANS['paywell.company'] = dict(
   status="Working today in test mode: passkeys, teams, daily check-ins, rating links, take payment, a test-network wallet and team chat. No real money moves yet.",
   about=[
-    "Paywell is an open pay and ratings platform for teams, with no tipping. Every role is part-time, up to 39 hours a week. Team members earn at least the legal minimum wage through normal payroll, on the same payday every time, plus a daily performance bonus paid out automatically in Bitcoin and handled as wages, with normal withholding.",
+    "Paywell is an open pay and ratings platform for teams, with no tipping. Every role is part-time and paid by the hour. Team members work as much or as little as they want, up to 39 hours a week, and take days off whenever they want. Team members earn at least the legal minimum wage through normal payroll, on the same payday every time, plus a daily performance bonus paid out automatically in Bitcoin and handled as wages, with normal withholding.",
     "The bonus comes from a score from 0 to 100: customer reviews count for 60% and the daily peer check-in for 40%. Three tiers, Explorer, Builder and Guide, set each person's bonus shares (1, 1 and a half, 2). Daily bonus = score × tier shares × the value of one share, set by the company and shown to the whole team.",
     "Ratings never touch wages, payday, earned pay, wallet balances or bonuses already paid. Low customer ratings are checked before they count, any rating can be disputed, and a missing check-in is never counted as a yes or a no.",
     "Each person picks where the bonus goes: a wallet we make for them, opened only by their passkey (we store a locked backup we cannot open), or a wallet they already have. Turning Bitcoin into dollars, or their own dollars into Bitcoin, is always optional and goes through licensed providers.",
@@ -291,7 +291,7 @@ PLANS['paywell.company'] = dict(
   ]],
   decided=[
     "No tipping, ever. No tip screens, no tip jars.",
-    "Part-time roles only, up to 39 hours a week.",
+    "Part-time roles only, paid by the hour. Team members work as much or as little as they want, up to 39 hours a week, and take days off whenever they want.",
     "Base pay and payday never depend on ratings.",
     "Daily automatic Bitcoin bonuses, handled as wages.",
     "Customer reviews 60%, daily peer check-ins 40%.",

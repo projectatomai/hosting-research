@@ -78,7 +78,7 @@ def careers_main(name, roles, has_fair_pay):
 <section><span class="ct-eyebrow">Careers</span><h1>Join our team</h1>
 <p class="ct-lede">We're looking for people to join our team at {n}. No résumé needed. Tell us your name, your email and what you'd like to do, and we'll get back to you.</p>
 {roles_p}
-<div class="ct-facts"><div><b>Part-time</b>Up to 39 hours a week, hours you choose with us</div><div><b>Guaranteed wage</b>Paid in U.S. dollars, on time, every time</div><div><b>Daily Bitcoin bonus</b>Paid out automatically, every day</div><div><b>Holistic health care</b>Through the holistic clinics we work with</div></div></section>
+<div class="ct-facts"><div><b>Your hours, your days off</b>Work as much or as little as you want, up to 39 hours a week, and take days off whenever you want</div><div><b>Paid hourly</b>A guaranteed hourly wage in U.S. dollars, on time, every time</div><div><b>Daily Bitcoin bonus</b>Paid out automatically, every day</div><div><b>Holistic health care</b>Through the holistic clinics we work with</div></div></section>
 <section><form id="cr-form" class="ct-join" novalidate>
 <div class="ct-row"><div><label for="cr-name">Name</label><input id="cr-name" name="name" required maxlength="120" autocomplete="name"></div>
 <div><label for="cr-email">Email</label><input id="cr-email" name="email" type="email" required maxlength="200" autocomplete="email"></div></div>
@@ -89,8 +89,8 @@ def careers_main(name, roles, has_fair_pay):
 <p id="cr-msg" class="cr-msg" role="status" aria-live="polite"></p>
 </form></section>
 <section><h2>Our pay promise</h2><div class="ct-cards">
-<div><h3>Part-time roles</h3><p>All our roles are part-time, up to 39 hours a week. You choose your hours within that, and we plan schedules together.</p></div>
-<div><h3>A guaranteed base wage</h3><p>Every team member earns a guaranteed wage that meets or beats every wage law where they work, paid in U.S. dollars.</p></div>
+<div><h3>Flexible hours, days off anytime</h3><p>All our roles are part-time and paid by the hour. Work as much or as little as you want, up to 39 hours a week, and take days off whenever you want.</p></div>
+<div><h3>A guaranteed hourly wage</h3><p>Every team member is paid by the hour, at a guaranteed wage that meets or beats every wage law where they work, paid in U.S. dollars.</p></div>
 <div><h3>Daily Bitcoin bonuses</h3><p>On top of that wage, every team member gets a Bitcoin bonus every day, paid out automatically. It grows with how well they perform, and we fund it ourselves.</p></div>
 <div><h3>No tips, ever</h3><p>Our team does not ask for or accept tips. Customers thank great work with a free rating instead.</p></div>
 <div><h3>Fair ratings</h3><p>Every team member can see each rating that affects them and can dispute it. A real person reviews every dispute.</p></div>
@@ -103,7 +103,7 @@ def careers_main(name, roles, has_fair_pay):
 HOME_BAND = ('<!--ct-home--><section class="ct-home" style="max-width:1180px;margin:48px auto;padding:0 20px;box-sizing:border-box">'
   '<div style="border:2px solid currentColor;border-radius:24px;padding:28px 28px 24px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between">'
   '<div style="max-width:720px"><h2 style="margin:0 0 8px;font-size:clamp(24px,3.4vw,34px);line-height:1.15">Join our team</h2>'
-  '<p style="margin:0;font-size:18px;line-height:1.55">We\'re looking for people to join our team. Part-time roles, a guaranteed wage, a bonus paid out automatically every day, and holistic health care.</p></div>'
+  '<p style="margin:0;font-size:18px;line-height:1.55">We\'re looking for people to join our team. Part-time roles paid by the hour, work as much or as little as you want, take days off whenever you want, a bonus paid out automatically every day, and holistic health care.</p></div>'
   '<a href="/careers/" style="display:inline-block;padding:14px 28px;border-radius:999px;border:2px solid currentColor;font-weight:700;text-decoration:none;color:inherit;font-size:17px">See careers</a>'
   '</div></section><!--/ct-home-->')
 HOME_PAT = re.compile(r"<!--ct-home-->.*?<!--/ct-home-->", re.S)
@@ -177,7 +177,7 @@ def do_careers(path, domain):
         if i == -1: i = s.rfind("</body>")
         s = s[:i] + f'<main id="main" class="ct-main">{body}</main>' + s[i:]
     s = re.sub(r"<title>[^<]*</title>", f"<title>Careers | {esc(name)}</title>", s, count=1)
-    s = re.sub(r'(<meta name="description" content=")[^"]*', r"\g<1>" + f"Join our team at {esc(name)}. Part-time roles, a guaranteed wage, a Bitcoin bonus paid out automatically every day, and holistic health care.", s, count=1)
+    s = re.sub(r'(<meta name="description" content=")[^"]*', r"\g<1>" + f"Join our team at {esc(name)}. Part-time roles paid by the hour, work as much or as little as you want, take days off whenever you want, a Bitcoin bonus paid out automatically every day, and holistic health care.", s, count=1)
     return s
 
 NO_CAREERS = {l.strip() for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "no_careers.txt")) if l.strip() and not l.startswith("#")}

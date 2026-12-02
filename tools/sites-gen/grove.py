@@ -93,11 +93,11 @@ def fair_pay(s):
     n = s["name"]
     return f"""<section class="hero" style="grid-template-columns:1fr"><div class="prose">
 <span class="eyebrow">Fair pay. No tipping.</span><h1 class="sm">How we pay our team</h1>
-<p class="lede">Everyone who works at {esc(n)} works part-time, up to 39 hours a week, for a guaranteed wage plus daily Bitcoin bonuses based on performance, paid by us. You will never see a tip jar, a tip screen or a tip line. If someone did great work, you can say so with a free rating, and that rating helps their bonus.</p>
+<p class="lede">Everyone who works at {esc(n)} works part-time and is paid by the hour, as much or as little as they want up to 39 hours a week, with days off whenever they want, for a guaranteed hourly wage plus daily Bitcoin bonuses based on performance, paid by us. You will never see a tip jar, a tip screen or a tip line. If someone did great work, you can say so with a free rating, and that rating helps their bonus.</p>
 </div></section>
 <section class="sec"><h2>Our pay promise</h2><div class="cards">
-<div class="card"><h3>Part-time roles</h3><p>All our roles are part-time, up to 39 hours a week. You choose your hours within that, and we plan schedules together.</p></div>
-<div class="card"><h3>A guaranteed base wage</h3><p>Every team member earns a guaranteed wage that meets or beats every wage law where they work. It is paid in U.S. dollars, on time, every time.</p></div>
+<div class="card"><h3>Flexible hours, days off anytime</h3><p>All our roles are part-time and paid by the hour. Work as much or as little as you want, up to 39 hours a week, and take days off whenever you want.</p></div>
+<div class="card"><h3>A guaranteed hourly wage</h3><p>Every team member is paid by the hour, at a guaranteed wage that meets or beats every wage law where they work. It is paid in U.S. dollars, on time, every time.</p></div>
 <div class="card"><h3>Daily Bitcoin bonuses</h3><p>On top of that wage, every team member gets a Bitcoin bonus every day, paid out automatically, and it grows with how well they perform. We fund every bonus ourselves. It never comes from customers.</p></div>
 <div class="card"><h3>No tips, ever</h3><p>Our team does not ask for or accept tips. You will never see a tipping prompt from us, at the door, on a receipt or in a text.</p></div>
 <div class="card"><h3>Praise that counts</h3><p>You can reward great service by rating your visit. It costs you nothing, and positive ratings raise that person's daily bonus.</p></div>
@@ -129,7 +129,7 @@ def careers(s):
     return f"""<section class="hero" style="grid-template-columns:1fr"><div class="prose">
 <span class="eyebrow">Careers</span><h1 class="sm">Work with us</h1>
 <p class="lede">{esc(s['careers'])}</p>
-<p><b>All our roles are part-time, up to 39 hours a week. Team members get a Bitcoin bonus every day, paid out automatically, that grows with performance, and get their health care through the holistic clinics we work with. Care outside those clinics is not covered.</b> <a href="/fair-pay/">How our pay works</a></p>
+<p><b>All our roles are part-time and paid by the hour. Work as much or as little as you want, up to 39 hours a week, and take days off whenever you want. Team members get a Bitcoin bonus every day, paid out automatically, that grows with performance, and get their health care through the holistic clinics we work with. Care outside those clinics is not covered.</b> <a href="/fair-pay/">How our pay works</a></p>
 <form id="cr-form" novalidate style="max-width:640px">
 <label for="cr-request" style="font-weight:700;display:block;margin:0 0 8px">Your request</label>
 <textarea id="cr-request" name="request" required maxlength="4000" rows="6" style="width:100%;font:inherit;padding:14px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--fg)" placeholder="What work would you like to do with us? Add an email or phone number so we can reply."></textarea>
