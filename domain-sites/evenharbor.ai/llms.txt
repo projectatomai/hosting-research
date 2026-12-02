@@ -1,0 +1,6 @@
+# Evenharbor
+
+> Evenharbor is a community bank being organized in Seattle, Washington: simple everyday accounts, loans for local shops and homes decided close to home, and plans shared openly. It is not yet open, is not a bank yet and takes no deposits.
+
+- [Home](https://evenharbor.ai/)
+- [Privacy](https://evenharbor.ai/privacy/)

@@ -1,0 +1,240 @@
+"""Builds full sites for clearmeadow.ai, evenharbor.ai and carryspan.ai.
+Edit SITES below, run `python3 tools/sites-gen/build.py`, push main (Pages atom-domain-sites deploys).
+Images live in domain-sites/<domain>/img/*.webp (made by tools/sites-gen/gen.py, gpt-image-2.6)."""
+import os, json, html
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "domain-sites")
+
+CSS = """*{box-sizing:border-box}:root{--bg:%(bg)s;--fg:%(fg)s;--mut:%(mut)s;--card:%(card)s;--line:%(line)s;--a:%(a)s;--aT:%(aT)s;--soft:%(soft)s}
+@media (prefers-color-scheme:dark){:root{--bg:%(dbg)s;--fg:%(dfg)s;--mut:%(dmut)s;--card:%(dcard)s;--line:%(dline)s;--a:%(da)s;--aT:%(daT)s;--soft:%(dsoft)s}}
+html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%%;height:auto;display:block}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}a{color:inherit}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0;gap:16px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:21px;letter-spacing:-.02em;color:var(--fg);text-decoration:none;display:flex;align-items:center;gap:10px}.brand svg{width:34px;height:34px}
+nav{display:flex;gap:20px;flex-wrap:wrap}nav a{color:var(--mut);text-decoration:none;font-size:15px}nav a:hover{color:var(--fg)}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:36px;align-items:center;padding:40px 0 60px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--a);margin:0 0 14px}
+h1{font-size:clamp(40px,6.2vw,72px);line-height:1.02;margin:0 0 20px;letter-spacing:-.04em}
+.lede{font-size:20px;color:var(--mut);max-width:560px;margin:0 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-block;padding:13px 24px;border-radius:999px;background:var(--a);color:var(--aT);text-decoration:none;font-weight:600}.btn.ghost{background:transparent;color:var(--fg);border:1.5px solid var(--line)}
+.ph{border-radius:28px;overflow:hidden;background:var(--soft)}.ph img{width:100%%;aspect-ratio:3/2;object-fit:cover}
+h2{font-size:clamp(30px,4.2vw,44px);letter-spacing:-.03em;line-height:1.08;margin:0 0 12px}
+.sec{padding:64px 0;border-top:1px solid var(--line)}p.sub{color:var(--mut);max-width:660px;margin:0 0 32px;font-size:18px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}.split.flip>div:first-child{order:2}.split p{color:var(--mut);font-size:18px;margin:0 0 16px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.pill{padding:8px 16px;border-radius:999px;background:var(--soft);font-size:15px;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.d{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}.d .ph{border-radius:0}.d div.t{padding:18px 20px 22px}.d h3{margin:0 0 6px;font-size:20px}.d p{margin:0;color:var(--mut);font-size:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}.card h3{font-size:19px;margin:0 0 6px}.card p{margin:0;color:var(--mut)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;position:relative}.step:before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%%;background:var(--a);color:var(--aT);font-weight:700;margin-bottom:10px}
+.step h3{margin:0 0 6px;font-size:19px}.step p{margin:0;color:var(--mut)}
+.band{background:var(--a);color:var(--aT);border-radius:28px;padding:44px;display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+.band h2{color:var(--aT)}.band p{opacity:.92;margin:0 0 14px;font-size:18px}.band .ph{background:transparent}
+.quote{font-size:clamp(22px,3vw,30px);line-height:1.35;letter-spacing:-.01em;max-width:820px;margin:0}
+.note{color:var(--mut);font-size:15px;padding:28px 0 44px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mut);font-size:14px}
+section.priv{padding:40px 0 56px;max-width:720px}section.priv h2{font-size:24px;margin-top:28px}
+@media (max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:820px){.hero,.split,.band{grid-template-columns:1fr}.split.flip>div:first-child{order:0}.hero{padding:16px 0 44px}.band{padding:30px 24px}nav{gap:14px}}
+@media (max-width:520px){.tiles{grid-template-columns:1fr}}"""
+
+def esc(s): return html.escape(s, quote=True)
+
+def img(site, name, alt, w=840, h=560, prio=False):
+    return f'<div class="ph"><img src="/img/{name}.webp" width="{w}" height="{h}" alt="{esc(alt)}"{" fetchpriority=\"high\"" if prio else " loading=\"lazy\""}></div>'
+
+def page(s, title, desc, body, path="/"):
+    d = s["domain"]
+    icon_uri = "data:image/svg+xml," + s["icon"].replace("<", "%3C").replace(">", "%3E").replace("#", "%23").replace('"', "'")
+    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="https://{d}{path}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="{esc(s['name'])}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="https://{d}{path}"><meta property="og:image" content="https://{d}/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="{s['c']['bg']}"><link rel="icon" href="{icon_uri}">
+<style>{CSS % s['c']}</style></head><body><div class="wrap">
+<header><a class="brand" href="/">{s['icon'].replace('<svg ', '<svg aria-hidden="true" ', 1)}{esc(s['name'])}</a><nav>{''.join(f'<a href="/#{a}">{esc(t)}</a>' for a, t in s['nav'])}</nav></header>
+{body}
+<footer>&copy; {esc(s['name'])}</footer>
+</div></body></html>"""
+
+def write(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    open(path, "w").write(text)
+
+def build(s):
+    out = os.path.join(ROOT, s["domain"])
+    write(os.path.join(out, "index.html"), page(s, s["title"], s["desc"], s["body"](s)))
+    priv = f"""<section class="priv"><h1>Privacy</h1><p class="lede">This website has no accounts, no forms, no cookies and no tracking. We don't collect personal information when you visit.</p>
+<h2>Where we host</h2><p>This site is hosted on Cloudflare, which processes basic request data (such as IP addresses) to deliver pages and keep the site secure.</p><p><a href="/">Back home</a></p></section>"""
+    write(os.path.join(out, "privacy", "index.html"), page(s, f"Privacy | {s['name']}", f"How {s['name']} handles privacy.", priv, "/privacy/"))
+    nf = '<section class="priv"><h1>Page not found</h1><p class="lede">That page isn\'t here. <a href="/">Go home</a>.</p></section>'
+    write(os.path.join(out, "404.html"), page(s, f"Not found | {s['name']}", s["desc"], nf, "/404"))
+    write(os.path.join(out, "robots.txt"), f"User-agent: *\nAllow: /\nSitemap: https://{s['domain']}/sitemap.xml\n")
+    write(os.path.join(out, "sitemap.xml"), f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://{s["domain"]}/</loc></url><url><loc>https://{s["domain"]}/privacy/</loc></url></urlset>\n')
+    write(os.path.join(out, "llms.txt"), f"# {s['name']}\n\n> {s['llms']}\n\n- [Home](https://{s['domain']}/)\n- [Privacy](https://{s['domain']}/privacy/)\n")
+    print("built", s["domain"])
+
+# ---------------------------------------------------------------- Clearmeadow
+def clearmeadow_body(s):
+    return f"""<section class="hero"><div><p class="eyebrow">Community clinics, now in planning</p><h1>Care that takes its time with you.</h1>
+<p class="lede">Clearmeadow is planning neighborhood clinics at no cost to patients, where a small, steady team of doctors and nurses gets to know you and looks after your whole health, not just today's symptom.</p>
+<div class="btns"><a class="btn" href="#visit">How a visit works</a><a class="btn ghost" href="#care">The care we're planning</a></div></div>
+{img(s,'hero','A doctor sitting at eye level with an older patient in a calm, sunlit clinic room, both smiling', prio=True)}</section>
+
+<section class="sec" id="why"><div class="split"><div><h2>Why we're building it</h2>
+<p>Too many people put off seeing a doctor. Maybe the wait is long, the visit is rushed, or the bill is a worry. Small problems grow into big ones that way.</p>
+<p>We want a clinic you'd actually go to: close to home, easy to walk into, and with enough time in every visit that you leave understanding your own health.</p>
+<div class="pills"><span class="pill">Longer visits</span><span class="pill">The same team each time</span><span class="pill">No cost to patients</span><span class="pill">Plain answers</span></div></div>
+{img(s,'waiting','A bright, quiet clinic waiting room with wood benches, plants and soft daylight')}</div></section>
+
+<section class="sec" id="visit"><h2>How a visit works</h2><p class="sub">We're designing every visit around a simple idea: you should feel heard, and you should leave with a plan you understand.</p>
+<div class="steps"><div class="step"><h3>Walk in or book ahead</h3><p>A friendly front desk, short waits and a clinic close to where you live and work.</p></div>
+<div class="step"><h3>Talk it through</h3><p>A real conversation with your nurse and doctor about how you're doing, at home, at work and in between.</p></div>
+<div class="step"><h3>Get checked</h3><p>Exams, basic lab tests and screenings done right there when we can, so you aren't sent all over town.</p></div>
+<div class="step"><h3>Leave with a plan</h3><p>Clear next steps in plain words, written down for you, and a team that checks in on how it's going.</p></div></div></section>
+
+<section class="sec" id="care"><h2>The care we're planning</h2><p class="sub">Everyday care for the whole family, in one familiar place.</p>
+<div class="tiles">
+<div class="d">{img(s,'checkup','A nurse checking a man’s blood pressure in a bright exam room')}<div class="t"><h3>Checkups and screenings</h3><p>Yearly checkups, blood pressure, vision, cholesterol and the routine screenings that catch problems early.</p></div></div>
+<div class="d">{img(s,'family','A pediatric nurse listening to a young child’s heartbeat while the parent holds the child')}<div class="t"><h3>Kids and families</h3><p>Well-child visits, school and sports physicals, and a calm place for little ones.</p></div></div>
+<div class="d">{img(s,'ongoing','A doctor and a middle-aged woman reviewing a simple food and activity plan on paper at a table')}<div class="t"><h3>Ongoing conditions</h3><p>Steady help with diabetes, high blood pressure, asthma and other long-term conditions.</p></div></div>
+<div class="d">{img(s,'talk','Two people talking quietly in comfortable chairs in a softly lit counseling room')}<div class="t"><h3>Mind and mood</h3><p>Someone to talk to about stress, sleep, worry and low mood, with a path to more help when you need it.</p></div></div>
+<div class="d">{img(s,'women','A woman doctor talking warmly with a young woman patient in a clinic room')}<div class="t"><h3>Women's health</h3><p>Routine women's care, prenatal check-ins and honest answers to the questions people often save up.</p></div></div>
+<div class="d">{img(s,'lab','A clean small clinic lab counter with a microscope, sample rack and daylight')}<div class="t"><h3>Labs on site</h3><p>Simple tests done during your visit, so results come back fast and you aren't sent somewhere else.</p></div></div>
+</div></section>
+
+<section class="sec" id="team"><div class="split flip"><div><h2>A team you know by name</h2>
+<p>We'll keep our clinics small on purpose. You'll see the same licensed doctors and nurses, who will remember your story and your family.</p>
+<p>Our team will also help with the things around care that matter just as much: getting your medicines, finding a specialist, and following up after a hospital stay.</p></div>
+{img(s,'team','A small group of doctors and nurses in a clinic hallway, relaxed and talking together')}</div></section>
+
+<section class="sec"><div class="band"><div><h2>Close to home</h2><p>We picture Clearmeadow clinics on ordinary streets: next to the library, the grocery store and the bus stop, with hours that fit around a working day.</p><p>Every clinic is meant to feel like part of the neighborhood, not a place you have to brace yourself for.</p></div>
+{img(s,'street','A small, welcoming neighborhood clinic storefront with large windows and green plants on a tree-lined street')}</div></section>
+
+<section class="sec" id="promise"><h2>What we promise</h2><div class="cards">
+<div class="card"><h3>Time to listen</h3><p>Visits long enough to understand the whole picture.</p></div>
+<div class="card"><h3>Respect for everyone</h3><p>Everyone is welcome, whoever they are and wherever they come from.</p></div>
+<div class="card"><h3>Your information stays yours</h3><p>Health records kept private and shared only with your say-so.</p></div>
+<div class="card"><h3>Plain words</h3><p>No jargon. If something is unclear, we explain it again.</p></div></div></section>
+<p class="note">Clearmeadow is in planning, and no clinic is open yet. This site isn't medical advice. In an emergency, call 911.</p>"""
+
+CLEAR = dict(domain="clearmeadow.ai", name="Clearmeadow",
+    title="Clearmeadow | Community clinics that take their time",
+    desc="Clearmeadow is planning neighborhood clinics at no cost to patients, with a steady team of doctors and nurses who look after your whole health.",
+    llms="Clearmeadow is planning neighborhood community clinics at no cost to patients: longer visits, the same small team of licensed doctors and nurses each time, checkups, family care, ongoing conditions, mental health support, women's health and on-site labs. In planning; no clinic is open yet.",
+    nav=[("why", "Why"), ("visit", "A visit"), ("care", "Care"), ("team", "Team")],
+    icon="<svg viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='#2e6b5e'/><path d='M4 24c4-3 8-3 12 0s8 3 12 0' stroke='#cfe8d8' stroke-width='2' fill='none' stroke-linecap='round'/><rect x='14' y='7' width='4' height='12' rx='1' fill='#fff'/><rect x='10' y='11' width='12' height='4' rx='1' fill='#fff'/></svg>",
+    c=dict(bg="#f5f8f4", fg="#17261f", mut="#566660", card="#ffffff", line="#dde6df", a="#2e6b5e", aT="#f5f8f4", soft="#e3eee7",
+           dbg="#101614", dfg="#eaf2ed", dmut="#9fb1a8", dcard="#17201c", dline="#26322d", da="#8fd0b9", daT="#101614", dsoft="#1b2722"),
+    body=clearmeadow_body)
+
+# ---------------------------------------------------------------- Evenharbor
+def evenharbor_body(s):
+    return f"""<section class="hero"><div><p class="eyebrow">A community bank being organized in Seattle</p><h1>A bank that belongs to its neighbors.</h1>
+<p class="lede">Evenharbor is a new community bank we're organizing in Seattle: simple accounts with terms you can read in a minute, loans decided close to home, and plans we share in the open as we go.</p>
+<div class="btns"><a class="btn" href="#plan">What we're building</a><a class="btn ghost" href="#path">Our path to opening</a></div></div>
+{img(s,'hero','A warm, modern neighborhood bank branch on a Seattle street at dusk, lights glowing through big windows', prio=True)}</section>
+
+<section class="sec" id="why"><div class="split"><div><h2>Why a new bank</h2>
+<p>Many neighborhoods have watched their local banks close or be bought by giant ones. Decisions moved far away. Fine print grew longer.</p>
+<p>We think a bank should be a good neighbor: easy to understand, fair to everyone, and invested in the streets it serves. So we're building one from the ground up in Seattle.</p>
+<div class="pills"><span class="pill">Plain terms</span><span class="pill">Local decisions</span><span class="pill">Open plans</span><span class="pill">Online first</span></div></div>
+{img(s,'harbor','Seattle waterfront at morning with calm water, ferries and the city skyline under soft clouds')}</div></section>
+
+<section class="sec" id="plan"><h2>What we're building</h2><p class="sub">Everyday banking for people, families and the shops and makers that give a neighborhood its character.</p>
+<div class="tiles">
+<div class="d">{img(s,'everyday','A person checking a simple, clean banking app on a phone at a cafe table')}<div class="t"><h3>Everyday accounts</h3><p>Checking and savings that are simple to open, simple to use and simple to understand.</p></div></div>
+<div class="d">{img(s,'makers','A baker and a ceramics maker standing proudly in front of their small neighborhood shops')}<div class="t"><h3>Loans for local shops</h3><p>Lending for the bakeries, studios, cafes and trades that keep a neighborhood alive.</p></div></div>
+<div class="d">{img(s,'home','A young family carrying boxes into a modest craftsman home on a rainy-green Seattle street')}<div class="t"><h3>Home loans</h3><p>Help buying and fixing up homes, with people who know local neighborhoods.</p></div></div>
+<div class="d">{img(s,'savings','A parent and child counting coins into a glass jar at a kitchen table')}<div class="t"><h3>Saving for the future</h3><p>Easy ways to build a cushion, save for school and teach kids good money habits.</p></div></div>
+<div class="d">{img(s,'branch','A bright bank interior with wooden counters, plants, and a banker talking with a customer at a small round table')}<div class="t"><h3>A place to talk</h3><p>An online-first bank with a real neighborhood office where you can sit down with a person.</p></div></div>
+<div class="d">{img(s,'community','Neighbors gathered in a community room for an evening workshop, a speaker at a whiteboard with no text')}<div class="t"><h3>Learning together</h3><p>Free evening workshops on budgeting, credit and buying a first home.</p></div></div>
+</div></section>
+
+<section class="sec" id="values"><h2>How we'll do it</h2><div class="cards">
+<div class="card"><h3>Terms you can read in a minute</h3><p>Short, clear account terms written in plain English.</p></div>
+<div class="card"><h3>Decisions close to home</h3><p>Loans reviewed by people in Seattle who know the community.</p></div>
+<div class="card"><h3>Fair to everyone</h3><p>The same respect and the same rules for every customer.</p></div>
+<div class="card"><h3>Built in the open</h3><p>We share our plans and progress as we go.</p></div></div></section>
+
+<section class="sec" id="path"><h2>Our path to opening</h2><p class="sub">Opening a new bank takes careful work and approval from regulators. Here is the road ahead.</p>
+<div class="steps"><div class="step"><h3>Gather the founders</h3><p>Bring together experienced bankers and community leaders to guide Evenharbor.</p></div>
+<div class="step"><h3>Write the plan</h3><p>A detailed plan for how the bank will serve Seattle safely and well.</p></div>
+<div class="step"><h3>Seek approval</h3><p>Apply for a Washington State bank charter and for federal deposit insurance.</p></div>
+<div class="step"><h3>Open the doors</h3><p>Launch online and open our first neighborhood office in Seattle.</p></div></div></section>
+
+<section class="sec"><div class="band"><div><h2>Rooted in Seattle</h2><p>From the neighborhoods along the water to the hills above them, Seattle is a city of makers, builders and good neighbors.</p><p>Evenharbor will keep its money working here, helping the people and places that make this city home.</p></div>
+{img(s,'street','A rainy Seattle neighborhood street with small shops, a coffee shop, and people with umbrellas, warm light in windows')}</div></section>
+<p class="note">Evenharbor is being organized and is not open. It is not yet a bank and does not take deposits. Nothing on this site is an offer of banking services.</p>"""
+
+EVEN = dict(domain="evenharbor.ai", name="Evenharbor",
+    title="Evenharbor | A community bank for Seattle",
+    desc="Evenharbor is a new community bank being organized in Seattle: plain accounts, local lending decisions and plans shared in the open.",
+    llms="Evenharbor is a community bank being organized in Seattle, Washington: simple everyday accounts, loans for local shops and homes decided close to home, and plans shared openly. It is not yet open, is not a bank yet and takes no deposits.",
+    nav=[("why", "Why"), ("plan", "What we're building"), ("values", "How"), ("path", "Path")],
+    icon="<svg viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='#1f4e6b'/><path d='M6 20h20M8 20v-6M13 20v-6M19 20v-6M24 20v-6M5 13l11-6 11 6z' stroke='#f4efe4' stroke-width='1.8' fill='none' stroke-linejoin='round' stroke-linecap='round'/><path d='M5 25c3.5-2 7.5-2 11 0s7.5 2 11 0' stroke='#8cc4e6' stroke-width='1.8' fill='none' stroke-linecap='round'/></svg>",
+    c=dict(bg="#f6f4ef", fg="#14222c", mut="#56636c", card="#ffffff", line="#e0ddd4", a="#1f4e6b", aT="#f6f4ef", soft="#e4ebef",
+           dbg="#0f151a", dfg="#ecf1f4", dmut="#9eadb7", dcard="#161f26", dline="#25313a", da="#8cc4e6", daT="#0f151a", dsoft="#1a2630"),
+    body=evenharbor_body)
+
+# ---------------------------------------------------------------- Carryspan
+def carryspan_body(s):
+    return f"""<section class="hero"><div><p class="eyebrow">Shipping and logistics, starting in Costa Rica</p><h1>From your door to theirs, by sea, air or road.</h1>
+<p class="lede">Carryspan picks up, ships and delivers: door-to-door service, ocean freight, air cargo and travel logistics, handled by one team that follows every shipment from start to finish.</p>
+<div class="btns"><a class="btn" href="#services">What we carry</a><a class="btn ghost" href="#costarica">Starting in Costa Rica</a></div></div>
+{img(s,'hero','A container ship loaded with colorful containers at a tropical Costa Rican port at sunrise, green hills behind', prio=True)}</section>
+
+<section class="sec" id="services"><h2>What we carry</h2><p class="sub">One partner for the whole trip, whether it's a single box, a full container or a family's move.</p>
+<div class="tiles">
+<div class="d">{img(s,'pickup','A delivery driver picking up neatly packed boxes from the front door of a house, a clean white van behind')}<div class="t"><h3>Door-to-door pickup and delivery</h3><p>We collect from your door, handle every step in between, and deliver to theirs.</p></div></div>
+<div class="d">{img(s,'ocean','A large container ship sailing on calm blue ocean water, seen from above')}<div class="t"><h3>Ocean freight</h3><p>Full containers and shared space on ships, for goods that need to travel far.</p></div></div>
+<div class="d">{img(s,'air','Cargo pallets being loaded into the nose of a freight airplane on an airport apron at dusk')}<div class="t"><h3>Air cargo</h3><p>Fast air shipping for urgent, fragile and high-value goods.</p></div></div>
+<div class="d">{img(s,'travel','A family at an airport with their luggage being handled by a friendly porter, bright terminal')}<div class="t"><h3>Travel logistics</h3><p>Moving people and their things together: luggage, equipment and household goods, timed to the trip.</p></div></div>
+<div class="d">{img(s,'warehouse','A clean, organized warehouse with labeled shelves of pallets and workers moving boxes')}<div class="t"><h3>Storage and handling</h3><p>Safe, short-term storage and careful packing while your goods wait for the next leg.</p></div></div>
+<div class="d">{img(s,'tracking','A person checking a simple shipment tracking map on a phone, a cargo port blurred in the background')}<div class="t"><h3>Tracking you can follow</h3><p>Clear updates from pickup to delivery, so you always know where things stand.</p></div></div>
+</div></section>
+
+<section class="sec" id="how"><h2>How it works</h2><p class="sub">We keep it simple: you tell us what's moving and where, and we handle the rest.</p>
+<div class="steps"><div class="step"><h3>Tell us what's moving</h3><p>What it is, how much, where it's going and when it needs to arrive.</p></div>
+<div class="step"><h3>We plan the route</h3><p>Sea, air, road or a mix, chosen for speed and care.</p></div>
+<div class="step"><h3>We pick it up</h3><p>Packed, labeled and collected from your door, with the paperwork taken care of.</p></div>
+<div class="step"><h3>It arrives</h3><p>Delivered to the door on the other end, with updates the whole way.</p></div></div></section>
+
+<section class="sec" id="costarica"><div class="split"><div><h2>Starting in Costa Rica</h2>
+<p>We're starting where we can do the most good, fast. Instead of buying a ship on day one, Carryspan is partnering with an established cargo operator in Costa Rica that already sails the routes.</p>
+<p>That lets us focus on what we do best: the pickup, the paperwork, the tracking and the delivery, and getting every shipment there on time.</p>
+<div class="pills"><span class="pill">Proven ships and crews</span><span class="pill">Existing routes</span><span class="pill">Door-to-door on both ends</span></div></div>
+{img(s,'costarica','Shipping containers stacked at a Costa Rican Pacific port with palm trees and mountains in the background')}</div></section>
+
+<section class="sec" id="customs"><div class="split flip"><div><h2>Paperwork handled</h2>
+<p>Customs forms, import rules and shipping documents can stop a shipment cold. Our team prepares and checks them before anything leaves, so nothing gets stuck at the border.</p>
+<p>If something changes along the way, we tell you right away and fix it.</p></div>
+{img(s,'customs','A logistics coordinator reviewing shipping documents at a desk beside a window overlooking a port')}</div></section>
+
+<section class="sec"><div class="band"><div><h2>Built to grow</h2><p>Costa Rica is our first lane. As we grow, we'll add more routes, more partners and, one day, our own ships and aircraft.</p><p>Every new lane will work the same way: one team, one door-to-door promise.</p></div>
+{img(s,'horizon','A container ship on the open ocean at golden hour heading toward the horizon')}</div></section>
+
+<section class="sec" id="promise"><h2>Our promise</h2><div class="cards">
+<div class="card"><h3>One team, start to finish</h3><p>No handing you off from company to company.</p></div>
+<div class="card"><h3>Careful handling</h3><p>Every box packed and moved like it's our own.</p></div>
+<div class="card"><h3>Straight answers</h3><p>Honest timing, clear updates and no surprises.</p></div>
+<div class="card"><h3>On time</h3><p>We plan for the delays before they happen.</p></div></div></section>
+<p class="note">Carryspan is getting ready to launch its first Costa Rica lanes.</p>"""
+
+CARRY = dict(domain="carryspan.ai", name="Carryspan",
+    title="Carryspan | Shipping and logistics, door to door",
+    desc="Carryspan handles door-to-door pickup and delivery, ocean freight, air cargo and travel logistics, starting with Costa Rica.",
+    llms="Carryspan is a shipping and logistics company: door-to-door pickup and delivery, ocean freight, air cargo, storage and travel logistics. It is starting in Costa Rica by partnering with an established cargo operator instead of buying a ship, and is getting ready to launch its first lanes.",
+    nav=[("services", "Services"), ("how", "How it works"), ("costarica", "Costa Rica"), ("promise", "Promise")],
+    icon="<svg viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='#c2541c'/><path d='M5 18h22l-3 6H8z' fill='#fff3e8'/><rect x='9' y='12' width='5' height='5' rx='.6' fill='#fff3e8'/><rect x='15' y='12' width='5' height='5' rx='.6' fill='#ffd2ad'/><rect x='15' y='7' width='5' height='4.5' rx='.6' fill='#fff3e8'/></svg>",
+    c=dict(bg="#faf6f1", fg="#211812", mut="#685b52", card="#ffffff", line="#ebe1d6", a="#c2541c", aT="#ffffff", soft="#f3e6da",
+           dbg="#14100d", dfg="#f5eee8", dmut="#b3a69b", dcard="#1d1814", dline="#30271f", da="#f39a63", daT="#14100d", dsoft="#2a2019"),
+    body=carryspan_body)
+
+SITES = [CLEAR, EVEN, CARRY]
+
+if __name__ == "__main__":
+    import sys
+    want = set(sys.argv[1:])
+    for s in SITES:
+        if not want or s["domain"] in want: build(s)
