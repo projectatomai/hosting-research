@@ -67,3 +67,18 @@ footer.site a{text-decoration:none}footer.site a:hover{text-decoration:underline
 .small{font-size:14px;color:var(--mut)}
 @media (max-width:860px){.hero,.split{grid-template-columns:1fr}.hero{padding:16px 0 48px}.split .photo{order:-1}}
 @media (max-width:560px){nav.main a{padding:8px 11px;font-size:14px}body{font-size:16.5px}}
+
+/* How-it-works diagram */
+.flow{margin:8px 0 28px;display:grid;grid-template-columns:1.25fr auto 1fr auto 1fr auto 1.1fr;gap:12px;align-items:center}
+.fcol{display:grid;gap:12px}
+.fbox{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;display:grid;gap:4px}
+.fbox b{font-size:17px}.fbox span{color:var(--mut);font-size:15px;line-height:1.4}.fbox em{font-style:normal;font-weight:700;color:var(--ac);font-size:14px}
+.fbox.mid{background:var(--tint);border-color:transparent}
+.fbox.gold{background:var(--a);color:var(--on-a);border-color:transparent}.fbox.gold span{color:var(--on-a);opacity:.85}
+.fop{font-size:28px;font-weight:800;color:var(--ac);text-align:center}
+.fbase{grid-column:1/-1;border:2px dashed var(--line);border-radius:20px;padding:14px 18px;display:grid;gap:2px}.fbase span{color:var(--mut);font-size:15px}
+.ranks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 20px}
+.rank{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;display:grid;gap:4px}
+.rank i{font-style:normal;width:36px;height:36px;border-radius:999px;background:var(--a);color:var(--on-a);display:grid;place-items:center;font-weight:800}
+.rank b{font-size:18px}.rank span{color:var(--mut);font-size:15px}
+@media (max-width:860px){.flow{grid-template-columns:1fr}.fop{font-size:24px;line-height:1}.fa{display:inline-block;transform:rotate(90deg)}.ranks{grid-template-columns:1fr}}

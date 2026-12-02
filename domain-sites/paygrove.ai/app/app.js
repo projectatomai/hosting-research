@@ -1,15 +1,17 @@
 // Paygrove team app preview. Sample data only; nothing here moves money.
 (function(){
 var BTC = 96000; // sample price, U.S. dollars per bitcoin
-var me = {name:'Jordan', company:'Sample company', rate:17.50, point:5, weekly:50};
-var week = {label:'Nov 30 – Dec 6', hours:38, great:9, good:3, held:1};
+var me = {name:'Jordan', company:'Sample company', rate:17.50, rank:2, share:60};
+// Three tiers. Tier sets how many bonus shares you get; your score (customer 60% + peer 40%) sets how much of them you earn.
+var RANKS = [{n:1,name:'Explorer',shares:1},{n:2,name:'Builder',shares:1.5},{n:3,name:'Guide',shares:2}];
+var week = {label:'Nov 30 – Dec 6', hours:38, cust:4.8, custN:13, peer:4.6, peerN:5, held:1};
 var walletBtc = 0.012400;
 var weeks = [
- {w:'Nov 23 – 29', h:40, wb:50, pts:12.5},
- {w:'Nov 16 – 22', h:36, wb:50, pts:9},
- {w:'Nov 9 – 15', h:40, wb:50, pts:14},
- {w:'Nov 2 – 8', h:32, wb:50, pts:6.5},
- {w:'Oct 26 – Nov 1', h:40, wb:50, pts:11}
+ {w:'Nov 23 – 29', h:40, c:4.9, p:4.7},
+ {w:'Nov 16 – 22', h:36, c:4.6, p:4.5},
+ {w:'Nov 9 – 15', h:40, c:4.8, p:4.8},
+ {w:'Nov 2 – 8', h:32, c:4.4, p:4.6},
+ {w:'Oct 26 – Nov 1', h:40, c:4.7, p:4.4}
 ];
 var ratings = [
  {d:'Dec 2', s:'Dog grooming', st:5, c:'So gentle with our anxious pup. Thank you!', status:'Counted'},
@@ -20,11 +22,11 @@ var ratings = [
  {d:'Nov 27', s:'Bath and nails', st:1, c:'The price was too high.', status:'Not counted', why:'About pricing, which isn’t up to you.'}
 ];
 var activity = [
- {d:'Nov 27', t:'Weekly bonus + rating bonus', btc:0.001172, then:112.50, dir:1},
+ {d:'Nov 27', t:'Weekly Bitcoin bonus', btc:0.001172, then:112.50, dir:1},
  {d:'Nov 24', t:'Turned into dollars', btc:-0.002000, then:186.40, dir:-1},
- {d:'Nov 20', t:'Weekly bonus + rating bonus', btc:0.001010, then:95.00, dir:1},
+ {d:'Nov 20', t:'Weekly Bitcoin bonus', btc:0.001010, then:95.00, dir:1},
  {d:'Nov 15', t:'Sent to my other wallet', btc:-0.001000, then:93.10, dir:-1},
- {d:'Nov 13', t:'Weekly bonus + rating bonus', btc:0.001290, then:120.00, dir:1}
+ {d:'Nov 13', t:'Weekly Bitcoin bonus', btc:0.001290, then:120.00, dir:1}
 ];
 
 var GIFS=[{id:'party',e:'🎉',word:'Woohoo!',a:'pop',bg:'#ffd166,#ef476f'},{id:'dog',e:'🐶',word:'Good boy!',a:'wag',bg:'#a0e7e5,#4cc9f0'},{id:'fire',e:'🔥',word:'On fire',a:'pulse',bg:'#ffb347,#ff5e62'},{id:'clap',e:'👏',word:'Bravo',a:'shake',bg:'#b8f2a5,#2ec4b6'},{id:'coffee',e:'☕',word:'Coffee time',a:'float',bg:'#f6d6ad,#c08552'},{id:'taco',e:'🌮',word:'Taco Tuesday',a:'spin',bg:'#ffe66d,#ff9f1c'},{id:'cat',e:'🐱',word:'Mood',a:'wag',bg:'#e0c3fc,#8ec5fc'},{id:'rocket',e:'🚀',word:'Let’s go',a:'launch',bg:'#a1c4fd,#5e60ce'},{id:'heart',e:'💚',word:'Thank you',a:'pulse',bg:'#c1f7d5,#2d6a4f'}];
@@ -56,7 +58,10 @@ var usd = function(n){return (n<0?'−':'')+'$'+Math.abs(n).toLocaleString('en-U
 var btcTxt = function(b){return (b<0?'−':'')+Math.abs(b).toFixed(6)+' BTC'};
 var sub = function(b){return showBtc ? '<div class="btc">'+btcTxt(b)+' · at '+usd(BTC).replace('.00','')+' per BTC (sample)</div>' : ''};
 var stars = function(n){return '<span class="stars" aria-label="'+n+' of 5 stars">'+'★'.repeat(n)+'<span style="opacity:.25">'+'★'.repeat(5-n)+'</span></span>'};
-var pts = function(){return week.great + week.good*0.5};
+var to100 = function(st){return Math.round((st-1)/4*100)};
+var score = function(c,p){return Math.round(0.6*to100(c)+0.4*to100(p))};
+var rank = function(){return RANKS[me.rank-1]};
+var bonusFor = function(c,p){return me.share*rank().shares*score(c,p)/100};
 var toggle = function(){return '<label class="toggle"><input type="checkbox" id="tbtc"'+(showBtc?' checked':'')+'> Show Bitcoin amounts and rates</label>'};
 var tax = function(gross){return gross*0.22 + gross*0.0765}; // sample: federal supplemental + FICA
 
@@ -65,7 +70,7 @@ take: function(){
   return '<div class="pg"><div><h2>Take a payment</h2><p class="small">Customers tap their phone to yours to pay with Bitcoin. Shown in dollars. No tip screen, ever.</p></div>'+
   '<form class="tile fm" id="tform"><label for="tamt">Amount due (dollars)</label><input id="tamt" inputmode="decimal" value="64.00"><label for="tfor">For</label><input id="tfor" value="Dog grooming"><button class="btn" type="submit">Ready to tap</button></form>'+
   '<div id="tbox"></div>'+
-  '<div class="tile"><h3>How it works</h3><p>1. Enter the amount and tap Ready. 2. The customer holds their phone near yours and approves in their Paygrove app. 3. Their app thanks them and asks them to rate the visit. A great rating raises your weekly bonus, paid by the company.</p><p>No tap? Show the QR code instead and they scan it.</p></div></div>';
+  '<div class="tile"><h3>How it works</h3><p>1. Enter the amount and tap Ready. 2. The customer holds their phone near yours and approves in their Paygrove app. 3. Their app thanks them and asks them to rate the visit. A great rating raises your score and your weekly Bitcoin bonus, paid by the company.</p><p>No tap? Show the QR code instead and they scan it.</p></div></div>';
 },
 team: function(){
   var ch = chans.map(function(c){return '<button class="ch" data-ch="'+c.id+'"'+(c.id===curCh?' aria-current="true"':'')+'><span>#</span>'+c.id+(c.unread&&c.id!==curCh?'<i>'+c.unread+'</i>':'')+'</button>'}).join('');
@@ -78,32 +83,33 @@ team: function(){
   '<p class="small chatnote">Preview: messages you post stay on this device only.</p></section></div>';
 },
 home: function(){
-  var wage = week.hours*me.rate, rb = pts()*me.point;
+  var wage = week.hours*me.rate, sc = score(week.cust, week.peer), rb = bonusFor(week.cust, week.peer);
   return '<div class="pg"><div><h2>Hi, '+me.name+'</h2><p class="small">This week, '+week.label+'</p></div>'+
   '<div class="tile"><h3>Your wallet</h3><div class="usd big">'+usd(walletBtc*BTC)+'</div>'+sub(walletBtc)+'<p>What your Bitcoin is worth in dollars right now.</p></div>'+
   '<div class="g2">'+
    '<div class="tile"><h3>Guaranteed wage</h3><div class="usd">'+usd(wage)+'</div><p>'+week.hours+' hours × '+usd(me.rate)+'. Paid Friday by direct deposit. Ratings never change this.</p></div>'+
-   '<div class="tile"><h3>Weekly bonus</h3><div class="usd">'+usd(me.weekly)+'</div>'+sub(me.weekly/BTC)+'<p>Paid Friday to your wallet. Always paid.</p></div>'+
-   '<div class="tile"><h3>Rating bonus so far</h3><div class="usd">'+usd(rb)+'</div>'+sub(rb/BTC)+'<p>'+pts()+' points × '+usd(me.point)+'. '+week.great+' great, '+week.good+' good. '+week.held+' rating in review.</p></div>'+
+   '<div class="tile"><h3>Weekly Bitcoin bonus so far</h3><div class="usd">'+usd(rb)+'</div>'+sub(rb/BTC)+'<p>Tier '+me.rank+' ('+rank().name+', '+rank().shares+' shares) × score '+sc+'. Paid Friday to your wallet.</p></div>'+
+   '<div class="tile"><h3>Your score: '+sc+'</h3><div class="bar"><i style="width:'+sc+'%"></i></div><p>Customers '+week.cust+' ★ ('+week.custN+' reviews, 60%) · Teammates '+week.peer+' ★ ('+week.peerN+' reviews, 40%). '+week.held+' review being checked.</p></div>'+
   '</div>'+toggle()+
   '<div class="tile"><h3>Latest ratings</h3>'+ratings.slice(0,3).map(rRow).join('')+'<p><a href="#" data-go="ratings">See all ratings</a></p></div>'+
   '<div class="note">Bitcoin’s dollar value goes up and down. If you need this money for bills, you can turn it into dollars any time. <a href="/learn/#volatility">Learn more</a></div></div>';
 },
 pay: function(){
-  var rows = weeks.map(function(w){var wage=w.h*me.rate, rb=w.pts*me.point, bon=w.wb+rb, t=tax(bon);
-    return '<tr><td>'+w.w+'</td><td>'+usd(wage)+'<div class="small">'+w.h+' h</div></td><td>'+usd(w.wb)+'</td><td>'+usd(rb)+'<div class="small">'+w.pts+' pts</div></td><td>'+usd(t)+'</td><td><b>'+usd(wage+bon)+'</b></td></tr>'}).join('');
+  var rows = weeks.map(function(w){var wage=w.h*me.rate, bon=bonusFor(w.c,w.p), t=tax(bon);
+    return '<tr><td>'+w.w+'</td><td>'+usd(wage)+'<div class="small">'+w.h+' h</div></td><td>'+score(w.c,w.p)+'<div class="small">'+w.c+' ★ customers · '+w.p+' ★ team</div></td><td>'+usd(bon)+'<div class="small">Tier '+me.rank+'</div></td><td>'+usd(t)+'</td><td><b>'+usd(wage+bon)+'</b></td></tr>'}).join('');
   return '<div class="pg"><div><h2>Pay history</h2><p class="small">Every part of every paycheck. Bonuses are paid in Bitcoin and recorded at their dollar value on payday.</p></div>'+
-  '<div class="scroll"><table class="t"><tr><th>Week</th><th>Wage</th><th>Weekly bonus</th><th>Rating bonus</th><th>Tax withheld on bonuses</th><th>Total pay</th></tr>'+rows+'</table></div>'+
+  '<div class="scroll"><table class="t"><tr><th>Week</th><th>Wage</th><th>Score</th><th>Bitcoin bonus</th><th>Tax withheld on bonuses</th><th>Total pay</th></tr>'+rows+'</table></div>'+
   '<div class="tile"><h3>How your bonuses are taxed</h3><p>Bonuses are wages. Their dollar value on payday shows on your pay stub and year-end tax form, and taxes are withheld for you, the same as your hourly pay. Wage taxes on your hourly pay are withheld by payroll as usual.</p></div>'+
-  '<p class="small">Sample numbers. Your company sets the weekly bonus and the value of a rating point.</p></div>';
+  '<p class="small">Sample numbers. Your company sets the value of one bonus share. Your tier sets how many shares you get, and your score sets how much of them you earn.</p></div>';
 },
 ratings: function(){
   return '<div class="pg"><div><h2>Your ratings</h2><p class="small">Every rating customers left for you. Contact details stay private.</p></div>'+
-  '<div class="g2"><div class="tile"><h3>This week</h3><div class="usd">'+pts()+' pts</div><p>'+usd(pts()*me.point)+' rating bonus so far</p></div>'+
+  '<div class="g2"><div class="tile"><h3>This week’s score</h3><div class="usd">'+score(week.cust,week.peer)+'</div><p>Customers '+week.cust+' ★ (60%) · Teammates '+week.peer+' ★ (40%)</p></div>'+
+  '<div class="tile"><h3>Your tier</h3><div class="usd">Tier '+me.rank+' of 3</div><p>'+RANKS.map(function(r){return (r.n===me.rank?'<b>':'')+r.n+'. '+r.name+' ('+r.shares+' shares)'+(r.n===me.rank?'</b>':'')}).join(' · ')+'. Tiers are reviewed each quarter.</p></div></div><div class="g2">'+
   '<div class="tile"><h3>Last 30 days</h3><div class="usd">4.8 ★</div><p>41 ratings, 2 in review</p></div></div>'+
   '<div class="tile">'+ratings.map(rRow).join('')+'</div>'+
   '<div id="dispute"></div>'+
-  '<div class="tile"><h3>Fair rules</h3><p>Low ratings are checked before they count. Ratings about prices, scheduling or company policy don’t count. You can dispute any rating within 14 days, and a disputed rating has no effect until it’s reviewed. <a href="/how-it-works/#disputes">How disputes work</a></p></div></div>';
+  '<div class="tile"><h3>Fair rules</h3><p>Teammate reviews are private, one per teammate per week, and you can’t review yourself. Low ratings are checked before they count. Ratings about prices, scheduling or company policy don’t count. You can dispute any rating within 14 days, and a disputed rating has no effect until it’s reviewed. <a href="/how-it-works/#disputes">How disputes work</a></p></div></div>';
 },
 wallet: function(){
   return '<div class="pg"><div class="tile"><h3>Wallet balance</h3><div class="usd big">'+usd(walletBtc*BTC)+'</div>'+sub(walletBtc)+'<p>Held in Bitcoin, shown in dollars.</p></div>'+toggle()+

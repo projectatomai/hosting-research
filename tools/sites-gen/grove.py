@@ -78,6 +78,7 @@ def write(path, text):
     open(path, "w").write(text)
 
 # ---------- Shared: fair pay + Bitcoin education ----------
+BONUS_DIAGRAM = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "paygrove-gen", "bonus_diagram.html")).read()
 def fair_pay(s):
     n = s["name"]
     return f"""<section class="hero" style="grid-template-columns:1fr"><div class="prose">
@@ -90,6 +91,7 @@ def fair_pay(s):
 <div class="card"><h3>No tips, ever</h3><p>Our team does not ask for or accept tips. You will never see a tipping prompt from us, at the door, on a receipt or in a text.</p></div>
 <div class="card"><h3>Praise that counts</h3><p>You can reward great service by rating your visit. It costs you nothing, and positive ratings raise the bonus that person can earn.</p></div>
 </div></section>
+<section class="sec"><h2>How bonuses are worked out</h2><p>Each week's bonus comes from what customers and teammates say about someone's work, and from their tier. There are three tiers.</p>{BONUS_DIAGRAM}</section>
 <section class="sec split"><div><h2>Rate your experience</h2>
 <p>After a visit you get a private rating link on your receipt, by text or email, or as a QR code. Open it, tap a rating, add a note if you like. No app and no account.</p>
 <ul class="ticks"><li>A good rating raises that person's eligible bonus.</li><li>A verified poor rating may lower a pending bonus that has not been earned yet, only where the law allows.</li><li>No rating means no change at all.</li><li>We never touch base wages, pay already earned, or anything in a wallet.</li></ul>

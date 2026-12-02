@@ -85,3 +85,5 @@
 .custstars{color:var(--gold);font-size:34px;letter-spacing:4px}
 .qr{display:grid;grid-template-columns:repeat(21,1fr);width:210px;height:210px;padding:12px;background:#fff;border-radius:16px;margin:10px auto}
 .qr i{display:block}.qr i.on{background:#0f3d2e}
+
+.bar{height:10px;border-radius:999px;background:var(--tint);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--ac);border-radius:999px}

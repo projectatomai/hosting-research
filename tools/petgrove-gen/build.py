@@ -1,5 +1,5 @@
 # Builds petgrove.ai (run from domain-sites/: python3 ../tools/petgrove-gen/build.py)
-import pathlib, html, shutil
+import pathlib, html, shutil, os
 D = pathlib.Path("petgrove.ai")
 HERE = pathlib.Path(__file__).parent
 LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#17301f"/><g fill="#3f8a5f"><circle cx="10.5" cy="16" r="6"/><circle cx="21.5" cy="16" r="6"/><circle cx="16" cy="11" r="7"/><circle cx="16" cy="19" r="7"/></g><g fill="#f6b26b"><ellipse cx="16" cy="19.6" rx="4.3" ry="3.5"/><circle cx="10.9" cy="14.9" r="1.75"/><circle cx="14" cy="12.5" r="1.85"/><circle cx="18" cy="12.5" r="1.85"/><circle cx="21.1" cy="14.9" r="1.75"/></g></svg>'
@@ -164,6 +164,7 @@ live += sec(faq([
 live += '<script src="/live.js" defer></script>'
 
 # ---------- Fair pay ----------
+BONUS_DIAGRAM = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "paygrove-gen", "bonus_diagram.html")).read()
 PG = "https://paygrove.ai"
 pay = hero("team","Petgrove caregivers sitting with relaxed dogs in a sunny play room","Fair pay","Fair pay. No tipping.",
   "Everyone on our team earns a guaranteed livable wage plus weekly Bitcoin bonuses we fund ourselves. Customers never pay extra and never see a tipping screen.",[("#policy","Our policy"),("#bitcoin","Bitcoin basics")], short=True)
@@ -172,6 +173,7 @@ pay += sec(k("Our policy")+'<h2>How our team is paid.</h2><p class="sub">The sam
   ("coin","Weekly Bitcoin bonuses","On top of wages, team members earn bonuses each week, paid in Bitcoin and funded by Petgrove."),
   ("no","No tips, ever","Our team doesn't ask for or accept tips, and you'll never see a tipping prompt."),
   ("star","Free experience ratings","After a visit you can rate your experience. Great ratings raise the bonuses a team member can earn.")]), id="policy")
+pay += sec(k("Bonuses")+'<h2>How bonuses are worked out.</h2><p class="sub">Each week\'s bonus comes from what customers and teammates say about someone\'s work, and from their tier. There are three tiers.</p>' + BONUS_DIAGRAM)
 pay += sec(split("lobby","A caregiver greeting a family and their beagle in the Petgrove lobby", k("Ratings")+f'<h3>Rate your visit. It\'s free.</h3><p>After each visit you\'ll get a private link on your receipt, by text or email, or from a QR code at the front desk. Open it, tap a rating, and you\'re done. No app and no account.</p>' + ticks(["Positive ratings increase a team member's eligible bonus","Verified negative ratings may reduce a pending, unearned performance bonus, where the law allows","No rating means no rating-based change at all","Guaranteed wages, earned pay and wallet balances are never reduced","Team members can dispute any rating, and a person reviews every dispute","Fraud checks catch fake, duplicate and pressured ratings"]) + f'<p>Ratings and bonuses run on Paygrove, our pay and ratings platform. <a href="{PG}/rate">paygrove.ai/rate</a> <span class="coming">Coming soon</span></p>'), cls="sec dark")
 pay += sec(k("Shown in dollars")+'<h2>Dollars first, Bitcoin second.</h2><p class="sub">In the team app and dashboard, every balance and bonus is shown first in U.S. dollars, so it\'s clear what it can buy. The Bitcoin amount and exchange rate are always there as a second line for anyone who wants them. The goal is spending power, not speculation.</p>' + cards([
   ("chart","Pay history","Every paycheck, bonus and rating in one place."),("receipt","Bonus details","See exactly how each week's bonus was worked out."),

@@ -44,6 +44,25 @@ FOOT = '''</main>
 </body>
 </html>
 '''
+DIAGRAM = '''<figure class="flow" aria-label="How the weekly Bitcoin bonus is worked out">
+<div class="fcol">
+<div class="fbox"><b>Customer reviews</b><span>Stars from customers after each visit</span><em>60% of your score</em></div>
+<div class="fbox"><b>Peer reviews</b><span>Teammates rate how you work together</span><em>40% of your score</em></div>
+</div>
+<div class="fop" aria-hidden="true"><span class="fa">→</span></div>
+<div class="fbox mid"><b>Your score</b><span>0 to 100, from the last four weeks of reviews</span></div>
+<div class="fop" aria-hidden="true">×</div>
+<div class="fbox mid"><b>Your tier</b><span>Explorer, Builder or Guide. Higher tier, more bonus shares</span></div>
+<div class="fop" aria-hidden="true">=</div>
+<div class="fbox gold"><b>Weekly Bitcoin bonus</b><span>Paid every Friday, shown in dollars, paid by the company</span></div>
+<div class="fbase"><b>Plus your guaranteed wage</b><span>At least the minimum wage where you work, through normal payroll. Reviews and tier never lower it.</span></div>
+</figure>'''
+RANKS_HTML = '''<div class="ranks">
+<div class="rank"><i>1</i><b>Explorer</b><span>Everyone starts here, learning the work. 1 bonus share.</span></div>
+<div class="rank"><i>2</i><b>Builder</b><span>Growing: steady high scores and teammates’ backing. 1½ bonus shares.</span></div>
+<div class="rank"><i>3</i><b>Guide</b><span>On the way to mastery, helping others grow. 2 bonus shares.</span></div>
+</div>'''
+
 def ic(d): return f'<div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg></div>'
 I_SHIELD = '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'
 I_COIN = '<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4"/>'
@@ -76,14 +95,12 @@ write("index.html", head("/", "Paygrove | Fair pay you can see", "Paygrove pays 
 </div>
 
 <section class="sec"><div class="wrap">
-<p class="eyebrow">Three parts, one paycheck</p>
-<h2>Pay that doesn’t depend on luck.</h2>
-<p class="sub">Every team member at a Paygrove company gets the same three things. The first two are always paid. The third grows when customers say the work was great.</p>
-<div class="cards">
-<div class="card">{ic(I_SHIELD)}<h3>Guaranteed wage</h3><p>A steady hourly wage through normal payroll, at or above the legal minimum where you work. Ratings never touch it.</p></div>
-<div class="card">{ic(I_COIN)}<h3>Weekly Bitcoin bonus</h3><p>Paid every week on top of your wage, funded by the company. You always see it in dollars first.</p></div>
-<div class="card">{ic(I_STAR)}<h3>Rating bonus</h3><p>When customers rate a visit as great, your performance bonus for that week goes up. No rating means no change.</p></div>
-</div>
+<p class="eyebrow">How Paygrove works</p>
+<h2>Do great work, earn more Bitcoin.</h2>
+<p class="sub">Your wage is always guaranteed. On top of it, a weekly Bitcoin bonus grows with what customers and teammates say about your work, and with your tier. There are only three tiers.</p>
+{DIAGRAM}
+{RANKS_HTML}
+<p style="margin-top:22px"><a class="btn o" href="/how-it-works/">See the full rules</a></p>
 </div></section>
 
 <section class="sec"><div class="wrap split">
@@ -117,7 +134,7 @@ write("index.html", head("/", "Paygrove | Fair pay you can see", "Paygrove pays 
 <h2>Dollars first. Always.</h2>
 <p class="sub">Your bonus is held in Bitcoin, but the app shows what it’s worth in U.S. dollars, right now. Bitcoin amounts and rates are one tap away when you want them. The point is to show what your money can buy, not to get you trading.</p>
 <div class="cards" style="grid-template-columns:1fr 1fr">
-<div class="card"><h3>See every paycheck</h3><p>Wage, weekly bonus and rating bonus, week by week.</p></div>
+<div class="card"><h3>See every paycheck</h3><p>Wage, score, tier and Bitcoin bonus, week by week.</p></div>
 <div class="card"><h3>Your wallet</h3><p>Hold, send, or turn Bitcoin into dollars through supported providers.</p></div>
 <div class="card"><h3>Your ratings</h3><p>See each rating and dispute any you think is wrong.</p></div>
 <div class="card"><h3>Learn as you go</h3><p>Short lessons on fees, price swings, taxes and keeping it safe.</p></div>
@@ -146,7 +163,7 @@ write("index.html", head("/", "Paygrove | Fair pay you can see", "Paygrove pays 
 ''' + FOOT)
 
 # ---------------- How it works ----------------
-write("how-it-works/index.html", head("/how-it-works/", "How Paygrove works | Wages, bonuses and ratings", "How Paygrove pays a guaranteed wage, weekly Bitcoin bonuses and rating bonuses, and how ratings are checked, disputed and protected from fraud.") + f'''<div class="wrap">
+write("how-it-works/index.html", head("/how-it-works/", "How Paygrove works | Wages, bonuses and ratings", "How Paygrove pays a guaranteed wage plus a weekly Bitcoin bonus based on customer reviews, peer reviews and one of three tiers, and how reviews are checked, disputed and protected from fraud.") + f'''<div class="wrap">
 <section class="hero" style="padding-bottom:40px">
 <div>
 <p class="eyebrow">How it works</p>
@@ -159,29 +176,39 @@ write("how-it-works/index.html", head("/how-it-works/", "How Paygrove works | Wa
 
 <section class="sec"><div class="wrap prose">
 <h2 id="pay">1. Your pay each week</h2>
+<p>Your pay has two parts. The wage is fixed. The Bitcoin bonus grows with your reviews and your tier.</p>
+''' + DIAGRAM + '''
 <table class="t">
-<tr><th>Part</th><th>How it’s paid</th><th>Can ratings change it?</th></tr>
+<tr><th>Part</th><th>How it’s paid</th><th>Can reviews change it?</th></tr>
 <tr><td><b>Guaranteed wage</b></td><td>Hourly, in U.S. dollars, through regular payroll with normal tax withholding. At or above the legal minimum wage where you work, plus overtime as the law requires.</td><td>Never.</td></tr>
-<tr><td><b>Weekly bonus</b></td><td>A set amount each week, paid in Bitcoin to your wallet. Shown in dollars.</td><td>Never.</td></tr>
-<tr><td><b>Rating bonus</b></td><td>Grows with great customer ratings during the week, paid in Bitcoin with the weekly bonus.</td><td>Only the current week’s unpaid amount, and only after checks.</td></tr>
+<tr><td><b>Weekly Bitcoin bonus</b></td><td>Your score × your tier’s bonus shares × the value of one share, set by your company and shown to the team. Paid every Friday in Bitcoin to your wallet, shown in dollars.</td><td>Only the current week’s unpaid bonus. It never goes below zero.</td></tr>
 </table>
 <p>Bonuses are wages too. They show on your pay stub at their dollar value on the day they’re paid, and taxes are withheld and reported the same way as the rest of your pay.</p>
 
-<h2 id="ratings">2. How ratings add up</h2>
-<p>Each completed visit can get one rating from the customer, from 1 to 5 stars. Each company sets a dollar value for one rating point and shows it to its team.</p>
+<h2 id="score">2. Your score: customers and teammates</h2>
+<p>Your score runs from 0 to 100 and uses the last four weeks of reviews, so one bad day can’t sink it.</p>
 <table class="t">
-<tr><th>Rating</th><th>Effect on that week’s rating bonus</th></tr>
-<tr><td>★★★★★ Great</td><td>+1 point, counts right away</td></tr>
-<tr><td>★★★★ Good</td><td>+½ point, counts right away</td></tr>
-<tr><td>★★★ Okay</td><td>No change</td></tr>
-<tr><td>★★ Not good</td><td>−½ point, only after it is verified</td></tr>
-<tr><td>★ Poor</td><td>−1 point, only after it is verified</td></tr>
-<tr><td>No rating</td><td>No change</td></tr>
+<tr><th>Part of your score</th><th>Where it comes from</th><th>Weight</th></tr>
+<tr><td><b>Customer reviews</b></td><td>After each visit, the customer can give 1 to 5 stars through a one-time link. No app, no account, no tip.</td><td>60%</td></tr>
+<tr><td><b>Peer reviews</b></td><td>Each week, teammates who worked with you can give 1 to 5 stars on teamwork, care and reliability, with an optional note.</td><td>40%</td></tr>
 </table>
-<p>The rating bonus for a week can never go below zero. A low rating can only reduce that week’s rating bonus before it is paid. Once a bonus is paid, it is yours.</p>
-<div class="callout"><b>Example.</b> In one week, Maya gets eight great ratings, two good ones and one verified poor rating. That’s 8 + 1 − 1 = 8 points. Her wage and weekly bonus are paid as always, and her rating bonus is 8 points times her company’s point value.</div>
+<p>Five stars counts as 100 and one star counts as 0. Customer reviews of 1 or 2 stars count only after they’re checked. No reviews in a week? Your score stays where it was.</p>
+<ul>
+<li><b>Peer reviews are private.</b> You see the stars and notes, not who wrote them. Managers can’t see who wrote what either.</li>
+<li><b>One review per teammate per week.</b> You can’t review yourself, and trading five-star reviews or ganging up on someone is flagged and removed.</li>
+</ul>
+<div class="callout"><b>Example.</b> Maya’s customers gave her 4.8 stars on average (that’s 95) and her teammates 4.6 stars (that’s 90). Her score is 95 × 60% + 90 × 40% = 93. She’s a Builder (tier 2), so her bonus this week is 93% of 1½ shares.</div>
 
-<h2 id="safeguards">3. Safeguards for team members</h2>
+<h2 id="tiers">3. Three tiers</h2>
+<p>There are only three tiers. Your tier sets how many bonus shares you get each week.</p>
+''' + RANKS_HTML + '''
+<ul>
+<li><b>Moving up</b> is reviewed every three months. It looks at your score over that time and at what your teammates say.</li>
+<li><b>Moving down</b> only happens after a full three months of low scores, with written notice first and the right to dispute it.</li>
+<li>Your tier never lowers your wage.</li>
+</ul>
+
+<h2 id="safeguards">4. Safeguards for team members</h2>
 <div class="never">
 <div>No cut to hourly wages</div><div>No cut to earned pay</div><div>No cut to wallet balances</div><div>No clawback of paid bonuses</div>
 </div>
@@ -192,7 +219,7 @@ write("how-it-works/index.html", head("/how-it-works/", "How Paygrove works | Wa
 <li><b>Ratings only follow the law.</b> Where local law limits how bonuses can change, the stricter rule wins, and a low rating simply won’t lower anything.</li>
 </ul>
 
-<h2 id="disputes">4. Disputing a rating</h2>
+<h2 id="disputes">5. Disputing a review</h2>
 <div class="split top" style="gap:28px">
 <ol class="steps">
 <li><b>Tap “Dispute”</b><span>Any rating in your app, within 14 days. Say what happened in your own words.</span></li>
@@ -204,7 +231,7 @@ write("how-it-works/index.html", head("/how-it-works/", "How Paygrove works | Wa
 </div>
 <p>Disputes never count against you, and nobody can be punished for raising one. You can also ask for a second review by a different person.</p>
 
-<h2 id="fraud">5. Keeping ratings honest</h2>
+<h2 id="fraud">6. Keeping reviews honest</h2>
 <ul>
 <li><b>One visit, one link.</b> Each rating link is signed, tied to one real completed visit, works once, and expires after 14 days.</li>
 <li><b>Links go to the customer.</b> Links are sent only to the contact the customer gave, or printed on their receipt. Team members can’t send or see them.</li>
@@ -213,7 +240,7 @@ write("how-it-works/index.html", head("/how-it-works/", "How Paygrove works | Wa
 <li><b>No personal tracking.</b> We don’t use ad trackers. Rating pages keep only what’s needed to check the rating.</li>
 </ul>
 
-<h2 id="wallet">6. Your wallet, your choice</h2>
+<h2 id="wallet">7. Your wallet, your choice</h2>
 <p>Your bonuses land in a Bitcoin wallet in the app. You can keep them there, send them to another wallet you control, spend them where Bitcoin is accepted, or turn them into dollars through a supported provider. <a href="/learn/">Learn the basics</a> before you move anything.</p>
 </div></section>
 ''' + FOOT)
@@ -236,7 +263,7 @@ write("fair-pay/index.html", head("/fair-pay/", "Fair pay. No tipping. | Paygrov
 </div>
 <ol class="steps">
 <li><b>A guaranteed wage.</b><span>Every team member gets a steady hourly wage that meets or beats every wage law where they work, paid through normal payroll.</span></li>
-<li><b>Weekly Bitcoin bonuses.</b><span>On top of that wage, team members get a bonus every week, shown in dollars and paid in Bitcoin.</span></li>
+<li><b>Weekly Bitcoin bonuses.</b><span>On top of that wage, team members get a bonus every week, shown in dollars and paid in Bitcoin. It grows with customer reviews, peer reviews and tier (there are three).</span></li>
 <li><b>No tips.</b><span>Team members don’t ask for or accept tips. Customers never see a tip jar, tip line or tip screen.</span></li>
 <li><b>Thanks without spending.</b><span>Customers who loved the service can leave a rating. Great ratings raise that person’s bonus.</span></li>
 <li><b>The company pays the reward.</b><span>Every bonus comes from the company. Customers never pay extra for good service.</span></li>
@@ -451,9 +478,9 @@ pages = ["/", "/how-it-works/", "/fair-pay/", "/learn/", "/rate/", "/app/", "/ca
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{D}{p}</loc></url>\n" for p in pages) + "</urlset>\n")
 write("robots.txt", "User-agent: *\nAllow: /\nDisallow: /r/\nSitemap: https://paygrove.ai/sitemap.xml\n")
 write("llms.txt", """# Paygrove
-> Paygrove is a pay and customer-ratings platform in development. Team members get a guaranteed wage through normal payroll, a weekly company-funded Bitcoin bonus always shown in U.S. dollars, and a rating bonus that grows with great customer ratings. Customers rate visits through a one-time link (receipt QR code, text or email) with no app, no account and no tip.
+> Paygrove is a pay and customer-ratings platform in development. Team members get a guaranteed wage through normal payroll, a weekly company-funded Bitcoin bonus always shown in U.S. dollars, that grows with customer reviews (60%), peer reviews (40%) and tier (three tiers). Customers rate visits through a one-time link (receipt QR code, text or email) with no app, no account and no tip.
 
-- [How it works](https://paygrove.ai/how-it-works/): pay parts, rating points, safeguards, disputes, fraud checks
+- [How it works](https://paygrove.ai/how-it-works/): pay parts, score, three tiers, safeguards, disputes, fraud checks
 - [Fair pay. No tipping.](https://paygrove.ai/fair-pay/): the employment policy every Paygrove company follows
 - [Bitcoin basics](https://paygrove.ai/learn/): holding, sending, spending, converting, fees, price swings, taxes, security, passkey-locked wallet backup
 - [Rate a visit](https://paygrove.ai/rate/): customer rating page

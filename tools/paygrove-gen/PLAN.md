@@ -14,12 +14,19 @@ Where things live
 ## Pay model (Brad 2026-12-02)
 - Base pay: the legal minimum wage where the person works (the higher of federal, state and local),
   in USD, through a normal payroll provider, with normal payroll tax withholding and overtime.
-- Weekly Bitcoin bonus (fixed, company-funded) + rating bonus (points × company point value).
+- Weekly Bitcoin bonus (Brad 2026-12-02) = score × tier shares × company's value of one share. Company-funded.
+  - Score 0-100 over a rolling 4 weeks: customer reviews 60% + peer reviews 40% (5★ = 100, 1★ = 0). Customer 1-2★ count only
+    after verification. No reviews in a week: score holds.
+  - Peer reviews: teammates who worked with you, 1-5★ on teamwork/care/reliability + optional note, weekly, private (reviewee and
+    managers don't see who wrote it), one per teammate per week, no self-review, collusion/brigading flagged and removed.
+  - Three tiers (Brad's names): Explorer (start, 1 share), Builder (growing, 1.5 shares), Guide (on the way to mastery, 2 shares).
+    Moving up reviewed quarterly (score + teammates). Moving down only after a full quarter of low scores, written notice, disputable.
 - Bonuses are wages: valued in USD on payday, on the pay stub and W-2, with federal/state withholding and
   FICA. Nothing is hidden from payroll.
-- Ratings: 5★ +1, 4★ +½, 3★ 0, 2★ −½ and 1★ −1 only after verification. Weekly rating bonus floors at 0.
-  Never touches wages, earned pay, wallet balances or paid bonuses. Disputes within 14 days, paused while
-  reviewed, decision in 5 business days by someone outside the team; ties go to the team member.
+- Bonus never below 0; only the current unpaid week can change. Never touches wages, earned pay, wallet balances or paid bonuses.
+  Disputes within 14 days, paused while reviewed, decision in 5 business days by someone outside the team; ties go to the team member.
+- Diagram: paygrove.ai home + /how-it-works; shared snippet tools/paygrove-gen/bonus_diagram.html on every brand fair-pay page
+  (Petgrove, Homegrove, Pureloo, Clothworks).
 
 ## Team chat (Brad 2026-12-02)
 - Part of the team app (web first): channels per company, messages, emoji reactions, GIFs, shout-outs. Warm and fun, not corporate.

@@ -108,6 +108,7 @@ page('custom/', 'Custom printing', 'Custom printed Clothworks stretch tees for t
 <div class="pic">{img('graphic-tee', 'White stretch tee with a vivid abstract ribbon print', 1024, 1024)}</div></div></section>
 <p class="note">Custom printing opens after our first collection. It isn't available yet.</p>''')
 
+BONUS_DIAGRAM = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "paygrove-gen", "bonus_diagram.html")).read()
 # ---- Fair pay
 page('fair-pay/', 'Fair pay and Bitcoin basics', 'How Clothworks pays its team: a guaranteed livable wage, weekly Bitcoin bonuses and no tipping. Plus Bitcoin basics: fees, price changes, taxes and wallet safety.', '''
 <section class="hero" style="grid-template-columns:1fr"><div><h1>Fair pay. No tipping.</h1><p class="lede" style="max-width:720px">How we pay the people who make and deliver our clothes, and what everyone on our team should know about Bitcoin.</p></div></section>
@@ -116,6 +117,8 @@ page('fair-pay/', 'Fair pay and Bitcoin basics', 'How Clothworks pays its team: 
 <li>On top of that, team members can earn weekly bonuses paid in Bitcoin.</li>
 <li>We don't ask for tips and our team doesn't accept them. You'll never see a tipping prompt from us.</li>
 <li>Bonuses are paid by us, never by customers.</li></ul>
+<h2>How bonuses are worked out</h2><p>Each week's bonus comes from what customers and teammates say about someone's work, and from their tier. There are three tiers.</p>
+''' + BONUS_DIAGRAM + '''
 <h2>How customers say thank you</h2><p>After an order, a fitting or a custom print job, you may get a private link by receipt, QR code, text or email to rate your experience. No app and no account are needed, and rating never costs you anything.</p>
 <ul><li>Great ratings raise the bonus a team member can earn that week.</li><li>A verified poor rating may lower a pending bonus that hasn't been earned yet, only where the law allows.</li><li>No rating means no change at all.</li><li>Guaranteed wages, pay already earned and money already in someone's wallet are never reduced.</li></ul>
 <h2>Fair to our team</h2><p>Every team member can see each rating that affects them and can dispute it. Disputes are reviewed by a person. We check ratings for fraud, duplicates and abuse, and ratings that fail those checks don't count.</p>
