@@ -91,15 +91,15 @@ def build(s):
 
 # ---------------------------------------------------------------- Clearmeadow
 def clearmeadow_body(s):
-    return f"""<section class="hero"><div><p class="eyebrow">Holistic community clinics, now in planning</p><h1>Care that keeps you well.</h1>
-<p class="lede">Clearmeadow is planning holistic neighborhood clinics at no cost to patients. A small, steady team looks after your whole self, body, mind, sleep, food and movement, and puts prevention first, so small problems never get the chance to grow.</p>
-<div class="btns"><a class="btn" href="/prevention/">Free preventive care guides</a><a class="btn ghost" href="#care">The care we're planning</a></div></div>
+    return f"""<section class="hero"><div><p class="eyebrow">Free non-emergency clinic · Opening first in Seattle</p><h1>A free clinic, open to everyone.</h1>
+<p class="lede">Clearmeadow is a free, non-emergency clinic open to all, opening first in Seattle, Washington. Everyone is welcome, and every visit is free. A small, steady team looks after your whole self, body, mind, sleep, food and movement, and puts prevention first, so small problems never get the chance to grow.</p>
+<div class="btns"><a class="btn" href="/prevention/">Free preventive care guides</a><a class="btn ghost" href="#care">The care we'll offer</a></div></div>
 {img(s,'hero','A doctor sitting at eye level with an older patient in a calm, sunlit clinic room, both smiling', prio=True)}</section>
 
 <section class="sec" id="why"><div class="split"><div><h2>Why we're building it</h2>
 <p>Too many people put off seeing a doctor. Maybe the wait is long, the visit is rushed, or the bill is a worry. Small problems grow into big ones that way.</p>
 <p>We want a clinic you'd actually go to: close to home, easy to walk into, and with enough time in every visit that you leave understanding your own health.</p>
-<div class="pills"><span class="pill">Whole-person care</span><span class="pill">Prevention first</span><span class="pill">Longer visits</span><span class="pill">The same team each time</span><span class="pill">No cost to patients</span><span class="pill">Plain answers</span></div></div>
+<div class="pills"><span class="pill">Whole-person care</span><span class="pill">Prevention first</span><span class="pill">Longer visits</span><span class="pill">The same team each time</span><span class="pill">Free for everyone</span><span class="pill">Non-emergency care</span><span class="pill">Plain answers</span></div></div>
 {img(s,'waiting','A bright, quiet clinic waiting room with wood benches, plants and soft daylight')}</div></section>
 
 <section class="sec" id="prevention"><h2>Prevention comes first</h2><p class="sub">Most heart disease, type 2 diabetes and many cancers can be prevented or caught early. We've gathered the best public guidance into free, plain-language guides that anyone can read, print and share.</p>
@@ -112,7 +112,7 @@ def clearmeadow_body(s):
 <div class="step"><h3>Get checked</h3><p>Exams, basic lab tests and screenings done right there when we can, so you aren't sent all over town.</p></div>
 <div class="step"><h3>Leave with a plan</h3><p>Clear next steps in plain words, written down for you, and a team that checks in on how it's going.</p></div></div></section>
 
-<section class="sec" id="care"><h2>The care we're planning</h2><p class="sub">Everyday care for the whole family, in one familiar place.</p>
+<section class="sec" id="care"><h2>The care we'll offer</h2><p class="sub">Everyday care for the whole family, in one familiar place.</p>
 <div class="tiles">
 <div class="d">{img(s,'checkup','A nurse checking a man’s blood pressure in a bright exam room')}<div class="t"><h3>Checkups and screenings</h3><p>Yearly checkups, blood pressure, vision, cholesterol and the routine screenings that catch problems early.</p></div></div>
 <div class="d">{img(s,'family','A pediatric nurse listening to a young child’s heartbeat while the parent holds the child')}<div class="t"><h3>Kids and families</h3><p>Well-child visits, school and sports physicals, and a calm place for little ones.</p></div></div>
@@ -127,7 +127,7 @@ def clearmeadow_body(s):
 <p>Our team will also help with the things around care that matter just as much: getting your medicines, finding a specialist, and following up after a hospital stay.</p></div>
 {img(s,'team','A small group of doctors and nurses in a clinic hallway, relaxed and talking together')}</div></section>
 
-<section class="sec"><div class="band"><div><h2>Close to home</h2><p>We picture Clearmeadow clinics on ordinary streets: next to the library, the grocery store and the bus stop, with hours that fit around a working day.</p><p>Every clinic is meant to feel like part of the neighborhood, not a place you have to brace yourself for.</p></div>
+<section class="sec"><div class="band"><div><h2>Opening first in Seattle</h2><p>Our first clinic will open in Seattle, on an ordinary street: next to the library, the grocery store and the bus stop, with hours that fit around a working day.</p><p>Every clinic is meant to feel like part of the neighborhood, not a place you have to brace yourself for.</p></div>
 {img(s,'street','A small, welcoming neighborhood clinic storefront with large windows and green plants on a tree-lined street')}</div></section>
 
 <section class="sec" id="guides"><h2>Health guides</h2><p class="sub">Plain, sourced answers to questions people often feel awkward asking.</p><div class="cards">
@@ -138,7 +138,7 @@ def clearmeadow_body(s):
 <div class="card"><h3>Respect for everyone</h3><p>Everyone is welcome, whoever they are and wherever they come from.</p></div>
 <div class="card"><h3>Your information stays yours</h3><p>Health records kept private and shared only with your say-so.</p></div>
 <div class="card"><h3>Plain words</h3><p>No jargon. If something is unclear, we explain it again.</p></div></div></section>
-<p class="note">Clearmeadow is in planning, and no clinic is open yet. This site isn't medical advice. In an emergency, call 911.</p>"""
+<p class="note">Clearmeadow is a free non-emergency clinic, open to all. Our first clinic will open in Seattle, Washington, and isn't open yet. For a medical emergency, call 911 or go to the nearest emergency room. This site isn't medical advice.</p>"""
 
 
 # ---------------------------------------------------------------- Clearmeadow guide: cannabis harm reduction
@@ -229,9 +229,9 @@ def cannabis_guide(s):
 </article>"""
 
 CLEAR = dict(domain="clearmeadow.ai", name="Clearmeadow",
-    title="Clearmeadow | Holistic community clinics, prevention first",
-    desc="Clearmeadow is planning holistic neighborhood clinics at no cost to patients, built around prevention, with free public guides to screenings, food, movement, sleep and more.",
-    llms="Clearmeadow is planning holistic neighborhood community clinics at no cost to patients, built around preventive care. Free public-domain preventive care guides at /prevention/. Longer visits, the same small team of licensed doctors and nurses each time, checkups, family care, ongoing conditions, mental health support, women's health and on-site labs. In planning; no clinic is open yet.",
+    title="Clearmeadow | Free non-emergency clinic, open to all",
+    desc="Clearmeadow is a free, non-emergency clinic open to all, opening first in Seattle. Whole-person care built around prevention, with free public guides to screenings, food, movement, sleep and more.",
+    llms="Clearmeadow is a free, non-emergency clinic open to all, opening first in Seattle, Washington, built around whole-person preventive care. Every visit is free; emergencies go to 911. Free public-domain preventive care guides at /prevention/. Longer visits, the same small team of licensed doctors and nurses each time, checkups, family care, ongoing conditions, mental health support, women's health and on-site labs. The first Seattle clinic is not open yet.",
     nav=[("why", "Why"), ("prevention", "Prevention"), ("visit", "A visit"), ("care", "Care"), ("team", "Team"), ("guides", "Guides")],
     pages=clearmeadow_prevention.build_prevention, foot='<a href="/prevention/">Prevention</a> <span aria-hidden="true">·</span> <a href="/research/">Research</a> <span aria-hidden="true">·</span> ', llms_full=clearmeadow_prevention.glimmer_text,
     icon="<svg viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='#2e6b5e'/><path d='M4 24c4-3 8-3 12 0s8 3 12 0' stroke='#cfe8d8' stroke-width='2' fill='none' stroke-linecap='round'/><rect x='14' y='7' width='4' height='12' rx='1' fill='#fff'/><rect x='10' y='11' width='12' height='4' rx='1' fill='#fff'/></svg>",
