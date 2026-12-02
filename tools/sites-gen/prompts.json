@@ -1489,6 +1489,13 @@
    "size": "1536x1024",
    "prompt": "A hand sliding a slim rechargeable battery pack out of the bottom of the interior side of a smart deadbolt on a front door, while holding a second charged pack, soft daylight, no text",
    "common": "Photorealistic architectural and lifestyle photograph, natural light, warm and calm, true-to-life detail. No text, no words, no letters, no logos, no signage text, no watermarks."
+  },
+  {
+   "site": "swapwell.ai",
+   "id": "c-lock-card",
+   "size": "1536x1024",
+   "prompt": "Close-up of a hand holding a small matte graphite NFC key fob on a key ring against the round dark glass reader of a slim matte graphite smart deadbolt mounted on the opening edge side of a wooden front door, the reader's amber ring glowing, a plain white NFC card in the other hand, daylight, no text or logos",
+   "common": "Photorealistic architectural and lifestyle photograph, natural light, warm and calm, true-to-life detail. No text, no words, no letters, no logos, no signage text, no watermarks."
   }
  ]
 }

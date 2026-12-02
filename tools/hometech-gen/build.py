@@ -146,6 +146,19 @@ BOLT_SVG = """<div class="diagram"><svg viewBox="0 0 960 400" role="img" aria-la
 <text x="40" y="380" class="m">Strong, centered signal = door shut and lined up, so the bolt throws. Weak or off-center = door open or shifted, so it stays put and alerts you.</text>
 </svg></div>"""
 
+SRC_CARD = [
+ ("MIFARE DESFire EV3: high-security contactless IC", "NXP Semiconductors", "https://www.nxp.com/products/MF3DHx3",
+  "The secure NFC card chip our cards and fobs use. It proves itself with strong AES encryption and secure messaging, so it cannot be copied the way old cards can."),
+ ("Secure credentials with MIFARE DESFire EV3", "Verkada", "https://verkada.com/blog/secure-credentials-with-verkada-mifare-desfire-ev3",
+  "A plain explanation of why access control systems are moving to DESFire EV3 cards and what makes them hard to clone."),
+ ("HID: stop selling cracked 125 kHz credentials", "IPVM", "https://ipvm.com/reports/hid-125",
+  "Shows that the old 125 kHz proximity cards still common in buildings can be read and copied in seconds. Our lock will not accept them."),
+ ("RFID proximity cloning attacks", "Black Hills Information Security", "https://www.blackhillsinfosec.com/rfid-proximity-cloning-attacks/",
+  "Security testers show how they copy badges from a short distance. It is why every card tap on our lock is a fresh encrypted challenge, not a fixed number."),
+ ("How secure is your security badge?", "Krebs on Security", "https://krebsonsecurity.com/2014/08/how-secure-is-your-security-badge/",
+  "An early, widely read look at how easily cheap badges are cloned, and how slowly the industry moved to secure cards."),
+]
+
 # ---------- pages ----------
 def build(s, out, page, img, esc, write, os):
     N = s["name"]
@@ -304,8 +317,11 @@ def build(s, out, page, img, esc, write, os):
 <div class="step"><h3>Tap</h3><p>Hold your phone near the lock, or just walk up if your phone supports hands-free.</p></div>
 <div class="step"><h3>Confirm</h3><p>Your phone asks for your face, fingerprint or phone code, like any passkey sign-in.</p></div>
 <div class="step"><h3>Open</h3><p>The lock checks the signature and turns the bolt. Nothing secret ever leaves your phone.</p></div></div></section>
-<section class="sec split" id="share"><div><h2>Give someone access with a link</h2><p>Open your home hub's page in any browser and choose "Add a person." The hub makes a one-time invite link. You send it however you like. Your guest can add their face, their passkey, or both.</p>
+<section class="sec split" id="share"><div><h2>Give someone access with a link</h2><p>Open your home hub's page in any browser and choose "Add a person." The hub makes a one-time invite link. You send it however you like. Your guest can add their face, their passkey, an NFC card, or any mix.</p>
 <p>Your guest opens the link and their phone makes a new passkey for your door, with their face or fingerprint. Only the public half of that passkey is sent to your lock. To add a face, the guest stands at the door once while the invite is open, and the lock learns it on the spot. Their face never leaves the lock. You pick when it works: always, weekdays from 9 to 5, or just this Saturday. Remove it any time and it stops working at once.</p></div>{img("c-lock-share", "A homeowner adding a guest's passkey from a simple web page")}</section>
+<section class="sec split"><div><h2>Tap a card or a key fob</h2><p>Not everyone wants to use a phone. Kids, grandparents, dog walkers and cleaners can carry a small NFC card or key fob instead. Tap it on the round reader and the door opens.</p>
+<p>Our cards use secure chips (MIFARE DESFire EV3) that answer a fresh encrypted challenge every time, so they can't be copied the way old building badges can. Security keys that speak FIDO2 over NFC work too. Old 125 kHz cards are not accepted.</p>
+<p>Add a card by tapping it once while the hub's "Add a card" page is open. Lost a card? Remove it from the hub page and it stops working at once, from anywhere.</p></div>{img("c-lock-card", "A hand tapping a small NFC key fob on the round reader of the lock")}</section>
 <section class="sec"><h2>Why passkeys are safer than codes</h2><div class="facts">
 <div class="fact"><b>Your face stays on the door</b><p>Face patterns are kept in a secure chip in the lock, encrypted, and can be wiped from the hub page in one tap. You can turn Face Unlock off at any time.</p></div>
 <div class="fact"><b>Nothing to steal</b><p>A door code can be watched, guessed or passed on. A passkey's secret never leaves the phone, and the lock only stores the public half.</p></div>
@@ -320,6 +336,8 @@ def build(s, out, page, img, esc, write, os):
  ("Misalignment", "If the bolt and strike don't line up, it doesn't lock and alerts the hub, showing which way the door has shifted"),
  ("Face privacy", "Stored only as an encrypted pattern on the lock, never a photo, never in a cloud; wipe or turn off any time"),
  ("Face sharing", "Guests enroll their own face at the door with a one-time invite from the hub"),
+ ("NFC cards and fobs", "Secure MIFARE DESFire EV3 cards and fobs with AES challenge on every tap, plus FIDO2 NFC security keys; 125 kHz cards refused"),
+ ("Card sharing", "Add a card by tapping it once from the hub page; remove it from anywhere and it stops at once"),
  ("Passkey path", "Tap the lock's NFC tag or scan its small screen; the phone's normal passkey prompt (WebAuthn) signs a fresh challenge from the lock"),
  ("Wallet keys", "Aliro over NFC, Bluetooth and ultra-wideband, so phone and watch wallet keys work too"),
  ("Who can enter", "Stored as public keys in a secure chip inside the lock, with schedules for each person"),
@@ -353,6 +371,7 @@ def build(s, out, page, img, esc, write, os):
  ("c-lock-share", "Add a person", "A simple page on the home hub makes a one-time invite link."),
  ("c-lock-exploded", "Every part, apart", "Reader front, secure chip board, motor pack, battery tray and key cylinder."),
  ("c-lock-inside", "Inside the door", "A thumb turn, the auto-lock switch and the battery pack."),
+ ("c-lock-card", "Card or fob", "Tap a secure NFC card or key fob on the reader."),
  ("c-lock-switch", "Auto-lock switch", "Slide up for on, down for off, with a small light."),
  ("c-lock-packs", "Two battery packs", "One in the lock, one charging on the USB-C dock."),
  ("c-lock-swap", "Swap in seconds", "Pull out the low pack, push in the charged one."),
@@ -365,7 +384,7 @@ def build(s, out, page, img, esc, write, os):
 <div class="step"><h3>Prove the bolt sensor</h3><p>Test the bolt-tip sensor and strike magnet on doors that sag, swell in humid weather and get slammed, until it never locks with the door open and always catches a misaligned bolt.</p></div>
 <div class="step"><h3>Break it on purpose</h3><p>Independent security researchers attack it, including relay and radio attacks, and we publish what they find.</p></div>
 <div class="step"><h3>Certify and test in homes</h3><p>Lock safety and durability testing, then a small run on real doors in Taylor, Texas homes.</p></div></div></section>
-<section class="sec"><h2>Research behind this design</h2>{sources(SRC_LOCK)}</section>
+<section class="sec"><h2>Research behind this design</h2>{sources(SRC_LOCK)}<h3 style="margin-top:28px">NFC cards</h3>{sources(SRC_CARD)}</section>
 <section class="sec">{OPEN_NOTE}</section>"""
     write(os.path.join(out, "lock", "index.html"), page(s, f"Passkey Lock | {N}", f"The {N} Passkey Lock: your door unlocks with Face Unlock or the passkey on your phone, matched locally, shared by invite link. No codes, no app, no cloud. Open design.", lock, "/lock/"))
     paths.append("/lock/")
