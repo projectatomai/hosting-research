@@ -45,7 +45,8 @@ async function turnstileOk(token, ip, secret) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, rawEnv) {
+    const env = { INBOX: 'hello@projectatom.ai', FROM_EMAIL: 'hello@fieldofwhy.ai', FROM_NAME: 'Field of Why AI', ALLOWED_ORIGINS: 'https://fieldofwhy.ai', ...rawEnv };
     const allowed = (env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
     const origin = request.headers.get('Origin') || '';
     const corsOrigin = allowed.includes(origin) ? origin : '';
