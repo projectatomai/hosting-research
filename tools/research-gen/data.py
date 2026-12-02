@@ -731,3 +731,23 @@ SITES['platewell.ai'] = dict(
     ("Regional Food Hub Resource Guide", "U.S. Department of Agriculture, Agricultural Marketing Service", "2012", "https://www.ams.usda.gov/sites/default/files/media/Regional%20Food%20Hub%20Resource%20Guide.pdf",
      "USDA's guide to food hubs: local groups that gather, store and deliver food from many small and mid-sized farms so restaurants, schools and stores can buy local food in volume. A key piece of how a chain can source locally."),
   ])
+SITES['rollwell.ai'] = dict(
+  intro="We are designing affordable, repairable electric cars in Taylor, Texas, with an open battery pack and drive unit, free fast charging and every design in the public domain. Here is the public research behind our plans: batteries, charging, safety, repair, manufacturing and what it takes to build a car in the United States. Nothing here is built or certified yet.",
+  items=[
+    ("Global EV Outlook 2025", "International Energy Agency", "2025", "https://www.iea.org/reports/global-ev-outlook-2025",
+     "The IEA's yearly survey of electric cars worldwide: sales, battery costs, charging and policy. Electric cars keep growing as battery costs fall, and lithium iron phosphate (LFP) batteries have become a large share of the market. It is the big picture our plans start from."),
+    ("SAE J3400: North American Charging System", "SAE International", "2024", "https://www.sae.org/standards/content/j3400/",
+     "The standard for the charging plug most U.S. carmakers and charging networks have moved to. Using it means our cars can charge at most public fast chargers, and our chargers can serve most other cars."),
+    ("National Electric Vehicle Infrastructure standards (23 CFR 680)", "U.S. Federal Highway Administration", "2023", "https://www.ecfr.gov/current/title-23/chapter-I/subchapter-G/part-680",
+     "The federal minimum standards for publicly funded chargers: power levels, uptime of at least 97 percent, open payment, open data and accessibility. We plan every Rollwell Charge station to meet them."),
+    ("Federal Motor Vehicle Safety Standards", "National Highway Traffic Safety Administration", "", "https://www.nhtsa.gov/laws-regulations/fmvss",
+     "The rules every new car sold in the U.S. must meet, from brakes and lights to crash protection and electric-vehicle battery safety. A car company certifies its own cars against them, so they shape every design decision from the start."),
+    ("Nixing the Fix: an FTC report to Congress on repair restrictions", "U.S. Federal Trade Commission", "2021", "https://www.ftc.gov/reports/nixing-fix-ftc-report-congress-repair-restrictions",
+     "The FTC found little evidence that limiting who can repair products protects consumers, and found that such limits raise costs and narrow choices. It is the case for our open manuals, parts and diagnostics."),
+    ("Complying with the Made in USA standard", "U.S. Federal Trade Commission", "", "https://www.ftc.gov/business-guidance/resources/complying-made-usa-standard",
+     "A product can be called Made in USA only when all or virtually all of it is made here. We will show our parts content openly and claim only what is true."),
+    ("ReCell Center for advanced battery recycling", "Argonne National Laboratory and U.S. Department of Energy", "", "https://recellcenter.org/",
+     "A national lab center developing ways to recycle lithium-ion batteries directly back into battery materials. Our pack is designed so modules can be reused as storage and then recycled."),
+    ("GREET life-cycle model", "Argonne National Laboratory", "", "https://greet.anl.gov/",
+     "A free, widely used model for the full life-cycle emissions of vehicles and fuels, from mining and manufacturing to driving and recycling. We use tools like it to judge design choices honestly."),
+  ])

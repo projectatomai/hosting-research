@@ -1496,6 +1496,160 @@
    "size": "1536x1024",
    "prompt": "Close-up of a hand holding a small matte graphite NFC key fob on a key ring against the round dark glass reader of a slim matte graphite smart deadbolt mounted on the opening edge side of a wooden front door, the reader's amber ring glowing, a plain white NFC card in the other hand, daylight, no text or logos",
    "common": "Photorealistic architectural and lifestyle photograph, natural light, warm and calm, true-to-life detail. No text, no words, no letters, no logos, no signage text, no watermarks."
+  },
+  {
+   "site": "rollwell.ai",
+   "id": "hero",
+   "size": "1536x1024",
+   "prompt": "a compact five-door electric hatchback with a clean rounded-rectangle shape, short overhangs, flush door handles, a thin full-width light bar front and rear, large windows, matte sage green paint, black wheel-arch trim and simple 18-inch aero wheels, driving along a quiet two-lane Texas Hill Country road at golden hour, motion in the wheels, wildflowers on the roadside",
+   "common": "Photorealistic automotive editorial photograph, natural light, true-to-life detail. No text, no words, no letters, no logos, no badges, no brand marks, no license plate text, no watermarks."
+  },
+  {
+   "site": "rollwell.ai",
+   "id": "one",
+   "size": "1536x1024",
+   "prompt": "a compact five-door electric hatchback with a clean rounded-rectangle shape, short overhangs, flush door handles, a thin full-width light bar front and rear, large windows, matte sage green paint, black wheel-arch trim and simple 18-inch aero wheels, parked on a quiet tree-lined residential street in a small Texas town, three-quarter front view",
+   "common": "Photorealistic automotive editorial photograph, natural light, true-to-life detail. No text, no words, no letters, no logos, no badges, no brand marks, no license plate text, no watermarks."
+  },
+  {
+   "site": "rollwell.ai",
+   "id": "roam",
+   "size": "1536x1024",
+   "prompt": "a longer electric crossover wagon in the same clean design language (rounded-rectangle shape, thin full-width light bar, flush glass), long flat roof with black roof rails, deep blue paint, 19-inch aero wheels, on a Texas Hill Country highway pull-out at sunset with bikes on a rear hitch rack, three-quarter view",
+   "common": "Photorealistic automotive editorial photograph, natural light, true-to-life detail. No text, no words, no letters, no logos, no badges, no brand marks, no license plate text, no watermarks."
+  },
+  {
+   "site": "rollwell.ai",
+   "id": "haul",
+   "size": "1536x1024",
+   "prompt": "a compact electric pickup truck in the same clean design language (rounded-rectangle cab, thin full-width light bar), short four-door crew cab and an open five-foot bed, warm sand paint, black bumpers, rugged 18-inch wheels, parked at a Texas ranch with lumber and tools in the bed, a worker plugging a power tool into an outlet in the bed",
+   "common": "Photorealistic automotive editorial photograph, natural light, true-to-life detail. No text, no words, no letters, no logos, no badges, no brand marks, no license plate text, no watermarks."
+  },
+  {
+   "site": "rollwell.ai",
+   "id": "lineup",
+   "size": "1536x1024",
+   "prompt": "three electric vehicles parked side by side in a clean bright studio: a compact five-door electric hatchback with a clean rounded-rectangle shape, short overhangs, flush door handles, a thin full-width light bar front and rear, large windows, matte sage green paint, black wheel-arch trim and simple 18-inch aero wheels; a longer electric crossover wagon in the same clean design language (rounded-rectangle shape, thin full-width light bar, flush glass), long flat roof with black roof rails, deep blue paint, 19-inch aero wheels; a compact electric pickup truck in the same clean design language (rounded-rectangle cab, thin full-width light bar), short four-door crew cab and an open five-foot bed, warm sand paint, black bumpers, rugged 18-inch wheels. Consistent family design",
+   "common": "Photorealistic automotive editorial photograph, natural light, true-to-life detail. No text, no words, no letters, no logos, no badges, no brand marks, no license plate text, no watermarks."
+  },
+  {
+   "site": "rollwell.ai",
+   "id": "platform",
+   "size": "1536x1024",
+   "prompt": "a bare electric car rolling chassis with no body: a flat battery floor pack between the axles, compact electric drive units at front and rear axles, four wheels and tires, suspension and steering, on a clean light gray workshop floor, three-quarter view",
+   "common": "Premium product and industrial photography, photorealistic, soft natural light, true-to-life materials, clean modern automotive engineering. No people. No text, no words, no letters, no logos, no badges, no brand marks, no license plates, no watermarks."
+  },
+  {
+   "site": "rollwell.ai",
+   "id": "base",
+   "size": "1536x1024",
+   "prompt": "a clean technical cutaway rendering of an electric car platform from above: flat battery pack of identical modules between the axles, front and rear subframes, crash rails, on a light background, studio lighting",
+   "common": "Premium product and industrial photography, photorealistic, soft natural light, true-to-life materials, clean modern automotive engineering. No people. No text, no words, no letters, no logos, no badges, no brand marks, no license plates, no watermarks."
+  },
+  {
+   "site": "rollwell.ai",
+   "id": "pack",
+   "size": "1536x1024",
+   "prompt": "an open electric car battery pack on a workbench: rows of identical gray rectangular battery modules, an aluminum cooling plate, neatly routed orange high-voltage cables and a service disconnect handle, top three-quarter view",
+   "common": "Premium product and industrial photography, photorealistic, soft natural light, true-to-life materials, clean modern automotive engineering. No people. No text, no words, no letters, no logos, no badges, no brand marks, no license plates, no watermarks."
+  },
+  {
+   "site": "rollwell.ai",
+   "id": "drive",
+   "size": "1536x1024",
+   "prompt": "a compact electric car drive unit on an engineering stand: motor, silicon carbide inverter and single-speed gearbox in one cast aluminum housing, inverter cover removed showing the power module, studio light",
+   "common": "Premium product and industrial photography, photorealistic, soft natural light, true-to-life materials, clean modern automotive engineering. No people. No text, no words, no letters, no logos, no badges, no brand marks, no license plates, no watermarks."
+  },
+  {
+   "site": "rollwell.ai",
+   "id": "brain",
+   "size": "1536x1024",
+   "prompt": "a tidy electric car wiring harness with color-coded wires and a few small aluminum zone controller modules laid out neatly on a bright lab bench",
+   "common": "Premium product and industrial photography, photorealistic, soft natural light, true-to-life materials, clean modern automotive engineering. No people. No text, no words, no letters, no logos, no badges, no brand marks, no license plates, no watermarks."
+  },
+  {
+   "site": "rollwell.ai",
+   "id": "cabin",
+   "size": "1536x1024",
+   "prompt": "the interior of a modern affordable electric hatchback: a large landscape center touchscreen showing a generic map with no readable text, a small driver display, physical climate control knobs, light gray washable fabric seats, simple clean dashboard, daylight through big windows",
+   "common": "Premium product and industrial photography, photorealistic, soft natural light, true-to-life materials, clean modern automotive engineering. No people. No text, no words, no letters, no logos, no badges, no brand marks, no license plates, no watermarks."
+  },
+  {
+   "site": "rollwell.ai",
+   "id": "assist",
+   "size": "1536x1024",
+   "prompt": "a compact sage-green electric hatchback driving on an empty closed test track lined with traffic cones, small camera and radar sensor housings visible behind the windshield and in the front bumper, overcast light",
+   "common": "Photorealistic automotive editorial photograph, natural light, true-to-life detail. No text, no words, no letters, no logos, no badges, no brand marks, no license plate text, no watermarks."
+  },
+  {
+   "site": "rollwell.ai",
+   "id": "sim",
+   "size": "1536x1024",
+   "prompt": "two engineers in a bright modern office looking at large monitors showing a 3D simulation of a car driving through a virtual city with colored sensor overlays, no readable text on screens, candid",
+   "common": "Photorealistic editorial photograph, natural light, real people with natural diverse appearances. No text, no words, no letters, no logos, no watermarks."
+  },
+  {
+   "site": "rollwell.ai",
+   "id": "charge",
+   "size": "1536x1024",
+   "prompt": "a bright, shaded electric car fast-charging plaza beside a Texas highway: a long white canopy with solar panels on top, slim charging posts, a sage-green compact hatchback and a deep-blue crossover wagon charging, benches and shade trees",
+   "common": "Photorealistic automotive editorial photograph, natural light, true-to-life detail. No text, no words, no letters, no logos, no badges, no brand marks, no license plate text, no watermarks."
+  },
+  {
+   "site": "rollwell.ai",
+   "id": "charge-night",
+   "size": "1536x1024",
+   "prompt": "a brightly lit, clean electric car fast-charging station at night with a canopy, slim charging posts, pull-through bays, benches, a single sage-green hatchback charging, calm and safe feeling",
+   "common": "Photorealistic automotive editorial photograph, natural light, true-to-life detail. No text, no words, no letters, no logos, no badges, no brand marks, no license plate text, no watermarks."
+  },
+  {
+   "site": "rollwell.ai",
+   "id": "home-charge",
+   "size": "1536x1024",
+   "prompt": "a tidy home garage at night with a simple wall-mounted EV charger and coiled cable plugged into a sage-green compact electric hatchback, warm light",
+   "common": "Photorealistic automotive editorial photograph, natural light, true-to-life detail. No text, no words, no letters, no logos, no badges, no brand marks, no license plate text, no watermarks."
+  },
+  {
+   "site": "rollwell.ai",
+   "id": "repair",
+   "size": "1536x1024",
+   "prompt": "an independent mechanic in a small neighborhood garage removing one gray battery module from the underside of an electric car raised on a lift, insulated gloves and safety glasses, candid",
+   "common": "Photorealistic editorial photograph, natural light, real people with natural diverse appearances, true-to-life detail. No text, no words, no letters, no logos, no watermarks."
+  },
+  {
+   "site": "rollwell.ai",
+   "id": "parts",
+   "size": "1536x1024",
+   "prompt": "a clean parts room with open metal shelves of clearly arranged electric car replacement parts: brake pads, rotors, a compact drive unit, gray battery modules, a front bumper, small bins with blank labels",
+   "common": "Premium product and industrial photography, photorealistic, soft natural light, true-to-life materials, clean modern automotive engineering. No people. No text, no words, no letters, no logos, no badges, no brand marks, no license plates, no watermarks."
+  },
+  {
+   "site": "rollwell.ai",
+   "id": "training",
+   "size": "1536x1024",
+   "prompt": "an instructor teaching a small group of mechanics high-voltage safety at an electric car training stand with orange cables, insulated gloves on the table, bright training room, candid",
+   "common": "Photorealistic editorial photograph, natural light, real people with natural diverse appearances. No text, no words, no letters, no logos, no watermarks."
+  },
+  {
+   "site": "rollwell.ai",
+   "id": "factory",
+   "size": "1536x1024",
+   "prompt": "a bright, clean modern electric car assembly line: workers fitting doors to sage-green and deep-blue car bodies moving on a line, skylights, candid",
+   "common": "Photorealistic editorial photograph, natural light, real people with natural diverse appearances, true-to-life detail. No text, no words, no letters, no logos, no signage text, no watermarks."
+  },
+  {
+   "site": "rollwell.ai",
+   "id": "taylor",
+   "size": "1536x1024",
+   "prompt": "a wide view of a clean modern single-story factory building with a white facade and solar panels on the roof, under a big blue sky on the flat Texas prairie, wildflowers in front",
+   "common": "Photorealistic automotive editorial photograph, natural light, true-to-life detail. No text, no words, no letters, no logos, no badges, no brand marks, no license plate text, no watermarks."
+  },
+  {
+   "site": "rollwell.ai",
+   "id": "team",
+   "size": "1536x1024",
+   "prompt": "a small team of engineers and designers gathered around a full-size clay model of a compact hatchback in a bright design studio, one designer smoothing the clay, candid",
+   "common": "Photorealistic editorial photograph, natural light, real people with natural diverse appearances. No text, no words, no letters, no logos, no watermarks."
   }
  ]
 }

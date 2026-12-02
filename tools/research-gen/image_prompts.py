@@ -216,6 +216,11 @@ P = {
   'A young woman at a cafe table picking up a work shift on her phone, coffee beside her, relaxed, the phone screen not readable',
   'A small staffing team planning the week together around a big table in a bright converted warehouse office, laptops with blurred screens, collaborative',
   'Close-up of a hand holding a phone with a blurred calendar-like grid of colorful blocks, a backpack strap on the shoulder, travel mood'],
+ 'rollwell.ai': [
+  'A sage-green compact electric hatchback with a clean rounded shape driving on a Texas country road at golden hour, no badges or text',
+  'An engineer testing a gray electric car battery module on a lab bench with cables and a cooling plate, bright lab',
+  'A small team of car engineers, a mechanic and a designer reviewing a bare electric car chassis together in a bright Texas workshop',
+  'Close-up of a gloved hand plugging a charging connector into the charge port of a sage-green electric car'],
 }
 SIZES = {'hero': '1536x1024', 'how': '1024x1024', 'team': '1536x1024', 'detail': '1024x1024'}
 IDS = list(SIZES)

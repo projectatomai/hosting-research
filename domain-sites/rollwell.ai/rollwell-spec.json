@@ -1,0 +1,76 @@
+{
+  "status": "Design targets only. No Rollwell car has been built or tested; every number may change.",
+  "license": "CC0 1.0 (public domain)",
+  "company": {
+    "name": "Rollwell",
+    "based": "Taylor, Texas, USA"
+  },
+  "platform": {
+    "battery_chemistry": "LFP (lithium iron phosphate), no cobalt or nickel",
+    "battery_layout": "Identical replaceable modules in a flat floor pack",
+    "charging_inlet": "SAE J3400",
+    "fast_charge_target": "10 to 80 percent in about 30 minutes",
+    "home_charging": "120 V outlet or 240 V home charger; open home charger design",
+    "drive_units": "Rear permanent-magnet motor; front induction motor on all-wheel-drive cars",
+    "inverter": "Silicon carbide",
+    "electronics": "Zone controllers; standard diagnostics port; open fault codes",
+    "software": "Open; over-the-air updates with plain-language release notes",
+    "phone_integration": "Designed for Apple CarPlay and Android Auto",
+    "subscriptions": "None required; no paid feature unlocks"
+  },
+  "cars": {
+    "one": {
+      "name": "Rollwell One",
+      "body": "Compact five-door hatchback",
+      "seats": 5,
+      "drive": "Rear-wheel drive, one motor",
+      "battery": "Standard pack",
+      "range_target_miles": 250,
+      "length_target_in": 165,
+      "turning_circle_target_ft": 35,
+      "cargo": "Hatch with fold-flat rear seats",
+      "bidirectional": "Outlets in cabin"
+    },
+    "roam": {
+      "name": "Rollwell Roam",
+      "body": "Crossover wagon with roof rails",
+      "seats": 5,
+      "drive": "All-wheel drive, two motors",
+      "battery": "Large pack",
+      "range_target_miles": 320,
+      "length_target_in": 185,
+      "towing": "Small trailer or bike rack hitch",
+      "cargo": "Long cargo floor",
+      "bidirectional": "Home backup through an approved transfer switch"
+    },
+    "haul": {
+      "name": "Rollwell Haul",
+      "body": "Compact pickup, regular or crew cab; flatbed and van planned",
+      "seats": "2 or 5",
+      "drive": "All-wheel drive, two motors",
+      "battery": "Large pack",
+      "range_target_miles": 280,
+      "length_target_in": 195,
+      "bed": "Fits a 4 x 8 ft sheet with the tailgate down",
+      "outlets": "120 V and 240 V in bed and cab",
+      "bidirectional": "Home backup through an approved transfer switch"
+    }
+  },
+  "safety": [
+    "FMVSS (all applicable)",
+    "Automatic emergency braking",
+    "Adaptive cruise and lane centering",
+    "Driver monitoring",
+    "Target: top NCAP and IIHS ratings",
+    "ISO 26262 functional safety",
+    "UN R155 cybersecurity"
+  ],
+  "repair": [
+    "Free service manuals",
+    "Wiring diagrams",
+    "Parts catalog with every part sold separately",
+    "Open diagnostics",
+    "Battery modules replaceable one at a time",
+    "Bolt-on bumpers and fenders"
+  ]
+}

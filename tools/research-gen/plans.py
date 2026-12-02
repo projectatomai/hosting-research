@@ -556,8 +556,23 @@ PLANS.update({
         decided=['Memory-safe tools where we can.', 'Share what we learn.'], next=['More open tools.']),
 })
 
+PLANS['rollwell.ai'] = dict(
+    status='In design. No Rollwell car is built, crash-tested, certified or for sale yet.',
+    about=['Rollwell designs affordable, repairable electric cars in Taylor, Texas: Rollwell One (compact hatchback), Rollwell Roam (family crossover wagon) and Rollwell Haul (compact pickup), all on one shared platform.',
+           'Every car uses the same LFP battery modules, drive units, electronics, screens and seats. Service manuals, wiring diagrams, parts and diagnostics are open to everyone, fast charging is planned to be free, and every design and spec is public domain.'],
+    how=[('Simulate', 'Every car is designed, crashed and driven in software first.'),
+         ('Bench test', 'The battery pack and drive unit are proven on the bench.'),
+         ('Prototype', 'A rolling chassis, then full prototype cars.'),
+         ('Certify', 'Federal safety and EPA certification, then independent crash ratings.'),
+         ('Build', 'A small line in Taylor, Texas, growing body by body on one platform.'),
+         ('Serve', 'Open repair information, parts for years and free fast charging.')],
+    org=N('Rollwell', N('Vehicle engineering', N('Platform and body'), N('Battery'), N('Drive unit'), N('Electronics and software')), N('Safety and testing'), N('Design and interiors'), N('Factory', N('Assembly'), N('Quality')), N('Charging'), N('Service and parts')),
+    decided=['One platform, three bodies, shared parts.', 'LFP battery with replaceable modules.', 'SAE J3400 charging plug.', 'No paid feature unlocks or required subscriptions.', 'Open repair information for everyone.', 'Based in Taylor, Texas.', 'All designs public domain.'],
+    next=['Form the company in Texas.', 'Bench-test a first battery module and pack design.', 'Build the drive unit prototype.', 'A full vehicle simulation of Rollwell One.', 'A first rolling chassis.'])
+
 # ---------------------------------------------------------------- how each one sustains itself (no prices)
 EARN = {
+    'rollwell.ai': 'Rollwell plans to earn from each car it builds and sells, and from parts and service over the long life of each car. Sharing one platform and its parts across every car keeps costs down; charging is planned to stay free.',
     'lumengesso.com': 'Lumen & Gesso earns from each portrait commission. Artists are paid for every portrait they finish.',
     'projectatom.ai': 'Project ATOM is run as a nonprofit and kept going by volunteers and supporters. Everything it makes is free.',
     'protomota.com': 'Protomota is kept going by building apps, websites and AI tools for the people and groups who ask us to.',
