@@ -589,6 +589,34 @@ SITES['stridewell.ai'] = dict(
     ("Manufacturing guidelines: trans-tibial prosthesis", "International Committee of the Red Cross", "", "https://www.icrc.org/eng/assets/files/other/eng-transtibial.pdf",
      "The ICRC's free step-by-step guide to making a durable below-knee leg from polypropylene in a small workshop. It is one of the most widely used open manuals in the world for making legs where resources are limited."),
   ])
+SITES['everbuilt.ai'] = dict(
+  intro="We are designing whole homes made in our own factory from recycled and renewed synthetic materials: framing, rafters, wall and interior panels, roof, windows, plumbing, electrical, heating and cooling, all pre-cut, pre-assembled and joined on site with nothing cut there. Here is the public research behind our plans, including the hard parts: fire, creep, moisture, codes and what recycling can and cannot do. Nothing here is built or certified yet.",
+  items=[
+    ("Recycled plastics in infrastructure", "National Academies of Sciences, Engineering, and Medicine", "2023", "https://nap.nationalacademies.org/read/27172",
+     "A major report on recycled plastics in roads, bridges and structures. It sees real promise and asks for more research on long-term performance, microplastic release and end of life, the same open questions we face."),
+    ("Full-scale testing of thermoplastic composite I-beams for bridges", "U.S. Army Engineer Research and Development Center (via DTIC)", "", "https://apps.dtic.mil/sti/html/tr/AD1049228/index.html",
+     "Full-size recycled thermoplastic composite beams tested for bridges. Hard test data like this is what each of our structural members will need."),
+    ("ASCE/SEI 74-23: design of pultruded FRP structures", "American Society of Civil Engineers", "2023", "https://webstore.ansi.org/standards/asce/ascesei742023",
+     "A recognized design method for structures built from pultruded glass-fiber composite shapes, the family our framing belongs to."),
+    ("Modular construction: from projects to products", "McKinsey & Company", "2019", "https://www.mckinsey.com/industries/engineering-construction-and-building-materials/our-insights/modular-construction-from-projects-to-products",
+     "Why factory building can cut build time a lot, and why it has boomed and busted before. Gains depend on steady demand, standard designs and well-run factories."),
+    ("ICC and MBI release standards for off-site construction", "International Code Council", "2021", "https://www.iccsafe.org/building-safety-journal/press-releases/international-code-council-and-modular-building-institute-release-new-standards-for-off-site-construction",
+     "ICC/MBI 1200 and 1205 set out how homes made off-site are designed, built, inspected and approved."),
+    ("Assessment of alternate materials and methods", "International Code Council", "", "https://www.iccsafe.org/wp-content/uploads/Assessment-of-Alternate-Materials-and-Methods-of-Construction.pdf",
+     "How a material the code does not name gets approved. The maker must prove it is at least as safe, and that burden is ours."),
+    ("Home fire sprinkler myths and facts", "NFPA (via Home Fire Sprinkler Coalition)", "2024", "https://homefiresprinkler.org/wp-content/uploads/2024/06/NFPA-Sprinkler-Myths-and-Facts-Updated-6-2024.pdf",
+     "Home sprinklers sharply cut the risk of dying in a home fire. Every Everbuilt home has them."),
+    ("Natural vs synthetic home furnishings", "UL Fire Safety Research Institute", "", "https://fsri.org/research/new-comparison-natural-and-synthetic-home-furnishings",
+     "Rooms full of synthetic materials reach deadly conditions faster. This is the main reason fire is the first thing we design for."),
+    ("Core and manifold plumbing", "Building America Solution Center (PNNL, for DOE)", "", "https://basc.pnnl.gov/resource-guides/core-and-manifold-plumbing",
+     "Group wet rooms around a central manifold to cut hot-water wait and waste. Our service core is built on it."),
+    ("Understanding vapor barriers (BSD-106)", "Building Science Corporation", "2013", "https://buildingscience.com/sites/default/files/migrate/pdf/BSD-106_Understanding Vapor Barriers_2013.pdf",
+     "Plastic skins block vapor, so walls must still be able to dry. Our wall has a ventilated rainscreen gap for this reason."),
+    ("Plastics: material-specific data", "U.S. Environmental Protection Agency", "", "https://www.epa.gov/facts-and-figures-about-materials-waste-and-recycling/plastics-material-specific-data",
+     "Only a small share of U.S. plastic waste is recycled. Our feedstock is real but limited, and we will not overstate how much waste we remove."),
+    ("What Katerra's demise means for modular", "Construction Dive", "2021", "https://www.constructiondive.com/news/what-does-katerras-demise-mean-for-the-contech-and-modular-industries/608037/",
+     "A large factory builder that tried to own every step shut down in 2021. We do the same thing on purpose, so we grow slowly and keep one product line."),
+  ])
 SITES['platewell.ai'] = dict(
   intro="We are building a restaurant chain with a dining room, a drive-through and our own delivery, cooked from scratch with food sourced locally from our partner farms. Here is the public research on food and health, food safety, restaurant and drive-through operations, delivery and local farms behind our plans. This is not medical advice.",
   items=[

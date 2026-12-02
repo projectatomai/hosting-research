@@ -123,6 +123,21 @@ PLANS['pureloo.ai'] = dict(
     decided=['One complete toilet, not an add-on seat.', 'Installed and serviced by licensed plumbers only.'],
     next=['Finish the design and first samples.', 'Safety and water-efficiency testing.'])
 
+PLANS['everbuilt.ai'] = dict(
+    status='In design. No Everbuilt home has been built, tested or approved by any building authority yet.',
+    about=['Everbuilt designs and builds whole homes in our own factory. Every part is made from recycled and renewed synthetic materials: glass-fiber composite framing and rafters, sandwich wall panels, smooth interior panels instead of drywall, composite roofs and window frames. No wood, no drywall, no reclaimed old parts.',
+           'We make the entire house end to end, including the plumbing, electrical, heating, cooling, fresh air and fire sprinklers. Every piece is cut by machine, pre-drilled and pre-assembled in the factory. On site, a crane sets the finished modules and our crew joins them with plug-together connectors. Nothing is cut on site.'],
+    how=[('Recover', 'Sorted, cleaned recycled plastic, glass fiber and metal arrive at our plant.'),
+         ('Make', 'We turn them into our own profiles, panels, pipes, harnesses and fittings.'),
+         ('Cut', 'Machines cut and drill every part to the drawing. Nothing is cut later.'),
+         ('Assemble', 'Modules are framed, closed in and fitted with every system on our line.'),
+         ('Test', 'Every module is pressure, air and electrical tested and inspected before it leaves.'),
+         ('Set', 'A crane sets the modules; our crew snaps the connections together in a day or two.'),
+         ('Keep', 'Every part can be swapped, and every module can be taken apart and remade.')],
+    org=N('Everbuilt', N('Materials plant', N('Recovery and sorting'), N('Profiles and panels')), N('Systems shop', N('Plumbing'), N('Electrical'), N('Heating, cooling and air')), N('Module line', N('Framing'), N('Envelope'), N('Interiors')), N('Quality and testing'), N('Site crews'), N('Design and engineering')),
+    decided=['We make every part of the house ourselves, systems included. Nothing is bought in finished.', 'Recycled and renewed synthetic materials only; no wood, no drywall.', 'Every part pre-cut and pre-assembled; nothing cut on site.', 'Fire sprinklers and interconnected alarms in every home.', 'All-electric: heat pumps, induction, no gas.', 'Every design, test and drawing public domain.'],
+    next=['Make and test the first structural profiles and wall panel.', 'Full-scale fire tests of the wall and interior panel.', 'Build one test module and run it through a year of weather.', 'Seek a code evaluation for the framing system.', 'Choose the first factory site.'])
+
 PLANS['platewell.ai'] = dict(
     status='In planning. The first Platewell restaurant is not open yet.',
     about=['Platewell is a restaurant chain with three ways to eat: a sit-down dining room, a two-lane drive-through and our own delivery. One kitchen in the middle of each restaurant cooks for all three, from scratch.',
@@ -508,6 +523,7 @@ EARN = {
     'swapwell.ai': 'Homeowners, pool builders and technicians buy our products and spare modules, and we rebuild returned modules. Because parts last and come back, each product keeps earning through service instead of being replaced.',
     'homegrove.ai': 'Homeowners pay for each job and for ongoing maintenance plans. Because every trade is in-house, one company earns from the whole home instead of many contractors each taking a cut.',
     'pureloo.ai': 'Pureloo earns from each toilet and its installation, and from service visits over the life of the toilet.',
+    'everbuilt.ai': 'Families buy an Everbuilt home the way they would any house. Because we make every part ourselves in one factory, with no middle layers and almost no waste, more of what they pay goes into the house. Parts and modules can be swapped or remade later, so a home keeps its value for a very long time.',
     'platewell.ai': 'Guests pay for their meals in the dining room, at the drive-through and for delivery. Because one kitchen cooks for all three, and we buy directly from partner farms instead of through layers of distributors and apps, more of what guests pay goes to the food and to the people who make it.',
     'stridewell.ai': 'Stridewell plans to earn from each leg it builds and fits, and from service and parts over the life of the leg. Public and private health plans usually pay for prosthetic legs when a clinician shows they are needed.',
     'clothworks.ai': 'Clothworks sells its own clothes directly. Take-back returns become yarn for new clothes, which lowers what new material costs over time.',

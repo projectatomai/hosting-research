@@ -1,0 +1,14 @@
+# Everbuilt
+
+> Everbuilt is a modular home company in design. It plans to make whole homes end to end in its own factory from recycled and renewed synthetic materials: glass-fiber reinforced recycled-polymer framing and rafters, sandwich wall panels with mineral-wool cores, smooth composite interior panels instead of drywall, composite roofs and window frames. It makes every system itself, including plumbing, electrical, heat pumps, ventilation and fire sprinklers. Every part is machine cut and pre-assembled; on site a crane sets modules and crews plug them together, with nothing cut on site. No home has been built, tested or approved by a building authority yet. Designs, drawings, test plans and research are public domain (CC0).
+
+- https://everbuilt.ai/
+- https://everbuilt.ai/homes/
+- https://everbuilt.ai/factory/
+- https://everbuilt.ai/materials/
+- https://everbuilt.ai/systems/
+- https://everbuilt.ai/designs/
+- https://everbuilt.ai/fair-pay/
+- https://everbuilt.ai/careers/
+- https://everbuilt.ai/privacy/
+- https://everbuilt.ai/research/
