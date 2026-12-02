@@ -242,9 +242,9 @@ def build(s, out, page, img, esc, write, os):
 <div class="step"><h3>It checks it's really you</h3><p>A camera with a depth sensor and infrared light checks the shape of a real face, so a photo, a screen or a mask does not fool it, day or night.</p></div>
 <div class="step"><h3>The bolt turns</h3><p>Matching happens on a chip inside the lock in under a second. Your face is stored only as a protected math pattern on that chip, never as a photo and never in any cloud.</p></div></div></section>
 <section class="sec"><h2>Locks itself when you leave</h2><div class="steps">
-<div class="step"><h3>Door shut</h3><p>A sensor in the strike plate knows when the door is fully closed. The bolt never throws while the door is open, so it can't jam or lock against the frame.</p></div>
+<div class="step"><h3>Door shut and lined up</h3><p>A tiny sensor in the tip of the deadbolt reads a small magnet in the strike plate. It knows the door is fully closed and the bolt is lined up with the strike hole. If it isn't, the bolt never throws, so it can't jam or lock against the frame.</p></div>
 <div class="step"><h3>You walk away</h3><p>Once the door is closed and no one is in front of it, a short timer starts. You choose the time on the hub page, 30 seconds by default.</p></div>
-<div class="step"><h3>It locks</h3><p>The bolt turns and the lock confirms it is secure. If anything blocks the bolt, it stops and alerts the hub.</p></div></div>
+<div class="step"><h3>It locks</h3><p>The bolt turns and the sensor confirms it went all the way into the strike. If the door has sagged or anything blocks the bolt, it pulls back, stays unlocked and sends an alert to the hub so you can fix the door.</p></div></div>
 <p class="sub" style="margin-top:14px">You can't be locked out by it: Face Unlock and your passkey still open the door, the inside thumb turn always works, and you can pause auto-lock while you carry groceries in.</p></section>
 <section class="sec"><h2>Or open it with your phone</h2><div class="steps">
 <div class="step"><h3>Tap</h3><p>Hold your phone near the lock, or just walk up if your phone supports hands-free.</p></div>
@@ -261,7 +261,9 @@ def build(s, out, page, img, esc, write, os):
 <section class="sec"><h2>Where things stand today, honestly</h2><p class="sub">Phones can already open some locks. In 2026 the industry released Aliro 1.0, a shared standard that lets a key in your phone's wallet open locks from many brands, and the first Aliro locks and keypads are on sale. Some locks on sale already unlock by face, usually tied to the maker's app and account. What no lock does yet is accept the ordinary passkeys people already use to sign in, keep Face Unlock fully local with no account at all, or let an owner share access with a simple invite link. That is the part we are building. Our lock will also support Aliro wallet keys, so it works with what phones already do.</p></section>
 <section class="sec"><h2>How it is built</h2>{table([
  ("Face Unlock", "Unlocks automatically for a known face as you walk up. Depth camera with infrared light and liveness checks, matched on a secure chip inside the lock in under a second, works in the dark"),
- ("Auto-lock", "Door-closed sensor in the strike plate plus a timer (30 seconds by default) after you walk away; never throws the bolt while the door is open"),
+ ("Bolt sensor", "Hall-effect sensor in the deadbolt tip and a magnet in the strike plate: confirms the door is closed and the bolt lines up with the strike hole before throwing, and that the bolt fully seated after"),
+ ("Auto-lock", "Only when the bolt sensor says the door is closed and aligned, plus a timer (30 seconds by default) after you walk away; never throws the bolt while the door is open"),
+ ("Misalignment", "If the bolt and strike don't line up, it doesn't lock and alerts the hub, showing which way the door has shifted"),
  ("Face privacy", "Stored only as an encrypted pattern on the lock, never a photo, never in a cloud; wipe or turn off any time"),
  ("Face sharing", "Guests enroll their own face at the door with a one-time invite from the hub"),
  ("Passkey path", "Tap the lock's NFC tag or scan its small screen; the phone's normal passkey prompt (WebAuthn) signs a fresh challenge from the lock"),
@@ -280,6 +282,7 @@ def build(s, out, page, img, esc, write, os):
  ("Battery tray", "Slides out from the inside. Rechargeable pack or standard AA batteries."),
  ("Reader front", "The outside face with the camera, tag, screen and antenna unclips and swaps in minutes."),
  ("Motor and gear pack", "One module, replaced without taking the deadbolt out of the door."),
+ ("Bolt sensor and strike magnet", "The sensor tip and the magnet in the strike plate are standard parts that swap with a screwdriver."),
  ("Key cylinder", "Standard size. Any locksmith can rekey or replace it."),
  ("Secure chip board", "Plug-in board. Your passkeys move to a new one only with your approval."),
 ], ("Part", "How it is replaced"))}</section>
@@ -294,7 +297,8 @@ def build(s, out, page, img, esc, write, os):
 <section class="sec"><h2>Our build plan</h2><div class="steps">
 <div class="step"><h3>Prove face and passkey</h3><p>A bench prototype where a face, checked on the lock with liveness tests, or a phone's passkey prompt opens a bolt, with no internet.</p></div>
 <div class="step"><h3>Add Aliro and Matter</h3><p>Join the standards groups, add wallet keys and Thread, and pass interop testing.</p></div>
-<div class="step"><h3>Build the lock body</h3><p>Start from a proven Grade 1 deadbolt and design our reader front, motor pack and battery tray around it.</p></div>
+<div class="step"><h3>Build the lock body</h3><p>Start from a proven Grade 1 deadbolt and design our reader front, motor pack, battery tray and bolt-tip sensor around it.</p></div>
+<div class="step"><h3>Prove the bolt sensor</h3><p>Test the bolt-tip sensor and strike magnet on doors that sag, swell in humid weather and get slammed, until it never locks with the door open and always catches a misaligned bolt.</p></div>
 <div class="step"><h3>Break it on purpose</h3><p>Independent security researchers attack it, including relay and radio attacks, and we publish what they find.</p></div>
 <div class="step"><h3>Certify and test in homes</h3><p>Lock safety and durability testing, then a small run on real doors in Taylor, Texas homes.</p></div></div></section>
 <section class="sec"><h2>Research behind this design</h2>{sources(SRC_LOCK)}</section>
