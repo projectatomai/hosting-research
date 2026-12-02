@@ -12,6 +12,7 @@ import html, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from data import SITES  # noqa: E402
+from plan_render import plan_html  # noqa: E402
 
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', 'domain-sites'))
 UPDATED = 'December 2026'
@@ -59,6 +60,7 @@ def research_main(domain, name, site):
            '<h1>Research</h1>',
            f'<p class="rs-intro">{e(site["intro"])}</p>',
            '<p class="rs-note">We summarize public research in our own words and link every original source so you can read it yourself. Our summaries are public domain (<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener" target="_blank">CC0</a>): copy and share them freely. Each original source belongs to its authors. Nothing here is medical, legal or financial advice.</p>',
+           plan_html(domain, name),
            '<ol class="rs-list">']
     for i, (title, source, year, url, summary) in enumerate(site['items'], 1):
         meta = e(source) + (f' · {e(year)}' if year else '')
@@ -87,7 +89,7 @@ def build(domain, site, d=None, name=None):
     # drop the careers form script, fix head
     page = re.sub(r'\s*<script[^>]*careers[^>]*>\s*</script>', '', page)
     page = re.sub(r'<title>.*?</title>', f'<title>Research · {e(name)}</title>', page, count=1, flags=re.S)
-    desc = f'Public research {name} has read on its work, summarized in plain words with links to every source.'
+    desc = f'How {name} works, how it is organized and how anyone can start their own, plus the public research behind it, with links to every source.'
     if re.search(r'<meta name="description"[^>]*>', page):
         page = re.sub(r'<meta name="description"[^>]*>', f'<meta name="description" content="{e(desc)}">', page, count=1)
     else:

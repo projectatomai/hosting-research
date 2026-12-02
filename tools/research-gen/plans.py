@@ -1,0 +1,424 @@
+"""Each brand's own plan, shown at the top of its /research/ page and mirrored into Glimmer.
+
+PLANS[domain] = dict(
+  status  = one honest line about where things stand,
+  about   = paragraphs: what we are building and why,
+  how     = [(step, text)]: how we work, drawn as a numbered flow,
+  org     = (name, [children]): how we're organized, drawn as a tree (each child is (name, [children])),
+  decided = what we have decided so far,
+  next    = what comes next.
+)
+Copy rules: plain words, "we" voice; never the word for commercial enterprise; no prices, fees or money
+amounts; no other brand's name; no personal names. Every team grows through the same three levels
+(Explorer, Builder, Guide), added under each org chart by build.py.
+"""
+
+T = lambda *kids: list(kids)  # readability helper for org trees
+N = lambda name, *kids: (name, list(kids))
+
+PLANS = {}
+
+# ---------------------------------------------------------------- health, care, everyday life
+PLANS['brightiris.ai'] = dict(
+    status='A research group. We have no locations and sell nothing.',
+    about=['Bright Iris gathers what is known about everyday eye health and shares it plainly: daily habits, a healthy desk setup, what helps when you go without glasses, and how common medicines can affect the eyes.',
+           'We keep claims honest. Eye exercises help a few specific conditions, but they do not reverse nearsightedness, farsightedness, astigmatism or age-related focus loss. When medicine is involved, we always say: talk to your doctor and never stop a medicine on your own.'],
+    how=[('Read', 'We read reviews, trials and public guidelines first, not opinions.'),
+         ('Check', 'Every claim is checked against at least one strong source, and we say plainly when evidence is weak.'),
+         ('Write plainly', 'We turn it into short, clear guides anyone can follow.'),
+         ('Publish openly', 'Everything goes on this site in the public domain, with every source linked.'),
+         ('Update', 'When new research changes the picture, we change the guide.')],
+    org=N('Research group', N('Research and review', N('Eye habits'), N('Desk setup'), N('Medicines and the eyes')),
+          N('Writing and design'), N('Fact checking')),
+    decided=['No glasses, contacts or surgery: we are a research group only.', 'No brand names in our desk advice.', 'Every page says when to see an eye doctor.'],
+    next=['More guides for children and screen time.', 'A plain guide to reading eye exam results.'])
+
+PLANS['chewandrinse.com'] = dict(
+    status='A public guide to holistic tooth care. We are not a dental office.',
+    about=['Chew & Rinse shares one simple habit backed by decades of trials: chew sugar-free gum for about 20 minutes after meals, snacks and sweet drinks. Chewing makes more saliva, and saliva washes away food, neutralizes acid and helps rebuild early weak spots in enamel.',
+           'Gum is an add-on, not a replacement. We pair it with fluoride toothpaste, cleaning between teeth, less frequent sugar, sealants and drill-free repair, and we publish the cautions too: stomach upset from sugar alcohols, jaw pain, and xylitol being dangerous for dogs.'],
+    how=[('Gather', 'We collect trials, reviews and dental guidelines on gum, saliva and decay.'),
+         ('Weigh', 'Stronger evidence counts more. Cautions get the same space as benefits.'),
+         ('Recommend', 'We turn the evidence into one clear daily routine.'),
+         ('Show sources', 'Every claim on the site links to its source on this page.')],
+    org=N('Chew & Rinse', N('Research'), N('Writing and design'), N('Review by dental professionals (planned)')),
+    decided=['About 20 minutes of sugar-free gum after each meal, snack and sweet drink.', 'Never urge unlimited amounts.', 'Keep every caution on the page.'],
+    next=['Plain guides for children, braces and dry mouth.', 'A short guide to choosing a sugar-free gum.'])
+
+PLANS['clearmeadow.ai'] = dict(
+    status='In planning. No clinic is open yet.',
+    about=['Clearmeadow plans free, non-emergency neighborhood clinics open to everyone, built around prevention and a steady team who knows you. Holistic here means whole-person and evidence-based: body, mind, sleep, food, movement and the people around you.',
+           'The research is clear that seeing the same team over time, and having enough primary care nearby, saves lives. Most of what keeps people well is simple and proven: screenings at the right age, vaccines, blood pressure control, activity, good food, sleep and connection.'],
+    how=[('Know you', 'Each person has a steady care team that sees them over years.'),
+         ('Prevent first', 'Screenings, vaccines and habit coaching come before problems do.'),
+         ('Whole person', 'Visits cover sleep, mood, food, movement and social connection, not only symptoms.'),
+         ('Share openly', 'Our prevention guides are public domain, free for anyone.'),
+         ('Refer well', 'Emergencies and specialist care go to the right place quickly.')],
+    org=N('Clearmeadow', N('Clinic leadership', N('Medical director'), N('Clinic operations')),
+          N('Care teams', N('Physicians and nurse practitioners'), N('Nurses'), N('Health coaches'), N('Behavioral health')),
+          N('Prevention guides and research')),
+    decided=['Free, non-emergency care open to all.', 'Prevention-first, whole-person care.', 'Public-domain prevention guides at /prevention/.'],
+    next=['Choose the first neighborhood.', 'Recruit the medical director and first care team.', 'Line up licensing for the first clinic.'])
+
+PLANS['kindpaw.ai'] = dict(
+    status='Products are concepts in design. Nothing is for sale yet.',
+    about=['KindPaw designs everyday products for cats, dogs and backyard birds that are easy to clean, made to repair and built around how animals really live: clean water, calm meals, a tidy litter box, good walking gear, safe pool and lanai gear, and rain gear that fits.',
+           'Every product starts with the animal who will use it. We design for washing, for spare parts and for safety first, and we say honestly where a product cannot replace supervision, such as a float vest near a pool.'],
+    how=[('Watch', 'We start with how animals behave and what goes wrong for them.'),
+         ('Design', 'Each product is easy to clean and built from parts that can be replaced.'),
+         ('Test', 'Prototypes are tested with real pets before anything is made.'),
+         ('Make to last', 'We choose durable materials and keep spare parts available.')],
+    org=N('KindPaw', N('Product design', N('Cats'), N('Dogs'), N('Backyard birds'), N('Pool and lanai safety')), N('Testing'), N('Making and spare parts')),
+    decided=['Products for cats, dogs and birds only.', 'Repairable and washable by design.', 'Honest safety notes on every water product.'],
+    next=['First prototypes and pet testing.', 'Choose a maker for the first products.'])
+
+PLANS['petgrove.ai'] = dict(
+    status='In planning. No location is open yet.',
+    about=['Petgrove plans a place for dogs and cats to play, be pampered and stay: daycare, grooming and overnight stays, with live cameras so families can check in.',
+           'We are building around calm, clean spaces, enough staff for every group, and cameras that protect privacy. Our team earns steady pay with performance bonuses, and there is no tipping.'],
+    how=[('Meet', 'Every pet starts with a meet-and-greet to learn its needs.'),
+         ('Group well', 'Pets play in small groups matched by size and temperament.'),
+         ('Care', 'Grooming and overnight care follow written routines and health checks.'),
+         ('Show', 'Families can watch through our planned live cameras.'),
+         ('Rate', 'Families rate each visit, and great care is rewarded.')],
+    org=N('Petgrove', N('Location lead', N('Play and daycare team'), N('Grooming team'), N('Overnight care team'), N('Front desk')), N('Animal health advisor'), N('Facilities and cameras')),
+    decided=['Daycare, grooming and stays under one roof.', '14 planned live cameras with privacy protections.', 'No tipping.'],
+    next=['Choose the first location.', 'Hire the location lead and first team.'])
+
+PLANS['homegrove.ai'] = dict(
+    status='Opening soon. We are hiring, getting licensed and insured, and not booking jobs yet.',
+    about=['Homegrove is one company for everything a home needs: electrical, plumbing, heating and cooling, carpentry, painting, landscaping, cleaning, Florida lanais and more. One call, one schedule and one project lead instead of a dozen contractors. Roofing is the one thing we do not do.',
+           'Every job is done by our own trained, employed tradespeople. Lanais come in two finishes only, crisp white or straight black, always with panoramic panels.'],
+    how=[('One call', 'You reach one team for every trade.'),
+         ('One lead', 'A project lead plans the work, schedules the trades and stays with you.'),
+         ('Our own team', 'Licensed tradespeople we employ do the work, never strangers.'),
+         ('Check', 'The project lead walks through the finished job with you.'),
+         ('Keep up', 'Maintenance visits keep the home in good shape after the job.')],
+    org=N('Homegrove', N('Project leads', N('Electrical'), N('Plumbing'), N('Heating and cooling'), N('Carpentry and remodeling'), N('Painting'), N('Lanais and screens'), N('Landscaping'), N('Cleaning')), N('Scheduling'), N('Licensing and safety')),
+    decided=['20 services, all by our own team.', 'No roofing.', 'Lanais in white or black only, panoramic panels.'],
+    next=['Finish licensing and insurance in every trade.', 'Hire the first project leads.'])
+
+PLANS['pureloo.ai'] = dict(
+    status='In design. Pureloo toilets are not available yet.',
+    about=['Pureloo is a complete toilet with the bidet built in: warm adjustable water, a heated seat, warm-air drying, self-cleaning nozzles and efficient flushing, in one clean design rather than a seat bolted on.',
+           'Pureloo toilets are installed and serviced only by the Homegrove plumbing team, so every install is done right and every repair has a known contact.'],
+    how=[('Design whole', 'Water, power and controls are designed into the toilet from the start.'),
+         ('Build', 'We work with an established maker to build to our design.'),
+         ('Install', 'Licensed plumbers install each toilet and check it on site.'),
+         ('Service', 'The same team handles care and repairs.')],
+    org=N('Pureloo', N('Product design'), N('Making and quality'), N('Installation and service by licensed plumbers')),
+    decided=['One complete toilet, not an add-on seat.', 'Installed and serviced by licensed plumbers only.'],
+    next=['Finish the design and first samples.', 'Safety and water-efficiency testing.'])
+
+PLANS['clothworks.ai'] = dict(
+    status='Products are concepts in development. Nothing is for sale yet.',
+    about=['Clothworks makes everyday clothes you can also sleep in: tailored pants, crew shirts, an Everyday stretch line and slip-on knit shoes, all without tags.',
+           'Everything is made to be remade. Each piece is one material top to bottom: polyester fabric, thread, waistband and drawcord, dyed in the fiber, with no blends, spandex or metal. When it wears out, you scan the code printed inside, mail it back, and it is recycled into new yarn.'],
+    how=[('One material', 'Every part of a garment is the same fiber so it can be recycled whole.'),
+         ('Test', 'Fabrics go through wear, sleep and wash tests before anything is made.'),
+         ('Make', 'We work with mills that dye color into the fiber.'),
+         ('Take back', 'A code inside each piece starts a free mail-back.'),
+         ('Remake', 'Recyclers turn returns into new yarn for the next batch.')],
+    org=N('Clothworks', N('Design', N('Everyday wear'), N('Everyday stretch'), N('Custom prints')), N('Fabric research'), N('Making and mills'), N('Take-back and recycling')),
+    decided=['100% polyester, top to bottom, no blends.', 'No tags: a code printed inside.', 'Tailored fit, never baggy.'],
+    next=['Fabric swatch testing.', 'A take-back pilot with one recycler.', 'Skin-safety and recycled-content certifications.'])
+
+PLANS['laceless.ai'] = dict(
+    status='Shoes are in design. Nothing is for sale yet.',
+    about=['Laceless makes comfortable everyday shoes with nothing to tie: Walk, a soft slip-on; Run, with a stretch-knit collar; and Trail, a side-zip ankle boot.',
+           'Every shoe is made to be remade. The knit upper, the bouncy foam and the sole are all the same plastic, TPU, joined with heat instead of glue, with no metal. A worn-out shoe is ground up and melted into new soles and foam.'],
+    how=[('One material', 'Upper, foam and sole are all TPU so the whole shoe recycles.'),
+         ('Weld, not glue', 'Parts are joined with heat, so nothing has to be pulled apart.'),
+         ('Test', 'Prototypes are tested for fit, grip and comfort.'),
+         ('Take back', 'A code in each shoe starts a mail-back when it wears out.')],
+    org=N('Laceless', N('Shoe design', N('Walk'), N('Run'), N('Trail')), N('Materials and testing'), N('Making'), N('Take-back and recycling')),
+    decided=['All-TPU shoes with no glue and no laces.', 'Three first shoes: Walk, Run and Trail.'],
+    next=['First all-TPU prototype.', 'A take-back pilot with a TPU recycler.'])
+
+PLANS['sidestreetmakers.com'] = dict(
+    status='In development. Furniture is not for sale yet.',
+    about=['Side Street Makers builds low lounge furniture for the Florida lanai around one material: solid recycled-plastic lumber. White frames, deep gray cushions and a matching table.',
+           'Built to last a lifetime. Every board and every bolt can be replaced with standard parts, cushions come off for washing, and the lumber never needs paint, sealing or rot repair.'],
+    how=[('Design', 'Chairs are drawn around standard board sizes and bolts.'),
+         ('Build', 'We cut and assemble recycled-plastic lumber in our own shop.'),
+         ('Finish', 'Cushions are made to fit and come off for washing.'),
+         ('Repair', 'Any board, bolt or cushion can be replaced, for as long as you own it.')],
+    org=N('Side Street Makers', N('Design'), N('Shop and assembly'), N('Cushions'), N('Repairs and parts')),
+    decided=['Solid recycled-plastic lumber only.', 'Replaceable boards, standard bolts.'],
+    next=['Finish the Lowline chair prototype.', 'Set up the shop.'])
+
+PLANS['commongrocer.ai'] = dict(
+    status='Getting ready to open. Our first store is planned for University Park, Florida.',
+    about=['Common Grocer is a grocery store that sells only its own products, sourced directly from local farmers: produce, meats, dairy, bakery and pantry goods. High-quality food with no middle steps.',
+           'We buy straight from farms around University Park, Lakewood Ranch, Sarasota and Manatee County, so food is fresher and more of what you spend goes to the people who grow it.'],
+    how=[('Partner', 'We work directly with local farmers and set clear quality standards.'),
+         ('Source', 'Food comes straight from the farm to our store.'),
+         ('Label', 'Everything we sell carries our own label.'),
+         ('Stock', 'Small, fresh deliveries keep waste low.')],
+    org=N('Common Grocer', N('Store lead', N('Produce'), N('Meat and dairy'), N('Bakery'), N('Pantry'), N('Front of store')), N('Farmer partnerships'), N('Quality and food safety')),
+    decided=['Only our own products, never other brands.', 'Direct from local farmers.', 'First store in University Park, Florida.'],
+    next=['Sign our first farmer partners.', 'Choose the store site.'])
+
+PLANS['rootwardgardens.ai'] = dict(
+    status='Getting started. Services are not available yet.',
+    about=['Rootward Gardens is a landscape and garden company: healthy plants and trees suited to where you live, thoughtful design and installation, delivery, and steady care through the seasons.',
+           'We lean on native plants, healthy trees and careful watering because the research shows they support wildlife, cool the ground and need less upkeep over time.'],
+    how=[('Listen', 'We walk the yard with you and learn what you want from it.'),
+         ('Design', 'We plan with native plants and trees that fit the site.'),
+         ('Install', 'Our own crew plants and builds.'),
+         ('Care', 'Seasonal visits keep everything healthy.')],
+    org=N('Rootward Gardens', N('Design'), N('Installation crews'), N('Plant and tree care'), N('Nursery and delivery')),
+    decided=['Native plants first.', 'Care that keeps going after installation.'],
+    next=['Hire the first crew.', 'Choose our first service area.'])
+
+PLANS['groundroom.ai'] = dict(
+    status='An early design project. Nothing to download yet.',
+    about=['Groundroom is a native app for planning rooms and gardens together in one editable 3D plan: block out your home, try different layouts, and move plants and furniture between inside and out.',
+           'Research on daylight, houseplants and views of green guides what Groundroom suggests, so plans make spaces people feel better in.'],
+    how=[('Block out', 'Start from a template or photos and check the measurements.'),
+         ('Try layouts', 'Move furniture and plants around freely.'),
+         ('Check light', 'See where daylight falls through the day.'),
+         ('Share', 'Export the plan to build from or to share.')],
+    org=N('Groundroom', N('App design'), N('3D and layout'), N('Plant and light research')),
+    decided=['Native app, not a website.', 'Rooms and gardens in one plan.'],
+    next=['First prototype for room layouts.'])
+
+# ---------------------------------------------------------------- money-free institutions (no amounts)
+PLANS['evenharbor.ai'] = dict(
+    status='Being organized. Evenharbor is not a bank yet and takes no deposits.',
+    about=['Evenharbor is a planned online-first community bank based in Seattle, Washington, with one neighborhood office. Our first neighborhood is Columbia City in the Rainier Valley: a busy main street of small shops, many families and newcomers, light rail at the door, and few local bank offices.',
+           'We plan a Washington state charter with federal deposit insurance. Regulators approve people first and plans second, so the first step is a strong founding group, an experienced community-bank leader and a board with real banking experience.'],
+    how=[('Build the team', 'Organizers, a board and an experienced chief executive come first.'),
+         ('Write the plan', 'A three-year plan and a study of the neighborhoods we serve.'),
+         ('Apply', 'A Washington state charter and federal deposit insurance, after meetings with both regulators.'),
+         ('Get ready', 'Systems, office, staff and testing, then a pre-opening exam.'),
+         ('Open', 'One neighborhood office plus online banking, with extra oversight in the first years.')],
+    org=N('Evenharbor', N('Board of directors', N('Chief executive', N('Chief credit officer'), N('Chief financial officer'), N('Chief compliance officer'), N('Chief technology and operations officer'), N('Bankers and customer team'))), N('Outside auditor'), N('Charter counsel')),
+    decided=['A Washington state-chartered community bank.', 'Online-first with one neighborhood office.', 'First neighborhood: Columbia City; Beacon Hill and Georgetown next.'],
+    next=['Recruit the chief executive and board.', 'Pre-filing meetings with Washington state and federal regulators.'])
+
+PLANS['homeandroad.ai'] = dict(
+    status='Coming soon to Florida. We are not offering policies yet.',
+    about=['Home & Road is a planned insurance company for Florida, starting with auto and home coverage written in plain English.',
+           'Auto coverage will include liability, personal injury protection, collision and comprehensive, uninsured motorist and roadside help. Home coverage will include the house, belongings, liability, living costs after a covered loss, and condo and renters policies.'],
+    how=[('Plain policies', 'Every policy is written so anyone can understand it.'),
+         ('Approval', 'Our name, rates and forms go to Florida regulators for review.'),
+         ('Clear claims', 'One person follows each claim from start to finish.'),
+         ('Prevent', 'We share research on keeping homes and drivers safe.')],
+    org=N('Home & Road', N('Underwriting', N('Auto'), N('Home')), N('Claims'), N('Compliance'), N('Safety research')),
+    decided=['Florida first, auto and home first.', 'Plain-English policies.'],
+    next=['Florida approval of our name and forms.'])
+
+PLANS['paygrove.ai'] = dict(
+    status='Built in test mode. Nothing real moves yet.',
+    about=['Paygrove is a pay and ratings platform for teams with no tipping. Team members earn at least the legal minimum wage through normal payroll, plus a weekly performance bonus in Bitcoin, handled as wages with normal withholding.',
+           'The bonus comes from a score: customer reviews count for 60% and teammate reviews for 40%. Three levels, Explorer, Builder and Guide, set each person\'s share. Ratings never touch wages or bonuses already earned, and every team member can dispute a rating.'],
+    how=[('Work', 'Team members are paid at least minimum wage through normal payroll.'),
+         ('Rate', 'Customers rate visits; teammates review each other privately each week.'),
+         ('Score', 'Scores roll over four weeks so one bad day does not matter.'),
+         ('Bonus', 'Each week a performance bonus is paid in Bitcoin, on the pay stub as wages.'),
+         ('Talk', 'Team chat with reactions and shout-outs keeps it friendly.')],
+    org=N('Paygrove', N('Team app', N('Pay and wallet'), N('Ratings'), N('Team chat')), N('Payroll partners'), N('Fairness review for disputes')),
+    decided=['No tipping, ever.', 'Three levels: Explorer, Builder and Guide.', 'Passkey sign-in only.'],
+    next=['Licensed payroll and custody partners.', 'Phone apps after the money flows are approved.'])
+
+PLANS['cypressinbloom.com'] = dict(
+    status='A planned independent cannabis storefront in Seattle, Washington. Not open, no sales.',
+    about=['Cypress in Bloom plans a calm neighborhood cannabis store built around medical patients, aiming for Washington\'s medical endorsement so registered patients get trained help.',
+           'Our own battery, Cypress One, is a pocket-friendly 510 battery with one button, a small screen that shows battery and an estimate of what is left in the cartridge, and a fixed output with no settings to fiddle with. Washington does not allow cannabis stores to give away branded merchandise, so the only counter item will be our own matchbooks.'],
+    how=[('License', 'Washington is not issuing new store licenses, so we plan to take over an existing license with state and city approval.'),
+         ('Train', 'Staff learn the products and how to help medical patients.'),
+         ('Track', 'Every product is tracked through the state system from farm to shelf.'),
+         ('Keep it safe', 'Our battery is built by an established maker and safety tested before any sale.')],
+    org=N('Cypress in Bloom', N('Store manager', N('Medical consultants'), N('Counter team'), N('Inventory and compliance')), N('Product design: Cypress One')),
+    decided=['Seattle, Washington, built around medical patients.', 'Cypress One battery: one button, small screen, matte black.', 'Matchbooks are the only counter giveaway.'],
+    next=['Find an existing Seattle store license to take over.', 'Paid battery samples and safety testing.'])
+
+PLANS['sunlaid.com'] = dict(
+    status='An independent solar installer in Bradenton, Florida. Site visits opening soon.',
+    about=['Sunlaid installs Tesla solar panels, Solar Roof and Powerwall batteries for homes in Bradenton, Manatee and Sarasota. We are independent: we are not Tesla, and we do not claim to be a dealer or certified installer.',
+           'Florida sun is strong and storms are real, so every system is planned around the roof, the shade, local permits and hurricane-rated installation.'],
+    how=[('Visit', 'We look at the roof, shade and electrical panel in person.'),
+         ('Design', 'We size the system to the home and explain what it can make.'),
+         ('Permit', 'We handle permits and utility paperwork.'),
+         ('Install', 'Our crew installs to code and storm standards.'),
+         ('Check', 'We test the system and show you how to read it.')],
+    org=N('Sunlaid', N('Site visits and design'), N('Permits'), N('Install crews'), N('Service')),
+    decided=['Bradenton, Manatee and Sarasota first.', 'Honest independence: no false claims of being Tesla.'],
+    next=['Open site visits.'])
+
+PLANS['hellolightwell.com'] = dict(
+    status='A lighting concept in design.',
+    about=['Lightwell designs warm, calm home lighting that follows the day: brighter and cooler in the morning, dim and warm at night.',
+           'Research on light, sleep and alertness shapes the design, so evenings help people wind down instead of keeping them up.'],
+    how=[('Study light', 'We read the research on light, sleep and mood.'),
+         ('Design', 'Fixtures and settings follow the time of day by default.'),
+         ('Test', 'Prototypes are lived with before anything is made.')],
+    org=N('Lightwell', N('Lighting design'), N('Light and sleep research'), N('Prototypes')),
+    decided=['Warm, dim light at night by default.'],
+    next=['First prototype fixtures.'])
+
+PLANS['carryspan.ai'] = dict(
+    status='Starting in Costa Rica by contracting an existing cargo operator.',
+    about=['Carryspan is a shipping and logistics company: door-to-door pickup and delivery, ocean freight, air cargo and travel logistics.',
+           'We start in Costa Rica by working with an established cargo operator rather than buying ships or planes, so we can learn the routes and serve people well from day one.'],
+    how=[('Pick up', 'We collect at your door.'),
+         ('Consolidate', 'Shipments are grouped to move efficiently by sea or air.'),
+         ('Clear', 'We handle customs paperwork.'),
+         ('Deliver', 'Door-to-door delivery, tracked the whole way.')],
+    org=N('Carryspan', N('Operations', N('Pickup and delivery'), N('Ocean freight'), N('Air cargo')), N('Customs'), N('Travel logistics'), N('Carrier partners')),
+    decided=['Costa Rica first.', 'Contract an existing operator, do not buy a ship.'],
+    next=['Choose the first carrier partner.'])
+
+PLANS['commonwakemarine.org'] = dict(
+    status='In design. Nothing is on the water and we offer no trips or rentals.',
+    about=['Commonwake Marine is designing three things: a nuclear-powered cruise ship, quiet electric boats, and underwater robots for inspection and research.',
+           'Each one aims at cleaner, quieter time on the water. The research on marine emissions, noise and ocean health is why.'],
+    how=[('Research', 'We study ship power, marine noise and ocean science.'),
+         ('Design', 'Each craft is designed on its own path with its own experts.'),
+         ('Review', 'Safety and regulatory review come before any build.'),
+         ('Build in steps', 'Small electric boats and robots come first; the ship is the long project.')],
+    org=N('Commonwake Marine', N('Cruise ship program'), N('Electric boats'), N('Underwater robots'), N('Safety and regulation')),
+    decided=['Three separate programs: ship, boats, robots.'],
+    next=['First electric boat design.', 'First underwater robot prototype.'])
+
+PLANS['tradenook.ai'] = dict(
+    status='The app is in development, first neighborhoods are being chosen, and no nook is open yet.',
+    about=['Tradenook is a friendly local way to swap, trade and pass along good things. In the app you snap a photo, it writes the listing, and it finds fair trades nearby.',
+           'Tradenook also plans real neighborhood spaces, called nooks, with swap shelves, pickup lockers, a tool wall, a repair bench, a plant table and a community table.'],
+    how=[('Snap', 'Take a photo and the app writes the listing.'),
+         ('Match', 'The app suggests fair trades with neighbors.'),
+         ('Meet at a nook', 'Swap in person or use a pickup locker.'),
+         ('Repair and reuse', 'Fix things at the repair bench instead of throwing them out.')],
+    org=N('Tradenook', N('App team'), N('Nook leads', N('Swap shelves and lockers'), N('Repair bench'), N('Tool wall'), N('Plant and community tables'))),
+    decided=['Trade and swap only.', 'An app plus real neighborhood nooks.'],
+    next=['Choose the first neighborhoods.', 'Open the first nook.'])
+
+PLANS['fieldofwhy.ai'] = dict(
+    status='Planned. No centers are open and enrollment has not started.',
+    about=['Field of Why AI Learning Centers are planned free, teacher-led, AI-enhanced learning centers for all ages. People learn by asking questions and building real projects.',
+           'Progress means finished work and skills you can show, not test scores. Teachers lead; AI helps each learner go at their own pace.'],
+    how=[('Ask', 'Every project starts with a real question.'),
+         ('Build', 'Learners make something real to answer it.'),
+         ('Get help', 'Teachers guide, and AI tutors help between sessions.'),
+         ('Show', 'Finished work goes in a portfolio anyone can see.')],
+    org=N('Field of Why', N('Center lead', N('Teachers'), N('Mentors'), N('Learning coaches')), N('Curriculum and projects'), N('Learning research')),
+    decided=['Free, teacher-led, for all ages.', 'Projects and portfolios, not test scores.'],
+    next=['Choose the first center location.'])
+
+# ---------------------------------------------------------------- media and stories
+PLANS['brightpatchstories.com'] = dict(
+    status='Coming soon.',
+    about=['Bright Patch Stories makes warm, hopeful stories for readers of all ages, to read alone or together.',
+           'Research on shared reading and reading for joy is why: it builds vocabulary, closeness and a lifelong love of books.'],
+    how=[('Write', 'Short, warm stories with heart.'), ('Read aloud', 'Every story is tested by reading it out loud.'), ('Share freely', 'Stories are easy to read on any screen or print.')],
+    org=N('Bright Patch Stories', N('Writers'), N('Illustration'), N('Reading research')),
+    decided=['Hopeful stories for all ages.'], next=['The first story collection.'])
+
+PLANS['neverwastv.com'] = dict(
+    status='Coming soon.',
+    about=['Neverwas TV makes original shows and stories about worlds that never were.',
+           'Research on what stories do for people, from empathy to connection, guides what we make.'],
+    how=[('Imagine', 'Original worlds and characters.'), ('Make', 'Short shows made with care.'), ('Share', 'Free to watch.')],
+    org=N('Neverwas TV', N('Story'), N('Production'), N('Sound and music')),
+    decided=['Original stories only.'], next=['The first short show.'])
+
+PLANS['watchencyclopedia.org'] = dict(
+    status='Live and growing.',
+    about=['Watch Encyclopedia explains wristwatches plainly: how they work, movements, complications, styles, materials, history and care, with drawings and a 54-term glossary.',
+           'We use no brand names or logos, so the focus stays on how watches work.'],
+    how=[('Research', 'We read horology references and standards.'), ('Draw', 'Diagrams show the parts and how they move.'), ('Explain', 'Every page is written for beginners.'), ('Grow', 'New topics are added over time.')],
+    org=N('Watch Encyclopedia', N('Writing'), N('Drawings'), N('Fact checking')),
+    decided=['No brand names or logos.'], next=['More pages on repair and history.'])
+
+PLANS['makeaclip.ai'] = dict(
+    status='Coming soon.',
+    about=['Make a Clip is a simple, free tool for turning a moment from your video into a clip you can share. No sign-up, nothing to buy, and your videos stay yours.'],
+    how=[('Pick', 'Choose the moment.'), ('Trim', 'Trim it in seconds.'), ('Share', 'Save or share the clip.')],
+    org=N('Make a Clip', N('App'), N('Video processing'), N('Privacy')),
+    decided=['Free, no sign-up, private.'], next=['First version of the tool.'])
+
+# ---------------------------------------------------------------- software and apps
+def app(status, about, how, decided, next_, teams=('Design', 'Engineering', 'Privacy and security')):
+    return dict(status=status, about=about, how=how, decided=decided, next=next_, org=None, teams=teams)
+
+PLANS['calendarley.ai'] = dict(status='Coming soon.', about=['Calendarley is a simple, private calendar that keeps your days clear: fewer meetings crammed in, more room for focus and rest.'],
+    how=[('Plan', 'Add what matters.'), ('Protect', 'Keep time for focus and rest.'), ('Follow through', 'Gentle reminders, never nagging.')],
+    org=N('Calendarley', N('Design'), N('Engineering'), N('Privacy')), decided=['Private by default.'], next=['First version of the app.'])
+PLANS['quillflow.ai'] = dict(status='Coming soon.', about=['Quillflow is a calm, private place to write: journals, letters and drafts, kept on your own device.'],
+    how=[('Open', 'A clean page, nothing in the way.'), ('Write', 'Your words stay yours.'), ('Keep', 'Easy to save, search and export.')],
+    org=N('Quillflow', N('Design'), N('Engineering'), N('Privacy')), decided=['Private and calm.'], next=['First version of the app.'])
+PLANS['clearwake.ai'] = dict(status='Available for Mac, Windows, Linux, Android and the web.',
+    about=['Clearwake is a quiet browser written entirely in Rust with ad blocking always on. It runs no JavaScript and shows pages in a clean, reader-style view.',
+           'Rust rules out a whole class of memory bugs behind most serious browser security holes, and blocking ads cuts trackers and speeds up pages.'],
+    how=[('Fetch', 'Clearwake loads the page and strips ads and trackers.'), ('Read', 'Pages show in a clean view with no scripts.'), ('Stay safe', 'Memory-safe Rust code throughout.')],
+    org=N('Clearwake', N('Browser engine'), N('Apps for each platform'), N('Filters and privacy')), decided=['Rust only.', 'No iPhone version.'], next=['Tabs.'])
+PLANS['cyclical.systems'] = dict(status='Free and open. Available for Mac, with Windows and Linux builds.',
+    about=['Cyclical finds, requests, downloads, organizes and plays movies, TV and music in one fast desktop app written in Rust, instead of a stack of separate services.',
+           'It always keeps the highest quality copy and streams to any device, stepping down smoothly on slow connections.'],
+    how=[('Find', 'Search movies, shows and artists.'), ('Request', 'Add what you want to your library.'), ('Organize', 'Everything lands in one tidy library.'), ('Play', 'Watch or listen on any screen.')],
+    org=N('Cyclical', N('Library and search'), N('Downloads'), N('Player and streaming')), decided=['One app, written in Rust.', 'Highest quality by default.'], next=['Windows and Linux installers.'])
+
+for d, name, about in [
+    ('bucksley.ai', 'Bucksley', 'Bucksley is a calm, private app for keeping track of everyday spending and saving, made to help people feel in control without judgment.'),
+    ('textley.ai', 'Textley', 'Textley is a private, fast app for writing and sending text messages from your computer, built around clear conversations.'),
+    ('jobley.ai', 'Jobley', 'Jobley is a free job board and search helper that finds real openings and helps people apply with less stress.'),
+    ('voxley.si', 'Voxley', 'Voxley turns your voice into clean written text on your own device, quickly and privately.'),
+    ('pulsecanvas.ai', 'PulseCanvas', 'PulseCanvas is a free creative app for making motion graphics and visual pieces that move with sound.'),
+    ('jotley.ai', 'Jotley', 'Jotley is an AI note-taking app that captures what you say and turns it into clear, organized notes.'),
+    ('inkspring.ai', 'Inkspring', 'Inkspring helps writers and creators plan, draft and share posts in their own voice.'),
+    ('skillfarm.ai', 'Skillfarm', 'Skillfarm is an open catalog of skills for AI agents: find, share and convert skills so your agent can do more.'),
+    ('airesourcepro.com', 'AI Resource Pro', 'AI Resource Pro teaches practical AI through free tutorials and videos, from first steps to building real tools.'),
+    ('lumengesso.com', 'Lumen & Gesso', 'Lumen & Gesso makes custom pet portraits in a choice of painterly styles.'),
+    ('plainsearch.ai', 'PlainSearch', 'PlainSearch is a simple search engine: one box, real websites ranked by fit and relevance, with sources right beside every answer.'),
+    ('moontrace.ai', 'Moontrace', 'Moontrace designs the Communicator: a thick, square puck with a small screen and one button, whose agent makes and answers calls and handles messages for you.'),
+    ('glimmertoday.ai', 'Glimmer', 'Glimmer is a gentle, private coaching app for minds too busy thinking, with a short daily lesson and practice.'),
+    ('opentalon.ai', 'OpenTalon', 'OpenTalon is a free task board where you and AI agents plan and finish work together.'),
+]:
+    PLANS.setdefault(d, dict(
+        status='Free to use.' if d not in ('moontrace.ai',) else 'In design.',
+        about=[about, 'We build it in the open, keep it free with no nag screens, and let the research on this page shape the design.'],
+        how=[('Listen', 'We start from what people need and what the research says.'), ('Build', 'Small, careful releases.'), ('Protect', 'Private by default; your data stays yours.'), ('Improve', 'Every release fixes what people found hard.')],
+        org=N(name, N('Design'), N('Engineering'), N('Privacy and security'), N('Research')),
+        decided=['Free, with no nag screens.', 'Private by default.'],
+        next=['Keep improving with each release.']))
+
+# ---------------------------------------------------------------- how each one sustains itself (no prices)
+EARN = {
+    'brightiris.ai': 'Bright Iris sells nothing and runs no ads. It is a small research team, and everything it makes is free.',
+    'chewandrinse.com': 'Chew & Rinse sells nothing and runs no ads. It is a free public guide.',
+    'clearmeadow.ai': 'Care is free to patients. The clinics are planned to be funded by partners and community support, with prevention keeping long-term costs low. The exact funding plan is still being decided, and we will publish it here when it is.',
+    'kindpaw.ai': 'KindPaw will sell its own products directly, and sell spare parts so products last instead of being replaced.',
+    'petgrove.ai': 'Families pay for daycare, grooming and overnight stays. Team members earn steady pay plus weekly performance bonuses from customer and teammate ratings, with no tipping.',
+    'homegrove.ai': 'Homeowners pay for each job and for ongoing maintenance plans. Because every trade is in-house, one company earns from the whole home instead of many contractors each taking a cut.',
+    'pureloo.ai': 'Pureloo earns from each toilet and its installation, and from service visits over the life of the toilet.',
+    'clothworks.ai': 'Clothworks sells its own clothes directly. Take-back returns become yarn for new clothes, which lowers what new material costs over time.',
+    'laceless.ai': 'Laceless sells its own shoes directly. Returned shoes are ground into material for new soles and foam.',
+    'sidestreetmakers.com': 'Side Street Makers sells its furniture directly and sells replacement boards, bolts and cushions so each piece lasts a lifetime.',
+    'commongrocer.ai': 'Common Grocer earns the difference between what it pays farmers and what shoppers pay at the register. Selling only its own label and buying direct removes the middle steps, so quality stays high while prices stay low.',
+    'rootwardgardens.ai': 'Customers pay for design, installation, plant and tree delivery, and seasonal care plans.',
+    'groundroom.ai': 'Groundroom is free while it is a design project. How it will sustain itself is still being decided.',
+    'evenharbor.ai': 'Like any community bank, Evenharbor will earn mainly from the difference between the interest it earns on loans to neighbors and local shops and the interest it pays on deposits, plus ordinary account services. Starting capital comes from investors who buy shares, and new banks usually take a few years to break even.',
+    'homeandroad.ai': 'Like any insurer, Home & Road collects premiums from policyholders, pays claims, and invests reserves held for future claims. Helping customers prevent losses keeps claims and premiums down.',
+    'paygrove.ai': 'Paygrove is planned as a service that companies use to run pay, ratings and team chat. How companies will pay for it is still being decided. Bonuses are always funded by the company, never by customers.',
+    'cypressinbloom.com': 'The store earns from selling licensed cannabis products and our own Cypress One battery, under Washington rules. Team members earn steady pay plus performance bonuses.',
+    'sunlaid.com': 'Homeowners pay for each solar, Solar Roof or battery installation, and for service afterward.',
+    'hellolightwell.com': 'Lightwell plans to sell its own fixtures directly. It is still a concept.',
+    'carryspan.ai': 'Customers pay for each shipment. In the start-up phase we contract space from an established cargo operator and earn the difference between that contract and what customers pay for door-to-door service.',
+    'commonwakemarine.org': 'Commonwake Marine is in design and earns nothing yet. Electric boats and underwater robots are planned to be sold or chartered first; the cruise ship is the long-term project.',
+    'tradenook.ai': 'Trades between neighbors are free. Items left at a nook on consignment are split 50-50 between the person who brought them and the nook, which keeps the nooks open.',
+    'fieldofwhy.ai': 'Learning is free for every learner. The centers are planned to be funded by partners and community support. The exact plan is still being decided.',
+}
+DEFAULT_EARN = 'It is free. It is built and kept going by our own small team, with no ads and no selling of anyone\'s data.'
+
+
+def copy_steps(name, plan):
+    """Step-by-step: how anyone could start their own version. Everything here is public domain."""
+    steps = [('Read this page', f'Everything about how {name} works is here and in the public sources below. Our designs, specs and plans are public domain.'),
+             ('Pick your name and place', f'Choose your own name and where you will start. You do not need to ask us, and you do not need to call it {name}.')]
+    org = plan.get('org')
+    if org:
+        steps.append(('Build the team', 'Start with the roles in the chart above. One person can hold several roles at first.'))
+    steps.append(('Follow the steps', 'Run it the way the "How it works" steps describe, then improve on it.'))
+    steps.append(('Share back', 'Publish what you learn, so the next person can start further ahead.'))
+    return steps

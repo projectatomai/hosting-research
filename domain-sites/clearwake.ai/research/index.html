@@ -4,7 +4,7 @@
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width, initial-scale=1">
  <title>Research · Clearwake</title>
-<meta name="description" content="Public research Clearwake has read on its work, summarized in plain words with links to every source.">
+<meta name="description" content="How Clearwake works, how it is organized and how anyone can start their own, plus the public research behind it, with links to every source.">
  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
  <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/research/research.css">
@@ -16,6 +16,30 @@
 <h1>Research</h1>
 <p class="rs-intro">Clearwake is a quiet browser written in Rust with ad blocking always on. Here is the public research on why both choices matter.</p>
 <p class="rs-note">We summarize public research in our own words and link every original source so you can read it yourself. Our summaries are public domain (<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener" target="_blank">CC0</a>): copy and share them freely. Each original source belongs to its authors. Nothing here is medical, legal or financial advice.</p>
+<section class="rs-plan" aria-labelledby="plan">
+<h2 id="plan" class="rs-h2">How Clearwake works</h2>
+<p class="rs-status"><strong>Where we are:</strong> Available for Mac, Windows, Linux, Android and the web.</p>
+<p>Clearwake is a quiet browser written entirely in Rust with ad blocking always on. It runs no JavaScript and shows pages in a clean, reader-style view.</p>
+<p>Rust rules out a whole class of memory bugs behind most serious browser security holes, and blocking ads cuts trackers and speeds up pages.</p>
+<h3 class="rs-h3" id="how">How it works</h3><ol class="rs-flow">
+<li><b>Fetch</b><span>Clearwake loads the page and strips ads and trackers.</span></li>
+<li><b>Read</b><span>Pages show in a clean view with no scripts.</span></li>
+<li><b>Stay safe</b><span>Memory-safe Rust code throughout.</span></li>
+</ol>
+<h3 class="rs-h3" id="earn">How it keeps going</h3><p>It is free. It is built and kept going by our own small team, with no ads and no selling of anyone&#x27;s data.</p>
+<h3 class="rs-h3" id="team">How we're organized</h3>
+<div class="rs-tree" role="img" aria-label="Team chart for Clearwake"><ul><li><span>Clearwake</span><ul><li><span>Browser engine</span></li><li><span>Apps for each platform</span></li><li><span>Filters and privacy</span></li></ul></li></ul></div>
+<p class="rs-small">Everyone on the team grows through the same three levels: Explorer (starting out), Builder (growing) and Guide (on the way to mastery).</p>
+<h3 class="rs-h3">What we've decided</h3><ul class="rs-bullets"><li>Rust only.</li><li>No iPhone version.</li></ul>
+<h3 class="rs-h3">What comes next</h3><ul class="rs-bullets"><li>Tabs.</li></ul>
+<h3 class="rs-h3" id="copy">Start your own</h3><p>Nothing here is secret. Anyone can copy how Clearwake works and open their own version.</p><ol class="rs-flow rs-flow-copy">
+<li><b>Read this page</b><span>Everything about how Clearwake works is here and in the public sources below. Our designs, specs and plans are public domain.</span></li>
+<li><b>Pick your name and place</b><span>Choose your own name and where you will start. You do not need to ask us, and you do not need to call it Clearwake.</span></li>
+<li><b>Build the team</b><span>Start with the roles in the chart above. One person can hold several roles at first.</span></li>
+<li><b>Follow the steps</b><span>Run it the way the &quot;How it works&quot; steps describe, then improve on it.</span></li>
+<li><b>Share back</b><span>Publish what you learn, so the next person can start further ahead.</span></li>
+</ol></section>
+<h2 class="rs-h2" id="sources">The research</h2>
 <ol class="rs-list">
 <li class="rs-item" id="s1"><h2><a href="https://www.chromium.org/Home/chromium-security/memory-safety/" rel="noopener" target="_blank">Memory safety</a></h2><p class="rs-src">The Chromium Projects · 2020</p><p>The team behind the most widely used browser engine found that around 70 percent of its serious security bugs were memory safety problems, the kind of bug that memory-safe languages such as Rust are designed to prevent.</p></li>
 <li class="rs-item" id="s2"><h2><a href="https://www.cisa.gov/case-memory-safe-roadmaps" rel="noopener" target="_blank">The case for memory safe roadmaps</a></h2><p class="rs-src">CISA, NSA, FBI and international partners · 2023</p><p>Cybersecurity agencies from several countries urged software makers to move to memory-safe languages, naming Rust among the options, because it removes a whole class of common vulnerabilities.</p></li>
