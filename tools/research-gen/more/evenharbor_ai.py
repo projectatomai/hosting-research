@@ -49,7 +49,7 @@ GROUPS = [
     ]),
     ("Rules, oversight and lessons from failures", [
         ("Agencies issue final rule to strengthen and modernize Community Reinvestment Act regulations", "Board of Governors of the Federal Reserve System, FDIC and OCC", "2023", "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20231024a.htm",
-         "The banking agencies announced a major update to the rules that measure how banks serve their whole communities, including lower-income neighborhoods, and how online lending is counted. The agencies have since moved to rescind this update, so the current rules should be checked. Serving the neighborhood well should be part of the plan from the start either way."),
+         "The banking agencies announced a major update to the rules that measure how banks serve their whole communities, including lower-income neighborhoods, and how online lending is counted. Parts of these rules have been challenged and revisited since, so check which version is in force. Serving the neighborhood well should be part of the plan from the start either way."),
         ("Interagency guidance on third-party relationships: risk management", "Federal Reserve, FDIC and OCC", "2023", "https://www.federalreserve.gov/supervisionreg/srletters/sr2304.htm",
          "This guidance explains how banks should choose, contract with and oversee outside providers such as core processors and app partners. An online-first bank will depend heavily on vendors, and regulators expect the bank to remain responsible for them."),
         ("Third-party risk management: a guide for community banks", "Federal Reserve, FDIC and OCC", "2024", "https://www.federalreserve.gov/frrs/guidance/third-party-risk-management-a-guide-for-community-banks.htm",
