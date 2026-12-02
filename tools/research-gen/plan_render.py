@@ -45,8 +45,7 @@ def network_svg(name, circles):
     R = 224 if k > 1 else 0
     r = 78 if k <= 6 else 68
     pts = [(cx + R * math.cos(-math.pi / 2 + 2 * math.pi * i / k), cy + R * math.sin(-math.pi / 2 + 2 * math.pi * i / k)) for i in range(k)]
-    g = [f'<svg class="rs-net-svg" viewBox="0 0 {W} {W}" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="netT">',
-         f'<title id="netT">{e(name)} as a network of equal, self-organized circles with no managers: {e(", ".join(circles))}</title>',
+    g = [f'<svg class="rs-net-svg" viewBox="0 0 {W} {W}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{e(name)} as a network of equal, self-organized circles with no managers: {e(", ".join(circles))}">',
          '<g stroke="currentColor" stroke-opacity=".22" stroke-width="1.5" fill="none">']
     def seg(a, b, ra, rb, extra=''):
         dx, dy = b[0] - a[0], b[1] - a[1]; d = math.hypot(dx, dy) or 1
