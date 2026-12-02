@@ -100,7 +100,7 @@ PLANS['homegrove.ai'] = dict(
 
 PLANS['swapwell.ai'] = dict(
     status='In design. Our products are open designs being built and tested now, not for sale yet.',
-    about=['Based in Taylor, Texas, we design and make home equipment. Our first products are the Passkey Lock, a front door lock that opens with the passkey on your phone and lets owners share access by adding a guest\'s passkey, and an all-in-one electric pool system: a variable-speed pump, a heat-pump heater, a filter, a sanitizer and one controller, each in a slide-out drawer, run by an open home hub.',
+    about=['Based in Taylor, Texas, we design and make home equipment. Our first products are the Passkey Lock, a front door lock that opens by face recognition or with the passkey on your phone and lets owners share access by adding a guest\'s passkey, and an all-in-one electric pool system: a variable-speed pump, a heat-pump heater, a filter, a sanitizer and one controller, each in a slide-out drawer, run by an open home hub.',
            'Every product is built from modules with standard parts, so a worn part is replaced, never the whole machine. Old modules come back to be rebuilt or recycled.'],
     how=[('Design in the open', 'Drawings, specs and research are public as soon as they exist.'),
          ('Prototype', 'Small batches are built and tested in real homes and real weather.'),
