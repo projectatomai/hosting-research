@@ -100,7 +100,16 @@ S_PURDUE = ("Purdue: chemicals from new plastic plumbing, 2014", "https://www.pu
 S_PEXG = ("HUD/PATH: PEX design guide", "https://www.huduser.gov/Publications/PDF/pex_design_guide.pdf")
 S_CORE = ("DOE Building America: core and manifold plumbing", "https://basc.pnnl.gov/resource-guides/core-and-manifold-plumbing")
 S_IPC = ("ICC: International Plumbing Code", "https://www.iccsafe.org/codes-tech-support/topics/plumbing-mechanical-and-fuel-gas/international-plumbing-code-ipc-home-page")
-S_TANKLESS = ("DOE: tankless or demand-type water heaters", "https://www.energy.gov/energysaver/tankless-or-demand-type-water-heaters")
+S_TANKLESS = ("DOE Building America: tankless water heater guide", "https://www1.eere.energy.gov/buildings/publications/pdfs/building_america/measure_guide_tanklesswh.pdf")
+S_LEGION = ("Virginia Tech: water heater type and Legionella, 2024", "https://vtechworks.lib.vt.edu/items/056fd49d-ec02-474e-a4e6-fcae4cec8cb9")
+S_HARD = ("USGS: hardness of water", "https://www.usgs.gov/special-topics/water-science-school/science/hardness-water")
+S_LEAK = ("EPA WaterSense: household leaks", "https://www.epa.gov/watersense/fix-leak-week")
+S_III = ("Triple-I: homeowners insurance claims", "https://www.iii.org/fact-statistic/facts-statistics-homeowners-and-renters-insurance")
+S_NEC130 = ("UL: NEC Article 130 energy management", "https://www.ul.com/thecodeauthority/knowledge/article-130-energy-management-systems")
+S_BACKUP = ("LBNL and NREL: solar-plus-storage backup, 2024", "https://docs.nlr.gov/docs/fy24osti/90641.pdf")
+S_THERMO = ("ENERGY STAR: smart thermostats", "https://www.energystar.gov/products/smart_thermostats")
+S_ALARM = ("NIST: new smoke alarms, 2024", "https://www.nist.gov/news-events/news/2024/09/new-smoke-alarms-are-better-detecting-fires-still-beep-bacon")
+S_T24 = ("California 2025 residential lighting rules", "https://www.energy.ca.gov/programs-and-topics/programs/building-energy-efficiency-standards/energy-code-support-center-5/2025")
 S_IAEI = ("IAEI: electric tankless and the electrical service", "https://iaeimagazine.org/features/go-tanklessand-stay-in-hot-water/")
 S_UEF = ("ENERGY STAR: uniform energy factor", "https://energystar.gov/products/ask-the-experts/what-uniform-energy-factor-and-why-does-it-matter")
 S_SIZE = ("PNNL: instantaneous water heater sizing", "https://basc.pnnl.gov/redcalc/tool/dhw-instantaneous-sizing")
@@ -114,21 +123,21 @@ S_THREAD = ("Thread Group: Thread for homes, 2024", "https://www.threadgroup.org
 S_REVOLV = ("FTC: Revolv hub shutdown, 2016", "https://www.ftc.gov/system/files/documents/closing_letters/nid/160707nestrevolvletter.pdf")
 S_FTCUPD = ("FTC: smart products and update periods, 2024", "https://www.ftc.gov/news-events/news/press-releases/2024/11/smart-products-surveyed-fail-provide-consumers-information-how-long-companies-will-provide-software")
 S_NIST8425 = ("NIST IR 8425 consumer IoT baseline", "https://csrc.nist.gov/pubs/ir/8425/final")
-S_LED = ("DOE: LED lighting", "https://www.energy.gov/energysaver/led-lighting")
+S_LED = ("DOE: solid-state lighting", "https://www.energy.gov/eere/ssl/solid-state-lighting")
 S_CTRL = ("LBNL: savings from lighting controls", "https://eta-publications.lbl.gov/publications/meta-analysis-energy-savings-lighting-controls-commercial-buildings")
 S_STBY = ("IEA 4E: standby of smart lamps", "https://www.iea-4e.org/ssl/our-work/standby-of-smart-lamps-first-report/")
 S_TUNE = ("DOE: tunable lighting studies", "https://www.energy.gov/cmei/ssl/tunable-lighting-healthcare-studies")
-S_SMARTPANEL = [S_CLTC, S_PECAN, S_UL3141]
-S_LIGHT = [S_LED, S_CTRL, S_STBY, S_TUNE, S_MATTER]
+S_SMARTPANEL = [S_CLTC, S_PECAN, S_UL3141, S_NEC130]
+S_LIGHT = [S_LED, S_CTRL, S_STBY, S_TUNE, S_T24, S_MATTER]
 S_HOME = [S_MATTER, S_THREAD, S_REVOLV, S_FTCUPD, S_NIST8425]
 S_PANEL = ("ACEEE: electric panels for the 21st century, 2026", "https://www.aceee.org/wp-content/uploads/2026/10/electric-panels-for-the-21-st-century.pdf")
 S_NEC = ("NFPA 70 National Electrical Code", "https://nfpa.org/NEC/About-the-NEC/Explore-the-2020-NEC")
 S_AFCI = ("CPSC: arc-fault circuit interrupters", "https://www.cpsc.gov/s3fs-public/AFCIFireTechnology_0.pdf")
 S_ZERH = ("DOE Zero Energy Ready Home v2, 2024", "https://www.energy.gov/sites/default/files/2024-09/DOE%20ZERH%20V2%20%28Rev.%202%29%20National%20Program%20Requirements.pdf")
-S_SOLAR = ("NREL: solar ready buildings", "https://www.nrel.gov/docs/fy12osti/51296.pdf")
-S_ASHP = ("DOE: air-source heat pumps", "https://www.energy.gov/energysaver/air-source-heat-pumps")
-S_COLD = ("NREL: cold-climate heat pump field test, 2023", "https://research-hub.nrel.gov/en/publications/field-validation-of-air-source-heat-pumps-for-cold-climates/")
-S_VENT = ("DOE: whole-house ventilation", "https://www.energy.gov/energysaver/ventilation/whole-house-ventilation")
+S_SOLAR = ("NREL: solar ready buildings", "https://docs.nlr.gov/docs/fy12osti/51296.pdf")
+S_ASHP = ("ENERGY STAR: air-source heat pumps", "https://www.energystar.gov/products/air_source_heat_pumps")
+S_COLD = ("NREL: cold-climate heat pump field test, 2023", "https://research-hub.nlr.gov/en/publications/field-validation-of-air-source-heat-pumps-for-cold-climates/")
+S_VENT = ("DOE: guide to home ventilation", "https://www.energy.gov/sites/default/files/2021-08/ES-HomeVentilation_081021.pdf")
 S_BLOW = ("DOE Building America: blower door test", "https://basc.pnnl.gov/resource-guides/enclosure-leakage-test")
 S_PHIUS = ("Phius CORE standard", "https://www.phius.org/phius-core-standard-specifications")
 S_VAPOR = ("Building Science Corp: vapor barriers", "https://buildingscience.com/sites/default/files/migrate/pdf/BSD-106_Understanding Vapor Barriers_2013.pdf")
@@ -421,19 +430,23 @@ SYS = [
         "Home-run manifold: one supply line to each fixture, each with its own shutoff.",
         "Drinking-water lines made to the drinking-water safety standard, flushed and tested before shipping.",
         "Drain lines with recycled content, molded fittings and cleanouts behind access doors.",
+        "Smart water meter on the main line; leak sensors at every fixture close a motorized main valve on their own.",
         "Our own electric tankless water heater in the service wall. No tank anywhere in the house.",
         "Push-fit couplings at every module seam; pressure tested in the factory and again on site."],
      "Some new plastic pipe has released odors and chemicals into water, and it varies by maker, so we test our own pipe and flush every home before move-in.",
-     [S_CORE, S_PEXG, S_PEX, S_PURDUE, S_IPC, S_TANKLESS]),
+     [S_CORE, S_PEXG, S_PEX, S_PURDUE, S_IPC, S_TANKLESS, S_LEAK, S_III]),
     ("hotwater", "Hot water, no tank", "tankless", [
         "An electric tankless water heater we design and build from scratch. No tank anywhere in the house.",
         "Heats water only as it flows, so nothing sits hot in a tank losing heat all day.",
         "Several heating chambers that switch on in stages to match the flow, with a flow sensor and fine temperature control.",
         "Heating elements in slide-out cartridges that can be swapped without tools after the water is shut off.",
         "Lives in the service wall, next to the manifold, so hot water reaches the kitchen and bath fast.",
-        "Wired on its own breakers and tested in the factory with the rest of the core."],
+        "Wired on its own breakers and tested in the factory with the rest of the core.",
+        "Smart controls on the home hub: set temperature, see hot water use and get alerts for faults and scale.",
+        "Water hardness tested at every site; a softener or scale filter where water is hard, and valves for easy flushing.",
+        "Stores almost no water, so there is little warm standing water for Legionella to grow in; short pipe runs keep it that way."],
      "The honest part: a whole-house electric tankless heater needs a lot of power at once. Our draft design is about 27 to 36 kW, which is about 110 to 150 amps at 240 volts, more than many whole homes use at peak. So every Everbuilt home gets a large electrical service, often 200 amps or more, and smart load control. In cold places the water comes in colder, so the same heater gives less hot water per minute. A heat pump water heater uses less energy overall; we chose tankless for no tank, endless hot water and a small size, and we say so plainly.",
-     [S_TANKLESS, S_IAEI, S_PANEL, S_SIZE, S_UEF, S_PQ]),
+     [S_TANKLESS, S_IAEI, S_PANEL, S_SIZE, S_UEF, S_PQ, S_HARD, S_LEGION]),
     ("electrical", "Electrical", "electrical", [
         "Wiring harnesses made and tested on our bench, with keyed plug-together connectors at every module seam.",
         "Our own smart panel and data hub in the service wall, not a standard breaker box; arc-fault and ground-fault protection where the code asks.",
@@ -447,7 +460,9 @@ SYS = [
         "Our own smart electrical panel, not a standard breaker box. Every circuit is measured, and the big ones can be switched and scheduled.",
         "Built-in load control: when the tankless heater runs, the car charger and other big loads pause for those minutes, so the house stays inside its service size.",
         "Shows live and past power use per circuit on the home screen and any phone, with no account needed.",
-        "Ready for solar and a home battery; can keep chosen circuits running in an outage when a battery is added.",
+        "Ready for solar, a home battery and two-way car charging; can keep chosen circuits running in an outage when a battery is added.",
+        "Listed as a power control system, so its load control counts in the home's service size under the electrical code.",
+        "Can join utility demand-response programs if the owner opts in.",
         "Arc-fault and ground-fault protection as the code requires; breakers still trip on their own even if the electronics fail.",
         "Must be tested and listed by a testing lab before it ships."],
      "Smart panels and load control are new, and codes now allow energy management systems to limit a home's peak load. Ours has to earn its listing like any other panel, and the safety parts never depend on software.",
@@ -473,15 +488,16 @@ SYS = [
         "Ducted heat pump for heating and cooling, sized for a very tight house.",
         "Energy recovery ventilator for steady fresh air, filtered.",
         "Short, sealed ducts inside the insulated envelope.",
+        "Smart thermostat in every zone on the home hub; filter and fault alerts from the heat pump and fresh-air unit.",
         "Air-tightness tested in the factory and after joining."],
      "Modern heat pumps work in cold climates, though output drops as it gets colder; a tight house needs planned fresh air to stay healthy.",
-     [S_ASHP, S_COLD, S_VENT, S_BLOW, S_PHIUS]),
+     [S_ASHP, S_COLD, S_VENT, S_BLOW, S_PHIUS, S_THERMO]),
     ("fire", "Fire protection", "sprinkler", [
         "A residential fire sprinkler system in every home, fed from the service wall.",
-        "Interconnected smoke and carbon monoxide alarms in every room.",
+        "Hardwired, interconnected smart smoke and carbon monoxide alarms in every room, built to the newest UL 217 edition; they also alert phones and the home hub.",
         "Non-burning wall cores and fire-tested interior panels."],
      "We treat sprinklers as part of the house, not an add-on.",
-     [S_SPRK, S_USFA, S_UL]),
+     [S_SPRK, S_USFA, S_UL, S_ALARM]),
     ("envelope", "Roof, walls and water", "roof", [
         "Rainscreen walls that drain and dry.",
         "Roof cassettes with continuous tie-downs for high wind.",
@@ -500,14 +516,14 @@ def systems():
         parts.append(f"""<section class="dz" id="{k}"><div class="split{flip}"><div>{img(im, t + " concept")}</div><div><span class="tag">Built in</span><h2>{esc(t)}</h2><ul class="ticks">{lis}</ul><p>{esc(note)}</p>{src(*links)}</div></div></section>""")
     jump = "".join(f'<a href="#{k}">{esc(t)}</a>' for k, t, *_ in SYS)
     body = f"""<section class="hero"><div><span class="eyebrow">Systems</span><h1 class="sm">Plumbing, power and air, made by us</h1>
-<p class="lede">We make and fit every system in the house ourselves: water and drains, wiring, heating, cooling, fresh air, fire sprinklers and alarms. All of it is fitted while the walls are open and tested before the module leaves.</p>{PRE}
+<p class="lede">We make and fit every system in the house ourselves: water and drains, our own tankless hot water, a smart panel, a smart light in every fixture, heating, cooling, fresh air, fire sprinklers, alarms and one local home hub. Everything in the house is smart. All of it is fitted while the walls are open and tested before the module leaves.</p>{PRE}
 <div class="jump">{jump}</div></div>
 {img("spine", "Concept of the service wall in an Everbuilt core module", True)}</section>
 <section class="sec">{OWN}{systems_svg()}</section>
 {''.join(parts)}
 <section class="sec split"><div>{img("connector", "Concept of quick-connect water and electrical couplings at a module seam")}</div><div><h2>The seam hatch</h2><p>Every module seam has the same small hatch. Inside it, water lines push together, drains couple with a gasket, the wiring harness plugs in with a keyed connector and duct sleeves seal. Our crew joins a seam in under an hour, and it can be opened again later.</p>
 <p>Because every pipe and wire is reachable, a part can be swapped without tearing open a wall.</p></div></section>"""
-    write(os.path.join(OUT, "systems", "index.html"), pg("Systems | Everbuilt", "Everbuilt makes and fits every system in the house: plumbing, electrical, heat pumps, fresh air, fire sprinklers and alarms, all tested in the factory and joined on site with plug-together connections.", body, "/systems/"))
+    write(os.path.join(OUT, "systems", "index.html"), pg("Systems | Everbuilt", "Everbuilt makes and fits every system in the house: plumbing, electric tankless hot water, a smart panel, smart lighting, heat pumps, fresh air, fire sprinklers, alarms and a local smart home hub, all tested in the factory and joined on site with plug-together connections.", body, "/systems/"))
 
 
 # ---------------------------------------------------------------- open designs
