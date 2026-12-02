@@ -1,6 +1,6 @@
 # Common Grocer
 
-> A grocery store with low prices and high quality food. We sell only our own products: produce, meat, dairy, eggs and pantry staples sourced directly from local farmers. First store opening in University Park, Florida. Farmers can reach us at farmers@commongrocer.ai.
+> A grocery store with high quality food. We sell only our own products: produce, meat, dairy, eggs and pantry staples sourced directly from local farmers. First store opening in University Park, Florida. Farmers can reach us at farmers@commongrocer.ai.
 
 - [Home](https://commongrocer.ai/)
 - [Privacy](https://commongrocer.ai/privacy/)
