@@ -493,9 +493,9 @@ def pad_svg():
 <rect class="k" x="770" y="50" width="190" height="90" rx="16"/><text x="865" y="92" text-anchor="middle">Kitchen screens</text><text class="m" x="865" y="116" text-anchor="middle">one per station</text>
 <rect class="k" x="770" y="175" width="190" height="90" rx="16"/><text x="865" y="217" text-anchor="middle">Window screen</text><text class="m" x="865" y="241" text-anchor="middle">pay and pick up</text>
 <rect class="k" x="770" y="300" width="190" height="90" rx="16"/><text x="865" y="342" text-anchor="middle">Our website</text><text class="m" x="865" y="366" text-anchor="middle">ordered-ahead orders</text>
-<path class="ln" d="M240 130 H400"/><path class="ln" d="M240 310 Q320 300 400 260"/>
+<path class="ln" d="M240 130 Q330 130 400 190"/><path class="ln" d="M240 310 Q320 300 400 260"/>
 <path class="ln" d="M620 190 Q700 100 770 95"/><path class="ln" d="M620 220 H770"/><path class="ln" d="M620 250 Q700 340 770 345"/>
-<text x="320" y="118" text-anchor="middle" class="m">Wi-Fi</text><text x="700" y="125" text-anchor="middle" class="m">order sent</text><text x="700" y="210" text-anchor="middle" class="m">ticket number back</text>
+<text x="315" y="116" text-anchor="middle" class="m">Wi-Fi</text><text x="712" y="160" text-anchor="middle" class="m">order sent</text><text x="700" y="210" text-anchor="middle" class="m">ticket number back</text>
 </svg><figcaption>The Order Pad sends each order over the restaurant Wi-Fi to a small hub in the back. The hub hands each dish to the right kitchen screen, tells the window what is coming and sends a ticket number back to the pad, all in about a second. If the Wi-Fi drops, the pad keeps every order and sends it the moment the connection returns.</figcaption></figure>"""
 
 
