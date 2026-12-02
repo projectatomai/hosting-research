@@ -25,7 +25,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 nav{display:flex;gap:4px;flex-wrap:wrap}nav a{text-decoration:none;color:var(--mut);font-size:15.5px;padding:10px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
 nav a:hover,nav a[aria-current=page]{color:var(--fg);background:var(--soft)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
-.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center;padding:56px 0 64px}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:64px}
 .eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--coral);margin:0 0 14px}
 h1{font-size:clamp(40px,6vw,72px);line-height:1.02;letter-spacing:-.035em;margin:0 0 18px}
 h1 em,h2 em{font-style:normal;color:var(--coral)}
@@ -59,11 +59,11 @@ ul.ticks li::after{content:"";position:absolute;left:5px;top:12px;width:8px;heig
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.chip{width:22px;height:22px;border-radius:50%;border:1px solid #8885}
 .prose{max-width:760px}.prose h2{font-size:30px;margin-top:44px}.prose p,.prose li{color:var(--mut)}.prose li{margin-bottom:6px}
 .callout{background:var(--ink);color:#fff;border-radius:28px;padding:40px}.callout p{color:#dfe0f5}.callout h2{color:#fff}
-.pagehead{padding:56px 0 36px}.pagehead p{font-size:20px;color:var(--mut);max-width:700px;margin:0}
+.pagehead{padding-top:56px;padding-bottom:36px}.pagehead p{font-size:20px;color:var(--mut);max-width:700px;margin:0}
 footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--mut);font-size:15px}footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center}footer a{text-decoration:none;padding:10px 0}
 @media (max-width:960px){.grid4{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.hero,.split{grid-template-columns:1fr;gap:26px;padding-top:28px}.split.rev .pic{order:0}.grid2,.grid3{grid-template-columns:1fr}.sec{padding:52px 0}nav{width:100%;overflow-x:auto;flex-wrap:nowrap;margin:0 -6px 6px}nav a{padding:8px 12px;white-space:nowrap}.callout{padding:28px 22px}.spec th{width:42%}}
-@media (max-width:420px){.grid4{grid-template-columns:1fr 1fr;gap:12px}}
+@media (max-width:560px){.grid4{grid-template-columns:1fr}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "MyFabrics", "url": "https://myfabrics.ai/", "logo": "https://myfabrics.ai/img/logo.png", "description": "Fabric mill, tagless everyday clothing and custom printed apparel."}</script>
 </head>
 <body>
