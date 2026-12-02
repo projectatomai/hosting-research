@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""Add the 'open your own branch' note to each site's home page, just above the footer.
+
+Idempotent (replaces the block between the branch-note markers). Re-run after any site generator,
+like research-gen. research-gen/build.py calls this at the end.
+
+Run: python3 tools/branch-gen/build.py [domain ...]
+Also usable on any page: build.inject(page_html, heading, body, licensed) -> html
+"""
+import html, os, re, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from data import SITES, LICENSE  # noqa: E402
+
+ROOT = os.path.normpath(os.path.join(HERE, '..', '..', 'domain-sites'))
+START, END = '<!-- branch-note -->', '<!-- /branch-note -->'
+CSS = ('.branch-note{box-sizing:border-box;max-width:960px;margin:40px auto;padding:28px 24px;'
+       'border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:18px;color:inherit;text-align:left}'
+       '.branch-note h2{margin:0 0 10px;font-size:1.4em;line-height:1.2}'
+       '.branch-note p{margin:0 0 8px;max-width:680px}.branch-note p:last-child{margin-bottom:0}'
+       '.branch-note .bn-lic{opacity:.78;font-size:.95em}')
+
+
+def no_widow(s):
+    s = html.escape(s, quote=False)
+    i = s.rfind(' ')
+    return s if i < 0 else s[:i] + '&nbsp;' + s[i + 1:]
+
+
+def block(heading, body, licensed):
+    lic = f'<p class="bn-lic">{no_widow(LICENSE)}</p>' if licensed else ''
+    return (f'{START}<style>{CSS}</style><section class="branch-note" id="branch" aria-labelledby="branch-h">'
+            f'<h2 id="branch-h">{no_widow(heading)}</h2><p>{no_widow(body)}</p>{lic}</section>{END}\n')
+
+
+def inject(page, heading, body, licensed):
+    page = re.sub(re.escape(START) + r'.*?' + re.escape(END) + r'\n?', '', page, flags=re.S)
+    foot = page.rfind('<footer')
+    if foot < 0:
+        foot = page.rfind('</body>')
+    return page[:foot] + block(heading, body, licensed) + page[foot:]
+
+
+def main(domains):
+    for domain in domains or sorted(SITES):
+        p = os.path.join(ROOT, domain, 'index.html')
+        if domain not in SITES or not os.path.exists(p):
+            print('skip', domain); continue
+        page = open(p).read()
+        new = inject(page, *SITES[domain])
+        if new != page:
+            open(p, 'w').write(new)
+        print('ok', domain)
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])
