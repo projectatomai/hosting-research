@@ -1425,14 +1425,14 @@
    "site": "swapwell.ai",
    "id": "c-lock-exploded",
    "size": "1536x1024",
-   "prompt": "Exploded product view of a smart deadbolt lock floating apart: outer reader face with round glass, a small green circuit board with a chip, a compact motor and gear pack, a slide-out tray of four AA batteries, a brass key cylinder and a stainless bolt, studio light on pale background",
+   "prompt": "Exploded product view of a smart deadbolt lock floating apart: outer reader face with round glass, a small green circuit board with a chip, a compact motor and gear pack, a slim matte graphite rechargeable battery pack (no AA batteries), a brass key cylinder and a stainless bolt, studio light on pale background",
    "common": "Photorealistic architectural and lifestyle photograph, natural light, warm and calm, true-to-life detail. No text, no words, no letters, no logos, no signage text, no watermarks."
   },
   {
    "site": "swapwell.ai",
    "id": "c-lock-inside",
    "size": "1536x1024",
-   "prompt": "The inside of a front door showing the interior half of a slim smart deadbolt with a thumb turn and a battery tray slid halfway out holding four AA batteries, soft daylight",
+   "prompt": "The inside of a white front door showing the interior half of a slim matte graphite smart deadbolt: a round thumb turn with a small vertical auto-lock slide switch with a tiny green light right beside it, and one slim matte graphite rechargeable battery pack slid halfway out of the bottom of the lock housing, no loose or AA batteries, no keypad, soft daylight, no text or symbols",
    "common": "Photorealistic architectural and lifestyle photograph, natural light, warm and calm, true-to-life detail. No text, no words, no letters, no logos, no signage text, no watermarks."
   },
   {
@@ -1452,28 +1452,28 @@
    "site": "swapwell.ai",
    "id": "c-lock-bolt-sensor",
    "size": "1536x1024",
-   "prompt": "Macro product photo looking along the narrow edge of a partly open wooden front door: a rectangular brushed stainless faceplate set into the door edge with the deadbolt tip sliding out of it, a tiny dark sealed sensor window in the bolt's end face, the bolt pointing toward a strike plate in a wooden door frame, a small round magnet set into the strike plate directly opposite, soft studio light, shallow depth of field",
-   "common": "Photorealistic architectural and lifestyle photograph, natural light, warm and calm, true-to-life detail. No text, no words, no letters, no logos, no signage text, no watermarks."
+   "prompt": "Architectural hardware product visualization: a true horizontal cross-section slice seen from directly above, everything drawn in plan view on one flat plane, like a 3D-rendered mechanical section drawing. A light wood door slab on the left and a light wood door jamb on the right, both cut through so their wood end grain shows, separated by a narrow 3 mm gap. The stainless strike plate is seen edge-on from above as a thin flat stainless strip lying flush along the jamb face, with a break in the strip where its rectangular bolt opening is. Behind that opening a rectangular pocket is drilled into the jamb, and a small round disc magnet seen edge-on is set into the back wall of the pocket. A short stainless steel deadbolt slides out of the door edge, crosses the gap and goes straight through the opening in the strike strip into the pocket, centered on the same straight line as the magnet, its tip stopping a few millimeters short of the magnet. A tiny dark sensor dot on the end face of the bolt tip. Plain light gray background, orthographic straight-on top view, no text or labels",
+   "common": "Clean product visualization render, soft even studio light, accurate mechanical detail. No text, no words, no letters, no labels, no logos, no watermarks."
   },
   {
    "site": "swapwell.ai",
    "id": "c-lock-strike",
    "size": "1536x1024",
-   "prompt": "Close-up of a brushed stainless strike plate in a white painted door frame with a small round black magnet set flush into the plate beside the bolt hole, two screws, soft daylight",
+   "prompt": "Close-up of a brushed stainless strike plate in a white painted door frame, two screws, a clean rectangular bolt opening leading into a deep pocket in the frame, and at the back of the pocket a small round black magnet visible through the opening, directly where the bolt tip would stop, soft daylight",
    "common": "Photorealistic architectural and lifestyle photograph, natural light, warm and calm, true-to-life detail. No text, no words, no letters, no logos, no signage text, no watermarks."
   },
   {
    "site": "swapwell.ai",
    "id": "c-lock-misalign",
    "size": "1536x1024",
-   "prompt": "Close-up of a front door edge and frame where the door has sagged slightly so the stainless deadbolt sits a little below the strike plate hole, a small amber light glowing on the lock edge, soft daylight, no text",
-   "common": "Photorealistic architectural and lifestyle photograph, natural light, warm and calm, true-to-life detail. No text, no words, no letters, no logos, no signage text, no watermarks."
+   "prompt": "Architectural hardware product visualization: a true horizontal cross-section slice seen from directly above, everything drawn in plan view on one flat plane, like a 3D-rendered mechanical section drawing. A light wood door slab on the left and a light wood door jamb on the right, both cut through so their wood end grain shows, separated by a narrow 3 mm gap. The stainless strike plate is seen edge-on from above as a thin flat stainless strip lying flush along the jamb face, with a break in the strip where its rectangular bolt opening is. Behind that opening a rectangular pocket is drilled into the jamb, and a small round disc magnet seen edge-on is set into the back wall of the pocket. The door has shifted a little sideways, so the short stainless deadbolt coming out of the door edge is offset from the opening: its tip pushes against the solid stainless strip right beside the opening and cannot enter the pocket. A small glowing amber light on the door edge next to the bolt. Plain light gray background, orthographic straight-on top view, no text or labels",
+   "common": "Clean product visualization render, soft even studio light, accurate mechanical detail. No text, no words, no letters, no labels, no logos, no watermarks."
   },
   {
    "site": "swapwell.ai",
    "id": "c-lock-switch",
    "size": "1536x1024",
-   "prompt": "Close-up of the interior side of a slim matte graphite smart deadbolt on a white painted door: a round thumb turn and right beside it a simple small vertical slide switch with a tiny green indicator light, soft home daylight, no text or symbols",
+   "prompt": "Close-up of the interior side of a slim matte graphite smart deadbolt with a tall rounded-rectangle housing on a white painted door: a round thumb turn and right beside it a simple small vertical slide switch with a tiny green indicator light, soft home daylight, no text or symbols",
    "common": "Photorealistic architectural and lifestyle photograph, natural light, warm and calm, true-to-life detail. No text, no words, no letters, no logos, no signage text, no watermarks."
   },
   {
