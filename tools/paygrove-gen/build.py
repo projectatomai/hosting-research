@@ -429,6 +429,23 @@ write("app/index.html", head("/app/", "Team app | Paygrove", "The Paygrove team 
 <script src="/app/app.js" defer></script>
 """ + FOOT)
 
+# ---------------- Pay (opened by an NFC tap or QR from a Paygrove phone) ----------------
+write("pay/index.html", head("/pay/", "Pay | Paygrove", "Pay with Bitcoin by tapping phones. Shown in dollars.", '<meta name="robots" content="noindex">\n<link rel="stylesheet" href="/assets/rate.css">\n') + """<div class="wrap rate">
+<p class="status">Test mode: test coins only, no real value.</p>
+<section id="p-none"><h1 class="sm">Pay by tapping phones</h1><p class="lede">Hold your phone to a Paygrove phone, or scan its code. This page opens with the payment ready.</p></section>
+<section id="p-req" hidden>
+<p class="eyebrow">Payment request</p>
+<h1 class="sm" id="p-usd"></h1>
+<p class="lede" id="p-for"></p>
+<p class="small" id="p-btc"></p>
+<div class="btns"><a class="btn" id="p-open" href="#">Pay in my Bitcoin wallet</a><button class="btn o" id="p-copy" type="button">Copy address</button></div>
+<p class="small" style="margin-top:14px">The Paygrove app pays with one tap and your face or fingerprint. Any Bitcoin wallet works too.</p>
+<div id="p-rate" hidden class="callout" style="margin-top:28px"><b>After you pay:</b> how was your visit? No tip. A great rating raises their bonus, and the company pays it.<p style="margin:14px 0 0"><a class="btn" id="p-rate-a" href="#">Rate your visit</a></p></div>
+</section>
+</div>
+<script src="/assets/pay.js" defer></script>
+""" + FOOT)
+
 pages = ["/", "/how-it-works/", "/fair-pay/", "/learn/", "/rate/", "/app/", "/careers/", "/privacy/"]
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{D}{p}</loc></url>\n" for p in pages) + "</urlset>\n")
 write("robots.txt", "User-agent: *\nAllow: /\nDisallow: /r/\nSitemap: https://paygrove.ai/sitemap.xml\n")

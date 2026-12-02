@@ -37,6 +37,12 @@ const pub = (v) => ({ brand: v.b || '', service: v.s || '', person: v.p, date: v
 
 export async function paygroveApi(request, env, path) {
   const isLive = !!live(env);
+  if (path === '/api/rate/price') {
+    // USD per BTC, cached at the edge for a minute so pages never call third parties from the browser.
+    const r = await fetch('https://mempool.space/api/v1/prices', { cf: { cacheTtl: 60, cacheEverything: true } }).catch(() => null);
+    const j = r && r.ok ? await r.json().catch(() => null) : null;
+    return json({ usd: j && j.USD ? j.USD : null });
+  }
   if (path === '/api/rate/sample' && request.method === 'GET') {
     if (isLive) return json({ error: 'not available' }, 404);
     const d = new Date();
