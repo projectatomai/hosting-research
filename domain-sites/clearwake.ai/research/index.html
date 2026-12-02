@@ -1,23 +1,46 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
- <meta charset="utf-8">
- <meta name="viewport" content="width=device-width, initial-scale=1">
- <title>Research · Clearwake</title>
-<meta name="description" content="How Clearwake works, how it is organized and how anyone can start their own, plus the public research behind it, with links to every source.">
- <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
- <link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/research/research.css">
-</head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Research · Clearwake</title>
+<meta content="How Clearwake works, how it is organized and how anyone can start their own, plus the public research behind it, with links to every source." name="description"/>
+<meta content="#faf9f6" name="theme-color"/>
+<link href="https://clearwake.ai/research/" rel="canonical"/>
+<link href="/assets/mark.svg" rel="icon" type="image/svg+xml"/>
+<link href="/assets/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="/assets/site.css" rel="stylesheet"/>
+<meta content="website" property="og:type"/>
+<meta content="Clearwake" property="og:site_name"/>
+
+
+
+<meta content="https://clearwake.ai/assets/screenshot.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="/assets/visitor-odometer.v1.css" rel="stylesheet"/><script defer="" src="/assets/visitor-odometer.v1.js"></script><link href="/research/research.css" rel="stylesheet"/><style id="site-shell">
+.sp{max-width:760px;margin:0 auto;padding:48px 20px 72px;box-sizing:border-box}
+.sp h1{font-size:clamp(34px,5.5vw,52px);line-height:1.08;margin:0 0 18px}
+.sp h2{font-size:clamp(22px,3vw,28px);line-height:1.2;margin:36px 0 10px}
+.sp p,.sp li{font-size:18px;line-height:1.65}.sp p{margin:0 0 14px}.sp a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.sp .lede{font-size:20px;opacity:.85}
+main.cr,main.rs{padding-top:48px}.cr-home{display:none!important}
+header.top.solid{position:relative}
+</style></head>
 <body>
- <header class="site-header"><div class="wrap site-header-inner"><a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt=""><span>Clearwake</span></a><nav><a href="/#download">Download</a></nav></div></header>
- <main class="cr rs" id="main">
-<a class="cr-home" href="/">&larr; Clearwake</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap site-header-inner">
+<a aria-label="Clearwake home" class="brand" href="/"><img alt="" height="30" src="/assets/mark.svg" width="30"/><span>Clearwake</span></a>
+<nav aria-label="Main"><a class="hide-sm" href="/#difference">Why Clearwake</a><a href="/app/">Open in browser</a><a href="/#download">Download</a></nav>
+</div>
+</header><main class="cr rs" data-site-shell="1" id="main">
+
 <header class="rs-hero"><div class="rs-hero-text"><p class="rs-eyebrow">Research</p><h1>Research</h1><p class="rs-intro">Clearwake is a quiet browser written in Rust with ad blocking always on. Here is the public research on why both choices matter.</p><p class="rs-lede">Everything about how Clearwake works is on this page: the steps, the team, what we have decided, and how to start your own. Then the public research behind it, with a link to every source.</p></div></header>
-<nav class="rs-jump" aria-label="On this page"><a href="#how">How it works</a><a href="#team">How we're organized</a><a href="#copy">Start your own</a><a href="#sources">The research</a></nav>
+<nav aria-label="On this page" class="rs-jump"><a href="#how">How it works</a><a href="#team">How we're organized</a><a href="#copy">Start your own</a><a href="#sources">The research</a></nav>
 <div class="rs-glance"><div><b>3</b><span>steps from start to finish</span></div><div><b>3</b><span>teams</span></div><div><b>8</b><span>public sources</span></div><div><b>CC0</b><span>free to copy and share</span></div></div>
-<section class="rs-plan" aria-labelledby="plan">
-<h2 id="plan" class="rs-h2">How Clearwake works</h2>
+<section aria-labelledby="plan" class="rs-plan">
+<h2 class="rs-h2" id="plan">How Clearwake works</h2>
 <p class="rs-status"><strong>Where we are:</strong> Available for Mac, Windows, Linux, Android and the web.</p>
 <p>Clearwake is a quiet browser written entirely in Rust with ad blocking always on. It runs no JavaScript and shows pages in a clean, reader-style view.</p><p>Rust rules out a whole class of memory bugs behind most serious browser security holes, and blocking ads cuts trackers and speeds up pages.</p>
 <h3 class="rs-h3" id="how">How it works</h3><ol class="rs-flow">
@@ -25,33 +48,31 @@
 <li><b>Read</b><span>Pages show in a clean view with no scripts.</span></li>
 <li><b>Stay safe</b><span>Memory-safe Rust code throughout.</span></li>
 </ol>
-<h3 class="rs-h3" id="earn">How it keeps going</h3><p>It is free. It is built and kept going by our own small team, with no ads and no selling of anyone&#x27;s data.</p>
+<h3 class="rs-h3" id="earn">How it keeps going</h3><p>It is free. It is built and kept going by our own small team, with no ads and no selling of anyone's data.</p>
 <h3 class="rs-h3" id="team">How we're organized</h3>
-<div class="rs-tree" role="img" aria-label="Team chart for Clearwake"><ul><li><span>Clearwake</span><ul><li><span>Browser engine</span></li><li><span>Apps for each platform</span></li><li><span>Filters and privacy</span></li></ul></li></ul></div>
+<div aria-label="Team chart for Clearwake" class="rs-tree" role="img"><ul><li><span>Clearwake</span><ul><li><span>Browser engine</span></li><li><span>Apps for each platform</span></li><li><span>Filters and privacy</span></li></ul></li></ul></div>
 <p class="rs-small">Everyone on the team grows through the same three levels: Explorer (starting out), Builder (growing) and Guide (on the way to mastery).</p>
-
 <div class="rs-cols"><div class="rs-card"><h3 class="rs-h3">What we've decided</h3><ul class="rs-bullets rs-checks"><li>Rust only.</li><li>No iPhone version.</li></ul></div><div class="rs-card"><h3 class="rs-h3">What comes next</h3><ul class="rs-bullets rs-arrows"><li>Tabs.</li></ul></div></div>
 <h3 class="rs-h3" id="copy">Start your own</h3><p>Nothing here is secret. Anyone can copy how Clearwake works and open their own version.</p><ol class="rs-steps">
 <li><b>Read this page</b><span>Everything about how Clearwake works is here and in the public sources below. Our designs, specs and plans are public domain.</span></li>
 <li><b>Pick your name and place</b><span>Choose your own name and where you will start. You do not need to ask us, and you do not need to call it Clearwake.</span></li>
 <li><b>Build the team</b><span>Start with the roles in the chart above. One person can hold several roles at first.</span></li>
-<li><b>Follow the steps</b><span>Run it the way the &quot;How it works&quot; steps describe, then improve on it.</span></li>
+<li><b>Follow the steps</b><span>Run it the way the "How it works" steps describe, then improve on it.</span></li>
 <li><b>Share back</b><span>Publish what you learn, so the next person can start further ahead.</span></li>
 </ol></section>
 <h2 class="rs-h2" id="sources">The research</h2>
 <p class="rs-note">We summarize public research in our own words and link every original source so you can read it yourself. Our summaries are public domain (<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener" target="_blank">CC0</a>): copy and share them freely. Each original source belongs to its authors. Nothing here is medical, legal or financial advice.</p>
 <ol class="rs-list">
-<li class="rs-item" id="s1"><p class="rs-src"><span>The Chromium Projects</span><span class="rs-year">2020</span></p><h2><a href="https://www.chromium.org/Home/chromium-security/memory-safety/" rel="noopener" target="_blank">Memory safety</a></h2><p>The team behind the most widely used browser engine found that around 70 percent of its serious security bugs were memory safety problems, the kind of bug that memory-safe languages such as Rust are designed to prevent.</p><a class="rs-read" href="https://www.chromium.org/Home/chromium-security/memory-safety/" rel="noopener" target="_blank" aria-label="Read the original: Memory safety">Read the original &#8599;</a></li>
-<li class="rs-item" id="s2"><p class="rs-src"><span>CISA, NSA, FBI and international partners</span><span class="rs-year">2023</span></p><h2><a href="https://www.cisa.gov/case-memory-safe-roadmaps" rel="noopener" target="_blank">The case for memory safe roadmaps</a></h2><p>Cybersecurity agencies from several countries urged software makers to move to memory-safe languages, naming Rust among the options, because it removes a whole class of common vulnerabilities.</p><a class="rs-read" href="https://www.cisa.gov/case-memory-safe-roadmaps" rel="noopener" target="_blank" aria-label="Read the original: The case for memory safe roadmaps">Read the original &#8599;</a></li>
-<li class="rs-item" id="s3"><p class="rs-src"><span>FBI Internet Crime Complaint Center</span><span class="rs-year">2022</span></p><h2><a href="https://www.ic3.gov/PSA/2022/PSA221221" rel="noopener" target="_blank">Cyber criminals impersonating brands using search engine ads</a></h2><p>The FBI warned that criminals buy search ads that imitate real brands to lead people to fake sites, and suggested using an ad blocking extension as one way to stay safe.</p><a class="rs-read" href="https://www.ic3.gov/PSA/2022/PSA221221" rel="noopener" target="_blank" aria-label="Read the original: Cyber criminals impersonating brands using search engine ads">Read the original &#8599;</a></li>
-<li class="rs-item" id="s4"><p class="rs-src"><span>Garimella, Kostakis and Mathioudakis (arXiv)</span><span class="rs-year">2017</span></p><h2><a href="https://arxiv.org/abs/1705.03193" rel="noopener" target="_blank">Ad-blocking: a study on performance, privacy and counter-measures</a></h2><p>Measuring real page loads, researchers found that blocking ads made pages load faster, used less data and cut the number of third-party trackers contacted.</p><a class="rs-read" href="https://arxiv.org/abs/1705.03193" rel="noopener" target="_blank" aria-label="Read the original: Ad-blocking: a study on performance, privacy and counter-measures">Read the original &#8599;</a></li>
-<li class="rs-item" id="s5"><p class="rs-src"><span>Microsoft Security Response Center</span><span class="rs-year">2019</span></p><h2><a href="https://msrc.microsoft.com/blog/2019/07/a-proactive-approach-to-more-secure-code/" rel="noopener" target="_blank">A proactive approach to more secure code</a></h2><p>Microsoft found that about 70% of the security fixes it shipped each year were for memory safety bugs, the kind of mistake that memory-safe languages like Rust rule out.</p><a class="rs-read" href="https://msrc.microsoft.com/blog/2019/07/a-proactive-approach-to-more-secure-code/" rel="noopener" target="_blank" aria-label="Read the original: A proactive approach to more secure code">Read the original &#8599;</a></li>
-<li class="rs-item" id="s6"><p class="rs-src"><span>Google Security Blog</span><span class="rs-year">2024</span></p><h2><a href="https://security.googleblog.com/2024/09/eliminating-memory-safety-vulnerabilities-Android.html" rel="noopener" target="_blank">Eliminating memory safety vulnerabilities at the source</a></h2><p>As Android wrote new code in memory-safe languages, memory safety bugs fell from 76% of its vulnerabilities in 2019 to 24% in 2024, without rewriting the old code.</p><a class="rs-read" href="https://security.googleblog.com/2024/09/eliminating-memory-safety-vulnerabilities-Android.html" rel="noopener" target="_blank" aria-label="Read the original: Eliminating memory safety vulnerabilities at the source">Read the original &#8599;</a></li>
-<li class="rs-item" id="s7"><p class="rs-src"><span>Eckersley, Privacy Enhancing Technologies Symposium</span><span class="rs-year">2010</span></p><h2><a href="https://doi.org/10.1007/978-3-642-14527-8_1" rel="noopener" target="_blank">How unique is your web browser?</a></h2><p>Of nearly half a million browsers tested, about 84% could be told apart by their settings alone, with no cookies at all. Browsers can track people just by how they are set up.</p><a class="rs-read" href="https://doi.org/10.1007/978-3-642-14527-8_1" rel="noopener" target="_blank" aria-label="Read the original: How unique is your web browser?">Read the original &#8599;</a></li>
-<li class="rs-item" id="s8"><p class="rs-src"><span>Englehardt and Narayanan, ACM CCS</span><span class="rs-year">2016</span></p><h2><a href="https://doi.org/10.1145/2976749.2978313" rel="noopener" target="_blank">Online tracking: a 1-million-site measurement and analysis</a></h2><p>Crawling the top million websites, researchers found tracking on most of them, run by a small number of large companies, and documented new hidden ways sites fingerprint visitors.</p><a class="rs-read" href="https://doi.org/10.1145/2976749.2978313" rel="noopener" target="_blank" aria-label="Read the original: Online tracking: a 1-million-site measurement and analysis">Read the original &#8599;</a></li>
+<li class="rs-item" id="s1"><p class="rs-src"><span>The Chromium Projects</span><span class="rs-year">2020</span></p><h2><a href="https://www.chromium.org/Home/chromium-security/memory-safety/" rel="noopener" target="_blank">Memory safety</a></h2><p>The team behind the most widely used browser engine found that around 70 percent of its serious security bugs were memory safety problems, the kind of bug that memory-safe languages such as Rust are designed to prevent.</p><a aria-label="Read the original: Memory safety" class="rs-read" href="https://www.chromium.org/Home/chromium-security/memory-safety/" rel="noopener" target="_blank">Read the original ↗</a></li>
+<li class="rs-item" id="s2"><p class="rs-src"><span>CISA, NSA, FBI and international partners</span><span class="rs-year">2023</span></p><h2><a href="https://www.cisa.gov/case-memory-safe-roadmaps" rel="noopener" target="_blank">The case for memory safe roadmaps</a></h2><p>Cybersecurity agencies from several countries urged software makers to move to memory-safe languages, naming Rust among the options, because it removes a whole class of common vulnerabilities.</p><a aria-label="Read the original: The case for memory safe roadmaps" class="rs-read" href="https://www.cisa.gov/case-memory-safe-roadmaps" rel="noopener" target="_blank">Read the original ↗</a></li>
+<li class="rs-item" id="s3"><p class="rs-src"><span>FBI Internet Crime Complaint Center</span><span class="rs-year">2022</span></p><h2><a href="https://www.ic3.gov/PSA/2022/PSA221221" rel="noopener" target="_blank">Cyber criminals impersonating brands using search engine ads</a></h2><p>The FBI warned that criminals buy search ads that imitate real brands to lead people to fake sites, and suggested using an ad blocking extension as one way to stay safe.</p><a aria-label="Read the original: Cyber criminals impersonating brands using search engine ads" class="rs-read" href="https://www.ic3.gov/PSA/2022/PSA221221" rel="noopener" target="_blank">Read the original ↗</a></li>
+<li class="rs-item" id="s4"><p class="rs-src"><span>Garimella, Kostakis and Mathioudakis (arXiv)</span><span class="rs-year">2017</span></p><h2><a href="https://arxiv.org/abs/1705.03193" rel="noopener" target="_blank">Ad-blocking: a study on performance, privacy and counter-measures</a></h2><p>Measuring real page loads, researchers found that blocking ads made pages load faster, used less data and cut the number of third-party trackers contacted.</p><a aria-label="Read the original: Ad-blocking: a study on performance, privacy and counter-measures" class="rs-read" href="https://arxiv.org/abs/1705.03193" rel="noopener" target="_blank">Read the original ↗</a></li>
+<li class="rs-item" id="s5"><p class="rs-src"><span>Microsoft Security Response Center</span><span class="rs-year">2019</span></p><h2><a href="https://msrc.microsoft.com/blog/2019/07/a-proactive-approach-to-more-secure-code/" rel="noopener" target="_blank">A proactive approach to more secure code</a></h2><p>Microsoft found that about 70% of the security fixes it shipped each year were for memory safety bugs, the kind of mistake that memory-safe languages like Rust rule out.</p><a aria-label="Read the original: A proactive approach to more secure code" class="rs-read" href="https://msrc.microsoft.com/blog/2019/07/a-proactive-approach-to-more-secure-code/" rel="noopener" target="_blank">Read the original ↗</a></li>
+<li class="rs-item" id="s6"><p class="rs-src"><span>Google Security Blog</span><span class="rs-year">2024</span></p><h2><a href="https://security.googleblog.com/2024/09/eliminating-memory-safety-vulnerabilities-Android.html" rel="noopener" target="_blank">Eliminating memory safety vulnerabilities at the source</a></h2><p>As Android wrote new code in memory-safe languages, memory safety bugs fell from 76% of its vulnerabilities in 2019 to 24% in 2024, without rewriting the old code.</p><a aria-label="Read the original: Eliminating memory safety vulnerabilities at the source" class="rs-read" href="https://security.googleblog.com/2024/09/eliminating-memory-safety-vulnerabilities-Android.html" rel="noopener" target="_blank">Read the original ↗</a></li>
+<li class="rs-item" id="s7"><p class="rs-src"><span>Eckersley, Privacy Enhancing Technologies Symposium</span><span class="rs-year">2010</span></p><h2><a href="https://doi.org/10.1007/978-3-642-14527-8_1" rel="noopener" target="_blank">How unique is your web browser?</a></h2><p>Of nearly half a million browsers tested, about 84% could be told apart by their settings alone, with no cookies at all. Browsers can track people just by how they are set up.</p><a aria-label="Read the original: How unique is your web browser?" class="rs-read" href="https://doi.org/10.1007/978-3-642-14527-8_1" rel="noopener" target="_blank">Read the original ↗</a></li>
+<li class="rs-item" id="s8"><p class="rs-src"><span>Englehardt and Narayanan, ACM CCS</span><span class="rs-year">2016</span></p><h2><a href="https://doi.org/10.1145/2976749.2978313" rel="noopener" target="_blank">Online tracking: a 1-million-site measurement and analysis</a></h2><p>Crawling the top million websites, researchers found tracking on most of them, run by a small number of large companies, and documented new hidden ways sites fingerprint visitors.</p><a aria-label="Read the original: Online tracking: a 1-million-site measurement and analysis" class="rs-read" href="https://doi.org/10.1145/2976749.2978313" rel="noopener" target="_blank">Read the original ↗</a></li>
 </ol>
 <p class="rs-updated">Updated December 2026.</p>
-</main>
- <footer><div class="wrap"><span>© Clearwake</span><a href="/">Home</a></div></footer>
+</main><footer><div class="wrap"><span>© Clearwake</span><a href="/research/">Research</a><a href="/privacy/">Privacy</a></div></footer>
 </body>
 </html>
