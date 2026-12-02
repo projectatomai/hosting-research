@@ -654,8 +654,10 @@ SITES['freeshift.ai'] = dict(
      "Explains who counts as an employee under federal wage law. Everyone on our team is an hourly employee, never a contractor, so minimum wage and every other wage protection applies."),
     ("Employer shared responsibility provisions", "Internal Revenue Service", "", "https://www.irs.gov/affordable-care-act/employers/employer-shared-responsibility-provisions",
      "Employers with 50 or more full-time-equivalent employees must offer health coverage to people averaging 30 or more hours a week, or may owe a payment. We track this rule as we grow."),
-    ("Workers' compensation for employers", "Texas Department of Insurance", "", "https://www.tdi.texas.gov/wc/employer/index.html",
-     "Texas is the only state where most private employers may choose not to carry workers' compensation. We carry it anyway, so anyone hurt at work is covered."),
+    ("Business and occupation (B&O) tax", "Washington State Department of Revenue", "", "https://dor.wa.gov/taxes-rates/business-occupation-tax",
+     "Washington has no personal income tax, but businesses pay a B&O tax on their gross receipts, not their profit. As a Seattle company, what partner companies pay us is taxed this way, so we plan for it in every hourly rate."),
+    ("Paid Family and Medical Leave", "Washington State Employment Security Department", "", "https://paidleave.wa.gov/",
+     "Washington workers can take paid leave for a new child, their own serious illness or a family member's, funded by premiums shared by workers and employers. Every Freeshift team member in Washington is covered."),
     ("Workers' compensation insurance", "Washington State Department of Labor & Industries", "", "https://lni.wa.gov/insurance/",
      "In Washington, workers' compensation comes only from the state fund, not private insurers, with rates set by the kind of work. Every state we work in has its own rules like this, and we register in each one before the first shift."),
   ])

@@ -1326,7 +1326,7 @@
    "site": "freeshift.ai",
    "id": "hero",
    "size": "1536x1024",
-   "prompt": "a diverse group of six part-time team members in different work clothes (light green clinic scrubs, a canvas grocery apron, a navy home-services work shirt, a white kitchen jacket, a casual polo) walking and laughing together along a sunny tree-lined street in Austin, Texas in the morning, low-rise buildings and live oaks, candid"
+   "prompt": "a diverse group of six part-time team members in different work clothes (light green clinic scrubs, a canvas grocery apron, a navy home-services work shirt, a white kitchen jacket, a casual polo) walking and laughing together along a tree-lined Seattle neighborhood street on a bright morning after rain, brick buildings and evergreen trees, candid"
   },
   {
    "site": "freeshift.ai",
@@ -1447,6 +1447,12 @@
    "size": "1536x1024",
    "prompt": "A smiling dog walker with a leashed dog at a Florida front door holding a phone near a slim smart deadbolt, the door just opening, afternoon light",
    "common": "Photorealistic architectural and lifestyle photograph, natural light, warm and calm, true-to-life detail. No text, no words, no letters, no logos, no signage text, no watermarks."
+  },
+  {
+   "site": "freeshift.ai",
+   "id": "seattle",
+   "size": "1536x1024",
+   "prompt": "the Seattle skyline and Elliott Bay at sunrise with Mount Rainier faint in the distance, a green-and-white ferry on the water, people walking along the waterfront path, no readable signs"
   }
  ]
 }
