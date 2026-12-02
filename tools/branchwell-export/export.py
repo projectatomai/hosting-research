@@ -19,8 +19,12 @@ from plan_render import plan_text  # noqa: E402
 from build import more_groups  # noqa: E402
 
 
+# Never on Branchwell: Project ATOM itself, personal sites, and brands Brad asked to keep off (2026-12-02).
+KEEP_OFF = {'projectatom.ai', 'braddunlap.info', 'brightpatchstories.com', 'neverwastv.com'}
+
+
 def main(out, protomota):
-    sites = collect(protomota)
+    sites = {d: v for d, v in collect(protomota).items() if d not in KEEP_OFF}
     for sub in ('sites', 'tools'):
         shutil.rmtree(os.path.join(out, sub), ignore_errors=True)
     rows = []
