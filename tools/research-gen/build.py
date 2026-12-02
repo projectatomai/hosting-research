@@ -30,6 +30,8 @@ def add_footer_link(page, prefix=''):
     """Put a Research link just before the Careers (or Privacy) link in the footer."""
     if re.search(r'href="(\.{0,2})/research/"', page):
         return page
+    if re.search(r'href="/research(?:\.html)?"', page):  # already linked to the old page: point it at the new one
+        return re.sub(r'href="/research(?:\.html)?"', 'href="/research/"', page)
     foot = page.rfind('<footer')
     if foot < 0:
         return page
@@ -208,7 +210,8 @@ def build(domain, site, d=None, name=None, tpl_file=None):
 if __name__ == '__main__':
     if sys.argv[1:2] == ['--into']:  # build one site into another folder: --into DOMAIN DIR NAME [TEMPLATE.html]
         _, dom, folder, nm, *t = sys.argv[1:]
-        build(dom, SITES[dom], d=folder, name=nm, tpl_file=t[0] if t else None)
+        from extra import EXTRA  # mirror-only sites (Sunlaid, Lightwell) keep their key sources there
+        build(dom, SITES.get(dom) or EXTRA[dom], d=folder, name=nm, tpl_file=t[0] if t else None)
         sys.exit(0)
     only = set(sys.argv[1:])
     for domain, site in SITES.items():
