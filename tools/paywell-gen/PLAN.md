@@ -1,29 +1,33 @@
 # Paywell plan
 
-Status 2026-12-02: website, team app preview (web, installable) and customer rating pages are built in
-**test mode**. No real money moves. paywell.company is not registered yet.
+Status 2026-12-02: Paygrove was renamed Paywell and merged with the old Paywell starter. Live at https://paywell.company with a
+**working test-mode web app** (/app/): passkeys, teams, setup links, daily check-ins, rating links, take payment, signet wallet
+locked by passkey, team chat. Test coins only; no real money moves.
 
 Where things live
-- Site: `domain-sites/paywell.company/` (static pages built by `tools/paywell-gen/build.py`; `rate/`, `app/` hand-written JS).
-- Rating API: `domain-sites/functions/paywell-api.js`, called from `_middleware.js` for host paywell.company
-  (`/api/rate/sample|check|code|submit`, `/r/<token>` serves the rating page).
-- Preview before the domain exists: branch `paywell` of this repo → https://paywell.company
-- Live mode switch: Pages env `PAYWELL_LIVE=1`, secret `PAYWELL_LINK_KEY`, D1 binding `PAYWELL_DB` (schema.sql).
-  Until all three exist the API stays in test mode (public test key, sample links only, records nothing).
+- Site: `domain-sites/paywell.company/` (pages built by `tools/paywell-gen/build.py`; then research-gen, site-shell,
+  careers-template, visitor-welcome). Logo `tools/paywell-gen/logo.svg`. Open code page `/open/` copies the sources.
+- App API: `domain-sites/functions/paywell-app.js` (/api/app/*, /api/chain/*); rating + vault API `paywell-api.js`
+  (/api/rate/*, /api/vault/*); routed in `_middleware.js` for host paywell.company. `/r/<token>` serves the rating page.
+- D1 `paywell` (schema.sql) bound as `PAYWELL_DB` in Pages production. Rating links stay in test-key mode until
+  `PAYWELL_LIVE=1` + secret `PAYWELL_LINK_KEY`; app team visits are recorded already (no money).
+- Wallet bundle source: `tools/paywell-gen/app-src/wallet-src.js` (esbuild IIFE of @scure/btc-signer 1.5.0, bip39 1.5.4,
+  bip32 1.6.2, qrcode-generator 1.4.4) -> `domain-sites/paywell.company/app/wallet.js`.
+- `apps/paygrove-android` is retired (websites-only rule, 2026-12-02); kept only as reference.
 
 ## Pay model (Brad 2026-12-02)
 - Base pay: the legal minimum wage where the person works (the higher of federal, state and local),
   in USD, through a normal payroll provider, with normal payroll tax withholding and overtime.
 - Daily Bitcoin bonus (Brad 2026-12-02) = score × tier shares × company's value of one share. Company-funded.
   - Score 0-100 over a rolling 4 weeks: customer reviews 60% + peer reviews 40% (5★ = 100, 1★ = 0). Customer 1-2★ count only
-    after verification. No reviews in a week: score holds.
-  - Peer reviews: teammates who worked with you, 1-5★ on teamwork/care/reliability + optional note, weekly, private (reviewee and
-    managers don't see who wrote it), one per teammate per week, no self-review, collusion/brigading flagged and removed.
+    after verification. No new reviews: score holds; a missing check-in is no vote.
+  - Peer reviews: teammates who worked with you, 1-5★ on teamwork/care/reliability + optional note, daily check-in at end of shift, private to the company (reviewee and
+    managers don't see who wrote it), one per teammate per day, no self-review, collusion/brigading flagged and removed.
   - Three tiers (Brad's names): Explorer (start, 1 share), Builder (growing, 1.5 shares), Guide (on the way to mastery, 2 shares).
     Moving up reviewed quarterly (score + teammates). Moving down only after a full quarter of low scores, written notice, disputable.
 - Bonuses are wages: valued in USD on payday, on the pay stub and W-2, with federal/state withholding and
   FICA. Nothing is hidden from payroll.
-- Bonus never below 0; only the current unpaid week can change. Never touches wages, earned pay, wallet balances or paid bonuses.
+- Bonus never below 0; only today's unpaid bonus can change. Never touches wages, earned pay, wallet balances or paid bonuses.
   Disputes within 14 days, paused while reviewed, decision in 5 business days by someone outside the team; ties go to the team member.
 - Diagram: paywell.company home + /how-it-works; shared snippet tools/paywell-gen/bonus_diagram.html on every brand fair-pay page
   (Petgrove, Homegrove, Pureloo, Clothworks).
