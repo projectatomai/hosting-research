@@ -17,13 +17,13 @@
    "site": "clearmeadow.ai",
    "id": "checkup",
    "size": "1536x1024",
-   "prompt": "A nurse checking a man\u2019s blood pressure in a bright exam room"
+   "prompt": "A nurse checking a man’s blood pressure in a bright exam room"
   },
   {
    "site": "clearmeadow.ai",
    "id": "family",
    "size": "1536x1024",
-   "prompt": "A pediatric nurse listening to a young child\u2019s heartbeat while the parent holds the child"
+   "prompt": "A pediatric nurse listening to a young child’s heartbeat while the parent holds the child"
   },
   {
    "site": "clearmeadow.ai",
@@ -610,6 +610,48 @@
    "id": "lanai-b6",
    "size": "1536x1024",
    "prompt": "Custom Florida lanai pool enclosure in a straight black finish: matte black aluminum frame and black screen on every panel, tall wide panoramic panels with no bars at eye level, black screened roof, close-up detail of slim matte black aluminum beams and clean joints with taut black screen, a bay softly blurred beyond"
+  },
+  {
+   "site": "sidestreetmakers.com",
+   "id": "bed-hero",
+   "size": "1536x1024",
+   "prompt": "A low solid light white-oak platform bed sitting close to the floor with a thick 12 inch white memory foam mattress, crisp white and oatmeal linen bedding, in a calm sunlit Florida bedroom with a palm shadow on the wall",
+   "common": "Photorealistic interior product photograph, soft natural daylight, calm and warm, true-to-life detail, high-end furniture catalog style. No people. No text, no words, no letters, no logos, no labels, no watermarks."
+  },
+  {
+   "site": "sidestreetmakers.com",
+   "id": "bed-layers",
+   "size": "1536x1024",
+   "prompt": "Studio cutaway of one corner of a 12 inch memory foam mattress showing distinct horizontal layers from top: a soft white knit cover, a thin barrier, a gray-blue gel memory foam layer with small ventilation pinholes, a white transition foam layer, a thick cream support foam core with air channels cut into its underside, and a thin firm base layer; plain light gray background",
+   "common": "Photorealistic interior product photograph, soft natural daylight, calm and warm, true-to-life detail, high-end furniture catalog style. No people. No text, no words, no letters, no logos, no labels, no watermarks."
+  },
+  {
+   "site": "sidestreetmakers.com",
+   "id": "bed-frame",
+   "size": "1536x1024",
+   "prompt": "A bare low platform bed frame in light white oak, no mattress, evenly spaced wooden slats about two inches apart, a center rail supported by two short legs, short square corner legs and visible stainless bolt heads at the corners, on a pale wood floor in a bright room",
+   "common": "Photorealistic interior product photograph, soft natural daylight, calm and warm, true-to-life detail, high-end furniture catalog style. No people. No text, no words, no letters, no logos, no labels, no watermarks."
+  },
+  {
+   "site": "sidestreetmakers.com",
+   "id": "bed-drawers",
+   "size": "1536x1024",
+   "prompt": "A low light-oak platform bed with white bedding, and a shallow wide wooden drawer on hidden casters rolled halfway out from underneath holding folded blankets, bright bedroom",
+   "common": "Photorealistic interior product photograph, soft natural daylight, calm and warm, true-to-life detail, high-end furniture catalog style. No people. No text, no words, no letters, no logos, no labels, no watermarks."
+  },
+  {
+   "site": "sidestreetmakers.com",
+   "id": "bed-workshop",
+   "size": "1536x1024",
+   "prompt": "A clean, bright, modern foam workshop with a large industrial horizontal band-knife cutting machine slicing a big white foam block into even layers, stacked foam sheets nearby, sealed concrete floor, daylight from high windows",
+   "common": "Photorealistic interior product photograph, soft natural daylight, calm and warm, true-to-life detail, high-end furniture catalog style. No people. No text, no words, no letters, no logos, no labels, no watermarks."
+  },
+  {
+   "site": "sidestreetmakers.com",
+   "id": "bed-cover",
+   "size": "1536x1024",
+   "prompt": "Close-up of a soft white stretch-knit mattress cover with a gray 3D mesh side border, its zipper partly opened at the corner revealing gray foam underneath, on a low oak bed frame",
+   "common": "Photorealistic interior product photograph, soft natural daylight, calm and warm, true-to-life detail, high-end furniture catalog style. No people. No text, no words, no letters, no logos, no labels, no watermarks."
   }
  ]
 }

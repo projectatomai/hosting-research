@@ -69,7 +69,7 @@ ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0
 MARK = ('<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2c5446"/>'
         '<path d="M9 8h3v15H9zM14 8h3v15h-3zM19 8h3v15h-3zM7 17h18v3H7z" fill="#f3efe6"/></svg>')
 
-NAV = '<nav><a href="/#chair">The Lowline chair</a><a href="/#lanai">Lanai collection</a><a href="/#bradenton">Bradenton</a><a href="/#factory">Factory</a></nav>'
+NAV = '<nav><a href="/#chair">The Lowline chair</a><a href="/#lanai">Lanai collection</a><a href="/bed/">Bed</a><a href="/#bradenton">Bradenton</a><a href="/#factory">Factory</a></nav>'
 FOOT = f'<footer>&copy; {NAME} <span aria-hidden="true">·</span> <a href="/privacy/">Privacy</a> <span aria-hidden="true">·</span> <a href="/careers/">Careers</a></footer>'
 DESC = "Low outdoor lounge furniture built around solid recycled-plastic lumber, replaceable boards, and removable cushions. Designed for Florida lanais."
 
@@ -128,6 +128,11 @@ index = head(f"{NAME} | Recycled-plastic furniture for the lanai", DESC, "/", '<
 <article class="item" id="colors"><div class="t"><p class="k">03 / FINISH</p><h3>Chalk white and charcoal</h3><p>One finish for the first build: satin white recycled-plastic lumber and removable charcoal covers. The cleaner palette lets the shape do the work.</p></div></article>
 </div><p class="status">Design concept. Geometry, fasteners and safety have not yet been validated on a physical chair.</p></section>
 
+<section class="sec new-projects" id="bed" aria-labelledby="bed-title">
+<div class="section-intro"><div><p class="k">NEW CONCEPT / INDOORS</p><h2 id="bed-title">The Lowline bed.</h2></div><p class="sub">A low, solid platform bed and a deep, cool memory foam mattress we're developing ourselves. Six layers, nothing glued, every part replaceable, and the whole design open for anyone to use.</p></div>
+<figure class="feature"><img src="/img/bed-hero.webp" width="1536" height="1024" alt="A low solid oak platform bed with a thick white memory foam mattress in a calm, sunlit bedroom" loading="lazy"><figcaption><span>LOWLINE BED / 01</span><span>Concept image</span></figcaption></figure>
+<p style="margin-top:22px"><a class="btn" href="/bed/">See the bed, mattress and open design <span aria-hidden="true">↗</span></a></p></section>
+
 <section class="sec new-projects" id="bradenton" aria-labelledby="bradenton-title">
 <div class="split rev"><figure><div class="shot"><img src="/img/showroom-original.webp" width="1340" height="686" alt="Concept exterior for a small Florida furniture showroom with a covered display porch" loading="lazy"></div><figcaption>Original showroom concept. No location or opening date has been confirmed.</figcaption></figure>
 <div><p class="k">First storefront · Planned</p><h2 id="bradenton-title">Bradenton, Florida</h2>
@@ -172,7 +177,7 @@ careers = head(f"Careers · {NAME}", f"Careers at {NAME}. Send us a short reques
 files = {
     "index.html": index, "privacy/index.html": privacy, "404.html": nf, "careers/index.html": careers,
     "robots.txt": f"User-agent: *\nAllow: /\nSitemap: https://{D}/sitemap.xml\n",
-    "sitemap.xml": f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://{D}/</loc></url><url><loc>https://{D}/privacy/</loc></url><url><loc>https://{D}/careers/</loc></url></urlset>\n',
+    "sitemap.xml": f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://{D}/</loc></url><url><loc>https://{D}/privacy/</loc></url><url><loc>https://{D}/bed/</loc></url><url><loc>https://{D}/careers/</loc></url></urlset>\n',
     "llms.txt": f"# {NAME}\n\n> Outdoor furniture in development. Lowline is a modern take on the Adirondack: solid recycled-HDPE boards, a horizontal back, slim arms, visible fasteners, and removable charcoal cushions. Concepts only; not yet in production.\n\n- [Home](https://{D}/)\n- [Privacy](https://{D}/privacy/)\n- [Careers](https://{D}/careers/)\n\n## In development\n\n- [Lanai collection](https://{D}/#lanai): low-profile lounge chair and loveseat, washable outdoor cushions, and compact coffee and side tables.\n- [Bradenton showroom](https://{D}/#bradenton): planned first storefront in Bradenton, Florida; not open.\n- [Manufacturing research](https://{D}/research/manufacturing/): prototype, machinery, shop safety and testing, for a proposed factory near Bradenton.\n",
 }
 for p, s in files.items():

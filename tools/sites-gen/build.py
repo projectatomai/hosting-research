@@ -48,12 +48,13 @@ def img(site, name, alt, w=840, h=560, prio=False):
 
 def page(s, title, desc, body, path="/"):
     d = s["domain"]
+    care_style = '<link rel="stylesheet" href="/img/care-gallery.css">' if d == "clearmeadow.ai" and path == "/" else ""
     icon_uri = "data:image/svg+xml," + s["icon"].replace("<", "%3C").replace(">", "%3E").replace("#", "%23").replace('"', "'")
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="https://{d}{path}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{esc(s['name'])}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="https://{d}{path}"><meta property="og:image" content="https://{d}/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="{s['c']['bg']}"><link rel="icon" href="{icon_uri}">
-<style>{CSS % s['c']}</style></head><body><div class="wrap">
+<style>{CSS % s['c']}</style>{care_style}</head><body><div class="wrap">
 <header><a class="brand" href="/">{s['icon'].replace('<svg ', '<svg aria-hidden="true" ', 1)}{esc(s['name'])}</a><nav>{''.join(f'<a href="/#{a}">{esc(t)}</a>' for a, t in s['nav'])}</nav></header>
 {body}
 <footer>&copy; {esc(s['name'])} <span aria-hidden="true">·</span> {s.get('foot', '')}<a href="/careers/">Careers</a></footer>
@@ -106,11 +107,6 @@ def clearmeadow_body(s):
 <div class="cards">{''.join(f'<a class="card" href="/prevention/{t[0]}/" style="text-decoration:none"><h3>{t[1]}</h3><p>{t[2]}</p></a>' for t in clearmeadow_prevention.TOPICS)}</div>
 <div class="btns" style="margin-top:22px"><a class="btn" href="/prevention/">See every guide</a><a class="btn ghost" href="/research/">The research</a></div></section>
 
-<section class="sec" id="workout"><h2>A workout space, open to the public</h2><p class="sub">Movement is one of the best kinds of prevention, so every Clearmeadow clinic will have its own workout space on site. It's open to everyone, not just patients, for a small fee per visit, paid in cash, Bitcoin or gold. We'll share fees once they're set.</p>
-<div class="cards"><div class="card"><h3>Open to everyone</h3><p>Walk in, whether or not you're a patient. No membership and no contract.</p></div>
-<div class="card"><h3>Pay per visit</h3><p>A small fee each time you come, in cash, Bitcoin or gold. Nothing else.</p></div>
-<div class="card"><h3>Part of your care</h3><p>Your care team can build movement into your plan, right down the hall.</p></div></div></section>
-
 <section class="sec" id="visit"><h2>How a visit works</h2><p class="sub">We're designing every visit around a simple idea: you should feel heard, and you should leave with a plan you understand.</p>
 <div class="steps"><div class="step"><h3>Walk in or book ahead</h3><p>A friendly front desk, short waits and a clinic close to where you live and work.</p></div>
 <div class="step"><h3>Talk it through</h3><p>A real conversation with your nurse and doctor about how you're doing, at home, at work and in between.</p></div>
@@ -118,6 +114,13 @@ def clearmeadow_body(s):
 <div class="step"><h3>Leave with a plan</h3><p>Clear next steps in plain words, written down for you, and a team that checks in on how it's going.</p></div></div></section>
 
 <section class="sec" id="care"><h2>The care we'll offer</h2><p class="sub">Everyday care for the whole family, in one familiar place.</p>
+<section class="workout-gallery" id="workout" aria-labelledby="workout-title"><p class="eyebrow">Facility concept / Not open yet</p><h3 id="workout-title">A workout space, open to the public</h3><p class="sub">Movement is one of the best kinds of prevention, so every Clearmeadow clinic will have its own workout space on site. It's open to everyone, not just patients, for a small fee per visit, paid in cash, Bitcoin or gold. We'll share fees once they're set.</p>
+<figure class="gym-wide"><div class="ph"><img src="/img/gym-wide.webp" width="1440" height="960" alt="Planned gym with treadmills, a recumbent bike, strength equipment and a wide central aisle" loading="lazy" decoding="async"></div><figcaption>Concept render · Cardio and main workout floor</figcaption></figure>
+<div class="gym-details"><figure><div class="ph"><img src="/img/gym-strength.webp" width="900" height="600" alt="Dumbbell rack, adjustable bench and cable station by large windows" loading="lazy" decoding="async"></div><figcaption>Concept render · Strength area</figcaption></figure><figure><div class="ph"><img src="/img/gym-mobility.webp" width="900" height="600" alt="Open studio with exercise mats, a chair and a wall-mounted balance rail" loading="lazy" decoding="async"></div><figcaption>Concept render · Stretch and mobility studio</figcaption></figure></div>
+<div class="cards"><div class="card"><h3>Open to everyone</h3><p>Walk in, whether or not you're a patient. No membership and no contract.</p></div>
+<div class="card"><h3>Pay per visit</h3><p>A small fee each time you come, in cash, Bitcoin or gold. Nothing else.</p></div>
+<div class="card"><h3>Part of your care</h3><p>Your care team can build movement into your plan, right down the hall.</p></div></div></section>
+<h3 class="care-services-title">Inside planned clinic care</h3>
 <div class="tiles">
 <div class="d">{img(s,'checkup','A nurse checking a man’s blood pressure in a bright exam room')}<div class="t"><h3>Checkups and screenings</h3><p>Yearly checkups, blood pressure, vision, cholesterol and the routine screenings that catch problems early.</p></div></div>
 <div class="d">{img(s,'family','A pediatric nurse listening to a young child’s heartbeat while the parent holds the child')}<div class="t"><h3>Kids and families</h3><p>Well-child visits, school and sports physicals, and a calm place for little ones.</p></div></div>
@@ -125,7 +128,9 @@ def clearmeadow_body(s):
 <div class="d">{img(s,'talk','Two people talking quietly in comfortable chairs in a softly lit counseling room')}<div class="t"><h3>Mind and mood</h3><p>Someone to talk to about stress, sleep, worry and low mood, with a path to more help when you need it.</p></div></div>
 <div class="d">{img(s,'women','A woman doctor talking warmly with a young woman patient in a clinic room')}<div class="t"><h3>Women's health</h3><p>Routine women's care, prenatal check-ins and honest answers to the questions people often save up.</p></div></div>
 <div class="d">{img(s,'lab','A clean small clinic lab counter with a microscope, sample rack and daylight')}<div class="t"><h3>Labs on site</h3><p>Simple tests done during your visit, so results come back fast and you aren't sent somewhere else.</p></div></div>
-</div></section>
+</div>
+<div class="care-consult"><figure><div class="ph"><img src="/img/care-consult.webp" width="900" height="600" alt="Private consultation room with a desk, two chairs and an exam bench" loading="lazy" decoding="async"></div><figcaption>Concept render · Consultation room</figcaption></figure><div><p class="eyebrow">A place to talk</p><h3>Room for a real conversation.</h3><p>A private space to talk through what brought you in and what to do next.</p></div></div>
+</section>
 
 <section class="sec" id="team"><div class="split flip"><div><h2>A team you know by name</h2>
 <p>We'll keep our clinics small on purpose. You'll see the same licensed doctors and nurses, who will remember your story and your family.</p>
