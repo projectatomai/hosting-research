@@ -124,7 +124,8 @@ def clearmeadow_body(s):
 
 <section class="sec" id="team"><div class="split flip"><div><h2>A team you know by name</h2>
 <p>We'll keep our clinics small on purpose. You'll see the same licensed doctors and nurses, who will remember your story and your family.</p>
-<p>Our team will also help with the things around care that matter just as much: getting your medicines, finding a specialist, and following up after a hospital stay.</p></div>
+<p>Our team will also help with the things around care that matter just as much: getting your medicines, finding a specialist, and following up after a hospital stay.</p>
+<p>We're looking for people who know medicine and health well. You don't need a PhD. <a href="/careers/">Join our team</a>.</p></div>
 {img(s,'team','A small group of doctors and nurses in a clinic hallway, relaxed and talking together')}</div></section>
 
 <section class="sec"><div class="band"><div><h2>Opening first in Seattle</h2><p>Our first clinic will open in Seattle, on an ordinary street: next to the library, the grocery store and the bus stop, with hours that fit around a working day.</p><p>Every clinic is meant to feel like part of the neighborhood, not a place you have to brace yourself for.</p></div>
