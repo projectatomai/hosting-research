@@ -171,7 +171,7 @@ EXTRA = {
   ]
  },
  "sunlaid.com": {
-  "intro": "Sunlaid is getting ready to install home solar and batteries in Bradenton, Florida. Here is the public research we use to plan honest installs.",
+  "intro": "Sunlaid designs its own open solar roof shingles, waterproof roof underlayment and home battery in Bradenton, Florida. Here is the public research behind them.",
   "items": [
    [
     "Tracking the Sun",
@@ -193,6 +193,118 @@ EXTRA = {
     "",
     "https://pvwatts.nrel.gov/",
     "A free tool from NREL that estimates how much electricity a solar system on a given roof could make, using local weather data."
+   ],
+   [
+    "ASTM D1970/D1970M: self-adhering polymer modified bituminous sheet underlayment",
+    "ASTM International",
+    "",
+    "https://www.astm.org/d1970_d1970m-21.html",
+    "The U.S. standard for self-adhering roof underlayment sheets. It sets what the material is made of and how it is tested, including how well it sticks to the deck and seals around fasteners. Our underlayment is designed to meet it."
+   ],
+   [
+    "Florida Building Code, Building, 8th edition (2023): Chapter 15, Roof assemblies and rooftop structures",
+    "Florida Building Commission, ICC",
+    "",
+    "https://codes.iccsafe.org/content/FLBC2023P1/chapter-15-roof-assemblies-and-rooftop-structures",
+    "Florida's roofing chapter for buildings, including underlayment, wind resistance and the extra rules for the High-Velocity Hurricane Zone. Every layer of our roof is designed to its requirements."
+   ],
+   [
+    "Florida Building Code, Residential, 8th edition (2023): Chapter 9, Roof assemblies",
+    "Florida Building Commission, ICC",
+    "",
+    "https://codes.iccsafe.org/content/FLRC2023P1/chapter-9-roof-assemblies",
+    "The roofing chapter for one- and two-family homes in Florida: underlayment types, how they are laid and fastened, and how roof coverings must resist wind."
+   ],
+   [
+    "Florida product approval",
+    "Florida Building Commission",
+    "",
+    "https://www.floridabuilding.org/pr/pr_default.aspx",
+    "Florida's statewide system for approving roofing and other exterior building products. A new underlayment and a new roof covering both need an approval like this before they go on Florida homes."
+   ],
+   [
+    "Miami-Dade urges residents to use county-approved building materials",
+    "Miami-Dade County",
+    "",
+    "https://www.miamidade.gov/global/release.page?Mduid_release=rel1745955263443649",
+    "Miami-Dade County explains why homes should use products with county approval, which are tested for the High-Velocity Hurricane Zone. We design to that bar from the start, even outside Miami-Dade."
+   ],
+   [
+    "Photovoltaic degradation rates: an analytical review",
+    "Jordan and Kurtz, National Renewable Energy Laboratory",
+    "2011",
+    "https://research-hub.nrel.gov/en/publications/photovoltaic-degradation-rates-an-analytical-review-2/",
+    "A review of nearly two thousand reported field measurements from the last 40 years. The median module lost about half a percent of its output a year, and many did better."
+   ],
+   [
+    "PV Lifetime Project",
+    "National Renewable Energy Laboratory",
+    "",
+    "https://www.nrel.gov/pv/lifetime.html",
+    "Long-term monitoring of real, modern solar systems to measure how fast today's modules actually age."
+   ],
+   [
+    "Aging gracefully: how NREL is extending the lifetime of solar modules",
+    "National Renewable Energy Laboratory",
+    "2022",
+    "https://www.nrel.gov/news/features/2022/aging-gracefully-how-nrel-is-extending-the-lifetime-of-solar-modules.html",
+    "U.S. labs are working to push module life toward 50 years by finding and fixing the main ways modules wear out."
+   ],
+   [
+    "DuraMAT forecasts how new module technologies might perform over 20, 30 or 50 years",
+    "National Renewable Energy Laboratory, DuraMAT",
+    "2024",
+    "https://nrel.gov/news/program/2024/how-new-pv-module-technologies-might-perform-over-time.html",
+    "How researchers forecast the way new module designs will hold up over decades, before the decades pass."
+   ],
+   [
+    "US consortium aims for solar PV with a 50-year lifetime",
+    "pv magazine USA",
+    "2022",
+    "https://pv-magazine-usa.com/2022/03/15/us-consortium-aims-for-solar-pv-with-a-50-year-lifetime/",
+    "The national durability consortium's 50-year goal, and why a longer life lowers the cost of solar power."
+   ],
+   [
+    "Three decades, three climates: environmental and material impacts on the long-term reliability of photovoltaic modules",
+    "EES Solar, Royal Society of Chemistry",
+    "2025",
+    "https://pubs.rsc.org/en/content/articlehtml/2025/el/d4el00040d",
+    "A study of more than 30 years of solar performance in Switzerland. Modules from the early 1990s proved reliable, the materials each module was built from made a real difference, and cooler running temperatures helped."
+   ],
+   [
+    "Chemical and mechanical interfacial degradation in bifacial glass/glass and glass/transparent backsheet photovoltaic modules",
+    "National Renewable Energy Laboratory, open access",
+    "",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9796659",
+    "Glass on both sides seals a module well, but it is not immune. The layer around the cells and the edges still decide how well it ages."
+   ],
+   [
+    "New research identifies advantages of POE encapsulants in dual-glass solar modules",
+    "pv magazine",
+    "2023",
+    "https://www.pv-magazine.com/2023/12/08/new-research-identifies-advantages-of-poe-encapsulants-in-dual-glass-solar-modules",
+    "Why a polyolefin (POE) layer around the cells resists moisture and acid buildup better than the older EVA."
+   ],
+   [
+    "IEC TS 63209-1: extended-stress testing of photovoltaic modules",
+    "International Electrotechnical Commission",
+    "",
+    "https://webstore.iec.ch/en/publication/63120",
+    "Tests that go past certification, with longer heat, humidity, temperature cycling and UV, used to compare how long designs will last."
+   ],
+   [
+    "UV-induced degradation in n-type TOPCon modules: exploring metastability and recovery pathways",
+    "National Renewable Energy Laboratory, IEEE PVSC",
+    "2025",
+    "https://research-hub.nrel.gov/en/publications/uv-induced-degradation-in-n-type-topcon-modules-exploring-metasta/",
+    "Some newer high-efficiency cells lose power under strong UV light. In Florida sun that matters, so cells and front layers have to be chosen to resist it."
+   ],
+   [
+    "Solving the UV problem of n-type solar",
+    "pv magazine",
+    "2024",
+    "https://www.pv-magazine.com/2024/10/18/solving-the-uv-problem-of-n-type-solar/",
+    "How makers are fixing UV losses in newer high-efficiency cells."
    ]
   ]
  }
