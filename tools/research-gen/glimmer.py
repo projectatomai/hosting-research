@@ -14,6 +14,8 @@ sys.path.insert(0, HERE)
 from data import SITES  # noqa: E402
 from apps import APPS  # noqa: E402
 from extra import EXTRA  # noqa: E402
+from plan_render import plan_text  # noqa: E402
+from build import more_groups  # noqa: E402
 
 NS = uuid.UUID('6f1d3c2a-5b7e-4c1d-9a2f-3e4d5c6b7a81')
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', 'domain-sites'))
@@ -65,9 +67,17 @@ def sql(sites):
         name, intro, items = sites[d]
         pid = str(uuid.uuid5(NS, d))
         body = [intro, '']
-        for title, source, year, url, summary in items:
-            meta = source + (f' · {year}' if year else '')
-            body += [f'### [{title}]({url})', '', f'*{meta}*', '', summary, '']
+        pt = plan_text(d, name)
+        if pt:
+            body += [pt, '']
+        groups = [('Key sources', items)] + more_groups(d, [it[3] for it in items])
+        for head, group in groups:
+            if len(groups) > 1:
+                body += [f'### {head}', '']
+            for title, source, year, url, summary in group:
+                meta = source + (f' · {year}' if year else '')
+                body += [f'**[{title}]({url})**', '', f'*{meta}*', '', summary, '']
+        items = [it for _, g in groups for it in g]
         body += [f'From https://{d}/research', '', CC0]
         index.append(f'- {name}: https://{d}/research ({len(items)} sources)')
         lines.append('INSERT INTO gl_posts(id,kind,author_id,category,title,body,source_title,source_url,source_publisher,stance,ai_made,created_at) VALUES ('
