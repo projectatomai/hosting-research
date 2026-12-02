@@ -100,7 +100,28 @@ S_PURDUE = ("Purdue: chemicals from new plastic plumbing, 2014", "https://www.pu
 S_PEXG = ("HUD/PATH: PEX design guide", "https://www.huduser.gov/Publications/PDF/pex_design_guide.pdf")
 S_CORE = ("DOE Building America: core and manifold plumbing", "https://basc.pnnl.gov/resource-guides/core-and-manifold-plumbing")
 S_IPC = ("ICC: International Plumbing Code", "https://www.iccsafe.org/codes-tech-support/topics/plumbing-mechanical-and-fuel-gas/international-plumbing-code-ipc-home-page")
-S_HPWH = ("ENERGY STAR: heat pump water heaters", "https://www.energystar.gov/products/heat_pump_water_heaters")
+S_TANKLESS = ("DOE: tankless or demand-type water heaters", "https://www.energy.gov/energysaver/tankless-or-demand-type-water-heaters")
+S_IAEI = ("IAEI: electric tankless and the electrical service", "https://iaeimagazine.org/features/go-tanklessand-stay-in-hot-water/")
+S_UEF = ("ENERGY STAR: uniform energy factor", "https://energystar.gov/products/ask-the-experts/what-uniform-energy-factor-and-why-does-it-matter")
+S_SIZE = ("PNNL: instantaneous water heater sizing", "https://basc.pnnl.gov/redcalc/tool/dhw-instantaneous-sizing")
+S_PQ = ("Power Monitors: tankless heaters and power quality, 2025", "https://library.powermonitors.com/electric-tankless-water-heaters-and-power-quality")
+S_UL499 = ("Intertek: UL 499 for instantaneous heaters", "https://www.intertek.com/standards-updates/ul499-electric-heating-appliances/")
+S_CLTC = ("UC Davis CLTC: smart panel lab tests", "https://cltc.ucdavis.edu/project/laboratory-evaluation-of-residential-smart-panels")
+S_PECAN = ("Pecan Street: home load control, 2023", "https://www.pecanstreet.org/wp-content/uploads/2023/11/PSI-Panel-Paper-2023-Final.pdf")
+S_UL3141 = ("UL: power control systems and NEC 750.30", "https://ul.com/thecodeauthority/knowledge/power-control-systems-advancing-electrification-new-and-existing-infrastructure")
+S_MATTER = ("Connectivity Standards Alliance: Matter", "https://csa-iot.org/all-solutions/matter/")
+S_THREAD = ("Thread Group: Thread for homes, 2024", "https://www.threadgroup.org/Portals/0/documents/Thread%20for%20Pro%20Home%20and%20Buildings%20White%20Paper%202024__02.pdf")
+S_REVOLV = ("FTC: Revolv hub shutdown, 2016", "https://www.ftc.gov/system/files/documents/closing_letters/nid/160707nestrevolvletter.pdf")
+S_FTCUPD = ("FTC: smart products and update periods, 2024", "https://www.ftc.gov/news-events/news/press-releases/2024/11/smart-products-surveyed-fail-provide-consumers-information-how-long-companies-will-provide-software")
+S_NIST8425 = ("NIST IR 8425 consumer IoT baseline", "https://csrc.nist.gov/pubs/ir/8425/final")
+S_LED = ("DOE: LED lighting", "https://www.energy.gov/energysaver/led-lighting")
+S_CTRL = ("LBNL: savings from lighting controls", "https://eta-publications.lbl.gov/publications/meta-analysis-energy-savings-lighting-controls-commercial-buildings")
+S_STBY = ("IEA 4E: standby of smart lamps", "https://www.iea-4e.org/ssl/our-work/standby-of-smart-lamps-first-report/")
+S_TUNE = ("DOE: tunable lighting studies", "https://www.energy.gov/cmei/ssl/tunable-lighting-healthcare-studies")
+S_SMARTPANEL = [S_CLTC, S_PECAN, S_UL3141]
+S_LIGHT = [S_LED, S_CTRL, S_STBY, S_TUNE, S_MATTER]
+S_HOME = [S_MATTER, S_THREAD, S_REVOLV, S_FTCUPD, S_NIST8425]
+S_PANEL = ("ACEEE: electric panels for the 21st century, 2026", "https://www.aceee.org/wp-content/uploads/2026/10/electric-panels-for-the-21-st-century.pdf")
 S_NEC = ("NFPA 70 National Electrical Code", "https://nfpa.org/NEC/About-the-NEC/Explore-the-2020-NEC")
 S_AFCI = ("CPSC: arc-fault circuit interrupters", "https://www.cpsc.gov/s3fs-public/AFCIFireTechnology_0.pdf")
 S_ZERH = ("DOE Zero Energy Ready Home v2, 2024", "https://www.energy.gov/sites/default/files/2024-09/DOE%20ZERH%20V2%20%28Rev.%202%29%20National%20Program%20Requirements.pdf")
@@ -201,8 +222,8 @@ def systems_svg():
 <rect class="z" x="10" y="10" width="980" height="400" rx="22"/>
 <rect class="kk" x="40" y="40" width="300" height="340" rx="14"/><text x="190" y="72" text-anchor="middle">Service wall in the core</text>
 <text class="m" x="190" y="104" text-anchor="middle">water manifold, one line per fixture</text>
-<text class="m" x="190" y="130" text-anchor="middle">heat pump water heater</text>
-<text class="m" x="190" y="156" text-anchor="middle">electrical panel and data hub</text>
+<text class="m" x="190" y="130" text-anchor="middle">our electric tankless water heater</text>
+<text class="m" x="190" y="156" text-anchor="middle">smart panel and home hub</text>
 <text class="m" x="190" y="182" text-anchor="middle">heat pump air handler and fresh-air unit</text>
 <text class="m" x="190" y="208" text-anchor="middle">sprinkler riser and alarm panel</text>
 <text class="m" x="190" y="234" text-anchor="middle">drain stack with cleanouts</text>
@@ -224,7 +245,8 @@ FEATS = [
     ("Recycled and renewed", "Our framing and panels are made from recovered plastic and glass fiber. No wood, no drywall, no reclaimed old parts."),
     ("Built for a very long life", "Nothing to rot, nothing for termites, and every part can be reached, swapped and remade."),
     ("Fire safety first", "Non-burning mineral-wool cores, fire-tested panels, sprinklers and linked alarms in every home."),
-    ("All-electric", "Heat pumps for heating, cooling and hot water, induction cooking and fresh-air ventilation. No gas."),
+    ("Smart from the start", "Our own smart panel, smart lights in every fixture and one home system on open standards. It works locally, with no cloud required and no lock-in."),
+    ("All-electric", "A heat pump for heating and cooling, our own electric tankless water heater, induction cooking and fresh-air ventilation. No gas, no tanks."),
     ("Open, all of it", "Our drawings, specs, test plans and research are public domain. Anyone can build on them."),
 ]
 
@@ -280,7 +302,7 @@ def homes():
 <section class="sec"><h2>Homes we are drawing</h2><p class="sub">Starting layouts. They will change as we test. No prices yet.</p><div class="plans">{cards}</div></section>
 <section class="sec"><h2>The modules</h2>
 <table class="spec"><tr><th>Module</th><th>What it carries</th></tr>
-<tr><td>Core</td><td>Kitchen wall, one-piece molded bathroom, laundry and the service wall: water manifold, heat pump water heater, electrical panel, data hub, heat pump air handler, fresh-air unit, sprinkler riser.</td></tr>
+<tr><td>Core</td><td>Kitchen wall, one-piece molded bathroom, laundry and the service wall: water manifold, our own electric tankless water heater, smart panel, home hub, heat pump air handler, fresh-air unit, sprinkler riser.</td></tr>
 <tr><td>Room</td><td>Open living space, bedrooms or a stair. Power, data, air and sprinkler lines come in through the seam hatch from the core.</td></tr>
 <tr><td>Roof cassette</td><td>A finished roof section with insulation, membrane and standing-seam composite surface, set by crane and bolted down. Solar-ready.</td></tr>
 <tr><td>Porch</td><td>A covered porch or deck on its own frame, bolted to the end of the home.</td></tr>
@@ -398,18 +420,54 @@ SYS = [
         "Home-run manifold: one supply line to each fixture, each with its own shutoff.",
         "Drinking-water lines made to the drinking-water safety standard, flushed and tested before shipping.",
         "Drain lines with recycled content, molded fittings and cleanouts behind access doors.",
-        "Heat pump water heater in the service wall.",
+        "Our own electric tankless water heater in the service wall. No tank anywhere in the house.",
         "Push-fit couplings at every module seam; pressure tested in the factory and again on site."],
      "Some new plastic pipe has released odors and chemicals into water, and it varies by maker, so we test our own pipe and flush every home before move-in.",
-     [S_CORE, S_PEXG, S_PEX, S_PURDUE, S_IPC, S_HPWH]),
+     [S_CORE, S_PEXG, S_PEX, S_PURDUE, S_IPC, S_TANKLESS]),
+    ("hotwater", "Hot water, no tank", "tankless", [
+        "An electric tankless water heater we design and build from scratch. No tank anywhere in the house.",
+        "Heats water only as it flows, so nothing sits hot in a tank losing heat all day.",
+        "Several heating chambers that switch on in stages to match the flow, with a flow sensor and fine temperature control.",
+        "Heating elements in slide-out cartridges that can be swapped without tools after the water is shut off.",
+        "Lives in the service wall, next to the manifold, so hot water reaches the kitchen and bath fast.",
+        "Wired on its own breakers and tested in the factory with the rest of the core."],
+     "The honest part: a whole-house electric tankless heater needs a lot of power at once. Our draft design is about 27 to 36 kW, which is about 110 to 150 amps at 240 volts, more than many whole homes use at peak. So every Everbuilt home gets a large electrical service, often 200 amps or more, and smart load control. In cold places the water comes in colder, so the same heater gives less hot water per minute. A heat pump water heater uses less energy overall; we chose tankless for no tank, endless hot water and a small size, and we say so plainly.",
+     [S_TANKLESS, S_IAEI, S_PANEL, S_SIZE, S_UEF, S_PQ]),
     ("electrical", "Electrical", "electrical", [
         "Wiring harnesses made and tested on our bench, with keyed plug-together connectors at every module seam.",
-        "Main panel and data hub in the service wall; arc-fault and ground-fault protection where the code asks.",
+        "Our own smart panel and data hub in the service wall, not a standard breaker box; arc-fault and ground-fault protection where the code asks.",
+        "Large electrical service sized for the tankless water heater, with smart load control so the car charger pauses while hot water runs.",
         "Wires run in channels behind interior panels, never stapled into a wall you cannot open.",
         "Solar-ready roof and conduit, battery-ready and car-charger-ready panel space.",
         "LED lighting and low-voltage data to every room."],
      "Factory wiring must match the edition of the electrical code where each home goes, and plug-together systems need listing by a testing lab before they ship.",
      [S_NEC, S_AFCI, S_ZERH, S_SOLAR]),
+    ("smart-panel", "Smart panel", "smartpanel", [
+        "Our own smart electrical panel, not a standard breaker box. Every circuit is measured, and the big ones can be switched and scheduled.",
+        "Built-in load control: when the tankless heater runs, the car charger and other big loads pause for those minutes, so the house stays inside its service size.",
+        "Shows live and past power use per circuit on the home screen and any phone, with no account needed.",
+        "Ready for solar and a home battery; can keep chosen circuits running in an outage when a battery is added.",
+        "Arc-fault and ground-fault protection as the code requires; breakers still trip on their own even if the electronics fail.",
+        "Must be tested and listed by a testing lab before it ships."],
+     "Smart panels and load control are new, and codes now allow energy management systems to limit a home's peak load. Ours has to earn its listing like any other panel, and the safety parts never depend on software.",
+     S_SMARTPANEL),
+    ("lighting", "Smart lighting in every fixture", "lighting", [
+        "Every light fixture we install is our own LED fixture with a smart driver built in. No bulbs to swap for smart bulbs later.",
+        "Dimmable and tunable from warm to cool white; gentle warm light in the evening by default.",
+        "Real wall switches that always work, even with the network down.",
+        "Occupancy and daylight sensors in halls, baths and closets so lights turn off on their own.",
+        "Every fixture speaks Matter over Thread, so it works with any compatible home system."],
+     "LED lighting uses far less energy than old bulbs, and controls cut more. Research on color-tuned light and sleep is promising but mixed, so we make it a gentle default, not a health claim.",
+     S_LIGHT),
+    ("smart-home", "One smart home, local first", "hub", [
+        "Everything we put in the house is smart: panel, lights, heat pump, fresh air, tankless heater, water shutoff, leak sensors, smoke and CO alarms, locks, shades and the door camera.",
+        "One home hub in the service wall runs it all locally. The house keeps working with the internet off.",
+        "Open standards only: Matter over Thread and Wi-Fi. Any Matter app or controller can join; nothing is locked to us.",
+        "Leak sensors under every sink and fixture close the main water valve automatically.",
+        "Passkeys only for sign-in, no passwords; no cameras inside the home; data stays in the house unless the owner chooses to share it.",
+        "Security updates for the life of the home; if we ever stopped, everything keeps working locally."],
+     "Smart devices have stopped working when a company shut its cloud down. Local control and open standards are how we avoid that, and we follow public security baselines for connected devices.",
+     S_HOME),
     ("air", "Heating, cooling and fresh air", "heatpump", [
         "Ducted heat pump for heating and cooling, sized for a very tight house.",
         "Energy recovery ventilator for steady fresh air, filtered.",
@@ -483,11 +541,40 @@ DESIGNS = [
      "Plan: uplift, impact, UV aging and fire-from-above tests.",
      [S_IRMA, S_SOLAR]),
     ("core", "spine", "Service core", "Systems", [
-        "Service wall with manifold, heat pump water heater, panel, data hub, air handler, fresh-air unit and sprinkler riser.",
+        "Service wall with manifold, our electric tankless water heater, smart panel, home hub, air handler, fresh-air unit and sprinkler riser.",
         "Molded one-piece bathroom and kitchen wall back to back.",
         "Every part behind an access door."],
      "Plan: build the core first and run it for a year in our test bay, logging water, power and air quality.",
-     [S_CORE, S_POD, S_HPWH]),
+     [S_CORE, S_POD, S_TANKLESS]),
+    ("tankless", "tankless", "Electric tankless water heater", "Hot water", [
+        "Designed and built by us from scratch; no tank anywhere in the house.",
+        "Draft size about 27 to 36 kW at 240 volts (about 110 to 150 amps), in three or four staged heating chambers.",
+        "Rough flow at 36 kW: about 3 gallons a minute where incoming water is 40°F, about 5 where it is 70°F, heated to 120°F.",
+        "Flow sensor, staged elements, fine temperature control, overheat and dry-fire cutoffs.",
+        "Slide-out element cartridges and a scale filter; every part reachable in the service wall.",
+        "Large electrical service with load control that pauses the car charger while hot water runs."],
+     "Plan: bench-test flow, temperature steadiness, scale build-up and element life for a year, rate it with the federal efficiency test, and seek UL 499 listing by a testing lab before any heater ships.",
+     [S_TANKLESS, S_IAEI, S_PANEL, S_SIZE, S_UL499]),
+    ("smart-panel", "smartpanel", "Smart panel", "Electrical", [
+        "Our own panel with per-circuit metering, switchable large circuits and built-in load control.",
+        "Pauses car charging and other big loads while the tankless heater runs.",
+        "Solar- and battery-ready; outage backup of chosen circuits with a battery.",
+        "Breakers trip mechanically no matter what the software does."],
+     "Plan: bench tests for metering accuracy, load-control response time and breaker trip curves; testing-lab listing before any panel ships.",
+     S_SMARTPANEL),
+    ("lighting", "lighting", "Smart light fixtures", "Lighting", [
+        "Our own LED fixtures with built-in smart drivers; dimmable and tunable white.",
+        "Matter over Thread; wall switches that always work locally.",
+        "Occupancy and daylight sensing where it saves energy."],
+     "Plan: flicker, color, dimming, lifetime and network-down tests on every fixture type.",
+     S_LIGHT),
+    ("hub", "hub", "Home hub and smart system", "Smart home", [
+        "Local home hub and Thread border router in the service wall.",
+        "Matter for every device; no account or cloud required.",
+        "Automatic water shutoff on leaks; linked alarms; passkey sign-in.",
+        "Security updates for the life of the home."],
+     "Plan: run a full house of devices on the hub for a year with the internet unplugged half the time; outside security testing against public IoT baselines.",
+     S_HOME),
     ("seam", "connector", "Seam hatch and connectors", "Systems", [
         "Push-fit water couplings, gasketed drain coupling, keyed harness connector, gasketed duct sleeve.",
         "Joined in under an hour, reopenable."],

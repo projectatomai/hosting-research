@@ -135,7 +135,7 @@ PLANS['everbuilt.ai'] = dict(
          ('Set', 'A crane sets the modules; our crew snaps the connections together in a day or two.'),
          ('Keep', 'Every part can be swapped, and every module can be taken apart and remade.')],
     org=N('Everbuilt', N('Materials plant', N('Recovery and sorting'), N('Profiles and panels')), N('Systems shop', N('Plumbing'), N('Electrical'), N('Heating, cooling and air')), N('Module line', N('Framing'), N('Envelope'), N('Interiors')), N('Quality and testing'), N('Site crews'), N('Design and engineering')),
-    decided=['We make every part of the house ourselves, systems included. Nothing is bought in finished.', 'Recycled and renewed synthetic materials only; no wood, no drywall.', 'Every part pre-cut and pre-assembled; nothing cut on site.', 'Fire sprinklers and interconnected alarms in every home.', 'All-electric: heat pumps, induction, no gas.', 'Every design, test and drawing public domain.'],
+    decided=['We make every part of the house ourselves, systems included. Nothing is bought in finished.', 'Recycled and renewed synthetic materials only; no wood, no drywall.', 'Every part pre-cut and pre-assembled; nothing cut on site.', 'Fire sprinklers and interconnected alarms in every home.', 'All-electric: heat pump heating and cooling, induction, no gas.', 'Hot water only from our own electric tankless heater; no tanks anywhere.', 'Every design, test and drawing public domain.'],
     next=['Make and test the first structural profiles and wall panel.', 'Full-scale fire tests of the wall and interior panel.', 'Build one test module and run it through a year of weather.', 'Seek a code evaluation for the framing system.', 'Choose the first factory site.'])
 
 PLANS['platewell.ai'] = dict(
