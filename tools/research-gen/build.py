@@ -58,7 +58,7 @@ def research_main(domain, name, site):
            f'<a class="cr-home" href="/">&larr; {e(name)}</a>',
            '<h1>Research</h1>',
            f'<p class="rs-intro">{e(site["intro"])}</p>',
-           '<p class="rs-note">We summarize public research in our own words and link every original source so you can read it yourself. Nothing here is medical, legal or financial advice.</p>',
+           '<p class="rs-note">We summarize public research in our own words and link every original source so you can read it yourself. Our summaries are public domain (<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener" target="_blank">CC0</a>): copy and share them freely. Each original source belongs to its authors. Nothing here is medical, legal or financial advice.</p>',
            '<ol class="rs-list">']
     for title, source, year, url, summary in site['items']:
         meta = e(source) + (f' · {e(year)}' if year else '')
