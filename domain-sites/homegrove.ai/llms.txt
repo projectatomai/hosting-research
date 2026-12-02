@@ -1,6 +1,6 @@
 # Homegrove
 
-> Homegrove is a home services company getting ready to open: one company for electrical, plumbing, HVAC, lanais and screen enclosures in Florida, garage doors, handyman work, construction, kitchen and bath remodeling, carpentry, flooring, painting, windows and doors, appliances, landscaping and irrigation, pool and spa, water filtration, smart home and networking, pest control and cleaning. No roofing. Own employed tradespeople, central scheduling, upfront written quotes, emergency service, maintenance plans and workmanship warranties. Installs and services Pureloo integrated bidet toilets. Not yet booking jobs.
+> Homegrove is a home services company getting ready to open: one company for electrical, plumbing, HVAC, lanais and screen enclosures in Florida, storm shutter repair and parts, garage doors, handyman work, construction, kitchen and bath remodeling, carpentry, flooring, painting, windows and doors, appliances, landscaping and irrigation, pool and spa, water filtration, smart home and networking, pest control and cleaning. No roofing. Own employed tradespeople, central scheduling, upfront written quotes, emergency service, maintenance plans and workmanship warranties. Installs and services Pureloo integrated bidet toilets. Not yet booking jobs.
 
 - https://homegrove.ai/
 - https://homegrove.ai/services/
@@ -10,6 +10,7 @@
 - https://homegrove.ai/services/plumbing/
 - https://homegrove.ai/services/hvac/
 - https://homegrove.ai/services/lanais/
+- https://homegrove.ai/services/storm-shutters/
 - https://homegrove.ai/services/garage-doors/
 - https://homegrove.ai/services/handyman/
 - https://homegrove.ai/services/construction/

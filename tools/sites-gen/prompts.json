@@ -405,6 +405,18 @@
    "id": "lanai-work",
    "size": "1536x1024",
    "prompt": "Two workers installing new screen panels on a tall custom bright white aluminum Florida pool enclosure with a panoramic lake view behind it, sunny day, palm trees. Homegrove tradespeople wear plain forest-green work shirts with no printing"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "shutters",
+   "size": "1536x1024",
+   "prompt": "A Florida home with white aluminum accordion storm shutters partly closed over large windows and a roll-down shutter above a sliding door, palm trees, clear blue sky after a storm"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "shutters-work",
+   "size": "1536x1024",
+   "prompt": "A technician on a ladder replacing a worn track and wheel on a white aluminum accordion storm shutter on a Florida home, labeled-free parts bin and tools nearby. Homegrove tradespeople wear plain forest-green work shirts with no printing"
   }
  ]
 }
