@@ -64,10 +64,9 @@ def page(s, title, desc, body, path="/", ld=None):
     d = s["domain"]
     icon_uri = "data:image/svg+xml," + s["icon"].replace("<", "%3C").replace(">", "%3E").replace("#", "%23").replace('"', "'")
     nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if path.startswith(h) and h != "/" else ""}>{esc(t)}</a>' for h, t in s["nav"])
-    ldj = f'<script type="application/ld+json">{json.dumps(ld)}</script>' if ld else ""
+    ldj = ""  # NO SEO: no schema.org JSON-LD (tools/no-seo)
     out = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="https://{d}{path}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="{esc(s['name'])}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="https://{d}{path}"><meta property="og:image" content="https://{d}/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://{d}/img/og.jpg">
+<title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="{esc(s['name'])}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="https://{d}{path}"><meta property="og:image" content="https://{d}/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://{d}/img/og.jpg">
 <meta name="theme-color" content="{s['c']['bg']}"><link rel="icon" href="{icon_uri}">{ldj}
 <style>{CSS % s['c']}</style></head><body><a class="skip" href="#main">Skip to content</a><div class="wrap">
 <header><a class="brand" href="/" aria-label="{esc(s['name'])} home">{s['icon'].replace('<svg ', '<svg aria-hidden="true" ', 1)}{esc(s['name'])}</a><nav aria-label="Main">{nav}</nav></header>
@@ -153,9 +152,7 @@ def common(s, out, pages_list):
     nf = f'<section class="hero" style="grid-template-columns:1fr"><div><h1 class="sm">Page not found</h1><p class="lede">That page doesn’t exist.</p><a class="btn" href="/">Go home</a></div></section>'
     write(os.path.join(out, "404.html"), page(s, f"Not found | {s['name']}", s["desc"], nf, "/404"))
     allp = pages_list + ["/fair-pay/", "/careers/", "/privacy/"]
-    write(os.path.join(out, "robots.txt"), f"User-agent: *\nAllow: /\nSitemap: https://{s['domain']}/sitemap.xml\n")
-    write(os.path.join(out, "sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>https://{s['domain']}{p}</loc></url>" for p in allp) + "</urlset>\n")
-    write(os.path.join(out, "llms.txt"), f"# {s['name']}\n\n> {s['llms']}\n\n" + "".join(f"- https://{s['domain']}{p}\n" for p in allp))
+    write(os.path.join(out, "robots.txt"), f"User-agent: *\nAllow: /\n")
 
 # ---------- Homegrove ----------
 HG_ICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#1f5e46"/><path d="M9 23 24 10l15 13" fill="none" stroke="#f3efe2" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 21.5V37h21V21.5" fill="none" stroke="#f3efe2" stroke-width="3.4" stroke-linejoin="round"/><path d="M24 36.5V27" stroke="#e7b75a" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="24.5" r="5.2" fill="#8fc79b"/><circle cx="20.6" cy="27" r="3.4" fill="#8fc79b"/><circle cx="27.4" cy="27" r="3.4" fill="#8fc79b"/></svg>'

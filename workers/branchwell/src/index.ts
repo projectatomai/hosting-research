@@ -73,9 +73,7 @@ export default {
       if (path === '/assets/visitor-odometer.v1.js') return asset(ODOMETER_JS, 'text/javascript; charset=utf-8');
       if (path === '/assets/visitor-odometer.v1.css') return asset(ODOMETER_CSS, 'text/css; charset=utf-8');
       if (path === '/widget/features.v1.js') return asset(WIDGET_JS, 'text/javascript; charset=utf-8');
-      if (path === '/robots.txt') return new Response(`User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${SITE}/sitemap.xml\n`, { headers: { 'content-type': 'text/plain' } });
-      if (path === '/sitemap.xml') return sitemap(env);
-      if (path === '/llms.txt') return new Response(LLMS, { headers: { 'content-type': 'text/plain; charset=utf-8' } });
+      if (path === '/robots.txt') return new Response(`User-agent: *\nAllow: /\nDisallow: /api/\n`, { headers: { 'content-type': 'text/plain' } });
       if (path === '/favicon.ico' || path === '/favicon.svg') return new Response(null, { status: 404 });
       if (path.startsWith('/api/auth/')) return await handleAuth(req, env, path.slice(10));
       if (path === '/api/features') return await featuresApi(req, env, url);
@@ -101,7 +99,7 @@ export default {
           const repos = await env.DB.prepare('SELECT COUNT(*) AS n FROM repos').first<number>('n');
           const companies = await env.DB.prepare('SELECT COUNT(*) AS n FROM orgs').first<number>('n');
           return P('Branchwell: open Git hosting where votes decide', C.home({ repos: repos || 0, companies: companies || 0 }), {
-            head: '<link rel="stylesheet" href="/assets/visitor-odometer.v1.css"><script src="/assets/visitor-odometer.v1.js" defer></script>' + ORG_LD,
+            head: '<link rel="stylesheet" href="/assets/visitor-odometer.v1.css"><script src="/assets/visitor-odometer.v1.js" defer></script>',
             description: 'Branchwell hosts open Git repositories. Anyone can pull, anyone signed in can push straight to a branch, and 3 votes keep or remove each commit.' });
         }
         case '/how-to-pull': return P('How to pull', C.howToPull, { current: '/how-to-pull', description: 'Clone and pull any Branchwell repository with plain Git. No account needed.' });
@@ -536,25 +534,4 @@ ${voters.length ? `<p class="small muted">Votes: ${voters.map((v) => `${esc(v.ha
   return new Response('Not found', { status: 404 });
 }
 
-async function sitemap(env: Env) {
-  const rows = (await env.DB.prepare('SELECT name FROM repos ORDER BY name LIMIT 5000').all<{ name: string }>()).results;
-  const orgs = (await env.DB.prepare('SELECT handle FROM orgs ORDER BY handle').all<{ handle: string }>()).results;
-  const urls = ['/', '/companies', '/research', '/repos', '/how-to-pull', '/how-to-contribute', '/rules', '/features', '/careers', '/privacy', ...orgs.map((o) => '/' + o.handle), ...rows.map((r) => '/' + r.name)];
-  return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${SITE}${u}</loc></url>`).join('')}</urlset>`, { headers: { 'content-type': 'application/xml' } });
-}
-
-const ORG_LD = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'Branchwell', url: SITE, description: 'Open Git hosting where anyone can pull, anyone signed in can push, and votes decide what stays.' })}</script>`;
-const LLMS = `# Branchwell
-
-> Open Git hosting. Anyone can pull. Anyone signed in (BioLock only: fingerprint or face on your own device) can push straight to a branch. No pull requests, no reviews. 3 votes down removes a commit or branch; 3 votes up keeps it for good.
-
-- Clone: git clone https://branchwell.ai/<owner>/<project>.git
-- Companies (each has its own account and projects): ${SITE}/companies
-- Research, one project per company (public domain sources): ${SITE}/research
-- How to pull: ${SITE}/how-to-pull
-- How to contribute: ${SITE}/how-to-contribute
-- How votes work: ${SITE}/rules
-- New-feature votes for apps: ${SITE}/features
-- Source code: ${SITE}/branchwell/source
-`;
 void SECURITY;

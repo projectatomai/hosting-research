@@ -180,7 +180,7 @@ def rebuild(site, rel, home_path, page_path):
     content.name = 'main'
     content[MARK] = '1'
     slot.replace_with(content)
-    # head: page's own title / meta / canonical / own stylesheets
+    # head: page's own title / meta / own stylesheets
     H, P = shell.head, page.head
     for tag in ['title']:
         if P and P.find(tag) and H.find(tag): H.find(tag).replace_with(copy.copy(P.find(tag)))
@@ -192,8 +192,6 @@ def rebuild(site, rel, home_path, page_path):
             else: dst.decompose()
     for n in ['description', 'twitter:title', 'twitter:description']: swap('name', n)
     for n in ['og:title', 'og:description', 'og:url']: swap('property', n)
-    can = H.find('link', rel='canonical')
-    if can is not None: can['href'] = f'https://{site}/{rel}/'
     have = {l.get('href') for l in H.find_all('link', rel='stylesheet')}
     for l in (P.find_all('link', rel='stylesheet') if P else []):
         if l.get('href') not in have and not l.get('href', '').startswith('https://fonts'):
@@ -251,6 +249,12 @@ def main(argv):
     else:
         nf = footer_seps.run(roots)
         if nf: print(f'footer dots tidied: {nf} file(s)')
+    # NO SEO on any site (tools/no-seo): no canonical, JSON-LD, sitemaps, llms.txt or keyword/verification tags
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'no-seo'))
+    import strip as no_seo
+    if not check:
+        ns = sum(no_seo.strip_tree(r) for r in roots)
+        if ns: print(f'no-seo: {ns} file(s) cleaned')
     if check and bad: sys.exit(1)
 
 if __name__ == '__main__':

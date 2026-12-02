@@ -192,10 +192,9 @@ def page(path, title, desc, body, full_title=None, schema=None):
     t = full_title or f"{title} | {NAME}"
     navh = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == path else ""}>{n}</a>' for h, n in NAV)
     og = f"{URL}/img/og.jpg" if os.path.exists(os.path.join(SITE, "img", "og.jpg")) else ""
-    ld = f'<script type="application/ld+json">{json.dumps(schema)}</script>' if schema else ""
+    ld = f'' if schema else ""
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(t)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{URL}{path}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{e(t)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{URL}{path}">{f'<meta property="og:image" content="{og}"><meta name="twitter:card" content="summary_large_image">' if og else ''}
+<title>{e(t)}</title><meta name="description" content="{e(desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{e(t)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{URL}{path}">{f'<meta property="og:image" content="{og}"><meta name="twitter:card" content="summary_large_image">' if og else ''}
 <meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="{FAV}"><style>{CSS}</style>{ld}</head><body><div class="wrap">
 <header><a class="brand" href="/">{LOGO}{NAME}</a><button class="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav">{navh}</nav></header>

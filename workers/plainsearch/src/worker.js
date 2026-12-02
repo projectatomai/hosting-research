@@ -23,9 +23,7 @@ export default {
       case "/favicon.ico":
         return Response.redirect(url.origin + "/favicon.svg", 302);
       case "/robots.txt":
-        return text("User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: https://plainsearch.ai/sitemap.xml\n");
-      case "/sitemap.xml":
-        return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://plainsearch.ai/</loc></url></urlset>\n`, { headers: { "content-type": "application/xml" } });
+        return text("User-agent: *\nAllow: /\nDisallow: /api/\n");
       case "/opensearch.xml":
         return new Response(OPENSEARCH, { headers: { "content-type": "application/opensearchdescription+xml" } });
       default:
@@ -301,7 +299,6 @@ const PAGE = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PlainSearch</title>
 <meta name="description" content="PlainSearch is a simple web search engine. One box, real websites, ranked by how well they fit what you are looking for.">
-<link rel="canonical" href="https://plainsearch.ai/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="search" type="application/opensearchdescription+xml" title="PlainSearch" href="/opensearch.xml">
 <meta property="og:title" content="PlainSearch">
@@ -310,7 +307,6 @@ const PAGE = `<!doctype html>
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121512" media="(prefers-color-scheme: dark)">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"PlainSearch","url":"https://plainsearch.ai/","potentialAction":{"@type":"SearchAction","target":"https://plainsearch.ai/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
 <style>
 :root{--bg:#f6f4ee;--surface:#fffdf8;--ink:#1b1f1c;--muted:#5d655f;--line:#dcd8cc;--accent:#1f5f4a;--link:#1a4f8f;--visited:#5a3f8a;--focus:#1f5f4a33}
 @media (prefers-color-scheme:dark){:root{--bg:#121512;--surface:#1a1e1b;--ink:#ecebe4;--muted:#a3aaa3;--line:#2f3530;--accent:#7cc4a6;--link:#9cc3f5;--visited:#c7aef0;--focus:#7cc4a633}}

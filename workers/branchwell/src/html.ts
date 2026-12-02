@@ -72,7 +72,7 @@ export function page(o: PageOpts): Response {
   const nav = NAV.map(([h, t]) => `<a href="${h}"${o.current === h ? ' aria-current="page"' : ''}>${t}</a>`).join('') +
     (o.me ? `<a class="me" href="/account">${esc(o.me.handle)}</a>` : `<a class="me" href="/signin">Sign in</a>`);
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${esc(url)}">
+<title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Branchwell"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(url)}">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}">
 ${o.noindex ? '<meta name="robots" content="noindex">' : ''}<meta name="theme-color" content="#f7f8f3" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e1511" media="(prefers-color-scheme: dark)">

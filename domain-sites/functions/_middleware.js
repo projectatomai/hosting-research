@@ -39,10 +39,26 @@ const SRC_CSS = '<style id="bw-src">.bw-src{display:inline-block;margin:6px 0;pa
 
 // Every HTML page gets the no-orphans fix (no single word alone on a last line), whatever generator built it,
 // and a "Source" link in its footer to the file on Branchwell that builds it.
+// NO SEO on any site (Brad, 2026-12-02): nothing on our sites tries to optimize for a search engine.
+// Backstop for tools/no-seo/strip.py: drop canonical/hreflang links, schema.org JSON-LD, keyword and
+// search-console verification tags, and index/follow robots tuning (a plain "noindex" stays: it keeps private pages private).
+const SEO_SEL = [
+  'link[rel="canonical"]', 'link[hreflang]', 'link[rel="sitemap"]', 'script[type="application/ld+json"]',
+  'meta[name="keywords"]', 'meta[name="news_keywords"]', 'meta[name="google-site-verification"]', 'meta[name="msvalidate.01"]',
+  'meta[name="yandex-verification"]', 'meta[name="baidu-site-verification"]', 'meta[name="p:domain_verify"]', 'meta[name="naver-site-verification"]',
+];
+function noSeo(rw) {
+  for (const sel of SEO_SEL) rw = rw.on(sel, { element(el) { el.remove(); } });
+  return rw.on('meta[name="robots"], meta[name="googlebot"], meta[name="bingbot"]', { element(el) {
+    const c = (el.getAttribute('content') || '').toLowerCase();
+    if (!c.includes('noindex') || /max-(snippet|image-preview|video-preview)/.test(c)) el.remove();
+  } });
+}
+
 function finish(res, host, path) {
   const type = res.headers.get('content-type') || '';
   if (!type.includes('text/html') || typeof HTMLRewriter === 'undefined') return res;
-  let rw = new HTMLRewriter().on('head', { element(el) { el.append(NO_ORPHANS, { html: true }); } });
+  let rw = noSeo(new HTMLRewriter()).on('head', { element(el) { el.append(NO_ORPHANS, { html: true }); } });
   const org = SOURCE[host];
   if (org) {
     const href = `https://branchwell.ai/${org}/website/for${path.replace(/[^A-Za-z0-9._~\/-]/g, '')}`;
@@ -97,6 +113,13 @@ async function route({ request, env, next }) {
     return new Response(up.body, { status: up.status, headers });
   }
   if (host.endsWith('.pages.dev') || host === 'localhost') return next();
+  // No sitemaps or llms.txt (they exist only for search engines), and robots.txt never points at one.
+  if (/^\/(sitemap[\w-]*\.xml(\.gz)?|llms(-full)?\.txt)$/i.test(url.pathname)) return new Response('Not found', { status: 404, headers: { 'content-type': 'text/plain' } });
+  if (url.pathname === '/robots.txt') {
+    const r = await env.ASSETS.fetch(new Request(new URL('/' + host + '/robots.txt', url), request));
+    const body = r.ok && !(r.headers.get('content-type') || '').includes('html') ? (await r.text()).split('\n').filter((l) => !/^\s*sitemap\s*:/i.test(l)).join('\n') : 'User-agent: *\nAllow: /\n';
+    return new Response(body, { headers: { 'content-type': 'text/plain; charset=utf-8' } });
+  }
   const assetUrl = new URL(url);
   assetUrl.pathname = '/' + host + url.pathname;
   let res = await env.ASSETS.fetch(new Request(assetUrl, request));

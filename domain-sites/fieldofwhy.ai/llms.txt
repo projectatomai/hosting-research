@@ -1,9 +1,0 @@
-# Field of Why AI
-
-> Field of Why AI Learning Centers are a planned network of free, teacher-led, AI-enhanced learning centers for all ages (children, teens and adults). Learners ask real questions and build real projects, with excellent teachers and AI that helps them explore, practice and get unstuck. Progress is shown through finished work and skills demonstrated in person, not standardized test scores.
-
-Status: planned. No centers are open, no locations are chosen and enrollment has not started. People can join an interest list on the home page.
-
-- [Home](https://fieldofwhy.ai/): what it is, how learning works, project examples, teachers and AI, progress, interest list
-- [Careers](https://fieldofwhy.ai/careers/)
-- [Privacy](https://fieldofwhy.ai/privacy/)

@@ -60,8 +60,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-appl
 footer a{color:var(--mut)}section.priv{padding:40px 0}"""
 def page(d,dom,body,title,desc):
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="https://{dom}/">
-<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="https://{dom}/">
+<title>{e(title)}</title><meta name="description" content="{e(desc)}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="https://{dom}/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='{d['accent'].replace('#','%23')}'/%3E%3C/svg%3E">
 <style>{CSS.replace('ACCENT',d['accent'])}</style></head><body><div class="wrap">
 <header><a class="brand" href="/"><span class="dot"></span>{e(d['name'])}</a></header>

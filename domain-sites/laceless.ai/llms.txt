@@ -1,6 +1,0 @@
-# Laceless
-
-> Comfortable everyday shoes with no laces: Laceless Walk (everyday slip-on), Laceless Run (knit sock-fit runner) and Laceless Trail (side-zip ankle boot). Each shoe is one material, joined with no glue and no metal, and made to be recycled into new shoes. In development.
-
-- [Home](https://laceless.ai/)
-- [Privacy](https://laceless.ai/privacy/)

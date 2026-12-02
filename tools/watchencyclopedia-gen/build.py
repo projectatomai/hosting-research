@@ -61,10 +61,9 @@ def page(path, title, desc, body, full_title=None, schema=None, scripts="", imag
     t = full_title or f"{title} | {NAME}"
     navh = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == path else ""}>{n}</a>' for h, n in NAV)
     og = image or (f"{URL}/img/og.jpg" if os.path.exists(os.path.join(SITE, "img", "og.jpg")) else "")
-    ld = f'<script type="application/ld+json">{json.dumps(schema)}</script>' if schema else ""
+    ld = f'' if schema else ""
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(t)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{URL}{path}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{e(t)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{URL}{path}">{f'<meta property="og:image" content="{og}"><meta name="twitter:card" content="summary_large_image">' if og else ''}
+<title>{e(t)}</title><meta name="description" content="{e(desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{e(t)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{URL}{path}">{f'<meta property="og:image" content="{og}"><meta name="twitter:card" content="summary_large_image">' if og else ''}
 <meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="{W.FAV}"><link rel="stylesheet" href="/assets/site.css?v={VER}">{ld}</head><body><div class="wrap">
 <header><a class="brand" href="/">{W.LOGO}{NAME}</a><button class="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav">{navh}</nav></header>
@@ -195,9 +194,7 @@ def main():
     write("404.html", nf_page())
     paths = ["/"] + [f'/{x["slug"]}/' for x in ENTRIES] + ["/watches/", "/glossary/", "/about/", "/privacy/"]
     paths = list(dict.fromkeys(paths))
-    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{URL}{p}</loc></url>" for p in paths) + "</urlset>\n")
-    write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /x/\nSitemap: {URL}/sitemap.xml\n")
-    write("llms.txt", f"# {NAME}\n\n> {TAG}. A free interactive encyclopedia: every entry is a live model you can watch and play with.\n\n" + "".join(f'- [{x["title"]}]({URL}/{x["slug"]}/): {x["card"]}\n' for x in ENTRIES))
+    write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /x/\n")
     print("built", SITE, len(ENTRIES), "entries")
 
 if __name__ == "__main__":

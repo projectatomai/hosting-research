@@ -33,8 +33,7 @@ def page(path, title, desc, og, body, solid=False, extra=""):
     nav = "".join(f'<a href="{u}"{" class=on" if u==path else ""}>{t}</a>' for u,t in NAV)
     url = "https://petgrove.ai" + path
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}"><link rel="canonical" href="{url}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Petgrove"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="https://petgrove.ai/img/{og}"><meta property="og:image:alt" content="{html.escape(title)}"><meta name="twitter:title" content="{html.escape(title)}"><meta name="twitter:description" content="{html.escape(desc)}"><meta name="twitter:image" content="https://petgrove.ai/img/{og}">{extra}<meta name="twitter:card" content="summary_large_image">
+<title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="Petgrove"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="https://petgrove.ai/img/{og}"><meta property="og:image:alt" content="{html.escape(title)}"><meta name="twitter:title" content="{html.escape(title)}"><meta name="twitter:description" content="{html.escape(desc)}"><meta name="twitter:image" content="https://petgrove.ai/img/{og}">{extra}<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#17301f"><link rel="icon" href="{FAV}"><link rel="stylesheet" href="/style.css">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -197,7 +196,7 @@ careers = sec('<div class="cr"><h1>Careers</h1><p>We\'re always glad to hear fro
   '<div class="cr-hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div><button type="submit">Send request</button><p id="cr-msg" class="cr-msg" role="status" aria-live="polite"></p></form></div>')
 careers += '<script src="/careers/careers.js" defer></script>'
 
-LD = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Petgrove","url":"https://petgrove.ai/","logo":"https://petgrove.ai/img/og.jpg","slogan":"Play. Pamper. Stay.","description":"Full-service dog and cat care: daycare, overnight boarding, grooming, extended vacation stays, private cat suites and secure catios."}</script>'
+LD = ''
 D.mkdir(exist_ok=True)
 for path, title, desc, body, solid in [
   ("/", "Petgrove | Play. Pamper. Stay.", "Full-service dog and cat care: daycare, overnight boarding, grooming, extended vacation stays, private cat suites and secure catios, with free 24/7 live cameras.", home, False),
@@ -212,9 +211,7 @@ for path, title, desc, body, solid in [
 (D/"privacy"/"index.html").write_text(page("/privacy/","Petgrove | Privacy","How this website handles your information.","og.jpg",sec('<h2>Privacy</h2><p class="sub">This website has no accounts, no cookies, no analytics and no advertising trackers.</p><h3>Page counter</h3><p class="sub">Each page keeps a simple count of how many times it has been opened. We store only the page address and the number, nothing about you.</p><h3>Careers requests</h3><p class="sub">The only form is the request on our Careers page, and we use what you send there only to reply to you.</p><h3>Petgrove Live</h3><p class="sub">Public cameras show animal-care areas only, carry no audio, and run separately from our private security system. See <a href="/live/#privacy">Petgrove Live privacy protections</a>.</p><h3>Where we host</h3><p class="sub">This site is hosted on Cloudflare, which processes basic request data (such as IP addresses) to deliver pages and keep the site secure.</p>'), True))
 (D/"404.html").write_text(page("/404","Petgrove | Not found","Page not found","og.jpg",sec('<h2>Page not found</h2><p class="sub">That page isn\'t here. <a href="/">Go home</a>.</p>'), True))
 PAGES = ["/","/services/","/facility/","/live/","/fair-pay/","/careers/","/privacy/"]
-(D/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>https://petgrove.ai{p}</loc></url>" for p in PAGES) + "</urlset>\n")
-(D/"robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://petgrove.ai/sitemap.xml\n")
-(D/"llms.txt").write_text("# Petgrove\n\n> Play. Pamper. Stay. Full-service dog and cat care: dog daycare and supervised socialization, overnight dog and cat boarding, professional grooming, extended vacation stays, private cat suites and secure outdoor catios. Free 24/7 public live cameras at /live. In planning; no location is open yet.\n\n- [Services](https://petgrove.ai/services/)\n- [Facility](https://petgrove.ai/facility/)\n- [Petgrove Live](https://petgrove.ai/live/)\n- [Fair pay](https://petgrove.ai/fair-pay/)\n- [Careers](https://petgrove.ai/careers/)\n")
+(D/"robots.txt").write_text("User-agent: *\nAllow: /\n")
 shutil.copy(HERE/"style.css", D/"style.css")
 (D/"careers").mkdir(exist_ok=True); shutil.copy(HERE/"careers.js", D/"careers"/"careers.js")
 shutil.copy(HERE/"live.js", D/"live.js")

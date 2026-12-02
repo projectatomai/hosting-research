@@ -26,8 +26,7 @@ def page(path, title, desc, og, body):
     nav = "".join(f'<a href="{u}"{" class=on" if u==path else ""}>{t}</a>' for u,t in NAV)
     url = "https://commonwakemarine.org" + path
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}"><link rel="canonical" href="{url}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Commonwake Marine"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="https://commonwakemarine.org/img/hi/{og}.webp"><meta name="twitter:card" content="summary_large_image">
+<title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="Commonwake Marine"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="https://commonwakemarine.org/img/hi/{og}.webp"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b2a33"><link rel="icon" href="{FAV}"><link rel="stylesheet" href="/style.css">
 </head><body>
 <header class="top"><div class="wrap"><a class="brand" href="/">{LOGO}Commonwake Marine</a><nav>{nav}</nav></div></header>
@@ -102,8 +101,7 @@ for path, title, desc, og, body in [
 (D/"privacy").mkdir(exist_ok=True)
 (D/"privacy"/"index.html").write_text(page("/privacy/","Commonwake Marine | Privacy","How this website handles your information.","ship-hero",'<header style="height:76px;background:var(--deep)"></header>'+sec('<h2>Privacy</h2><p class="sub">This website has no accounts, no forms, no cookies and no tracking. We don\'t collect personal information when you visit.</p><h3>Where we host</h3><p class="sub">This site is hosted on Cloudflare, which processes basic request data (such as IP addresses) to deliver pages and keep the site secure.</p>')))
 (D/"404.html").write_text(page("/404","Commonwake Marine | Not found","Page not found","ship-hero",'<header style="height:76px;background:var(--deep)"></header>'+sec('<h2>Page not found</h2><p class="sub">That page isn\'t here. <a href="/">Go home</a>.</p>')))
-(D/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>https://commonwakemarine.org{p}</loc></url>" for p in ["/","/cruise-ship/","/electric-boats/","/underwater-robots/"]) + "</urlset>\n")
-(D/"robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://commonwakemarine.org/sitemap.xml\n")
+(D/"robots.txt").write_text("User-agent: *\nAllow: /\n")
 print("built")
 
 # Keep the shared visitor welcome on the homepage after every rebuild.

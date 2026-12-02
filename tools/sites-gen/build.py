@@ -52,8 +52,7 @@ def page(s, title, desc, body, path="/"):
     care_style = '<link rel="stylesheet" href="/img/care-gallery.css">' if d == "clearmeadow.ai" and path == "/" else ""
     icon_uri = "data:image/svg+xml," + s["icon"].replace("<", "%3C").replace(">", "%3E").replace("#", "%23").replace('"', "'")
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="https://{d}{path}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="{esc(s['name'])}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="https://{d}{path}"><meta property="og:image" content="https://{d}/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="{esc(s['name'])}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="https://{d}{path}"><meta property="og:image" content="https://{d}/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="{s['c']['bg']}"><link rel="icon" href="{icon_uri}">
 <style>{CSS % s['c']}</style>{care_style}</head><body><div class="wrap">
 <header><a class="brand" href="/">{s['icon'].replace('<svg ', '<svg aria-hidden="true" ', 1)}{esc(s['name'])}</a><nav>{''.join(f'<a href="/#{a}">{esc(t)}</a>' for a, t in s['nav'])}</nav></header>
@@ -77,18 +76,10 @@ def build(s):
     if s.get("pages"):
         s["_out"] = out
         extra = s["pages"](s, page, write, os.path.join)
-    write(os.path.join(out, "robots.txt"), f"User-agent: *\nAllow: /\nSitemap: https://{s['domain']}/sitemap.xml\n")
+    write(os.path.join(out, "robots.txt"), f"User-agent: *\nAllow: /\n")
     urls = ["/"] + extra + ["/privacy/"]
-    write(os.path.join(out, "sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>https://{s["domain"]}{u}</loc></url>' for u in urls) + '</urlset>\n')
-    llms = f"# {s['name']}\n\n> {s['llms']}\n\n- [Home](https://{s['domain']}/)\n" + ''.join(f"- [{u.strip('/').split('/')[-1].replace('-', ' ').capitalize()}](https://{s['domain']}{u})\n" for u in extra) + f"- [Privacy](https://{s['domain']}/privacy/)\n"
-    write(os.path.join(out, "llms.txt"), llms)
     for slug, t, dsc, fn in s.get("extra", []):
         write(os.path.join(out, slug, "index.html"), page(s, t, dsc, fn(s), f"/{slug}/"))
-        sm = os.path.join(out, "sitemap.xml"); x = open(sm).read()
-        write(sm, x.replace("</urlset>", f"<url><loc>https://{s['domain']}/{slug}/</loc></url></urlset>"))
-        lt = os.path.join(out, "llms.txt"); open(lt, "a").write(f"- [{t.split(' | ')[0]}](https://{s['domain']}/{slug}/)\n")
-    if s.get("llms_full"):
-        open(os.path.join(out, "llms.txt"), "a").write("\n" + s["llms_full"]() + "\n")
     print("built", s["domain"])
 
 # ---------------------------------------------------------------- Clearmeadow

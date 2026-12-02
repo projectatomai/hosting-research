@@ -1,6 +1,0 @@
-# Home & Road
-
-> Auto and home insurance for Florida, written in plain English (auto: liability, PIP, collision and comprehensive, uninsured motorist, roadside help; home: dwelling, belongings, liability, a place to stay, condo and renters). Getting ready to launch; not offering policies yet.
-
-- [Home](https://homeandroad.ai/)
-- [Privacy](https://homeandroad.ai/privacy/)

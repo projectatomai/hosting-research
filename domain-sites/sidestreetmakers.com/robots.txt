@@ -1,3 +1,2 @@
 User-agent: *
 Allow: /
-Sitemap: https://sidestreetmakers.com/sitemap.xml

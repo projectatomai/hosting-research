@@ -38,8 +38,7 @@ def a(url, text):
 def page(path, title, desc, body, extra_head=''):
     canon = f'https://brightiris.ai{path}'
     doc = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{canon}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Bright Iris"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="https://brightiris.ai/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<title>{e(title)}</title><meta name="description" content="{e(desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="Bright Iris"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="https://brightiris.ai/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0e2a3a">
 <link rel="icon" href="{ICON}">
 <style>{CSS}</style>{extra_head}</head><body><div class="wrap">
@@ -89,7 +88,7 @@ HOME = f'''<section class="hero"><div><div class="visitor-welcome" data-visitor-
 <section class="sec"><h2>Who we are</h2>
 <p class="sub">Bright Iris is a research group, nothing more. We have no locations, no clinics and nothing to sell. We read, we summarize, and we link every source so you can check our work.</p>
 {PD}</section>
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"ResearchOrganization","name":"Bright Iris","url":"https://brightiris.ai/","logo":"https://brightiris.ai/img/og.jpg","description":"An eye-health research group sharing public research on everyday eye care, going without glasses, and medicines that affect the eyes. Public domain."}}</script>'''
+'''
 
 # ---------- without glasses ----------
 P = 'https://pubmed.ncbi.nlm.nih.gov/'
@@ -256,17 +255,4 @@ for rel in ['privacy/index.html', '404.html']:
     s = re.sub(r'<footer>.*?</footer>', FOOT, s, count=1, flags=re.S)
     open(p, 'w').write(s)
 
-open(os.path.join(D, 'llms.txt'), 'w').write('''# Bright Iris
-
-> Bright Iris is an eye-health research group. No locations, services, products or appointments. We summarize public research on everyday eye care (outdoor light, screen habits, food, rest), what studies say about going without glasses and eye exercises, and medicines that can affect the eyes. Everything we write is public domain (CC0). Not medical advice.
-
-- [Home](https://brightiris.ai/)
-- [Desk setup](https://brightiris.ai/desk-setup/)
-- [Going without glasses](https://brightiris.ai/without-glasses/)
-- [Medicines that can affect your eyes](https://brightiris.ai/medicines/)
-- [Research sources](https://brightiris.ai/research/)
-- [Privacy](https://brightiris.ai/privacy/)
-''')
-open(os.path.join(D, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
-    f'  <url><loc>https://brightiris.ai{u}</loc></url>\n' for u in ['/', '/desk-setup/', '/without-glasses/', '/medicines/', '/research/', '/careers/', '/privacy/']) + '</urlset>\n')
 print('built brightiris.ai')

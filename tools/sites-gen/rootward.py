@@ -621,9 +621,7 @@ def shared():
     write(os.path.join(OUT, "privacy", "index.html"), pg("Privacy | Rootward Gardens", "How Rootward Gardens handles privacy.", priv, "/privacy/"))
     nf = '<section class="hero" style="grid-template-columns:1fr"><div><h1 class="sm">Page not found</h1><p class="lede">That page doesn’t exist.</p><a class="btn" href="/">Go home</a></div></section>'
     write(os.path.join(OUT, "404.html"), pg("Not found | Rootward Gardens", S["desc"], nf, "/404"))
-    write(os.path.join(OUT, "robots.txt"), f"User-agent: *\nAllow: /\nSitemap: https://{D}/sitemap.xml\n")
-    write(os.path.join(OUT, "sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>https://{D}{p}</loc></url>" for p in ALLP + ["/research/"]) + "</urlset>\n")
-    write(os.path.join(OUT, "llms.txt"), f"# Rootward Gardens\n\n> {S['llms']}\n\n" + "".join(f"- https://{D}{p}\n" for p in ALLP + ["/research/"]))
+    write(os.path.join(OUT, "robots.txt"), f"User-agent: *\nAllow: /\n")
 
 
 if __name__ == "__main__":

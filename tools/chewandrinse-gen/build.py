@@ -36,8 +36,7 @@ footer{padding:1.3rem 0 2rem;border-top:1px solid #aaa;display:flex;gap:1rem;fle
 
 def head(title, desc, path):
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="https://chewandrinse.com{path}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Chew &amp; Rinse"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="https://chewandrinse.com{path}"><meta property="og:image" content="https://chewandrinse.com/pack.webp"><meta name="twitter:card" content="summary_large_image">
+<title>{title}</title><meta name="description" content="{desc}"><meta property="og:type" content="website"><meta property="og:site_name" content="Chew &amp; Rinse"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="https://chewandrinse.com{path}"><meta property="og:image" content="https://chewandrinse.com/pack.webp"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161616'/%3E%3Cpath d='M10 9c2-2 4-1 6 0s4-2 6 0c2 3 0 7-1 11-1 3-3 3-3 0s-1-4-2-4-2 1-2 4-2 3-3 0c-1-4-3-8-1-11z' fill='%23f4f4f1'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/style.css">"""
 
@@ -148,7 +147,5 @@ w('careers/index.html', head('Careers · Chew &amp; Rinse', 'Careers at Chew &am
   + CAREERS + '\n' + FOOT + '</div></body></html>\n')
 for f in ['careers.css', 'careers.js']:
     shutil.copy(os.path.join(CAREERS_SRC, f), os.path.join(D, 'careers', f))
-w('robots.txt', 'User-agent: *\nAllow: /\nSitemap: https://chewandrinse.com/sitemap.xml\n')
-w('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://chewandrinse.com/</loc></url><url><loc>https://chewandrinse.com/research/</loc></url><url><loc>https://chewandrinse.com/careers/</loc></url><url><loc>https://chewandrinse.com/privacy/</loc></url></urlset>\n')
-w('llms.txt', '# Chew & Rinse\n\n> Holistic dental research. We recommend chewing sugar-free gum for about 20 minutes after every meal, snack and sweet drink, alongside brushing with fluoride toothpaste and cleaning between teeth. Our research page summarizes the public studies (CC0).\n\n- [Home](https://chewandrinse.com/)\n- [Research](https://chewandrinse.com/research/)\n')
+w('robots.txt', 'User-agent: *\nAllow: /\n')
 print('built chewandrinse.com')

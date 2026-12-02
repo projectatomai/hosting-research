@@ -33,8 +33,7 @@ def page(path, title, desc, og, body, solid=False):
     nav = "".join(f'<a href="{u}"{" class=on" if u==path else ""}>{t}</a>' for u,t in NAV)
     url = "https://tradenook.ai" + path
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}"><link rel="canonical" href="{url}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Tradenook"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="https://tradenook.ai/img/hi/{og}.webp"><meta name="twitter:card" content="summary_large_image">
+<title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="Tradenook"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="https://tradenook.ai/img/hi/{og}.webp"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1f2d1a"><link rel="icon" href="{FAV}"><link rel="stylesheet" href="/style.css?v=5">
 </head><body>
 <header class="top{" solid" if solid else ""}"><div class="wrap"><a class="brand" href="/">{LOGO}Tradenook</a><nav>{nav}</nav></div></header>
@@ -184,8 +183,7 @@ for path, title, desc, og, body, solid in [
 (D/"privacy").mkdir(exist_ok=True)
 (D/"privacy"/"index.html").write_text(page("/privacy/","Tradenook | Privacy","How this website handles your information.","hero",sec('<h2>Privacy</h2><p class="sub">This website has no accounts, no cookies and no tracking. The only form is the request on our Careers page, and we use what you send there only to reply to you.</p><h3>Where we host</h3><p class="sub">This site is hosted on Cloudflare, which processes basic request data (such as IP addresses) to deliver pages and keep the site secure.</p>'), True))
 (D/"404.html").write_text(page("/404","Tradenook | Not found","Page not found","hero",sec('<h2>Page not found</h2><p class="sub">That page isn\'t here. <a href="/">Go home</a>.</p>'), True))
-(D/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>https://tradenook.ai{p}</loc></url>" for p in ["/","/how-it-works/","/online/","/nooks/","/good-trades/","/market/","/research/","/careers/"]) + "</urlset>\n")
-(D/"robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://tradenook.ai/sitemap.xml\n")
+(D/"robots.txt").write_text("User-agent: *\nAllow: /\n")
 shutil.copy(HERE/"style.css", D/"style.css")
 print("built")
 

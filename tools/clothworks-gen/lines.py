@@ -26,7 +26,7 @@ def page(path, title, desc, body):
     url = f'{D}/{path}'
     t = f'{title} | Clothworks'
     doc = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
-           f'<title>{html.escape(t)}</title><meta name="description" content="{html.escape(desc)}"><link rel="canonical" href="{url}">\n'
+           f'<title>{html.escape(t)}</title><meta name="description" content="{html.escape(desc)}">\n'
            f'<meta property="og:type" content="website"><meta property="og:site_name" content="Clothworks"><meta property="og:title" content="{html.escape(t)}">'
            f'<meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{D}/img/og.jpg"><meta name="twitter:card" content="summary_large_image">\n'
            f'{HEAD_STYLE}</head><body><div class="wrap">\n{NAV}\n{body}\n{FOOT}\n</div></body></html>\n')
@@ -162,11 +162,6 @@ for root, _, files in os.walk(SITE):
         if s != o: open(p, 'w').write(s)
 
 pages = ['', 'everyday/', 'tagless/', 'custom/', 'fabric/', 'fair-pay/', 'careers/', 'privacy/']
-open(os.path.join(SITE, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{D}/{p}</loc></url>' for p in pages) + '</urlset>\n')
-llms = open(os.path.join(SITE, 'llms.txt')).read()
-if 'Everyday stretch' not in llms:
-    llms += '- [Everyday stretch](https://clothworks.ai/everyday/): tagless unisex underwear shorts, shorts, stretch tees, graphic tees\n- [Tagless standard](https://clothworks.ai/tagless/)\n- [Custom printing](https://clothworks.ai/custom/)\n- [Fair pay](https://clothworks.ai/fair-pay/)\n- [Careers](https://clothworks.ai/careers/)\n'
-    open(os.path.join(SITE, 'llms.txt'), 'w').write(llms)
 print('done')
 
 # Keep the shared visitor welcome on the homepage after every rebuild.

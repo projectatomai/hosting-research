@@ -189,7 +189,7 @@ def build(domain, site, d=None, name=None, tpl_file=None):
         page = re.sub(r'<meta (property|name)="%s" content="[^"]*"\s*/?>' % re.escape(prop),
                       lambda m: f'<meta {m.group(1)}="{prop}" content="{e(val)}">', page)
     page = re.sub(r'\s*<script type="application/ld\+json">.*?</script>', '', page, flags=re.S)
-    page = re.sub(r'<link rel="canonical"[^>]*>', f'<link rel="canonical" href="https://{domain}/research/">', page)
+    page = re.sub(r'<link rel="canonical"[^>]*>', f'', page)
     if 'careers/careers.css' not in page:
         page = page.replace('</head>', '<link rel="stylesheet" href="/careers/careers.css">\n</head>', 1) if os.path.exists(os.path.join(d, 'careers', 'careers.css')) else page
     page = page.replace('</head>', '<link rel="stylesheet" href="/research/research.css">\n</head>', 1)

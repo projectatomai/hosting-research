@@ -76,8 +76,7 @@ DESC = "Low outdoor lounge furniture built around solid recycled-plastic lumber,
 def head(title, desc, path, extra=""):
     url = f"https://{D}{path}"
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:image" content="https://{D}/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<title>{title}</title><meta name="description" content="{desc}"><meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:image" content="https://{D}/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f3efe6"><link rel="icon" href="{ICON}">
 <style>{CSS}</style>{extra}</head><body>"""
 
@@ -152,7 +151,7 @@ index = head(f"{NAME} | Recycled-plastic furniture for the lanai", DESC, "/", '<
 <p class="k">Local manufacturing · Planned</p><h2 id="factory-title">Built by us, near Bradenton</h2>
 <p class="sub">We plan to build our own furniture at a Side Street Makers factory near Bradenton, Florida. The factory will be separate from the showroom and will make the furniture and its replaceable parts.</p>
 <p><a class="btn" href="/research/manufacturing/">Explore our manufacturing research <span aria-hidden="true">↗</span></a></p><p class="status">The factory site and opening date have not been announced.</p></section>
-</main><script type="application/ld+json">{{"@context":"https://schema.org","@type":"Organization","name":"{NAME}","url":"https://{D}/","logo":"https://{D}/img/og.jpg"}}</script>
+</main>
 {FOOT}</div></body></html>"""
 
 privacy = head(f"{NAME} | Privacy", "How this website handles your information.", "/privacy/") + top() + f"""
@@ -185,9 +184,7 @@ careers = head(f"Careers · {NAME}", f"Careers at {NAME}. Send us a short reques
 
 files = {
     "index.html": index, "privacy/index.html": privacy, "404.html": nf, "careers/index.html": careers,
-    "robots.txt": f"User-agent: *\nAllow: /\nSitemap: https://{D}/sitemap.xml\n",
-    "sitemap.xml": f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://{D}/</loc></url><url><loc>https://{D}/privacy/</loc></url><url><loc>https://{D}/bed/</loc></url><url><loc>https://{D}/careers/</loc></url></urlset>\n',
-    "llms.txt": f"# {NAME}\n\n> Outdoor furniture in development. Lowline is a modern take on the Adirondack: solid recycled-HDPE boards, a horizontal back, slim arms, visible fasteners, and removable charcoal cushions. Concepts only; not yet in production.\n\n- [Home](https://{D}/)\n- [Privacy](https://{D}/privacy/)\n- [Careers](https://{D}/careers/)\n\n## In development\n\n- [Lanai collection](https://{D}/#lanai): low-profile lounge chair and loveseat, washable outdoor cushions, and compact coffee and side tables.\n- [Bradenton showroom](https://{D}/#bradenton): planned first storefront in Bradenton, Florida; not open.\n- [Manufacturing research](https://{D}/research/manufacturing/): prototype, machinery, shop safety and testing, for a proposed factory near Bradenton.\n",
+    "robots.txt": f"User-agent: *\nAllow: /\n",
 }
 for p, s in files.items():
     fp = os.path.join(root, p); os.makedirs(os.path.dirname(fp), exist_ok=True)

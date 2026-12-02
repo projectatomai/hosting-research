@@ -1,9 +1,0 @@
-# Petgrove
-
-> Play. Pamper. Stay. Full-service dog and cat care: dog daycare and supervised socialization, overnight dog and cat boarding, professional grooming, extended vacation stays, private cat suites and secure outdoor catios. Free 24/7 public live cameras at /live. In planning; no location is open yet.
-
-- [Services](https://petgrove.ai/services/)
-- [Facility](https://petgrove.ai/facility/)
-- [Petgrove Live](https://petgrove.ai/live/)
-- [Fair pay](https://petgrove.ai/fair-pay/)
-- [Careers](https://petgrove.ai/careers/)

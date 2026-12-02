@@ -8,7 +8,7 @@ URL = "https://watchencyclopedia.org"
 
 def clean(s, slug, src_slug):
     s = re.sub(r'<meta (?:property="og:|name="twitter:)[^>]*>\n?', '', s)
-    s = re.sub(r'<link rel="canonical"[^>]*>', f'<link rel="canonical" href="{URL}/{slug}/">', s)
+    s = re.sub(r'<link rel="canonical"[^>]*>', f'', s)
     s = re.sub(r'<meta name="robots"[^>]*>\n?', '', s)
     s = re.sub(r'<meta name="author"[^>]*>\n?', '', s)
     s = re.sub(r'<script type="application/ld\+json">.*?</script>\n?', '', s, flags=re.S)

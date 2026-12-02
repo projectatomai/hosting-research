@@ -117,8 +117,7 @@ FOAM_BOM = [
 ]
 
 body = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{TITLE}</title><meta name="description" content="{DESC}"><link rel="canonical" href="https://sidestreetmakers.com/bed/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{TITLE}"><meta property="og:description" content="{DESC}"><meta property="og:url" content="https://sidestreetmakers.com/bed/"><meta property="og:image" content="https://sidestreetmakers.com/img/bed-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<title>{TITLE}</title><meta name="description" content="{DESC}"><meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{TITLE}"><meta property="og:description" content="{DESC}"><meta property="og:url" content="https://sidestreetmakers.com/bed/"><meta property="og:image" content="https://sidestreetmakers.com/img/bed-hero.webp"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f7f7f3"><link rel="icon" href="{ICON}"><style>{CSS}</style></head><body><div class="wrap">
 <header><a class="brand" href="/">{NAME}</a><nav><a href="/">Outdoor</a><a href="#mattress">Mattress</a><a href="#frame">Frame</a><a href="#make">How we make it</a><a href="#open">Open design</a></nav></header>
 <main>

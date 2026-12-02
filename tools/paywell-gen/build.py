@@ -16,7 +16,6 @@ def head(path, title, desc, extra=""):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
-<link rel="canonical" href="{D}{path}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Paywell">
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{D}{path}"><meta property="og:image" content="{D}/img/og.jpg">
@@ -61,7 +60,7 @@ def write(rel, s):
     p = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w").write(s)
 
-ORG = '''<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Paywell","url":"https://paywell.company","logo":"https://paywell.company/img/og.jpg","description":"Fair pay, daily Bitcoin bonuses shown in dollars, and no-tip customer ratings."}</script>
+ORG = '''
 '''
 
 # ---------------- Home ----------------
@@ -540,19 +539,5 @@ write("pay/index.html", head("/pay/", "Pay | Paywell", "Pay with Bitcoin by tapp
 """ + FOOT)
 
 pages = ["/", "/how-it-works/", "/fair-pay/", "/learn/", "/rate/", "/app/", "/open/", "/research/", "/careers/", "/privacy/"]
-write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{D}{p}</loc></url>\n" for p in pages) + "</urlset>\n")
-write("robots.txt", "User-agent: *\nAllow: /\nDisallow: /r/\nSitemap: https://paywell.company/sitemap.xml\n")
-write("llms.txt", """# Paywell
-> Paywell is an open pay and customer-ratings platform, working today in test mode. Team members get a guaranteed wage through normal payroll, a daily company-funded Bitcoin bonus, paid out automatically always shown in U.S. dollars, that grows with customer reviews (60%), peer reviews (40%) and tier (three tiers). Customers rate visits through a one-time link (receipt QR code, text or email) with no app, no account and no tip.
-
-- [How it works](https://paywell.company/how-it-works/): pay parts, score, three tiers, safeguards, disputes, fraud checks
-- [Fair pay. No tipping.](https://paywell.company/fair-pay/): the employment policy every Paywell company follows
-- [Bitcoin basics](https://paywell.company/learn/): holding, sending, spending, converting, fees, price swings, taxes, security, passkey-locked wallet backup
-- [Rate a visit](https://paywell.company/rate/): customer rating page
-- [Team app](https://paywell.company/app/): working test-mode app: passkeys, teams, daily check-ins, rating links, take payment, test-network wallet, chat
-- [Open code](https://paywell.company/open/): all source code, database, logo and pay model, public domain
-- [Research](https://paywell.company/research/): sources and the full operating model
-
-Ratings never lower wages, earned pay, wallet balances or paid bonuses. Status: test mode; no real money moves yet.
-""")
+write("robots.txt", "User-agent: *\nAllow: /\nDisallow: /r/\n")
 print("built", ROOT)

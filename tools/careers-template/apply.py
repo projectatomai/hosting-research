@@ -273,6 +273,11 @@ def main():
                     open(p, "w", encoding="utf-8").write(t); nn += 1
                     if rel == "/index.html": nh += 1
     print(f"careers template: {nc} careers pages, {nn} pages with menu/home updates ({nh} home pages)")
+    # NO SEO on any site (tools/no-seo)
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "no-seo"))
+    import strip as no_seo
+    ns = sum(no_seo.strip_tree(os.path.join(SITES, d)) for d in doms)
+    if ns: print(f"no-seo: {ns} file(s) cleaned")
 
 if __name__ == "__main__":
     main()

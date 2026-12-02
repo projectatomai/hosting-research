@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
 Disallow: /x/
-Sitemap: https://watchencyclopedia.org/sitemap.xml

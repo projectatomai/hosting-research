@@ -1,4 +1,2 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://groundroom.ai/sitemap.xml

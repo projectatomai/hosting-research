@@ -44,8 +44,7 @@ FOOT = '<footer>Clothworks</footer>'
 def page(path, title, desc, body, extra=''):
     url = D + path
     html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:image" content="{D}/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<title>{title}</title><meta name="description" content="{desc}"><meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:image" content="{D}/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#efeeeb" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#111112" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="{FAV}">
 <style>{CSS}</style></head><body><div class="wrap">
@@ -114,7 +113,7 @@ home = f'''<section class="hero"><div><h1>Wear it all day. Sleep in it all night
 </div></section>
 
 <p class="note">Clothworks clothes and shoes are concepts in development. They aren't available yet; check back soon to see them come to life.</p>
-<script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"Organization","name":NAME,"url":D+"/","logo":D+"/img/og.jpg","description":DESC})}</script>'''
+'''
 page('/', f'{NAME} | {TAG}', DESC, home, JS)
 
 fabric = '''<section class="hero" style="grid-template-columns:1.2fr 1fr"><div><h1>Fabric, from the thread up.</h1>
@@ -140,16 +139,7 @@ priv = '''<section class="priv"><h1>Privacy</h1><p class="lede">This website has
 page('/privacy/', f'Privacy | {NAME}', 'Clothworks collects no personal information. No accounts, forms, cookies or tracking.', priv)
 page('/404', f'Page not found | {NAME}', DESC, '<section class="priv"><h1>Page not found</h1><p class="lede">That page isn\'t here. <a href="/">Go home</a>.</p></section>')
 
-open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {D}/sitemap.xml\n')
-open(os.path.join(ROOT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{D}{p}</loc></url>' for p in ['/', '/fabric/', '/privacy/']) + '</urlset>\n')
-open(os.path.join(ROOT, 'llms.txt'), 'w').write(f'''# Clothworks
-
-> {DESC} Everyday Pants (tailored, tapered), Short Sleeve and Long Sleeve Shirts, and the Everyday Slip-On, each in gray and black. Concepts in development.
-
-- [Home]({D}/)
-- [Fabric]({D}/fabric/)
-- [Privacy]({D}/privacy/)
-''')
+open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n')
 print('built', ROOT)
 
 # Keep the shared visitor welcome on the homepage after every rebuild.
