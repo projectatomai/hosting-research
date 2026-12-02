@@ -1047,27 +1047,27 @@
    "site": "stridewell.ai",
    "id": "snap-walk",
    "size": "1536x1024",
-   "prompt": "a below-knee prosthetic leg (matte charcoal carbon socket, slim titanium pylon) with a prosthetic foot wearing an ordinary white sneaker, the foot detached a few centimeters below a round snap connector at the bottom of the pylon, a small green lock band visible, side view on a seamless light gray studio background",
-   "common": "Premium product photography, photorealistic, soft natural light, true-to-life materials, clean modern medical industrial design. No people. No text, no words, no letters, no logos, no brand marks, no watermarks."
+   "prompt": "a below-knee prosthetic leg (matte charcoal carbon socket, slim titanium pylon ending in a short tapered metal snap cone) held a few centimeters above a beautiful one-piece prosthetic shoe-foot: a sleek modern laceless knit sneaker in soft warm gray with a sculpted white foam sole, no visible blade or metal, the top of the shoe closes into a smooth rounded padded ankle collar with a neat circular socket opening for the cone and a thin green ring at its rim, the shoe and foot are clearly a single seamless product, three-quarter side view on a seamless light gray studio background",
+   "common": "Premium product photography, photorealistic, soft natural light, true-to-life materials, clean modern athletic footwear and medical industrial design. No people. No text, no words, no letters, no logos, no brand marks, no watermarks."
   },
   {
    "site": "stridewell.ai",
    "id": "snap-run",
    "size": "1536x1024",
-   "prompt": "a below-knee prosthetic leg (matte charcoal carbon socket, slim titanium pylon) with a C-shaped curved black carbon fiber running blade with a thin black rubber sole and no shoe, attached by a round snap connector with a small green lock band, side view on a seamless light gray studio background",
-   "common": "Premium product photography, photorealistic, soft natural light, true-to-life materials, clean modern medical industrial design. No people. No text, no words, no letters, no logos, no brand marks, no watermarks."
+   "prompt": "a below-knee prosthetic leg (matte charcoal carbon socket, slim titanium pylon) clicked into a one-piece prosthetic running shoe-foot: a sleek lightweight laceless knit running sneaker in charcoal with a bright green accent, springy sculpted foam sole with a grippy rubber outsole, the shoe rises into a smooth rounded ankle collar that hides the connection and shows a thin green lock ring, the leg flows cleanly into the shoe as one product, no exposed blade, side view on a seamless light gray studio background",
+   "common": "Premium product photography, photorealistic, soft natural light, true-to-life materials, clean modern athletic footwear and medical industrial design. No people. No text, no words, no letters, no logos, no brand marks, no watermarks."
   },
   {
    "site": "stridewell.ai",
    "id": "run-double",
    "size": "1536x1024",
-   "prompt": "a joyful athletic man with both legs amputated below the knee sprinting on an outdoor running track at golden hour on two C-shaped curved black carbon fiber running blades with no shoes, matte charcoal sockets, mid-stride, motion and energy, candid sports photography"
+   "prompt": "a joyful athletic man with both legs amputated below the knee running on an outdoor track at golden hour on two below-knee prosthetic legs (matte charcoal carbon sockets, slim titanium pylons) each ending in a sleek matching charcoal laceless knit running shoe with a smooth ankle collar, the legs flow cleanly into the shoes, mid-stride, motion and energy, candid sports photography"
   },
   {
    "site": "stridewell.ai",
    "id": "walk-double",
    "size": "1536x1024",
-   "prompt": "the same joyful athletic man with both legs amputated below the knee, now walking down a sunny city sidewalk in casual clothes and shorts on two below-knee prosthetic legs (matte charcoal carbon sockets, slim titanium pylons) with prosthetic feet wearing ordinary matching sneakers, relaxed natural stride, candid street photography"
+   "prompt": "the same joyful athletic man with both legs amputated below the knee, now walking down a sunny city sidewalk in casual clothes and shorts on two below-knee prosthetic legs (matte charcoal carbon sockets, slim titanium pylons) each ending in a sleek matching warm gray laceless knit sneaker with a smooth rounded ankle collar, the legs flow cleanly into the shoes, relaxed natural stride, candid street photography"
   }
  ]
 }

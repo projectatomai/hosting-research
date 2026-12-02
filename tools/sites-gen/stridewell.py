@@ -66,7 +66,7 @@ FEATS = [
     ("Knees that catch you", "Our microprocessor knee reads every step and stiffens in a fraction of a second if you stumble, then lets you walk down stairs and slopes step over step."),
     ("Ankles that push", "A powered ankle gives back the push-off your calf used to give, so walking takes less effort."),
     ("Robotic legs for people who can't walk", "Motors at the hips and knees help people with spinal cord injury, stroke and other conditions stand, walk, turn and sit, at home and out in the world."),
-    ("Snap on a Walk or Run foot", "One click swaps feet, no tools: a Walk foot that wears your normal shoe, or a Run blade with no shoe at all."),
+    ("Snap Shoe", "The shoe is the foot. One piece, clicks onto the leg by hand: a Walk Shoe for every day, a Run Shoe for running."),
     ("Works with what you have", "Standard connectors fit parts from any maker, so a new knee or foot never means starting over."),
     ("Open, all of it", "Every design, spec, test and source we use is public domain. Clinics, schools and makers anywhere can build on it."),
 ]
@@ -99,7 +99,7 @@ def home():
 def legs():
     body = f"""<section class="hero"><div><span class="eyebrow">Prosthetic legs</span><h1 class="sm">A leg that fits, moves and lasts</h1>
 <p class="lede">For people with a below-knee or above-knee amputation. Each leg is built from modules: a socket, a knee if you need one, an ankle and a foot, joined by standard connectors.</p>{PRE}
-<div class="jump"><a href="#socket">Socket</a><a href="#step">Below-knee</a><a href="#snap">Snap-on feet</a><a href="#knee">Knee</a><a href="#ankle">Powered ankle</a><a href="#field">Field leg</a></div></div>
+<div class="jump"><a href="#socket">Socket</a><a href="#step">Below-knee</a><a href="#snap">Snap Shoe</a><a href="#knee">Knee</a><a href="#ankle">Powered ankle</a><a href="#field">Field leg</a></div></div>
 {img("step", "A Stridewell below-knee prosthetic leg", True)}</section>
 <section class="sec split" id="socket"><div>{img("scan", "A prosthetist scanning a residual limb with a handheld 3D scanner")}</div><div><h2>The socket comes first</h2>
 <p>The socket is where the leg meets you, and it is the part people struggle with most. Limbs swell and shrink through the day, with heat, salt and weight changes. A socket that fit in the morning can rub by evening.</p>
@@ -108,15 +108,15 @@ def legs():
 <section class="sec split flip" id="step"><div>{img("step", "The Stridewell below-knee leg with carbon foot")}</div><div><h2>Stridewell Step, below the knee</h2>
 <p>The adjustable socket, a lightweight pylon and an energy-storing composite foot that bends as you load it and springs back as you step off. Standard four-hole pyramid adapters mean any prosthetist can swap a foot or pylon from another maker.</p>
 <ul class="ticks" style="grid-template-columns:1fr"><li>Energy-storing composite foot</li><li>Quick-release pylon, height set by your prosthetist</li><li>Standard pyramid adapters</li><li>A water-safe version for showers and the beach</li></ul></div></section>
-<section class="sec" id="snap"><h2>Snap-on feet: Walk and Run</h2>
-<p class="sub">Every Stridewell leg ends in the same snap connector. Change feet in seconds by hand: press the release, lift one off, click the other on. No tools, no wrench, no trip to the clinic.</p>
+<section class="sec" id="snap"><h2>Snap Shoe: the shoe is the foot</h2>
+<p class="sub">One piece, all in one. The foot and the shoe are built together: a springy carbon keel sealed inside a soft knit sneaker. A smooth collar at the ankle hides the snap socket. Line it up under the leg, push down, click. No tools, no laces, no blade stuffed into a shoe.</p>
 <div class="tiles" style="grid-template-columns:repeat(2,1fr)">
-<div class="d">{img("snap-walk", "The Stridewell Walk foot, wearing an ordinary sneaker, clicking onto the snap connector")}<div class="t"><h3>Walk</h3><p>An everyday energy-storing foot shaped to wear your normal shoes. For work, home and errands.</p></div></div>
-<div class="d">{img("snap-run", "The Stridewell Run blade, a curved carbon running foot with a rubber sole and no shoe")}<div class="t"><h3>Run</h3><p>A curved carbon blade with its own grippy sole. No shoe needed. For the track, the trail and the park.</p></div></div>
-<div class="d">{img("run-double", "A runner with two below-knee amputations sprinting on two Stridewell Run blades")}<div class="t"><h3>Two legs, two blades</h3><p>People missing both legs snap a Run blade onto each side for the run.</p></div></div>
-<div class="d">{img("walk-double", "The same man with two below-knee amputations walking down a city street on two Stridewell Walk feet wearing sneakers")}<div class="t"><h3>Two legs, two Walk feet</h3><p>Then a Walk foot back on each side, shoes on, ready for the rest of the day.</p></div></div>
+<div class="d">{img("snap-walk", "The Stridewell Snap Shoe, a one-piece knit sneaker foot with a smooth ankle collar, just below the leg's snap connector")}<div class="t"><h3>Walk Shoe</h3><p>An everyday sneaker with the foot built in. Soft knit upper, cushioned sole, an energy-storing keel inside. For work, home and errands.</p></div></div>
+<div class="d">{img("snap-run", "The Stridewell Run Shoe, a lighter one-piece running sneaker foot clicked onto the leg")}<div class="t"><h3>Run Shoe</h3><p>Same click, lighter build: a springier carbon keel and a grippy running sole. For the track, the trail and the park.</p></div></div>
+<div class="d">{img("run-double", "A runner with two below-knee amputations running on two Stridewell Run Shoes")}<div class="t"><h3>Two legs, two Run Shoes</h3><p>People missing both legs click a Run Shoe onto each side for the run.</p></div></div>
+<div class="d">{img("walk-double", "The same man with two below-knee amputations walking down a city street on two Stridewell Walk Shoes")}<div class="t"><h3>Two legs, two Walk Shoes</h3><p>Then a Walk Shoe back on each side, ready for the rest of the day.</p></div></div>
 </div>
-<ul class="ticks" style="margin-top:24px"><li>One snap connector on every socket and pylon</li><li>Clicks in with a sound and a visible green mark when it is locked</li><li>Two-step release so it can't come off by accident</li><li>Your prosthetist sets each foot's height and angle once; it stays set</li></ul></section>
+<ul class="ticks" style="margin-top:24px"><li>One snap connector on every socket and pylon</li><li>The ankle collar covers the connector, so nothing sticks out</li><li>Clicks in with a sound and a green mark at the collar when locked</li><li>Two-step release so it can't come off by accident</li><li>Worn-out sole? Peel it off and bond on a new one; the keel lasts</li><li>Your prosthetist sets each shoe's height and angle once; it stays set</li></ul></section>
 <section class="sec split" id="knee"><div>{img("knee", "The Stridewell microprocessor knee")}</div><div><h2>Stridewell Knee, above the knee</h2>
 <p>A microprocessor knee with a hydraulic damper. Sensors read the knee angle and the load on the leg many times a second, and a small computer sets how much the knee resists. It holds firm while your weight is on it, swings freely when you step, and stiffens fast if you stumble.</p>
 <p>Studies of microprocessor knees have linked them with fewer falls and more confidence on stairs and slopes than purely mechanical knees.</p>
@@ -198,15 +198,16 @@ DESIGNS = [
         "Materials: carbon or glass fiber frame, polypropylene panels; field version all polypropylene."],
      "Test plan: structural tests to ISO 10328 on the full assembly; skin checks and pressure mapping in fitting trials; a log of how often people adjust the dial and why.",
      [("ISO 10328 structural testing", "https://www.iso.org/standard/70205.html"), ("ICRC above-knee guide", "https://www.icrc.org/en/doc/assets/files/other/eng-transfemoral.pdf")]),
-    ("snap", "snap-run", "Snap-on Walk and Run feet", "Every leg", [
-        "One snap connector on the bottom of every socket or pylon: a tapered cone with a spring latch.",
-        "Walk foot: energy-storing composite keel inside a foot shell that fits ordinary shoes.",
-        "Run foot: curved carbon blade with a bonded rubber sole; no shoe.",
-        "Lock indicator: a green band shows only when the latch is fully seated; it clicks when it locks.",
-        "Release: press and twist, two steps, so it never lets go by accident.",
-        "Each foot keeps its own height and angle set by the prosthetist, so a swap needs no realignment."],
-     "Test plan: ISO 10328 structural tests on each foot with the connector, thousands of swap cycles, pull-off and twist tests on the latch, and running trials on a track with sports prosthetists.",
-     [("ISO 10328 structural testing", "https://www.iso.org/standard/70205.html"), ("Open Source Leg", "https://opensourceleg.org/hardware")]),
+    ("snap", "snap-walk", "Snap Shoe: one-piece shoe foot", "Every leg", [
+        "The foot and shoe are one part: a composite keel (carbon for Run, carbon or glass fiber for Walk) molded into a foam midsole, wrapped in a seamless knit upper. No laces.",
+        "Ankle collar: a smooth, padded cuff at the top of the shoe with a recessed snap socket inside. It covers the connector so the leg flows into the shoe.",
+        "Connector: a tapered cone with a spring latch on the bottom of every socket or pylon. Push down to click in.",
+        "Lock indicator: a green band shows at the top edge of the collar only when the latch is fully seated; it clicks when it locks.",
+        "Release: press the collar button and twist, two steps, so it never lets go by accident.",
+        "Replaceable outsole: the rubber sole is bonded in one piece and can be swapped when it wears; the knit upper can be washed or replaced.",
+        "Each shoe keeps its own height and angle set by the prosthetist, so a swap needs no realignment."],
+     "Test plan: ISO 10328 structural tests on each shoe with the connector, ISO 22675 foot and ankle tests, thousands of swap cycles, pull-off and twist tests on the latch, wear tests on the outsole, and walking and running trials with prosthetists.",
+     [("ISO 10328 structural testing", "https://www.iso.org/standard/70205.html"), ("ISO 22675 ankle-foot testing", "https://www.iso.org/standard/70206.html"), ("Open Source Leg", "https://opensourceleg.org/hardware")]),
     ("knee", "knee", "Microprocessor knee", "Above-knee", [
         "Single-axis knee with a rotary hydraulic damper; a small valve motor sets flexion and extension resistance.",
         "Sensors: knee angle encoder, load cell in the pylon, inertial sensor in the shank.",
