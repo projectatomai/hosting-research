@@ -23,13 +23,30 @@ SKIP = {'braddunlap.info'}  # no personal names in Glimmer
 CC0 = 'Our summaries are public domain (CC0): copy and share them freely. Each original source belongs to its authors. Nothing here is medical, legal or financial advice.'
 
 
+# Sites whose page titles are taglines, not names.
+BRAND_NAMES = {'brightpatchstories.com': 'Bright Patch Stories', 'calendarley.ai': 'Calendarley', 'makeaclip.ai': 'Make a Clip',
+               'neverwastv.com': 'Neverwas TV', 'quillflow.ai': 'Quillflow', 'cyclical.systems': 'Cyclical Systems',
+               'rootwardgardens.ai': 'Rootward Gardens'}
+GENERIC = {'privacy', 'privacy policy', 'careers', 'research', 'home'}
+
+
 def brand(domain):
+    if domain in BRAND_NAMES:
+        return BRAND_NAMES[domain]
+    """Brand name from a site's own pages: og:site_name, else the last part of the <title> ("Careers · Brand")."""
     for rel in ('careers/index.html', 'privacy/index.html', 'index.html'):
         p = os.path.join(ROOT, domain, rel)
-        if os.path.exists(p):
-            m = re.search(r'(?:|)\s*([^<·]+?)\s*(?:<|·)', open(p).read())
-            if m:
-                return html.unescape(m.group(1).strip())
+        if not os.path.exists(p):
+            continue
+        page = open(p).read()
+        m = re.search(r'<meta[^>]+property="og:site_name"[^>]+content="([^"]+)"', page)
+        if not m:
+            m = re.search(r'<title>([^<]+)</title>', page)
+        if m:
+            parts = [x.strip() for x in re.split(r'\s+[·|\u2014\u2013-]\s+', html.unescape(m.group(1)).strip())]
+            parts = [x for x in parts if x and x.lower() not in GENERIC and '<' not in x and '>' not in x]
+            if parts:
+                return parts[-1]
     return domain
 
 

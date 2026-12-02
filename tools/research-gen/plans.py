@@ -291,17 +291,17 @@ PLANS['cypressinbloom.com'] = dict(
     next=['Find an existing Seattle store license to take over.', 'Paid battery samples and safety testing.'])
 
 PLANS['sunlaid.com'] = dict(
-    status='An independent solar installer in Bradenton, Florida. Site visits opening soon.',
-    about=['Sunlaid installs Tesla solar panels, Solar Roof and Powerwall batteries for homes in Bradenton, Manatee and Sarasota. We are independent: we are not Tesla, and we do not claim to be a dealer or certified installer.',
-           'Florida sun is strong and storms are real, so every system is planned around the roof, the shade, local permits and hurricane-rated installation.'],
-    how=[('Visit', 'We look at the roof, shade and electrical panel in person.'),
-         ('Design', 'We size the system to the home and explain what it can make.'),
-         ('Permit', 'We handle permits and utility paperwork.'),
-         ('Install', 'Our crew installs to code and storm standards.'),
-         ('Check', 'We test the system and show you how to read it.')],
-    org=N('Sunlaid', N('Site visits and design'), N('Permits'), N('Install crews'), N('Service')),
-    decided=['Bradenton, Manatee and Sarasota first.', 'Honest independence: no false claims of being Tesla.'],
-    next=['Open site visits.'])
+    status='Designing our own solar roof, roof underlayment, home battery and solar carport in Bradenton, Florida. In design and not for sale yet.',
+    about=['Sunlaid makes its own open designs: glass solar roof shingles, the waterproof underlayment they sit on, a modular home battery array and a solar carport. The designs are public domain, built to be repaired and recycled.',
+           'We build the whole roof in two layers. Our own waterproof underlayment is the real roof, and our solar shingles go on top. Both layers are designed for 50 years. The battery array holds four modules in every bay, and a home adds as many bays as it needs.'],
+    how=[('Design', 'We design each part in the open and publish the research behind it.'),
+         ('Mock up', 'We build ground-level mockups before anything goes on a real roof or wall.'),
+         ('Test', 'Independent labs test wind, water, heat, fire and electrical safety before any promise.'),
+         ('Build', 'Parts are made to be repaired, swapped and recycled.'),
+         ('Install', 'Our Bradenton crew installs, checks and services what we make.')],
+    org=N('Sunlaid', N('Solar shingles and roof system'), N('Battery array'), N('Solar carport'), N('Testing'), N('Install crews and service')),
+    decided=['Bradenton, Florida as home base.', 'Our own solar shingles, never panels.', 'A two-layer roof: our waterproof underlayment with shingles on top.', 'A battery array of bays with four modules each.'],
+    next=['Ground-level roof mockup.', 'First battery bay prototype.'])
 
 PLANS['hellolightwell.com'] = dict(
     status='A lighting concept in design.',
@@ -536,7 +536,7 @@ EARN = {
     'homeandroad.ai': 'Like any insurer, Home & Road collects premiums from policyholders, pays claims, and invests reserves held for future claims. Helping customers prevent losses keeps claims and premiums down.',
     'paywell.company': 'Paywell is planned as a service that companies use to run pay, ratings and team chat. How companies will pay for it is still being decided. Bonuses are always funded by the company, never by customers.',
     'cypressinbloom.com': 'The store earns from selling licensed cannabis products and our own Cypress One battery, under Washington rules. Team members earn steady pay plus performance bonuses.',
-    'sunlaid.com': 'Homeowners pay for each solar, Solar Roof or battery installation, and for service afterward.',
+    'sunlaid.com': 'Sunlaid is in design and earns nothing yet. Homeowners will pay for each roof, battery array or carport we install, and for service afterward.',
     'hellolightwell.com': 'Lightwell plans to sell its own fixtures directly. It is still a concept.',
     'carryspan.ai': 'Customers pay for each shipment. In the start-up phase we contract space from an established cargo operator and earn the difference between that contract and what customers pay for door-to-door service.',
     'commonwakemarine.org': 'Commonwake Marine is in design and earns nothing yet. Electric boats and underwater robots are planned to be sold or chartered first; the cruise ship is the long-term project.',
