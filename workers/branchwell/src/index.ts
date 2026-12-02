@@ -14,7 +14,7 @@ export { RepoDO } from './repo';
 const OWNER_RE = /^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$/;
 const PROJ_RE = /^[a-z0-9][a-z0-9._-]{0,62}$/;
 const FULL_RE = /^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?\/[a-z0-9][a-z0-9._-]{0,62}$/;
-const VIEWS = new Set(['tree', 'blob', 'raw', 'commits', 'commit', 'branches']);
+const VIEWS = new Set(['tree', 'blob', 'raw', 'commits', 'commit', 'branches', 'for']);
 const GIT_RE = /^\/([a-z0-9][a-z0-9-]{0,39})\/([a-z0-9][a-z0-9._-]{0,62}?)(?:\.git)?\/(info\/refs|git-upload-pack|git-receive-pack)$/;
 const OLD_GIT_RE = /^\/([a-z0-9][a-z0-9._-]{0,62}?)(?:\.git)?\/(info\/refs|git-upload-pack|git-receive-pack)$/;
 const json = (b: unknown, s = 200, h: Record<string, string> = {}) => new Response(JSON.stringify(b), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', ...h } });
@@ -121,7 +121,7 @@ export default {
         const r = await ownerPage(env, o[1], me, P);
         if (r) return r;
       }
-      const m = url.pathname.match(/^\/([a-z0-9][a-z0-9-]{0,39})\/([a-z0-9][a-z0-9._-]{0,62}?)(?:\.git)?(?:\/(tree|blob|raw|commits|commit|branches)(?:\/(.*))?)?\/?$/);
+      const m = url.pathname.match(/^\/([a-z0-9][a-z0-9-]{0,39})\/([a-z0-9][a-z0-9._-]{0,62}?)(?:\.git)?(?:\/(tree|blob|raw|commits|commit|branches|for)(?:\/(.*))?)?\/?$/);
       if (m && !RESERVED.has(m[1])) {
         const row = await repoRow(env, m[1] + '/' + m[2]);
         if (row) return await repoPage(env, req, url, me, row, m[3] || '', m[4] ? decodeURIComponent(m[4]) : '', P);
@@ -333,6 +333,22 @@ echo "# ${R}" &gt; README.md
 git add README.md
 git commit -m "First commit"
 git push -u origin main</code></pre><p><a href="/how-to-contribute">How to contribute</a></p></div></section>`);
+  }
+
+  if (view === 'for') {
+    // /owner/project/for/<page path>: sites link here from every page. We find the file that builds that
+    // page (path, path/index.html, path.html, also under a <domain>/ folder) and open it, or the repo itself.
+    const ref = ov.defaultBranch;
+    const page = rest.replace(/^\/+|\/+$/g, '').replace(/\.\.+/g, '');
+    const org = await orgRow(env, row.name.split('/')[0]);
+    const bases = ['', ...(org?.domain ? [org.domain + '/', 'domain-sites/' + org.domain + '/', 'public/', 'site/'] : ['public/', 'site/'])];
+    const names = page ? [page + '/index.html', page + '.html', page + '/index.htm', page] : ['index.html', 'README.md'];
+    for (const b of bases) for (const n of names) {
+      const t = await s.listTree(ref, b + n);
+      if (t && t.kind === 'blob') return Response.redirect(`${SITE}/${row.name}/blob/${ref}/${b + n}`, 302);
+      if (t && n === page && page) return Response.redirect(`${SITE}/${row.name}/tree/${ref}/${b + n}`, 302);
+    }
+    return Response.redirect(`${SITE}/${row.name}`, 302);
   }
 
   if (view === '' || view === 'tree') {

@@ -17,17 +17,48 @@ const ALIASES = {
   'protomota.ai': 'protomota.com',
 };
 
-// Every HTML page gets the no-orphans fix (no single word alone on a last line), whatever generator built it.
-function noOrphans(res) {
+// Every site's code lives in its own company account on Branchwell (Brad, 2026-12-02): <company>/website.
+// Each page links straight to the file that builds it, through branchwell.ai/<company>/website/for/<path>.
+// Kept off Branchwell: Bright Patch Stories, Neverwas TV (Brad); Cyclical, Side Street Makers wait on Brad.
+const SOURCE = {
+  'brightiris.ai': 'brightiris', 'bucksley.ai': 'bucksley', 'calendarley.ai': 'calendarley', 'carryspan.ai': 'carryspan',
+  'champagnedamage.com': 'champagnedamage', 'chewandrinse.com': 'chewandrinse', 'clearmeadow.ai': 'clearmeadow',
+  'clearwake.ai': 'clearwake', 'clothworks.ai': 'clothworks', 'commongrocer.ai': 'commongrocer',
+  'commonwakemarine.org': 'commonwakemarine', 'cypressinbloom.com': 'cypressinbloom', 'evenharbor.ai': 'evenharbor',
+  'everbuilt.ai': 'everbuilt', 'fieldofwhy.ai': 'fieldofwhy', 'freeshift.ai': 'freeshift', 'groundroom.ai': 'groundroom',
+  'hellolightwell.com': 'hellolightwell', 'homeandroad.ai': 'homeandroad', 'homegrove.ai': 'homegrove',
+  'jobley.ai': 'jobley', 'jotkey.ai': 'jotkey', 'kindpaw.ai': 'kindpaw', 'laceless.ai': 'laceless',
+  'makeaclip.ai': 'makeaclip', 'moontrace.ai': 'moontrace', 'noctvrne.ai': 'noctvrne', 'otherworldvision.com': 'otherworldvision',
+  'paywell.company': 'paywell', 'petgrove.ai': 'petgrove', 'platewell.ai': 'platewell', 'pulsecanvas.ai': 'pulsecanvas',
+  'pureloo.ai': 'pureloo', 'quillflow.ai': 'quillflow', 'rollwell.ai': 'rollwell', 'rootwardgardens.ai': 'rootwardgardens',
+  'stridewell.ai': 'stridewell', 'sunlaid.com': 'sunlaid', 'swapwell.ai': 'swapwell', 'textley.ai': 'textley',
+  'tradenook.ai': 'tradenook', 'trendii.ai': 'trendii', 'vexley.ai': 'vexley', 'voxley.si': 'voxley',
+  'watchencyclopedia.org': 'watchencyclopedia',
+};
+const SRC_CSS = '<style id="bw-src">.bw-src{display:inline-block;margin:6px 0;padding:6px 0;color:inherit;opacity:.8;text-decoration:underline;text-underline-offset:3px}.bw-src-wrap{margin:0;padding:8px 0}</style>';
+
+// Every HTML page gets the no-orphans fix (no single word alone on a last line), whatever generator built it,
+// and a "Source" link in its footer to the file on Branchwell that builds it.
+function finish(res, host, path) {
   const type = res.headers.get('content-type') || '';
   if (!type.includes('text/html') || typeof HTMLRewriter === 'undefined') return res;
-  return new HTMLRewriter()
-    .on('head', { element(el) { el.append(NO_ORPHANS, { html: true }); } })
-    .transform(res);
+  let rw = new HTMLRewriter().on('head', { element(el) { el.append(NO_ORPHANS, { html: true }); } });
+  const org = SOURCE[host];
+  if (org) {
+    const href = `https://branchwell.ai/${org}/website/for${path.replace(/[^A-Za-z0-9._~\/-]/g, '')}`;
+    const link = `<a class="bw-src" href="${href}" rel="noopener">Source</a>`;
+    let done = false;
+    rw = rw
+      .on('head', { element(el) { el.append(SRC_CSS, { html: true }); } })
+      .on('footer', { element(el) { if (!done) { done = true; el.append(' ' + link, { html: true }); } } })
+      .on('body', { element(el) { el.onEndTag((end) => { if (!done) { done = true; end.before(`<p class="bw-src-wrap" style="text-align:center">${link}</p>`, { html: true }); } }); } });
+  }
+  return rw.transform(res);
 }
 
 export async function onRequest(ctx) {
-  return noOrphans(await route(ctx));
+  const u = new URL(ctx.request.url);
+  return finish(await route(ctx), u.hostname.toLowerCase(), u.pathname);
 }
 
 async function route({ request, env, next }) {
