@@ -213,7 +213,7 @@ $('#panel').addEventListener('submit',function(e){if(e.target.id==='signin'){e.p
     savePayout();signedIn=true;try{localStorage.setItem('pg-in','1')}catch(x){}var a2=document.getElementById('app');a2.classList.remove('out');cur='wallet';render('wallet');}
 });
 $('#panel').addEventListener('click',function(e){if(e.target.closest('[data-new]')){$('#panel').innerHTML='<form class="signin fm" id="newpk"><h2>Set up your account</h2><p class="small">Step 1 of 2. Open the setup link your company sent you, then save a passkey. Your face or fingerprint becomes your sign-in. No username or password.</p><button class="btn" type="submit">Create my passkey</button><p class="small">Preview: no real passkey is made.</p></form>';}
-  if(e.target.closest('[data-payout]')){$('#wbox').innerHTML='<div class="tile">'+payoutForm('Where your Bitcoin goes','Pick where your weekly Bitcoin bonus is paid.')+'</div>';}});
+  if(e.target.closest('[data-payout]')){$('#wbox').innerHTML=payoutForm('Where your Bitcoin goes','Pick where your weekly Bitcoin bonus is paid.').replace('class="fm"','class="tile fm"');}});
 $('#panel').addEventListener('change',function(e){if(e.target.name==='pm'){var b=$('#ownbox');if(b)b.hidden=e.target.value!=='own';}});
 render('home');gate();
 })();
