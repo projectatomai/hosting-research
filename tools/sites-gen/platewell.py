@@ -32,10 +32,10 @@ S = dict(domain="platewell.ai", name="Platewell", icon=ICON,
     nav=[("/menu/", "Menu"), ("/restaurant/", "Dining room"), ("/drive-through/", "Drive-through"), ("/delivery/", "Delivery"), ("/farms/", "Farms"), ("/designs/", "Open designs")],
     desc="Platewell is a restaurant chain with sit-down dining, a drive-through and our own delivery. Real food cooked from scratch, sourced locally from our partner farms, made and delivered by our own team. Nothing is outsourced.",
     careers="We're building a team of cooks, bakers, servers, hosts, drive-through crew, delivery drivers, dishwashers, farm partners, food safety leads and restaurant managers. Every one of them works for Platewell. Tell us what you do and how we can reach you.",
-    llms="Platewell is a restaurant chain in planning, with three ways to eat: a sit-down dining room, a drive-through and its own delivery. Every cook, server, drive-through crew member and delivery driver is a Platewell employee; nothing is outsourced and we do not use third-party delivery apps. All food is made by Platewell or our partners and grown by our partner farms, sourced locally. Cooked from scratch on electric induction kitchens, with no tipping. The first restaurant is not open yet. Designs, recipes, plans and research are public domain (CC0).")
+    llms="Platewell is a restaurant chain in planning, with three ways to eat: a sit-down dining room, a drive-through and its own delivery. Every cook, server, drive-through crew member and delivery driver is a Platewell employee; nothing is outsourced and we do not use third-party delivery apps. All food is made by Platewell or our partners and grown by our partner farms, sourced locally. Nothing is imported. Cooked from scratch on electric induction kitchens, with no tipping. The first restaurant is not open yet. Designs, recipes, plans and research are public domain (CC0).")
 
 PRE = '<p class="notice"><b>Coming soon.</b> Platewell is in planning. Our first restaurant is not open yet. We are writing the menu, designing the restaurant and drive-through, signing up partner farms and publishing everything as we go.</p>'
-OWN = '<p class="notice"><b>All Platewell, all the way.</b> Every cook, server, drive-through crew member and delivery driver works for Platewell. We do not outsource anything, and we do not use delivery apps. All our food is made by Platewell or our partners, grown by our partner farms and sourced locally.</p>'
+OWN = '<p class="notice"><b>All Platewell, all the way.</b> Every cook, server, drive-through crew member and delivery driver works for Platewell. We do not outsource anything, and we do not use delivery apps. All our food is made by Platewell or our partners, grown by our partner farms and sourced locally. Nothing is imported, and nothing is made or grown overseas.</p>'
 
 EXTRA_CSS = """<style>
 .dz{border-top:1px solid var(--line);padding:56px 0}.dz:first-of-type{border-top:0}
@@ -97,7 +97,7 @@ SRC_QUITS = ("BLS: quits in accommodation and food services, 2026", "https://www
 # ---------------------------------------------------------------- home
 FEATS = [
     ("Cooked from scratch", "Stocks, sauces, dressings, breads and desserts are made in our own kitchens every day. If a dish needs it, we make it."),
-    ("Sourced locally", "Our vegetables, fruit, grains, eggs, dairy and meat are grown and raised by our partner farms, sourced locally. Nothing comes from far away."),
+    ("Sourced locally", "Our vegetables, fruit, grains, eggs, dairy and meat are grown and raised by our partner farms, sourced locally. Nothing is imported and nothing comes from far away."),
     ("Our own team, every step", "The cook who makes your food, the server who brings it, the crew at the window and the driver at your door all work for Platewell. Nothing is outsourced."),
     ("No delivery apps", "We deliver our own food in our own vehicles with our own drivers. We never hand your meal to an app or a stranger."),
     ("Three ways to eat", "Sit down in the dining room, drive through on the way somewhere, or have it brought to your door, hot."),
@@ -124,7 +124,7 @@ def home():
 {src(SRC_UPF, SRC_PLATE, SRC_SALT)}<a class="btn" href="/menu/">See the menu</a></div></section>
 <section class="sec"><h2>Why Platewell</h2><p class="sub">We want a restaurant where the food is good for you, the people who make it are treated well, and nobody in the chain is a stranger.</p>
 <div class="cards">{fc}</div></section>
-<section class="sec split flip"><div>{img("farm", "A farmer and a Platewell chef walking a row of greens on a small local farm in the morning")}</div><div><h2>Grown by our partner farms</h2><p>Every Platewell restaurant is matched with partner farms close by. We plan menus around what they grow, commit to buying ahead of the season, and share our plans with them openly.</p><p>All our food is made by Platewell or our partners, and it is all sourced locally.</p><a class="btn ghost" href="/farms/">Meet the farms</a></div></section>
+<section class="sec split flip"><div>{img("farm", "A farmer and a Platewell chef walking a row of greens on a small local farm in the morning")}</div><div><h2>Grown by our partner farms</h2><p>Every Platewell restaurant is matched with partner farms close by. We plan menus around what they grow, commit to buying ahead of the season, and share our plans with them openly.</p><p>All our food is made by Platewell or our partners, and it is all sourced locally. We do not import anything.</p><a class="btn ghost" href="/farms/">Meet the farms</a></div></section>
 <section class="sec split"><div>{img("ebike", "A Platewell delivery driver riding an electric cargo bike with an insulated food box down a quiet street")}</div><div><h2>Our drivers work for us</h2><p>Every Platewell delivery driver is a Platewell employee, trained in food safety, driving our own electric bikes and small electric cars. We only deliver as far as food stays hot, and we never hand an order to a delivery app.</p><a class="btn ghost" href="/delivery/">How delivery works</a></div></section>
 <section class="sec split flip"><div>{img("kitchen", "Cooks working an open induction kitchen line in a bright restaurant")}</div><div><h2>Open plans, anywhere</h2><p>Our recipes, floor plans, drive-through layout, kitchen line, delivery system and food safety plan are published in full and free to use. A cook with a dream in any town can build on them, with no license and no permission needed.</p><a class="btn" href="/designs/">See the open designs</a></div></section>
 <section class="sec"><div class="band"><div><h2>Fair pay. No tipping.</h2><p>Everyone at Platewell works part-time for a guaranteed wage plus Bitcoin bonuses for great work, funded by us.</p><a class="btn" href="/fair-pay/">How our pay works</a></div>{img("team", "A Platewell kitchen and service team standing together in a bright restaurant before opening")}</div></section>"""
@@ -218,7 +218,7 @@ def menu():
 <ul class="ticks" style="grid-template-columns:1fr"><li>Whole foods first: vegetables, fruit, whole grains, beans, eggs, fish and meat</li><li>Olive oil for cooking and dressings</li><li>Oven-crisped instead of deep-fried; our kitchens have no deep fryers</li><li>Salt kept low, with herbs, citrus and spice doing the work</li><li>Sauces, stocks, breads and desserts made in our own kitchens</li><li>Water first at every table; no soda fountains</li></ul>
 <p>Most adults eat far more salt than the World Health Organization advises, and most of it comes from processed and restaurant food. A large Spanish trial found that a Mediterranean diet rich in olive oil and nuts lowered heart attacks and strokes compared with a low-fat diet.</p>
 {src(SRC_SALT, SRC_PREDIMED, SRC_DGA)}</div>
-<div><h2>Allergies, plainly</h2><p>Every dish lists the major food allergens it contains. U.S. law names nine: milk, eggs, fish, shellfish, tree nuts, peanuts, wheat, soy and sesame. Our kitchens are planned to be peanut-free and shellfish-free from day one.</p>
+<div><h2>Allergies, plainly</h2><p>Every dish lists the major food allergens it contains. The law names nine major allergens: milk, eggs, fish, shellfish, tree nuts, peanuts, wheat, soy and sesame. Our kitchens are planned to be peanut-free and shellfish-free from day one.</p>
 <p>We share kitchens, so we cannot promise a dish is free of traces. If you have a serious allergy, tell us, and a manager will walk you through what is safe.</p>
 <p>Calories will be posted on every menu board and online, as federal law requires for chains, and full nutrition for every dish will be published here.</p>
 {src(SRC_ALLERGY, SRC_SESAME, SRC_MENU)}</div></section>"""
@@ -334,7 +334,7 @@ def delivery():
 # ---------------------------------------------------------------- farms
 def farms():
     body = f"""<section class="hero"><div><span class="eyebrow">Farms</span><h1 class="sm">Grown by our partners, sourced locally</h1>
-<p class="lede">All our food is made by Platewell or our partners, and grown and raised by our partner farms near each restaurant. Vegetables, fruit, grains, eggs, dairy, meat and fish: sourced locally, every one.</p>{PRE}</div>
+<p class="lede">All our food is made by Platewell or our partners, and grown and raised by our partner farms near each restaurant. Vegetables, fruit, grains, eggs, dairy, meat and fish: sourced locally, every one. Nothing is imported.</p>{PRE}</div>
 {img("farm", "A farmer and a Platewell chef walking a row of greens on a small local farm in the morning", True)}</section>
 <section class="sec"><h2>How we work with farms</h2><div class="steps">
 <div class="step"><h3>Match</h3><p>Each restaurant is matched with partner farms close by, sized so they can supply it year-round.</p></div>
@@ -411,7 +411,7 @@ DESIGNS = [
      "Plan: leak and heat tests on every container with every dish, and a check that each one is compostable where we open.",
      [SRC_PFAS, SRC_WASTE]),
     ("farm-partners", "market", "Farm partnership model", "Sourcing", [
-        "Each restaurant is matched with partner farms nearby; all food sourced locally.",
+        "Each restaurant is matched with partner farms nearby; all food sourced locally; nothing imported.",
         "Seasonal menu planned with farmers before planting; written buy-ahead commitments.",
         "Shared local food hubs gather produce from several small farms into one delivery.",
         "Whole-animal and whole-vegetable cooking; scraps returned as compost.",
