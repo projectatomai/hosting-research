@@ -13,7 +13,7 @@ const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split
   const errs = [];
   for (const s of slugs) {
     if (only.length && !only.includes(s)) continue;
-    const pg = await b.newPage({ viewport: review ? { width: 1180, height: 900 } : { width: 1000, height: 900 }, deviceScaleFactor: 1 });
+    const pg = await b.newPage({ viewport: review ? { width: +(process.env.VW || 1180), height: 900 } : { width: 1000, height: 900 }, deviceScaleFactor: 1 });
     pg.on('pageerror', e => errs.push(s + ': ' + e.message)); pg.on('console', m => { if (m.type() === 'error') errs.push(s + ': ' + m.text()); });
     await pg.goto('http://localhost:8791/' + (pages[s] || s) + '/'); await pg.waitForTimeout(review ? 1800 : 2600);
     const png = path.join(out, s + '.png');
