@@ -17,13 +17,13 @@
    "site": "clearmeadow.ai",
    "id": "checkup",
    "size": "1536x1024",
-   "prompt": "A nurse checking a man\u2019s blood pressure in a bright exam room"
+   "prompt": "A nurse checking a man’s blood pressure in a bright exam room"
   },
   {
    "site": "clearmeadow.ai",
    "id": "family",
    "size": "1536x1024",
-   "prompt": "A pediatric nurse listening to a young child\u2019s heartbeat while the parent holds the child"
+   "prompt": "A pediatric nurse listening to a young child’s heartbeat while the parent holds the child"
   },
   {
    "site": "clearmeadow.ai",
@@ -417,6 +417,55 @@
    "id": "shutters-work",
    "size": "1536x1024",
    "prompt": "A technician on a ladder replacing a worn track and wheel on a white aluminum accordion storm shutter on a Florida home, labeled-free parts bin and tools nearby. Homegrove tradespeople wear plain forest-green work shirts with no printing"
+  },
+  {
+   "site": "sidestreetmakers.com",
+   "id": "hero",
+   "size": "1536x1024",
+   "prompt": "A Forest Green synthetic-lumber Adirondack chair with a fitted Canvas colored seat and back cushion and a matching Forest Green slatted leg rest in front of it, on a wooden porch overlooking a calm lake at golden hour",
+   "common": "Photorealistic product and lifestyle photograph, natural light, warm and inviting, true-to-life detail. The chairs are classic Adirondack chairs made of smooth solid synthetic plastic lumber with a subtle matte finish and visible stainless steel carriage bolt heads, not painted wood. No people. No text, no words, no letters, no logos, no watermarks."
+  },
+  {
+   "site": "sidestreetmakers.com",
+   "id": "chair",
+   "size": "1536x1024",
+   "prompt": "A single Cedar brown colored synthetic-lumber Adirondack chair standing on a green lawn under a shade tree, three-quarter view, clean and simple",
+   "common": "Photorealistic product and lifestyle photograph, natural light, warm and inviting, true-to-life detail. The chairs are classic Adirondack chairs made of smooth solid synthetic plastic lumber with a subtle matte finish and visible stainless steel carriage bolt heads, not painted wood. No people. No text, no words, no letters, no logos, no watermarks."
+  },
+  {
+   "site": "sidestreetmakers.com",
+   "id": "parts",
+   "size": "1536x1024",
+   "prompt": "Overhead flat-lay of a fully disassembled Adirondack chair: neatly arranged Driftwood Gray synthetic plastic boards, slats, arms and legs, with rows of stainless steel carriage bolts, nuts and washers and two ordinary combination wrenches, on a light wooden workshop table",
+   "common": "Photorealistic product and lifestyle photograph, natural light, warm and inviting, true-to-life detail. The chairs are classic Adirondack chairs made of smooth solid synthetic plastic lumber with a subtle matte finish and visible stainless steel carriage bolt heads, not painted wood. No people. No text, no words, no letters, no logos, no watermarks."
+  },
+  {
+   "site": "sidestreetmakers.com",
+   "id": "colors",
+   "size": "1536x1024",
+   "prompt": "A row of eight synthetic-lumber Adirondack chairs side by side on a wooden deck, each a different solid color: white, warm gray, cedar brown, light honey teak, deep forest green, dusky lake blue, sunflower yellow and black, soft afternoon light",
+   "common": "Photorealistic product and lifestyle photograph, natural light, warm and inviting, true-to-life detail. The chairs are classic Adirondack chairs made of smooth solid synthetic plastic lumber with a subtle matte finish and visible stainless steel carriage bolt heads, not painted wood. No people. No text, no words, no letters, no logos, no watermarks."
+  },
+  {
+   "site": "sidestreetmakers.com",
+   "id": "cushion",
+   "size": "1536x1024",
+   "prompt": "Close view of a white synthetic-lumber Adirondack chair with a fitted sea-glass green outdoor fabric seat and back cushion that follows the curved slat back, soft straps tied around the slats, on a sunny patio",
+   "common": "Photorealistic product and lifestyle photograph, natural light, warm and inviting, true-to-life detail. The chairs are classic Adirondack chairs made of smooth solid synthetic plastic lumber with a subtle matte finish and visible stainless steel carriage bolt heads, not painted wood. No people. No text, no words, no letters, no logos, no watermarks."
+  },
+  {
+   "site": "sidestreetmakers.com",
+   "id": "legrest",
+   "size": "1536x1024",
+   "prompt": "A dusky lake blue synthetic-lumber Adirondack chair with a matching low slatted lake blue leg rest pulled up in front of it, on a dock by the water, morning light",
+   "common": "Photorealistic product and lifestyle photograph, natural light, warm and inviting, true-to-life detail. The chairs are classic Adirondack chairs made of smooth solid synthetic plastic lumber with a subtle matte finish and visible stainless steel carriage bolt heads, not painted wood. No people. No text, no words, no letters, no logos, no watermarks."
+  },
+  {
+   "site": "sidestreetmakers.com",
+   "id": "legcushion",
+   "size": "1536x1024",
+   "prompt": "A slatted Weathered Teak colored synthetic-lumber Adirondack leg rest topped with a fitted canvas beige outdoor fabric cushion, beside a garden path, close three-quarter view",
+   "common": "Photorealistic product and lifestyle photograph, natural light, warm and inviting, true-to-life detail. The chairs are classic Adirondack chairs made of smooth solid synthetic plastic lumber with a subtle matte finish and visible stainless steel carriage bolt heads, not painted wood. No people. No text, no words, no letters, no logos, no watermarks."
   }
  ]
 }
