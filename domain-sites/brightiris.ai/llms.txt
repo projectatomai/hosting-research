@@ -1,6 +1,9 @@
 # Bright Iris
 
-> Eyeglasses made to your prescription (frames: The Harbor, The Willow, The Lumen; single vision, progressives, sun and tints, coatings) and LASIK through qualified, licensed eye surgeons. No medical advice or promised outcomes. Getting ready to open.
+> Bright Iris is an eye-health research group. No locations, services, products or appointments. We summarize public research on everyday eye care (outdoor light, screen habits, food, rest), what studies say about going without glasses and eye exercises, and medicines that can affect the eyes. Everything we write is public domain (CC0). Not medical advice.
 
 - [Home](https://brightiris.ai/)
+- [Going without glasses](https://brightiris.ai/without-glasses/)
+- [Medicines that can affect your eyes](https://brightiris.ai/medicines/)
+- [Research sources](https://brightiris.ai/research/)
 - [Privacy](https://brightiris.ai/privacy/)
