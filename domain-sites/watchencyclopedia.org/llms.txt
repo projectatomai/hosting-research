@@ -30,3 +30,20 @@
 - [A Simple Circuit](https://watchencyclopedia.org/circuit/): Turn up the battery or the resistance and watch the current and the bulb respond.
 - [Strings and Harmonics](https://watchencyclopedia.org/strings/): Switch on the hidden notes inside one plucked string, and hear them add up.
 - [The Double Pendulum](https://watchencyclopedia.org/double-pendulum/): Two swinging arms, simple rules, wild motion. Start two almost alike and watch them part.
+- [The Four-Stroke Engine](https://watchencyclopedia.org/engine/): Suck, squeeze, bang, blow. Watch one cylinder run through all four strokes.
+- [Gears](https://watchencyclopedia.org/gears/): Change the tooth counts on two gears and trade speed for strength.
+- [The Pin Tumbler Lock](https://watchencyclopedia.org/lock/): Lift five pins to the shear line by hand, then see how a key does it at once.
+- [Sine, Cosine and the Circle](https://watchencyclopedia.org/unit-circle/): Drag a point around a circle and watch two waves draw themselves.
+- [Waves from Circles](https://watchencyclopedia.org/fourier/): Stack spinning circles and build a square wave out of smooth ones.
+- [The Mandelbrot Set](https://watchencyclopedia.org/mandelbrot/): Tap to dive into a shape with endless detail, drawn by one short rule.
+- [The Pythagorean Theorem](https://watchencyclopedia.org/pythagoras/): Stretch a right triangle and watch the squares on its sides always add up.
+- [The Bell Curve Machine](https://watchencyclopedia.org/galton/): Drop thousands of balls through pegs and watch chance pile up into a bell.
+- [Finding Prime Numbers](https://watchencyclopedia.org/sieve/): Run a 2,200-year-old method that sifts the primes out of any list of numbers.
+- [The Game of Life](https://watchencyclopedia.org/life/): Draw a few cells, press run, and watch a tiny rule grow into moving machines.
+- [How Computers Sort](https://watchencyclopedia.org/sorting/): Race five classic ways to put a shuffled row of bars in order.
+- [Binary Numbers](https://watchencyclopedia.org/binary/): Flip eight switches and see how ones and zeros become numbers, letters and shades.
+- [Finding the Shortest Route](https://watchencyclopedia.org/pathfinding/): Draw walls between two points and watch a computer hunt for the way through.
+- [The Enigma Machine](https://watchencyclopedia.org/enigma/): Type a message and trace the current through the wheels of a wartime cipher machine.
+- [Morse Code](https://watchencyclopedia.org/morse/): Type a message, see it turn into dots and dashes, and hear it sent.
+- [How the Heart Pumps](https://watchencyclopedia.org/heart/): Follow blood around the body's double loop and set the pace of the beat.
+- [Reading DNA](https://watchencyclopedia.org/dna/): Change one letter of a real human gene and see what it does to the protein.
