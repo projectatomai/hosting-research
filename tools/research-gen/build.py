@@ -45,8 +45,8 @@ def add_footer_link(page, prefix=''):
         if new is None:
             seps = re.findall(r'</a>(\s*(?:<span aria-hidden="true">·</span>|&middot;|·)\s*)<a', tail)
             sep = seps[0] if seps else ' <span aria-hidden="true">·</span> '
-            if not seps and re.search(r'<span>[^<]*</span><a', tail):
-                sep = ''  # flex footer with bare links (clearwake style)
+            if not seps and (re.search(r'<span>[^<]*</span><a', tail) or re.search(r'</a>\s*<a', tail)):
+                sep = ''  # flex/nav footer with bare links (clearwake and app-site style)
             new = f'<a href="/research/">Research</a>{sep}' + m.group(0)
         tail = tail[:m.start()] + new + tail[m.end():]
         return head + tail
@@ -68,15 +68,15 @@ def research_main(domain, name, site):
     return '\n'.join(out)
 
 
-def build(domain, site):
-    d = os.path.join(ROOT, domain)
+def build(domain, site, d=None, name=None):
+    d = d or os.path.join(ROOT, domain)
     if not os.path.isdir(d):
         print('skip (no folder)', domain); return
     tpl_path = next((p for p in [os.path.join(d, 'careers', 'index.html'), os.path.join(d, 'privacy', 'index.html')] if os.path.exists(p)), None)
     if not tpl_path:
         print('skip (no template)', domain); return
     tpl = open(tpl_path).read()
-    name = brand_name(tpl) or domain
+    name = name or brand_name(tpl) or domain
     page = re.sub(r'<main\b.*?</main>', lambda _: research_main(domain, name, site), tpl, count=1, flags=re.S)
     # drop the careers form script, fix head
     page = re.sub(r'\s*<script[^>]*careers[^>]*>\s*</script>', '', page)
@@ -86,6 +86,12 @@ def build(domain, site):
         page = re.sub(r'<meta name="description"[^>]*>', f'<meta name="description" content="{e(desc)}">', page, count=1)
     else:
         page = page.replace('</title>', f'</title>\n<meta name="description" content="{e(desc)}">', 1)
+    title = f'Research · {name}'
+    for prop, val in [('og:title', title), ('og:description', desc), ('og:url', f'https://{domain}/research/'),
+                      ('twitter:title', title), ('twitter:description', desc)]:
+        page = re.sub(r'<meta (property|name)="%s" content="[^"]*"\s*/?>' % re.escape(prop),
+                      lambda m: f'<meta {m.group(1)}="{prop}" content="{e(val)}">', page)
+    page = re.sub(r'\s*<script type="application/ld\+json">.*?</script>', '', page, flags=re.S)
     page = re.sub(r'<link rel="canonical"[^>]*>', f'<link rel="canonical" href="https://{domain}/research/">', page)
     if 'careers/careers.css' not in page:
         page = page.replace('</head>', '<link rel="stylesheet" href="/careers/careers.css">\n</head>', 1) if os.path.exists(os.path.join(d, 'careers', 'careers.css')) else page
