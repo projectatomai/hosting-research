@@ -1147,7 +1147,7 @@
    "site": "everbuilt.ai",
    "id": "spine",
    "size": "1536x1024",
-   "prompt": "Inside a factory, an open service wall of a house module framed with charcoal-gray composite studs, showing neat color-coded red and blue water lines running to a central manifold, gray drain lines, a heat-pump water heater and a tidy electrical panel, a technician checking a pressure gauge. Every stud, beam, panel and frame is smooth charcoal-gray or stone-gray glass-fiber composite: absolutely no wood, no timber studs, no plywood, no OSB, no wood grain anywhere.",
+   "prompt": "Inside a factory, an open service wall of a house module framed with charcoal-gray composite studs, showing neat color-coded red and blue water lines running to a central manifold, gray drain lines, a slim flat wall-mounted electric tankless water heater box about the size of a small suitcase, and a tidy electrical panel, a technician checking a pressure gauge. Every stud, beam, panel and frame is smooth charcoal-gray or stone-gray glass-fiber composite: absolutely no wood, no timber studs, no plywood, no OSB, no wood grain anywhere. Absolutely no water tank, no cylinder tank, no boiler anywhere in the image.",
    "common": "Photorealistic editorial photograph inside a clean, bright, modern factory with daylight from high windows, true-to-life detail, real people with natural diverse appearances wearing plain gray work clothes and safety glasses where people appear. No text, no words, no letters, no numbers, no logos, no signage, no watermarks."
   },
   {
@@ -1299,6 +1299,34 @@
    "id": "kds",
    "size": "1536x1024",
    "prompt": "A bright kitchen display screen mounted above a stainless induction cooking station in a clean restaurant kitchen, the screen showing order tickets with some items highlighted in orange, cooks in aprons working below, warm light, photo, no logos, no readable text"
+  },
+  {
+   "site": "everbuilt.ai",
+   "id": "tankless",
+   "size": "1536x1024",
+   "prompt": "A slim, flat, wall-mounted electric tankless water heater in matte stone-gray composite with its front cover off, showing three or four compact copper heating chambers in a row, a small flow sensor, neat thick power cables and a small control board, mounted on a charcoal composite service wall with red and blue water lines. Absolutely no water tank or cylinder anywhere in the image.",
+   "common": "Premium product and materials photography, photorealistic, soft natural light, true-to-life materials, clean modern industrial design. No people. No text, no words, no letters, no numbers, no logos, no brand marks, no watermarks."
+  },
+  {
+   "site": "everbuilt.ai",
+   "id": "smartpanel",
+   "size": "1536x1024",
+   "prompt": "A modern smart electrical panel with its door open, mounted in a charcoal composite service wall: neat rows of slim gray smart breakers each with a tiny status light, a small blank glowing status screen with only simple colored bars, tidy color-coded wiring. Clean and futuristic but believable",
+   "common": "Premium product and materials photography, photorealistic, soft natural light, true-to-life materials, clean modern industrial design. No people. No text, no words, no letters, no numbers, no logos, no brand marks, no watermarks."
+  },
+  {
+   "site": "everbuilt.ai",
+   "id": "lighting",
+   "size": "1536x1024",
+   "prompt": "Evening inside a calm modern home with smooth soft-white wall and ceiling panels, slim flush round LED ceiling fixtures and a linear pendant over a dining table casting warm, even light, a simple wall switch by the door, large windows showing blue dusk outside",
+   "common": "Photorealistic architectural photograph, natural light, true-to-life materials, calm and welcoming, clean modern design. A concept of a home made from matte composite panels in warm stone-gray and soft white with slim charcoal trim, no wood, no brick. No text, no words, no letters, no numbers, no logos, no signage, no watermarks."
+  },
+  {
+   "site": "everbuilt.ai",
+   "id": "hub",
+   "size": "1536x1024",
+   "prompt": "A small, flush, wall-mounted home control screen in a smooth soft-white composite wall near a front door, the screen showing only simple soft abstract colored tiles and circles with no text, a slim smart lock on the door nearby, a warm hallway with daylight",
+   "common": "Photorealistic architectural photograph, natural light, true-to-life materials, calm and welcoming, clean modern design. A concept of a home made from matte composite panels in warm stone-gray and soft white with slim charcoal trim, no wood, no brick. No text, no words, no letters, no numbers, no logos, no signage, no watermarks."
   }
  ]
 }
