@@ -21,6 +21,19 @@ Where things live
   Never touches wages, earned pay, wallet balances or paid bonuses. Disputes within 14 days, paused while
   reviewed, decision in 5 business days by someone outside the team; ties go to the team member.
 
+## Team chat (Brad 2026-12-02)
+- Part of the team app (web first): channels per company, messages, emoji reactions, GIFs, shout-outs. Warm and fun, not corporate.
+- Preview: sample channels; posts stay in the viewer's browser only. Live: Durable Object per company channel (WebSocket) + D1 history, R2 for images.
+- GIFs in the preview are our own animated stickers (no third-party GIF service, which would track people). A GIF search can come later through our own proxy.
+- Chat never affects pay; shout-outs are just kind words.
+
+## Sign-in (Brad 2026-12-02, final): passkeys only, on all our sites and apps
+- WebAuthn passkeys (face or fingerprint). No usernames, no passwords, no Apple or Google sign-in.
+- Accounts are issued by the company: a one-time setup link (short expiry, single use) registers the first passkey; adding a device needs a new link.
+- Server: verify WebAuthn assertions (challenge in KV, 5-minute expiry), store only public keys, rate-limit attempts.
+- Money moves (send, convert) always show a review screen and ask for the passkey again (user verification required).
+- Risk: whoever gets a setup link can enroll a passkey. Links go only to the person's own phone/email, expire in 24 hours, and every new device shows in Security with a notice.
+
 ## Customer rating links
 - Token = base64url(JSON {v visit id, b brand, s service, p first name, d date, x expiry}) + "." + HMAC-SHA256 (12 bytes).
 - One rating per visit (D1 primary key), 14-day expiry, honeypot, IP hashed with the secret for fraud review.
@@ -60,7 +73,7 @@ Money transmission and custody
 8. Paygrove must not hold or transmit customer or employee funds itself unless licensed. Use a licensed
    custodian/exchange (state money-transmitter licenses or a NY trust charter partner; FinCEN MSB).
    Prefer self-custody wallets for employees with a guided backup, plus an optional custodial partner account.
-9. Conversion and off-ramp only through licensed providers; they do KYC. Show rate and fee in USD before confirm.
+9. The wallet lives in the same app as pay and team chat (Brad 2026-12-02): receive, send, trade. Trading (BTC↔USD) only through a licensed exchange partner embedded in the app (state money-transmitter licenses / FinCEN MSB, e.g. a crypto-as-a-service provider); they do KYC. Show rate and fee in USD before confirm.
 10. Washington DFI money transmitter rules for crypto (WA covers virtual currency); Florida OFR (FL treats
     virtual currency under money services businesses law).
 

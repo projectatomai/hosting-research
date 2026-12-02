@@ -121,6 +121,8 @@ write("index.html", head("/", "Paygrove | Fair pay you can see", "Paygrove pays 
 <div class="card"><h3>Your wallet</h3><p>Hold, send, or turn Bitcoin into dollars through supported providers.</p></div>
 <div class="card"><h3>Your ratings</h3><p>See each rating and dispute any you think is wrong.</p></div>
 <div class="card"><h3>Learn as you go</h3><p>Short lessons on fees, price swings, taxes and keeping it safe.</p></div>
+<div class="card"><h3>Team chat</h3><p>Channels for your crew, shout-outs, GIFs and shift swaps. Friendly, not corporate.</p></div>
+<div class="card"><h3>Passkey sign-in</h3><p>Your face or fingerprint is your login. No usernames, no passwords.</p></div>
 </div>
 <p style="margin-top:22px"><a class="btn" href="/app/">See the team app</a></p>
 </div>
@@ -295,8 +297,8 @@ write("learn/index.html", head("/learn/", "Bitcoin basics | Paygrove", "Plain-En
 <div class="split top" style="gap:28px">
 <ul>
 <li>Lock the app with your phone’s face, fingerprint or passcode.</li>
-<li>Turn on two-step sign-in.</li>
-<li>Never share your recovery phrase or codes with anyone, including anyone who says they work for us. We will never ask.</li>
+<li>Sign in with your passkey (your face or fingerprint). There’s no password to steal.</li>
+<li>Never share your recovery phrase or a passkey setup link with anyone, including anyone who says they work for us. We will never ask.</li>
 <li>Watch out for messages that rush you or promise to double your money. Those are scams.</li>
 <li>Check addresses carefully, and send a small test first.</li>
 </ul>
@@ -324,6 +326,7 @@ write("privacy/index.html", head("/privacy/", "Privacy | Paygrove", "How Paygrov
 <h2>Rating pages</h2>
 <p>When you rate a visit we keep the rating, any note you write, the visit it belongs to, and the time. We use basic signals such as how many ratings come from one network to stop fraud, and we don’t sell or share them. Team members see your rating and note, never your contact details.</p>
 <h2>Team app</h2>
+<p>Team chat messages are visible to your company’s team and kept until they’re deleted. Sign-in uses passkeys, so we never hold a password; your face or fingerprint never leaves your device.</p>
 <p>For team members we keep what’s needed to pay you correctly and follow the law: pay records, bonus records, ratings, disputes, wallet activity and tax records. Payroll and money conversion are handled by licensed partners who follow their own privacy rules. Your wallet’s recovery phrase is never sent to us.</p>
 <h2>Careers requests</h2>
 <p>If you send a request on our Careers page, we keep your message so we can reply.</p>
@@ -409,14 +412,14 @@ write("rate/index.html", head("/rate/", "Rate your visit | Paygrove", "Rate a vi
 """ + FOOT)
 
 # ---------------- Team app ----------------
-write("app/index.html", head("/app/", "Team app | Paygrove", "The Paygrove team app: your wage, weekly Bitcoin bonus and ratings, always shown in dollars first. Preview with sample numbers.", '<link rel="stylesheet" href="/app/app.css">\n<meta name="apple-mobile-web-app-capable" content="yes">\n') + """<div class="wrap">
+write("app/index.html", head("/app/", "Team app | Paygrove", "The Paygrove team app: your pay, weekly Bitcoin bonus, ratings and team chat, always in dollars first, with passkey sign-in. Preview with sample numbers.", '<link rel="stylesheet" href="/app/app.css">\n<meta name="apple-mobile-web-app-capable" content="yes">\n') + """<div class="wrap">
 <div class="app-intro">
 <div><p class="eyebrow">Team app preview</p><h1 class="sm">Your pay, in plain dollars.</h1>
-<p class="lede">This is how the team app works. It runs here on the web and on any phone, and you can add it to your home screen. The numbers below are samples, and nothing here moves real money.</p></div>
+<p class="lede">Pay, ratings, wallet and team chat in one place, with passkey sign-in. It runs here on the web and on any phone, and you can add it to your home screen. The numbers below are samples, and nothing here moves real money.</p></div>
 </div>
 <div class="app" id="app">
 <nav class="tabs" aria-label="Team app">
-<button data-tab="home" aria-current="page">Home</button><button data-tab="pay">Pay</button><button data-tab="ratings">Ratings</button><button data-tab="wallet">Wallet</button><button data-tab="activity">Activity</button><button data-tab="learn">Learn</button><button data-tab="security">Security</button>
+<button data-tab="home" aria-current="page">Home</button><button data-tab="team">Team chat</button><button data-tab="pay">Pay</button><button data-tab="ratings">Ratings</button><button data-tab="wallet">Wallet</button><button data-tab="activity">Activity</button><button data-tab="learn">Learn</button><button data-tab="security">Security</button>
 </nav>
 <div class="panel" id="panel" tabindex="-1" aria-live="polite"></div>
 </div>

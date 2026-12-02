@@ -26,6 +26,29 @@ var activity = [
  {d:'Nov 15', t:'Sent to my other wallet', btc:-0.001000, then:93.10, dir:-1},
  {d:'Nov 13', t:'Weekly bonus + rating bonus', btc:0.001290, then:120.00, dir:1}
 ];
+
+var GIFS=[{id:'party',e:'🎉',word:'Woohoo!',a:'pop',bg:'#ffd166,#ef476f'},{id:'dog',e:'🐶',word:'Good boy!',a:'wag',bg:'#a0e7e5,#4cc9f0'},{id:'fire',e:'🔥',word:'On fire',a:'pulse',bg:'#ffb347,#ff5e62'},{id:'clap',e:'👏',word:'Bravo',a:'shake',bg:'#b8f2a5,#2ec4b6'},{id:'coffee',e:'☕',word:'Coffee time',a:'float',bg:'#f6d6ad,#c08552'},{id:'taco',e:'🌮',word:'Taco Tuesday',a:'spin',bg:'#ffe66d,#ff9f1c'},{id:'cat',e:'🐱',word:'Mood',a:'wag',bg:'#e0c3fc,#8ec5fc'},{id:'rocket',e:'🚀',word:'Let’s go',a:'launch',bg:'#a1c4fd,#5e60ce'},{id:'heart',e:'💚',word:'Thank you',a:'pulse',bg:'#c1f7d5,#2d6a4f'}];
+function gifHtml(g){var c=g.bg.split(',');return '<span class="gif a-'+g.a+'" style="background:linear-gradient(135deg,'+c[0]+','+c[1]+')"><span class="ge">'+g.e+'</span><span class="gw">'+g.word+'</span></span>'}
+var people={Jordan:'#2d6a4f',Maya:'#c2185b',Luis:'#e76f51',Priya:'#5e60ce',Sam:'#0077b6',Dee:'#b5838d'};
+var chans=[{id:'general',about:'Hellos, news and everyday stuff',unread:0},{id:'wins',about:'Great days, great ratings, high fives',unread:3},{id:'pets-of-the-week',about:'Our favorite guests',unread:2},{id:'shift-swaps',about:'Need a hand? Ask here',unread:1},{id:'random',about:'Anything goes (keep it kind)',unread:0}];
+var chat={
+ general:[{u:'Priya',t:'8:02',x:'Morning, team! Coffee’s on in the back ☕',r:{'☕':4,'💚':2}},{u:'Luis',t:'8:05',g:'coffee'},{u:'Sam',t:'8:11',x:'Reminder: the new grooming tables arrive Thursday. Thanks for clearing space!',r:{'🙌':5}},{u:'Maya',t:'8:20',x:'Who’s up for tacos after close Friday?',r:{'🌮':6}},{u:'Dee',t:'8:21',g:'taco'}],
+ wins:[{u:'Sam',t:'Yesterday',x:'Shout-out to Maya: a customer wrote “so gentle with our anxious pup.” That’s the job! 🐾',r:{'👏':7,'💚':5}},{u:'Maya',t:'Yesterday',g:'heart'},{u:'Luis',t:'9:14',x:'Finished the Henderson kitchen install a day early 🚀',r:{'🔥':6}},{u:'Priya',t:'9:16',g:'fire'}],
+ 'pets-of-the-week':[{u:'Dee',t:'7:40',x:'Biscuit the corgi has officially claimed the big blue bed.',r:{'🐶':9}},{u:'Jordan',t:'7:42',g:'dog'},{u:'Priya',t:'7:50',x:'Miso the cat supervised the whole catio today. Very serious.',r:{'🐱':5}}],
+ 'shift-swaps':[{u:'Luis',t:'10:02',x:'Can anyone cover Saturday morning, 8 to 12? I’ll take your Sunday.',r:{}},{u:'Dee',t:'10:09',x:'I can do it 👍',r:{'💚':2}}],
+ random:[{u:'Maya',t:'Mon',x:'Hot take: the van radio needs more 80s.',r:{'😂':4}},{u:'Sam',t:'Mon',g:'party'}]
+};
+try{var saved=JSON.parse(localStorage.getItem('pg-chat')||'null');if(saved)Object.keys(saved).forEach(function(k){chat[k]=(chat[k]||[]).concat(saved[k])});}catch(e){}
+var curCh='general';
+var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+function msgHtml(m,i){
+  var g=m.g&&GIFS.filter(function(x){return x.id===m.g})[0];
+  var re=Object.keys(m.r||{}).map(function(k){return '<button class="re" data-re="'+k+'" data-i="'+i+'">'+k+' '+m.r[k]+'</button>'}).join('');
+  return '<div class="msg"><span class="av" style="background:'+(people[m.u]||'#888')+'">'+m.u[0]+'</span><div class="mb"><div class="mh"><b>'+m.u+'</b><span>'+m.t+'</span></div>'+(m.x?'<p>'+esc(m.x)+'</p>':'')+(g?gifHtml(g):'')+'<div class="res">'+re+'<button class="re add" data-re="+" data-i="'+i+'" aria-label="Add reaction">+🙂</button></div></div></div>';
+}
+function saveMine(){try{var mine={};Object.keys(chat).forEach(function(k){var a=chat[k].filter(function(m){return m.mine});if(a.length)mine[k]=a});localStorage.setItem('pg-chat',JSON.stringify(mine))}catch(e){}}
+function scrollMsgs(){var m=document.getElementById('msgs');if(m)m.scrollTop=m.scrollHeight}
+function post(x,g){var d=new Date();chat[curCh].push({u:me.name,t:d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}),x:x,g:g,r:{},mine:1});saveMine();render('team');scrollMsgs();var i=document.getElementById('say');if(i)i.focus();}
 var showBtc = false; try { showBtc = localStorage.getItem('pg-btc') === '1'; } catch(e) {}
 var $ = function(s){return document.querySelector(s)};
 var usd = function(n){return (n<0?'−':'')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
@@ -37,6 +60,16 @@ var toggle = function(){return '<label class="toggle"><input type="checkbox" id=
 var tax = function(gross){return gross*0.22 + gross*0.0765}; // sample: federal supplemental + FICA
 
 var views = {
+team: function(){
+  var ch = chans.map(function(c){return '<button class="ch" data-ch="'+c.id+'"'+(c.id===curCh?' aria-current="true"':'')+'><span>#</span>'+c.id+(c.unread&&c.id!==curCh?'<i>'+c.unread+'</i>':'')+'</button>'}).join('');
+  var msgs = (chat[curCh]||[]).map(msgHtml).join('');
+  var c = chans.filter(function(x){return x.id===curCh})[0];
+  return '<div class="chat"><aside class="chs" aria-label="Channels">'+ch+'</aside><section class="room"><header class="roomh"><b>#'+curCh+'</b><span>'+c.about+'</span></header>'+
+  '<div class="msgs" id="msgs" role="log" aria-live="polite">'+msgs+'</div>'+
+  '<div class="gifs" id="gifs" hidden>'+GIFS.map(function(g){return '<button type="button" data-gif="'+g.id+'" aria-label="'+g.word+' GIF">'+gifHtml(g)+'</button>'}).join('')+'</div>'+
+  '<form class="compose" id="compose"><button type="button" class="gifbtn" data-gifs aria-label="Add a GIF">GIF</button><input id="say" autocomplete="off" maxlength="500" placeholder="Message #'+curCh+'"><button class="btn send" type="submit" aria-label="Send">Send</button></form>'+
+  '<p class="small chatnote">Preview: messages you post stay on this device only.</p></section></div>';
+},
 home: function(){
   var wage = week.hours*me.rate, rb = pts()*me.point;
   return '<div class="pg"><div><h2>Hi, '+me.name+'</h2><p class="small">This week, '+week.label+'</p></div>'+
@@ -67,9 +100,9 @@ ratings: function(){
 },
 wallet: function(){
   return '<div class="pg"><div class="tile"><h3>Wallet balance</h3><div class="usd big">'+usd(walletBtc*BTC)+'</div>'+sub(walletBtc)+'<p>Held in Bitcoin, shown in dollars.</p></div>'+toggle()+
-  '<div class="acts"><button class="btn" data-w="convert">Turn into dollars</button><button class="btn o" data-w="send">Send</button><button class="btn o" data-w="receive">Receive</button></div>'+
+  '<div class="acts"><button class="btn" data-w="convert">Trade</button><button class="btn o" data-w="send">Send</button><button class="btn o" data-w="receive">Receive</button></div>'+
   '<div id="wbox"></div>'+
-  '<div class="note">Preview: sending and converting are turned off until Paygrove opens. Nothing here moves real money.</div></div>';
+  '<div class="note">Preview: sending, receiving and trading are turned off until Paygrove opens. Nothing here moves real money.</div></div>';
 },
 activity: function(){
   return '<div class="pg"><div><h2>Activity</h2><p class="small">Everything that came in and went out, in dollars. The value on the day it happened is kept for your tax records.</p></div>'+toggle()+
@@ -83,13 +116,14 @@ learn: function(){
 security: function(){
   var c=function(ok,t,d){return '<div class="check"><i class="'+(ok?'':'x')+'">'+(ok?'✓':'!')+'</i><div><b>'+t+'</b><div class="small">'+d+'</div></div></div>'};
   return '<div class="pg"><div><h2>Account security</h2><p class="small">Protect your pay and your wallet.</p></div><div class="tile">'+
-  c(true,'Face or fingerprint lock','Required to open the app and to send or convert.')+
-  c(true,'Passkey sign-in','No password to steal. Your phone proves it’s you.')+
-  c(true,'Two-step approval for sending','Every send over $100 needs a second approval on your phone.')+
+  c(true,'Passkey sign-in','You sign in with your face or fingerprint. No username, no password, nothing to steal or forget. No Apple or Google account needed.')+
+  c(true,'Confirm before money moves','Sending or converting always shows a review screen and asks for your face or fingerprint again.')+
   c(false,'Back up your wallet','Write down your recovery phrase so you never lose access. <a href="/learn/#recovery">How it works</a>')+
   c(true,'New wallet addresses wait 24 hours','Sending to a new address for the first time has a 24-hour safety delay.')+
   '</div><div class="tile"><h3>Signed-in devices</h3><div class="row"><div class="l"><b>This phone</b><span>Active now</span></div></div><div class="row"><div class="l"><b>Web browser</b><span>Last used Nov 29</span></div><div class="r"><button class="btn o" style="min-height:44px;padding:8px 18px" data-x>Sign out</button></div></div></div>'+
-  '<div class="note">We will never ask for your recovery phrase or codes, by phone, text, email or in person. Anyone who asks is trying to steal from you.</div></div>';
+  '<div class="tile"><h3>Your passkeys</h3><div class="row"><div class="l"><b>This phone</b><span>Added Nov 12</span></div></div><div class="row"><div class="l"><b>Add another device</b><span>Your company sends a one-time setup link.</span></div></div></div>'+
+  '<p><button class="btn o" type="button" data-out>Sign out</button></p>'+
+  '<div class="note">We will never ask for your recovery phrase or a setup link, by phone, text, email or in person. Anyone who asks is trying to steal from you.</div></div>';
 }
 };
 function rRow(r){
@@ -104,6 +138,11 @@ function render(tab){
 document.querySelector('.tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b){render(b.dataset.tab);$('#panel').focus({preventScroll:true});}});
 $('#panel').addEventListener('change',function(e){if(e.target.id==='tbtc'){showBtc=e.target.checked;try{localStorage.setItem('pg-btc',showBtc?'1':'0')}catch(x){}render(cur);}});
 $('#panel').addEventListener('click',function(e){
+  var ch=e.target.closest('[data-ch]'); if(ch){curCh=ch.dataset.ch;chans.forEach(function(c){if(c.id===curCh)c.unread=0});render('team');scrollMsgs();return;}
+  if(e.target.closest('[data-gifs]')){var gp=document.getElementById('gifs');gp.hidden=!gp.hidden;return;}
+  var gf=e.target.closest('[data-gif]'); if(gf){post('',gf.dataset.gif);return;}
+  var rb=e.target.closest('[data-re]'); if(rb){var m=chat[curCh][+rb.dataset.i];var k=rb.dataset.re==='+'?'💚':rb.dataset.re;m.r=m.r||{};m.r[k]=(m.r[k]||0)+1;render('team');return;}
+  if(e.target.closest('[data-out]')){signedIn=false;try{localStorage.setItem('pg-in','0')}catch(x){}gate();return;}
   var g=e.target.closest('[data-go]'); if(g){e.preventDefault();render(g.dataset.go);return;}
   var d=e.target.closest('[data-d]'); if(d){$('#dispute').innerHTML='<form class="tile fm" id="dform"><h3>Dispute this rating</h3><label for="dwhy">What happened?</label><textarea id="dwhy" rows="4" required placeholder="Tell the reviewer in your own words."></textarea><button class="btn" type="submit">Send dispute</button><p class="small">The rating is paused while a reviewer outside your team looks at it. You’ll hear back within 5 business days.</p></form>';$('#dwhy').focus();return;}
   var w=e.target.closest('[data-w]'); if(w){wallet(w.dataset.w);return;}
@@ -111,8 +150,9 @@ $('#panel').addEventListener('click',function(e){
 });
 $('#panel').addEventListener('submit',function(e){
   e.preventDefault();
+  if(e.target.id==='compose'){var v=document.getElementById('say').value.trim();if(v)post(v);return;}
   if(e.target.id==='dform'){e.target.innerHTML='<h3>Dispute sent</h3><p>Sample only. In the real app, the rating would be paused now and you’d get the reviewer’s decision in writing.</p>';return;}
-  if(e.target.id==='wform'){var m=e.target.querySelector('.res');m.textContent='Preview only: this would ask for your face or fingerprint, then go through. Nothing was moved.';}
+  if(e.target.id==='wform'){var m=e.target.querySelector('.res');m.innerHTML='<b>Confirm with your face or fingerprint</b><br>Preview only: in the real app you’d check the amount and fee in dollars, confirm with your passkey, and then it goes through. Nothing was moved.';}
 });
 $('#panel').addEventListener('input',function(e){
   if(e.target.id==='camt'){var v=parseFloat(e.target.value)||0, fee=Math.max(0.99,v*0.01);$('#cout').textContent=v?'You get about '+usd(Math.max(0,v-fee))+' after a '+usd(fee)+' provider fee (sample).':'';}
@@ -120,9 +160,17 @@ $('#panel').addEventListener('input',function(e){
 });
 function wallet(k){
   var b=$('#wbox');
-  if(k==='convert') b.innerHTML='<form class="tile fm" id="wform"><h3>Turn Bitcoin into dollars</h3><label for="camt">Amount in dollars</label><input id="camt" inputmode="decimal" placeholder="$100.00"><label for="cdest">Send dollars to</label><select id="cdest"><option>Bank account ending 4821 (sample)</option><option>Debit card ending 0937 (sample)</option></select><p class="small" id="cout"></p><button class="btn" type="submit">Review</button><p class="small res" role="status"></p><p class="small">Converted by a licensed provider. You see the rate and fee in dollars before you agree.</p></form>';
+  if(k==='convert') b.innerHTML='<form class="tile fm" id="wform"><h3>Trade</h3><label for="cdir">What do you want to do?</label><select id="cdir"><option>Bitcoin → dollars</option><option>Dollars → Bitcoin</option></select><label for="camt">Amount in dollars</label><input id="camt" inputmode="decimal" placeholder="$100.00"><label for="cdest">Dollars go to or come from</label><select id="cdest"><option>Bank account ending 4821 (sample)</option><option>Debit card ending 0937 (sample)</option></select><p class="small" id="cout"></p><button class="btn" type="submit">Review</button><p class="small res" role="status"></p><p class="small">Trades go through a licensed exchange partner. You see the rate and fee in dollars before you agree. No trading tips, no pressure.</p></form>';
   if(k==='send') b.innerHTML='<form class="tile fm" id="wform"><h3>Send Bitcoin</h3><label for="samt">Amount in dollars</label><input id="samt" inputmode="decimal" placeholder="$50.00"><label for="sto">To wallet address</label><input id="sto" autocomplete="off" placeholder="Paste or scan an address"><p class="small" id="sout"></p><button class="btn" type="submit">Review</button><p class="small res" role="status"></p><p class="small">Bitcoin sent to the wrong address can’t be pulled back. Send a small test first.</p></form>';
   if(k==='receive') b.innerHTML='<div class="tile"><h3>Receive Bitcoin</h3><p>Your wallet address appears here with a QR code. Sample shown, don’t send to it:</p><p style="word-break:break-all;font-family:ui-monospace,monospace;color:var(--fg)">bc1q-sample-address-not-real-0000000000</p></div>';
 }
-render('home');
+var signedIn=true;try{signedIn=localStorage.getItem('pg-in')!=='0'}catch(e){}
+function gate(){
+  var a=document.getElementById('app');
+  if(signedIn){a.classList.remove('out');render(cur);return;}
+  a.classList.add('out');
+  $('#panel').innerHTML='<form class="signin fm" id="signin"><h2>Welcome back</h2><p class="small">Sign in with your face or fingerprint. No username or password.</p><button class="btn" type="submit">Sign in with passkey</button><p class="small">New here, or got a new phone? Your company sends you a one-time setup link, and your phone saves a passkey.</p><p class="small">Preview: the button opens the sample account without a real passkey.</p></form>';
+}
+$('#panel').addEventListener('submit',function(e){if(e.target.id==='signin'){e.preventDefault();signedIn=true;try{localStorage.setItem('pg-in','1')}catch(x){}gate();}});
+render('home');gate();
 })();
