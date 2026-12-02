@@ -157,9 +157,9 @@ HG_DIV = [
  ("hvac","Heating and cooling","hvac","Heat pumps, AC, furnaces, ductwork and clean indoor air.",
   "We keep your home comfortable all year, with honest advice on when to repair, when to replace and how to cut your energy use.",
   ["Heat pump installation and service","Central air conditioning","Furnaces and boilers","Ductless mini-splits","Duct repair, sealing and cleaning","Thermostats and zoning","Air filtration and purification","Humidity control","Seasonal tune-ups","Emergency no-heat and no-cool calls"]),
- ("lanais","Lanais and screen enclosures","lanai","Florida lanais and pool cages, built and kept like new.",
-  "In Florida, the lanai is where life happens. Our construction team builds new lanais and screen enclosures, and our maintenance team keeps them clean, tight and storm-ready.",
-  ["New lanais and screened porches","Pool cages and screen enclosures","Covered and insulated lanai roofs","Rescreening with pool, no-see-um and privacy screen","Aluminum frame repair and repainting","Screen doors, kick plates and hardware","Lanai floors, pavers and coatings","Ceiling fans and lighting","Hurricane-rated enclosure upgrades","Pressure washing and yearly check-ups"]),
+ ("lanais","Lanais and screen enclosures","lanai","Custom white Florida lanais with panoramic views, built and kept like new.",
+  "In Florida, the lanai is where life happens. Our construction team designs and builds custom white lanais and screen enclosures with slim frames and wide panoramic screens, so nothing stands between you and the view. Our maintenance team keeps them clean, tight and storm-ready.",
+  ["Custom white lanais with panoramic screen panels","New screened porches","Pool cages and screen enclosures","Covered and insulated lanai roofs","Rescreening with pool, no-see-um and privacy screen","Aluminum frame repair and repainting","Screen doors, kick plates and hardware","Lanai floors, pavers and coatings","Ceiling fans and lighting","Hurricane-rated enclosure upgrades","Pressure washing and yearly check-ups"]),
  ("garage-doors","Garage doors","garage-doors","New doors, openers, springs, tracks and repairs.",
   "From a snapped spring to a brand-new insulated door, our technicians get your garage opening smoothly and safely again.",
   ["New garage door installation","Insulated and wind-rated doors","Openers and smart openers","Spring replacement","Cable, roller and track repair","Safety sensor alignment","Weather seals","Keypads and remotes","Noise reduction tune-ups","Storm bracing"]),
@@ -224,6 +224,9 @@ def homegrove():
 {img("hero", "A Homegrove team of tradespeople in front of a home", True)}</section>
 <section class="sec" id="services"><h2>19 trades. One team.</h2><p class="sub">Every service below is done by our own trained, employed tradespeople, never handed off to strangers. Roofing is the one thing we don't do.</p>
 <div class="tiles">{tiles}</div></section>
+<section class="sec split flip"><div>{img("lanai-view", "Inside a custom white Florida lanai with a panoramic water view")}</div><div><span class="eyebrow">Florida lanais</span><h2>Custom white lanais with panoramic views</h2>
+<p>Our construction team designs and builds custom lanais and pool enclosures in crisp white aluminum, with slim frames and tall panoramic screens that keep the bugs out and the view wide open. Our maintenance team keeps them bright, tight and storm-ready for years.</p>
+<a class="btn" href="/services/lanais/">Lanais and screen enclosures</a></div></section>
 <section class="sec split"><div>{img("planning", "A Homegrove project lead reviewing a remodel plan with homeowners")}</div><div><h2>You call once. We coordinate the rest.</h2>
 <p>A kitchen remodel can need a plumber, an electrician, a carpenter, a tile setter and a painter. Usually that means five companies and five schedules. With us, one project lead plans every trade in the right order, and you get one plan, one written quote and one point of contact.</p>
 <a class="btn" href="/how-we-work/">How a project works</a></div></section>

@@ -392,13 +392,19 @@
    "site": "homegrove.ai",
    "id": "lanai",
    "size": "1536x1024",
-   "prompt": "A beautiful screened Florida lanai and pool enclosure with a bronze aluminum frame behind a stucco home, sparkling pool, outdoor furniture, palm trees, warm late-afternoon light"
+   "prompt": "A stunning custom Florida lanai and pool enclosure with a crisp bright white aluminum frame and tall panoramic screen panels, soaring screened roof, infinity-edge pool and lounge chairs, sweeping panoramic view across a calm bay to the horizon at golden hour, luxury waterfront home"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "lanai-view",
+   "size": "1536x1024",
+   "prompt": "View from inside a spacious custom Florida lanai with slender bright white aluminum frames and floor-to-ceiling panoramic screens, outdoor kitchen and seating, a wide panoramic view of the Gulf of Mexico and sky at sunset, no obstruction"
   },
   {
    "site": "homegrove.ai",
    "id": "lanai-work",
    "size": "1536x1024",
-   "prompt": "Two workers rescreening a tall aluminum Florida pool enclosure with a spline roller on a ladder, sunny day, palm trees. Homegrove tradespeople wear plain forest-green work shirts with no printing"
+   "prompt": "Two workers installing new screen panels on a tall custom bright white aluminum Florida pool enclosure with a panoramic lake view behind it, sunny day, palm trees. Homegrove tradespeople wear plain forest-green work shirts with no printing"
   }
  ]
 }
