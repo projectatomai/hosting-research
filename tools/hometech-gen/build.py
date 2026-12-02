@@ -119,8 +119,8 @@ def build(s, out, page, img, esc, write, os):
 <a class="d" href="/hub/">{img("c-hub", f"The {N} home hub on a wall")}<div class="t"><h3>Home hub</h3><p>One small, open controller that runs your equipment at home, with no cloud.</p></div></a>
 <a class="d" href="/concepts/">{img("c-waterheater", "A heat-pump water heater concept")}<div class="t"><h3>What comes next</h3><p>A heat-pump water heater, an EV charger and a pool robot dock, built the same way.</p></div></a></div>"""
 
-    hub = f"""{TECH_CSS}<section class="hero"><div><span class="eyebrow">Austin, Texas</span><h1>Home equipment built to be repaired, not replaced</h1>
-<p class="lede">Based in Austin, Texas, we design and make the equipment that keeps a home running. Our first products are the Passkey Lock, a front door lock that opens with the passkey on your phone, and an all-in-one electric pool system. Every product is modular. When a part wears out, you swap that part, not the whole thing.</p>
+    hub = f"""{TECH_CSS}<section class="hero"><div><span class="eyebrow">Taylor, Texas</span><h1>Home equipment built to be repaired, not replaced</h1>
+<p class="lede">Based in Taylor, Texas, we design and make the equipment that keeps a home running. Our first products are the Passkey Lock, a front door lock that opens with the passkey on your phone, and an all-in-one electric pool system. Every product is modular. When a part wears out, you swap that part, not the whole thing.</p>
 {STATUS}<div class="btns"><a class="btn" href="#lines">See the products</a><a class="btn ghost" href="/open-specs/">Open specs</a></div></div>
 {img("tech-pool-night", "A warm pool at blue hour beside a home", True)}</section>
 <section class="sec" id="lines"><h2>One idea, room by room</h2><p class="sub">Most home equipment is sealed shut and thrown out when one part fails. Ours is built from modules with standard connectors, so a technician, or you, can replace just the part that broke.</p>{tiles}</section>
@@ -143,7 +143,7 @@ def build(s, out, page, img, esc, write, os):
 <div class="card"><h3>Pool robot dock</h3><p>A cleaning robot that charges from the pool system and parks out of sight.</p></div>
 <div class="card"><h3>Storm mode</h3><p>When a storm is forecast, the hub heats water, cools the house, pauses the pool and checks every door is locked.</p></div></div></section>
 <section class="sec">{OPEN_NOTE}</section>"""
-    write(os.path.join(out, "index.html"), page(s, f"{N} | Home technology built to be repaired", f"{N}, based in Austin, Texas, designs modular home equipment built to be repaired, starting with the Passkey Lock and an all-in-one electric pool system. Open designs.", hub, "/"))
+    write(os.path.join(out, "index.html"), page(s, f"{N} | Home technology built to be repaired", f"{N}, based in Taylor, Texas, designs modular home equipment built to be repaired, starting with the Passkey Lock and an all-in-one electric pool system. Open designs.", hub, "/"))
     paths.append("/")
 
     pool = f"""{TECH_CSS}<section class="hero"><div><span class="eyebrow">{N} pool system</span><h1 class="sm">Your whole pool pad in one quiet cabinet</h1>
@@ -282,7 +282,7 @@ def build(s, out, page, img, esc, write, os):
 <div class="step"><h3>Add Aliro and Matter</h3><p>Join the standards groups, add wallet keys and Thread, and pass interop testing.</p></div>
 <div class="step"><h3>Build the lock body</h3><p>Start from a proven Grade 1 deadbolt and design our reader front, motor pack and battery tray around it.</p></div>
 <div class="step"><h3>Break it on purpose</h3><p>Independent security researchers attack it, including relay and radio attacks, and we publish what they find.</p></div>
-<div class="step"><h3>Certify and test in homes</h3><p>Lock safety and durability testing, then a small run on real doors in Austin homes.</p></div></div></section>
+<div class="step"><h3>Certify and test in homes</h3><p>Lock safety and durability testing, then a small run on real doors in Taylor, Texas homes.</p></div></div></section>
 <section class="sec"><h2>Research behind this design</h2>{sources(SRC_LOCK)}</section>
 <section class="sec">{OPEN_NOTE}</section>"""
     write(os.path.join(out, "lock", "index.html"), page(s, f"Passkey Lock | {N}", f"The {N} Passkey Lock: open your door with the passkey on your phone and share access by adding a guest's passkey. No codes, no app, no cloud. Open design.", lock, "/lock/"))
@@ -370,9 +370,9 @@ def main():
              c=dict(bg="#f6f3ec", fg="#1d252c", mut="#5b6268", card="#fffdf8", line="#e3ded3", a="#b5562a", aT="#fffaf3", soft="#ece6da",
                     dbg="#11161a", dfg="#eef0f1", dmut="#a6adb3", dcard="#182027", dline="#28323a", da="#eba06a", daT="#11161a", dsoft="#1c252c"),
              nav=[("/lock/", "Passkey Lock"), ("/pool/", "Pool"), ("/hub/", "Hub"), ("/how-swapping-works/", "Swapping"), ("/recycling/", "Recycling"), ("/concepts/", "Concepts"), ("/open-specs/", "Open specs")],
-             desc=f"{NAME}, based in Austin, Texas, designs modular home equipment built to be repaired, starting with the Passkey Lock and an all-in-one electric pool system.",
-             careers="We're looking for people to join our team in Austin, Texas: electrical, mechanical and firmware engineers, security engineers, pool and HVAC technicians, repair techs and builders. Tell us what you do and how we can reach you.",
-             llms=f"{NAME} (Austin, Texas) designs and will make modular home equipment built to be repaired: an all-in-one electric pool system (variable-speed pump, R-290 heat-pump heater, filter, salt and UV sanitizer, controller) in slide-out drawers, the Passkey Lock (opens with a phone passkey via WebAuthn; owners share access by enrolling a guest's passkey from the hub; also Aliro wallet keys; Matter over Thread; no app, no cloud), and an open, local home hub; next a heat-pump water heater, EV charger and pool robot dock. All designs are open (CC0). In design; not for sale yet.")
+             desc=f"{NAME}, based in Taylor, Texas, designs modular home equipment built to be repaired, starting with the Passkey Lock and an all-in-one electric pool system.",
+             careers="We're looking for people to join our team in Taylor, Texas: electrical, mechanical and firmware engineers, security engineers, pool and HVAC technicians, repair techs and builders. Tell us what you do and how we can reach you.",
+             llms=f"{NAME} (Taylor, Texas) designs and will make modular home equipment built to be repaired: an all-in-one electric pool system (variable-speed pump, R-290 heat-pump heater, filter, salt and UV sanitizer, controller) in slide-out drawers, the Passkey Lock (opens with a phone passkey via WebAuthn; owners share access by enrolling a guest's passkey from the hub; also Aliro wallet keys; Matter over Thread; no app, no cloud), and an open, local home hub; next a heat-pump water heater, EV charger and pool robot dock. All designs are open (CC0). In design; not for sale yet.")
     out = os.path.join(G.ROOT, DOMAIN)
     os.makedirs(os.path.join(out, "img"), exist_ok=True)
     src = os.path.join(G.ROOT, "homegrove.ai", "img")
