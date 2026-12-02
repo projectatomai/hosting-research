@@ -1650,6 +1650,222 @@
    "size": "1536x1024",
    "prompt": "a small team of engineers and designers gathered around a full-size clay model of a compact hatchback in a bright design studio, one designer smoothing the clay, candid",
    "common": "Photorealistic editorial photograph, natural light, real people with natural diverse appearances. No text, no words, no letters, no logos, no watermarks."
+  },
+  {
+   "site": "rootwardgardens.ai",
+   "id": "hero",
+   "size": "1536x1024",
+   "prompt": "A beautiful open-air garden center in coastal southwest Florida at golden hour: a timber pergola entrance, crushed-shell paths, long rows of lush tropical and native plants in nursery pots, tall sabal palms and young live oaks in large containers, a shade house behind, a few shoppers pulling a wooden cart of plants, warm low sun"
+  },
+  {
+   "site": "rootwardgardens.ai",
+   "id": "center",
+   "size": "1536x1024",
+   "prompt": "Inside a bright shade house at a garden center in coastal southwest Florida: long benches of flowering plants and foliage in pots, a friendly team member in a green apron helping a customer choose a plant, dappled light through shade cloth"
+  },
+  {
+   "site": "rootwardgardens.ai",
+   "id": "trees",
+   "size": "1536x1024",
+   "prompt": "A tree yard at a Florida nursery: neat rows of young live oaks, southern magnolias and bald cypress in large black containers on gravel with drip irrigation lines, staked trunks, morning light",
+   "common": "Photorealistic editorial photograph, natural light, true-to-life detail. No people. No text, no words, no letters, no logos, no signage text, no watermarks."
+  },
+  {
+   "site": "rootwardgardens.ai",
+   "id": "palms",
+   "size": "1536x1024",
+   "prompt": "A row of sabal palms and other Florida palms in large wooden boxes and containers at a nursery, blue sky, crushed-shell ground, morning light",
+   "common": "Photorealistic editorial photograph, natural light, true-to-life detail. No people. No text, no words, no letters, no logos, no signage text, no watermarks."
+  },
+  {
+   "site": "rootwardgardens.ai",
+   "id": "natives",
+   "size": "1536x1024",
+   "prompt": "A nursery bench of Florida native plants in pots: coontie, firebush with red-orange tubular flowers, pink muhly grass, beautyberry with purple berries, saw palmetto, blanket flower, with a zebra longwing butterfly on a flower",
+   "common": "Photorealistic editorial photograph, natural light, true-to-life detail. No people. No text, no words, no letters, no logos, no signage text, no watermarks."
+  },
+  {
+   "site": "rootwardgardens.ai",
+   "id": "color",
+   "size": "1536x1024",
+   "prompt": "Nursery benches full of colorful flowering shrubs and tropical foliage in pots in Florida: pentas, plumbago, crotons, bromeliads, gingers, ti plants, under bright filtered light",
+   "common": "Photorealistic editorial photograph, natural light, true-to-life detail. No people. No text, no words, no letters, no logos, no signage text, no watermarks."
+  },
+  {
+   "site": "rootwardgardens.ai",
+   "id": "fruit",
+   "size": "1536x1024",
+   "prompt": "Young fruit trees in nursery pots at a Florida garden center: mango, avocado, banana, fig and starfruit, with a bench of potted herbs and peppers in front, sunny morning",
+   "common": "Photorealistic editorial photograph, natural light, true-to-life detail. No people. No text, no words, no letters, no logos, no signage text, no watermarks."
+  },
+  {
+   "site": "rootwardgardens.ai",
+   "id": "soil",
+   "size": "1536x1024",
+   "prompt": "Tidy concrete bulk bins of pine bark mulch, pine straw bales, compost, garden soil and crushed shell at a garden center yard, a small compact electric loader parked beside them, sunny",
+   "common": "Photorealistic editorial photograph, natural light, true-to-life detail. No people. No text, no words, no letters, no logos, no signage text, no watermarks."
+  },
+  {
+   "site": "rootwardgardens.ai",
+   "id": "pots",
+   "size": "1536x1024",
+   "prompt": "A garden center display of glazed ceramic pots, terracotta planters, hand tools, watering cans and drip irrigation parts on wooden shelves under a pergola, plants spilling from some pots",
+   "common": "Photorealistic editorial photograph, natural light, true-to-life detail. No people. No text, no words, no letters, no logos, no signage text, no watermarks."
+  },
+  {
+   "site": "rootwardgardens.ai",
+   "id": "design",
+   "size": "1536x1024",
+   "prompt": "A garden designer sitting at a wooden table under a pergola at a garden center, sketching a colored landscape plan while talking with a couple of homeowners, potted plant samples and plant tags on the table, relaxed and friendly"
+  },
+  {
+   "site": "rootwardgardens.ai",
+   "id": "plan",
+   "size": "1536x1024",
+   "prompt": "Close-up of a hand-drawn colored landscape plan for a Florida yard on a wooden table, with a scale ruler, colored pencils, a few leaves and small potted plants beside it",
+   "common": "Photorealistic editorial photograph, natural light, true-to-life detail. No people. No text, no words, no letters, no logos, no signage text, no watermarks."
+  },
+  {
+   "site": "rootwardgardens.ai",
+   "id": "install",
+   "size": "1536x1024",
+   "prompt": "A landscape crew planting a large live oak with a burlapped root ball in the front yard of a single-story Florida home, a compact loader lowering the tree into a wide shallow hole, one person guiding it, fresh soil, sunny morning"
+  },
+  {
+   "site": "rootwardgardens.ai",
+   "id": "planting",
+   "size": "1536x1024",
+   "prompt": "Two landscapers kneeling to plant native shrubs and grasses in a freshly prepared curved bed beside a Florida home, spreading pine straw mulch, plants laid out in pots ready to go in"
+  },
+  {
+   "site": "rootwardgardens.ai",
+   "id": "irrigation",
+   "size": "1536x1024",
+   "prompt": "A technician installing brown drip irrigation tubing around newly planted shrubs in a mulched bed, close view of hands connecting an emitter line, a smart irrigation controller box visible on a wall behind"
+  },
+  {
+   "site": "rootwardgardens.ai",
+   "id": "hardscape",
+   "size": "1536x1024",
+   "prompt": "A crew laying a curved paver and crushed-shell garden path with a small patio in a Florida backyard, string lines and a rubber mallet, palms and new planting beds around"
+  },
+  {
+   "site": "rootwardgardens.ai",
+   "id": "frontyard",
+   "size": "1536x1024",
+   "prompt": "A finished Florida-friendly front yard of a modest single-story stucco home: a young live oak, layered beds of native shrubs, muhly grass, coontie and wildflowers, a small patch of lawn, a curving shell path to the door, pine straw mulch, late afternoon light",
+   "common": "Photorealistic editorial photograph, natural light, true-to-life detail. No people. No text, no words, no letters, no logos, no signage text, no watermarks."
+  },
+  {
+   "site": "rootwardgardens.ai",
+   "id": "backyard",
+   "size": "1536x1024",
+   "prompt": "A finished lush backyard garden in Florida at dusk: sabal palms, layered tropical and native planting, a small wooden pergola with two chairs, a paver patio, warm low-voltage path lights glowing",
+   "common": "Photorealistic editorial photograph, natural light, true-to-life detail. No people. No text, no words, no letters, no logos, no signage text, no watermarks."
+  },
+  {
+   "site": "rootwardgardens.ai",
+   "id": "pollinator",
+   "size": "1536x1024",
+   "prompt": "A sunny Florida butterfly garden in full bloom with firebush, native milkweed, blanket flower and salvia, monarch and zebra longwing butterflies feeding, a small stone birdbath",
+   "common": "Photorealistic editorial photograph, natural light, true-to-life detail. No people. No text, no words, no letters, no logos, no signage text, no watermarks."
+  },
+  {
+   "site": "rootwardgardens.ai",
+   "id": "coastal",
+   "size": "1536x1024",
+   "prompt": "A coastal Florida garden near the Gulf: sea grape, saw palmetto, sabal palms, dune sunflower and muhly grass planted in sandy soil with a weathered wood boardwalk path, bright soft light",
+   "common": "Photorealistic editorial photograph, natural light, true-to-life detail. No people. No text, no words, no letters, no logos, no signage text, no watermarks."
+  },
+  {
+   "site": "rootwardgardens.ai",
+   "id": "raingarden",
+   "size": "1536x1024",
+   "prompt": "A rain garden in a Florida yard just after a summer shower: a shallow planted swale with blue flag iris, native grasses and swamp sunflower, water pooling gently, a downspout leading to river rock",
+   "common": "Photorealistic editorial photograph, natural light, true-to-life detail. No people. No text, no words, no letters, no logos, no signage text, no watermarks."
+  },
+  {
+   "site": "rootwardgardens.ai",
+   "id": "edible",
+   "size": "1536x1024",
+   "prompt": "An edible backyard garden in Florida: cedar raised beds with herbs, peppers and greens, a banana clump, a papaya and a young mango tree, a compost bin, morning light",
+   "common": "Photorealistic editorial photograph, natural light, true-to-life detail. No people. No text, no words, no letters, no logos, no signage text, no watermarks."
+  },
+  {
+   "site": "rootwardgardens.ai",
+   "id": "shade",
+   "size": "1536x1024",
+   "prompt": "A calm shade garden under mature live oaks with Spanish moss in Florida: ferns, coontie, wild coffee and bromeliads, a simple wooden bench, a mulch path, dappled light",
+   "common": "Photorealistic editorial photograph, natural light, true-to-life detail. No people. No text, no words, no letters, no logos, no signage text, no watermarks."
+  },
+  {
+   "site": "rootwardgardens.ai",
+   "id": "delivery",
+   "size": "1536x1024",
+   "prompt": "A team member in a green shirt unloading potted palms and shrubs from a small flatbed truck in the driveway of a Florida home, using a hand cart, a homeowner pointing to where they go, sunny"
+  },
+  {
+   "site": "rootwardgardens.ai",
+   "id": "care",
+   "size": "1536x1024",
+   "prompt": "A gardener in a wide-brim hat hand-pruning a flowering shrub with bypass pruners in a well-kept Florida garden, a battery-powered hedge trimmer and a bucket of clippings beside them, morning light"
+  },
+  {
+   "site": "rootwardgardens.ai",
+   "id": "treecare",
+   "size": "1536x1024",
+   "prompt": "A tree care specialist kneeling at the base of a young staked tree, checking the root flare and pulling mulch back from the trunk into a wide ring, a watering bag beside the tree"
+  },
+  {
+   "site": "rootwardgardens.ai",
+   "id": "propagation",
+   "size": "1536x1024",
+   "prompt": "A propagation bench in a greenhouse with trays of seedlings and rooted cuttings of native plants, small plant tags blank, misting nozzles above, soft light",
+   "common": "Photorealistic editorial photograph, natural light, true-to-life detail. No people. No text, no words, no letters, no logos, no signage text, no watermarks."
+  },
+  {
+   "site": "rootwardgardens.ai",
+   "id": "workshop",
+   "size": "1536x1024",
+   "prompt": "A small weekend class at a garden center: eight neighbors of different ages standing around a long potting table under a pergola, potting up herbs and laughing while a team member in a green apron shows how"
+  },
+  {
+   "site": "rootwardgardens.ai",
+   "id": "team",
+   "size": "1536x1024",
+   "prompt": "A friendly garden center team of eight people of different ages in green aprons and work shirts standing together among rows of plants and palms, relaxed and smiling, golden hour"
+  },
+  {
+   "site": "rootwardgardens.ai",
+   "id": "pest",
+   "size": "1536x1024",
+   "prompt": "A friendly pest care specialist in a green work shirt inspecting the outside wall of a single-story Florida home with a flashlight, kneeling by the foundation near a planting bed, a small tool bag beside them, morning light"
+  },
+  {
+   "site": "rootwardgardens.ai",
+   "id": "pestyard",
+   "size": "1536x1024",
+   "prompt": "Close-up of a ladybug and a green lacewing on the leaves of a healthy garden shrub with a few aphids, soft morning light, shallow depth of field",
+   "common": "Photorealistic editorial photograph, natural light, true-to-life detail. No people. No text, no words, no letters, no logos, no signage text, no watermarks."
+  },
+  {
+   "site": "rootwardgardens.ai",
+   "id": "pestinside",
+   "size": "1536x1024",
+   "prompt": "A pest care specialist with a flashlight checking under a kitchen sink in a bright, clean home, a caulk gun and a small sticky monitor trap on the floor beside them, homeowner standing nearby"
+  },
+  {
+   "site": "rootwardgardens.ai",
+   "id": "rodent",
+   "size": "1536x1024",
+   "prompt": "Close-up of gloved hands sealing a small gap around a pipe on the outside wall of a home with copper mesh and sealant, a tool pouch at the hip"
+  },
+  {
+   "site": "rootwardgardens.ai",
+   "id": "rodentyard",
+   "size": "1536x1024",
+   "prompt": "A tidy Florida side yard seen at dusk with a wooden barn owl nest box on a tall pole, trimmed shrubs kept clear of the house wall, and a sealed lidded compost bin",
+   "common": "Photorealistic editorial photograph, natural light, true-to-life detail. No people. No text, no words, no letters, no logos, no signage text, no watermarks."
   }
  ]
 }
