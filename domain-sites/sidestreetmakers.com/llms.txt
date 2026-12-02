@@ -1,6 +1,6 @@
 # Side Street Makers
 
-> Outdoor furniture. First piece: the Side Street Adirondack chair, made from solid recycled-plastic (HDPE) synthetic lumber with color all the way through, marine-grade stainless steel hardware, bolted not glued, every board numbered and replaceable with standard bolts. Eight colors. Fitted seat and back cushions, a matching leg rest and leg rest cushion. In development.
+> Outdoor furniture in development. Lowline is a modern take on the Adirondack: solid recycled-HDPE boards, a horizontal back, slim arms, visible fasteners, and removable charcoal cushions. Concepts only; not yet in production.
 
 - [Home](https://sidestreetmakers.com/)
 - [Privacy](https://sidestreetmakers.com/privacy/)
@@ -10,4 +10,4 @@
 
 - [Lanai collection](https://sidestreetmakers.com/#lanai): low-profile lounge chair and loveseat, washable outdoor cushions, and compact coffee and side tables.
 - [Bradenton showroom](https://sidestreetmakers.com/#bradenton): planned first storefront in Bradenton, Florida; not open.
-- [Manufacturing](https://sidestreetmakers.com/#factory): Side Street Makers plans to build its own furniture at a factory near Bradenton.
+- [Manufacturing research](https://sidestreetmakers.com/research/manufacturing/): prototype, machinery, shop safety and testing, for a proposed factory near Bradenton.

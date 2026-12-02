@@ -101,7 +101,7 @@ index = head(f"{NAME} | Recycled-plastic furniture for the lanai", DESC, "/", '<
 <div class="collection-intro">
 <div data-visitor-odometer data-visitor-site="sidestreetmakers"></div>
 <p class="k">SIDE STREET MAKERS / COLLECTION 01</p>
-<h1 id="home-title">A better seat<br>outside.</h1>
+<h1 id="home-title">A better seat<br> outside.</h1>
 <p class="lede">Low lounge furniture for the Florida lanai. Solid recycled-plastic lumber, deep gray cushions, and a table worth pulling up to.</p>
 <a class="btn" href="#lanai">Explore the collection <span aria-hidden="true">↓</span></a>
 </div>
@@ -173,7 +173,7 @@ files = {
     "index.html": index, "privacy/index.html": privacy, "404.html": nf, "careers/index.html": careers,
     "robots.txt": f"User-agent: *\nAllow: /\nSitemap: https://{D}/sitemap.xml\n",
     "sitemap.xml": f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://{D}/</loc></url><url><loc>https://{D}/privacy/</loc></url><url><loc>https://{D}/careers/</loc></url></urlset>\n',
-    "llms.txt": f"# {NAME}\n\n> Outdoor furniture. First piece: the Side Street Adirondack chair, made from solid recycled-plastic (HDPE) synthetic lumber with color all the way through, marine-grade stainless steel hardware, bolted not glued, every board numbered and replaceable with standard bolts. Eight colors. Fitted seat and back cushions, a matching leg rest and leg rest cushion. In development.\n\n- [Home](https://{D}/)\n- [Privacy](https://{D}/privacy/)\n- [Careers](https://{D}/careers/)\n\n## In development\n\n- [Lanai collection](https://{D}/#lanai): low-profile lounge chair and loveseat, washable outdoor cushions, and compact coffee and side tables.\n- [Bradenton showroom](https://{D}/#bradenton): planned first storefront in Bradenton, Florida; not open.\n- [Manufacturing](https://{D}/#factory): Side Street Makers plans to build its own furniture at a factory near Bradenton.\n",
+    "llms.txt": f"# {NAME}\n\n> Outdoor furniture in development. Lowline is a modern take on the Adirondack: solid recycled-HDPE boards, a horizontal back, slim arms, visible fasteners, and removable charcoal cushions. Concepts only; not yet in production.\n\n- [Home](https://{D}/)\n- [Privacy](https://{D}/privacy/)\n- [Careers](https://{D}/careers/)\n\n## In development\n\n- [Lanai collection](https://{D}/#lanai): low-profile lounge chair and loveseat, washable outdoor cushions, and compact coffee and side tables.\n- [Bradenton showroom](https://{D}/#bradenton): planned first storefront in Bradenton, Florida; not open.\n- [Manufacturing research](https://{D}/research/manufacturing/): prototype, machinery, shop safety and testing, for a proposed factory near Bradenton.\n",
 }
 for p, s in files.items():
     fp = os.path.join(root, p); os.makedirs(os.path.dirname(fp), exist_ok=True)
