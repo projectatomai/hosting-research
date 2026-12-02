@@ -14,7 +14,7 @@ GROUPS = [
     ("Dry eye: what helps and what does not", [
         ("TFOS DEWS II management and therapy report", "Jones et al., The Ocular Surface", "2017", "https://pubmed.ncbi.nlm.nih.gov/28736343/",
          "An international expert workshop laid out a stepwise approach to dry eye, starting with education, environment changes, lid hygiene and lubricating drops before moving to prescription treatments. It is the standard framework clinicians use, though many steps rest on modest evidence."),
-        ("n-3 fatty acid supplementation for the treatment of dry eye disease (DREAM)", "DREAM Study Research Group, New England Journal of Medicine", "2018", "https://www.pubmed.gov/29652551/",
+        ("n-3 fatty acid supplementation for the treatment of dry eye disease (DREAM)", "DREAM Study Research Group, New England Journal of Medicine", "2018", "https://pubmed.ncbi.nlm.nih.gov/29652551/",
          "In a large randomized trial, people with moderate to severe dry eye who took fish oil capsules for a year did no better than those who took an olive oil placebo. It is a good example of why popular supplements need testing before being recommended."),
         ("Omega-3s from fish oil supplements no better than placebo for dry eye", "National Eye Institute", "2018", "https://www.nei.nih.gov/about/news-and-events/news/omega-3s-fish-oil-supplements-no-better-placebo-dry-eye",
          "The NEI's plain summary of the DREAM trial explains that both groups improved about equally, which suggests attention and time, not the supplement, drove much of the change. It is useful context for anyone weighing supplements for dry eyes."),

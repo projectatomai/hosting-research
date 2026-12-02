@@ -8,7 +8,7 @@ GROUPS = [
     ("Smoke, vapor and edibles: how the route matters", [
         ("Decreased respiratory symptoms in cannabis users who vaporize", "Earleywine and Barnwell, Harm Reduction Journal", "2007", "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1853086/",
          "In a large online survey, people who used a vaporizer reported fewer cough and phlegm symptoms than those who smoked, after accounting for tobacco use and amount used. It is self-reported and not a trial, but it supports avoiding combustion as a way to reduce lung irritation."),
-        ("Acute illness associated with cannabis use, by route of exposure: an observational study", "Monte et al., Annals of Internal Medicine", "2019", "https://www.pubmed.gov/30909297/",
+        ("Acute illness associated with cannabis use, by route of exposure: an observational study", "Monte et al., Annals of Internal Medicine", "2019", "https://pubmed.ncbi.nlm.nih.gov/30909297/",
          "Reviewing emergency visits at a large Colorado hospital, researchers found edibles made up a small share of cannabis sold but a disproportionate share of cannabis-related visits, often for anxiety, vomiting or heart symptoms. Delayed onset leads people to take more, which is why clear dosing advice and patience with edibles matter."),
         ("Marijuana-related ER visits rising dramatically, edibles sparking particular concerns", "UCHealth", "2019", "https://www.uchealth.org/today/marijuana-related-er-visits-rising-dramatically-edibles-spraking-particular-concerns/",
          "This hospital news piece explains the Colorado study in plain terms, including why edibles take longer to kick in and how that leads to overconsumption. It reinforces the start-low, go-slow message for edible products."),
@@ -24,7 +24,7 @@ GROUPS = [
          "This trade report describes fires at waste and recycling facilities linked to lithium batteries in discarded vapes. It makes the case for reusable batteries and proper take-back over throwaway devices."),
     ]),
     ("Health effects: benefits, limits and risks", [
-        ("Medical cannabis or cannabinoids for chronic pain: a clinical practice guideline", "Busse et al., BMJ", "2021", "https://www.pubmed.gov/34497062/",
+        ("Medical cannabis or cannabinoids for chronic pain: a clinical practice guideline", "Busse et al., BMJ", "2021", "https://pubmed.ncbi.nlm.nih.gov/34497062/",
          "An international panel issued a weak recommendation that people with chronic pain not helped by standard care could consider a trial of medical cannabis, after finding small average improvements in pain and sleep. It also notes common side effects, so patients should decide with a clinician."),
         ("High-potency cannabis linked to higher rates of psychosis", "King's College London", "2019", "https://www.kcl.ac.uk/news/high-potency-cannabis-linked-to-higher-rates-of-psychosis",
          "A multi-country study found daily use, and especially daily use of high-potency cannabis, was linked to higher odds of a first psychotic episode. The design shows association rather than proof of cause, but it supports advising lower-potency products and less frequent use, especially for people with a family history."),
