@@ -1,0 +1,28 @@
+GROUPS = [
+    ("Memory-safe software", [
+        ("New guidance released: reducing memory-related vulnerabilities", "U.S. Cybersecurity and Infrastructure Security Agency (CISA)", "2025", "https://www.cisa.gov/news-events/alerts/2025/06/24/new-guidance-released-reducing-memory-related-vulnerabilities",
+         "CISA announced joint guidance with the NSA urging software makers to adopt memory-safe programming languages, since memory errors have long been behind a large share of serious security bugs. It recommends writing new code in memory-safe languages and planning a gradual path for older code rather than a risky full rewrite."),
+        ("NSA and CISA release CSI highlighting importance of memory safe languages in software development", "U.S. National Security Agency", "2025", "https://nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4223298/nsa-and-cisa-release-csi-highlighting-importance-of-memory-safe-languages-in-so",
+         "The NSA's announcement of the same guidance explains why languages such as Rust, Go, Swift and others prevent whole classes of bugs by design. It also notes the practical barriers, such as existing code and developer training, which is why adoption is described as a long-term shift."),
+        ("Memory safety recommendations", "CISA Cybersecurity Advisory Committee, Technical Advisory Council", "2023", "https://www.Cisa.Gov/sites/default/files/2023-12/CSAC_TAC_Recommendations-Memory-Safety_Final_20231205_508.pdf",
+         "An advisory panel of outside experts recommended steps for moving the software industry toward memory safety, including roadmaps from vendors and support for open-source projects. It frames memory safety as a shared responsibility rather than something each small developer must solve alone."),
+        ("US and international partners issue recommendations to secure software products through memory safety", "U.S. National Security Agency", "2023", "https://nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/article/3608324/us-and-international-partners-issue-recommendations-to-secure-software-products",
+         "Security agencies from several countries jointly asked software makers to publish memory safety roadmaps and to choose memory-safe languages where they can. The international backing shows this is a broad consensus among public security agencies, not one country's preference."),
+        ("Secure by design: Google's perspective on memory safety", "Google Security Blog", "2024", "https://security.googleblog.com/2024/03/secure-by-design-googles-perspective-on.html",
+         "Google set out its view that memory-safe languages are the most effective long-term defense, with hardening of older C and C++ code as a bridge. It is a practical, vendor-side account of the trade-offs, written by a company with a large stake in the outcome."),
+        ("Uncle Sam wants you to use memory-safe programming languages", "The Register", "2025", "https://www.theregister.com/2025/06/27/cisa_nsa_call_formemory_safe_languages/",
+         "This news report covers the 2025 CISA and NSA guidance and the industry reaction, including skepticism about how fast large codebases can change. It is a useful outside view alongside the agencies' own announcements."),
+        ("Report on Google's Android memory safety results", "The Register", "2024", "https://www.theregister.com/2024/09/25/google_rust_safe_code_android",
+         "Reporting on Google's Android findings, this article explains the idea that vulnerabilities fade as code ages, so focusing safety efforts on new code pays off. It adds context and some caution about generalizing from one very large project."),
+    ]),
+    ("Accessible web design", [
+        ("The WebAIM Million", "WebAIM, Utah State University", "", "https://webaim.org/projects/million/",
+         "Each year WebAIM runs automated accessibility checks on the home pages of the top one million websites and finds detectable failures on the vast majority of them. The most common problems, such as low-contrast text, missing image descriptions and unlabeled form fields, are also among the easiest to fix."),
+        ("The WebAIM Million, 2019", "WebAIM, Utah State University", "2019", "https://webaim.org/projects/million/2019",
+         "The first edition of the report set the baseline for later years and showed that accessibility errors were widespread across popular sites. Comparing it with recent editions shows how slowly the web has improved, despite better tools and standards."),
+        ("Global report on health equity for persons with disabilities", "World Health Organization", "2022", "https://www.who.int/publications/i/item/9789240063600",
+         "WHO estimates that around one in six people worldwide live with significant disability and documents the barriers they face, including in access to information. Accessible websites and apps are part of removing those barriers, not an optional extra."),
+        ("Health inequities lead to early death in many persons with disabilities", "World Health Organization", "2022", "https://www.who.int/news/item/02-12-2022-health-inequities-lead-to-early-death-in-many-persons-with-disabilities",
+         "WHO's summary of its report highlights that people with disabilities often face avoidable barriers in systems not designed for them. It is a reminder that inaccessible digital services can shut people out of everyday tasks and important information."),
+    ]),
+]

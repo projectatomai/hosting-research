@@ -28,9 +28,7 @@ GROUPS = [
          "Drummers were better than non-musicians at noticing when a drummer's movements and sounds were slightly out of sync. Musicians are likely the most demanding viewers of beat-matched visuals, so timing should be tight rather than merely close."),
     ]),
     ("Designing music visuals", [
-        ("A survey on visualizations for musical data", "Khulusi et al., Computer Graphics Forum", "2020", "https://imada.sdu.dk/u/stjaenicke/data/papers/A_Survey_on_Visualizations_for_Musical_Data.pdf",
-         "A broad review of how researchers have drawn music, from scores and waveforms to shape, color and motion driven by sound. It helps place an audio-reactive visualizer among the many other ways of showing what is in a piece."),
-        ("An audio-driven system for real-time music visualisation", "Graf et al., arXiv", "2021", "https://arxiv.org/pdf/2106.10134",
+        ("An audio-driven system for real-time music visualisation", "arXiv", "2021", "https://arxiv.org/pdf/2106.10134",
          "The authors describe a system that analyzes music live and drives visual parameters from features like loudness, timbre and rhythm, and they report on how users responded to it. It is a practical reference for which audio features are worth extracting for visuals and how to keep them responsive."),
         ("musicolors: bridging sound and visuals for synesthetic creative musical experience", "arXiv", "2025", "https://arxiv.org/abs/2503.14220v1",
          "This project turns live music into abstract color and shape and asks musicians how the visuals affected their playing and listening. Participants described the visuals as engaging and expressive, though the study is small and exploratory, so its findings are early signals rather than settled results."),
@@ -54,7 +52,7 @@ GROUPS = [
          "MDN gathers practical advice on flashing, motion and patterns for web pages, including honoring the reduced-motion setting people choose on their devices. It translates the standards into concrete steps for browser-based visuals."),
     ]),
     ("Audio in the browser", [
-        ("Web Audio API", "W3C", "", "https://www.w3.org/TR/webaudio/",
+        ("Web Audio API", "W3C", "", "https://www.w3.org/TR/WebAudio/",
          "The official specification for processing and analyzing sound in web browsers, including the analyser that exposes frequency and waveform data in real time. It defines the timing and data that browser-based music visuals are built on."),
     ]),
 ]

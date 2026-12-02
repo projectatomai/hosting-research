@@ -1,0 +1,40 @@
+GROUPS = [
+    ("Expressive writing: what the evidence shows", [
+        ("Written emotional expression: effect sizes, outcome types, and moderating variables", "Smyth, Journal of Consulting and Clinical Psychology (PubMed)", "1998", "https://pubmed.ncbi.nlm.nih.gov/9489272/",
+         "This early meta-analysis pooled lab studies where people wrote about stressful experiences and found modest benefits for reported health, mood and functioning compared with neutral writing. It set off a large research field, though later work found the effects smaller and more variable than first hoped."),
+        ("Experimental disclosure and its moderators: a meta-analysis", "Frattaroli, Psychological Bulletin (PubMed)", "2006", "https://pubmed.ncbi.nlm.nih.gov/17073523/",
+         "Pooling well over a hundred studies, this review found a small overall benefit from writing or talking about difficult experiences. Effects tended to be larger when people wrote at home, in private, over more sessions, which supports a writing space that feels safe and unhurried."),
+        ("Online positive affect journaling in the improvement of mental distress and well-being", "Smyth et al., JMIR Mental Health", "2018", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6305886/",
+         "In a randomized trial with adults who had elevated anxiety, a short daily online journaling practice focused on positive experiences was linked with lower distress and anxiety and better well-being after a month. The sample was modest and from medical settings, so the authors call for wider testing."),
+    ]),
+    ("Gratitude journals and letters", [
+        ("Counting blessings versus burdens", "Emmons and McCullough, Journal of Personality and Social Psychology (PubMed)", "2003", "https://pubmed.ncbi.nlm.nih.gov/12585811/",
+         "People asked to write down things they were grateful for each week reported feeling better about their lives and more optimistic than those who listed hassles or neutral events. A classic study; later replications suggest the benefits are real but usually modest."),
+        ("Gratitude journal practice", "Greater Good in Action, UC Berkeley", "", "https://ggia.berkeley.edu/practice/gratitude_journal",
+         "A university center turns gratitude research into a simple journaling practice, with notes on how often to write and why depth beats a long list. It is a practical guide grounded in the studies."),
+        ("Letters of gratitude: improving well-being through expressive writing", "Toepfer and Walker, Journal of Writing Research", "2009", "https://dx.doi.org/10.17239/jowr-2009.01.03.1",
+         "Students who wrote a series of thankful letters over several weeks reported more happiness and gratitude than a comparison group. It suggests that the act of writing the letter, not just sending it, does some of the good."),
+        ("Letters of gratitude: further evidence for author benefits", "Toepfer, Cichy and Peters, Journal of Happiness Studies", "2012", "https://econpapers.repec.org/RePEc:spr:jhappi:v:13:y:2012:i:1:p:187-201",
+         "A follow-up study found that writing gratitude letters over a few weeks raised the writers' happiness and life satisfaction and lowered depressive symptoms. Samples were small student groups, so results are encouraging rather than settled."),
+    ]),
+    ("Writing to clear the mind", [
+        ("Writing about testing worries boosts exam performance in the classroom", "Ramirez and Beilock, Science (PubMed)", "2011", "https://pubmed.ncbi.nlm.nih.gov/21233387/",
+         "Students who spent about ten minutes writing about their worries just before a high-pressure test did better than those who did not, especially if they were anxious test takers. Getting worries onto the page seems to free up working memory."),
+        ("Writing about worries eases anxiety and improves test performance", "University of Chicago News", "2011", "https://news.uchicago.edu/story/writing-about-worries-eases-anxiety-and-improves-test-performance",
+         "The university's plain-language account of the exam study explains the idea behind it: worry takes up mental room, and writing it down can give some of that room back."),
+        ("Can writing your to-dos help you doze?", "Baylor University News", "2018", "https://news.web.baylor.edu/news/story/2018/can-writing-your-dos-help-you-doze-baylor-study-suggests-jotting-down-tasks-can",
+         "In a sleep lab study, young adults who spent five minutes writing a specific to-do list before bed fell asleep faster than those who wrote about tasks they had already finished. The sample was small and healthy, but it hints that a quick bedtime note can settle the mind."),
+    ]),
+    ("Drafting, flow and getting stuck", [
+        ("Writing in flow", "Perry, in The Psychology of Creative Writing, Cambridge University Press", "2009", "https://cambridge.org/core/books/psychology-of-creative-writing/writing-in-flow/A886E3653C8F4EF080ABD2ADF466C988",
+         "Drawing on interviews with working writers, this chapter describes the absorbed state where writing seems to flow and the conditions that help it, such as freedom from interruption and a familiar ritual. It supports designing a writing space that stays out of the way."),
+        ("Writer's block", "Wikipedia", "", "https://en.wikipedia.com/wiki/Writers_block",
+         "An overview of what is known about writer's block, from early psychological accounts to research on perfectionism, fear of judgment and rigid rules about writing. A starting point for understanding why low-pressure drafting helps."),
+    ]),
+    ("Privacy and owning your words", [
+        ("Top mental health and prayer apps fail spectacularly at privacy and security", "Mozilla Foundation, Privacy Not Included", "2022", "https://www.mozillafoundation.org/en/privacynotincluded/articles/top-mental-health-and-prayer-apps-fail-spectacularly-at-privacy-security/",
+         "A consumer privacy review found that many apps handling deeply personal thoughts and feelings shared data widely or had weak security. It shows why a journal app should collect as little as possible and keep entries on the device."),
+        ("Mental health apps inch toward privacy and security improvements, but many still share data", "Mozilla Foundation", "2023", "https://www.mozillafoundation.org/en/blog/shady-mental-health-apps-inch-toward-privacy-and-security-improvements-but-many-still-siphon-personal-data/",
+         "A year later, the same reviewers found some improvement but still widespread data sharing among apps for sensitive personal reflection. It reinforces that privacy has to be built in, not promised later."),
+    ]),
+]

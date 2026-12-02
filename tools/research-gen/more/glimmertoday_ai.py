@@ -1,0 +1,50 @@
+GROUPS = [
+    ("Mindfulness: what the evidence shows", [
+        ("Mindfulness-based cognitive therapy compared with other treatments for preventing depressive relapse: an individual patient data meta-analysis", "Kuyken et al., JAMA Psychiatry", "2016", "https://pubmed.ncbi.nlm.nih.gov/27119968/",
+         "Combining individual data from several trials, the authors found that people with a history of depression who took mindfulness-based cognitive therapy were less likely to relapse over the following year than those who did not. It is a structured group course, so a short daily app practice should not be mistaken for the same treatment."),
+        ("Adverse events in meditation practices and meditation-based therapies: a systematic review", "Farias et al., Acta Psychiatrica Scandinavica", "2020", "https://pubmed.ncbi.nlm.nih.gov/32820538/",
+         "Reviewing dozens of studies, the authors found that a minority of people reported unwanted effects from meditation, most often increased anxiety or low mood. Gentle practices should make it easy to stop, shorten or switch exercises, and point people to professional help when something feels wrong."),
+        ("Making mindfulness meditation more helpful starts with understanding how it can be harmful", "Brown University", "2021", "https://www.brown.edu/news/2021-05-18/adverse-effects",
+         "Brown researchers describe their work on meditation-related difficulties and argue that teachers and apps should monitor for them rather than assume practice is always harmless. It supports building check-ins and off-ramps into any guided practice."),
+    ]),
+    ("Mindfulness and coaching apps", [
+        ("The efficacy of mindfulness apps on symptoms of depression and anxiety: an updated meta-analysis of randomized controlled trials", "Linardon et al., Clinical Psychology Review (Center for Healthy Minds)", "2023", "https://centerhealthyminds.org/assets/files-publications/Linardon-et-al-2023-The-efficacy-of-mindfulness-apps-on-symptoms-of-depression-and-anxiety-An-updated-meta-analysis-of-randomized-controlled-trials.pdf",
+         "Pooling randomized trials of mindfulness apps, the authors found small improvements in depression and anxiety compared with control groups. Effects were modest and many studies had high dropout, so apps are best seen as a light, accessible support rather than a replacement for care."),
+        ("Effects of mindfulness exercise guided by a smartphone app on negative emotions and stress in non-clinical populations: a systematic review and meta-analysis", "Review in PMC", "2022", "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8825782/",
+         "Looking at app-guided mindfulness for people without a diagnosed condition, this review found reductions in stress and negative mood, with results varying across studies. It suggests everyday users can benefit, while study quality and length of follow-up remain limits."),
+        ("The impact of mindfulness apps on psychological processes of change: a systematic review", "Review in PMC", "2024", "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10955957/",
+         "Instead of only measuring symptoms, this review asks whether mindfulness apps change the skills thought to drive benefit, such as awareness, acceptance and less rumination. It found some evidence of change in these processes, which helps explain how short practices might work."),
+    ]),
+    ("Overthinking, rumination and worry", [
+        ("Efficacy of cognitive behavioral therapy in treating repetitive negative thinking, rumination, and worry: a transdiagnostic meta-analysis", "Psychological Medicine (PMC)", "2025", "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12017360/",
+         "Across many trials and conditions, cognitive behavioral therapy reduced repetitive negative thinking, including rumination and worry. Treating overthinking as a shared habit across problems supports teaching practical skills for noticing and stepping out of thought loops."),
+        ("Rumination-focused cognitive-behavioural therapy for residual depression: phase II randomised controlled trial", "Watkins et al., British Journal of Psychiatry", "2011", "https://resolve.cambridge.org/core/journals/the-british-journal-of-psychiatry/article/ruminationfocused-cognitivebehavioural-therapy-for-residual-depression-phase-ii-randomised-controlled-trial/8A7837A95E24712C034EB101FD53F41A",
+         "In this early trial, people with lingering depression who received therapy aimed specifically at rumination improved more than those who continued usual care. It supports the idea that the style of thinking, such as abstract dwelling versus concrete problem solving, can be changed with practice."),
+    ]),
+    ("Self-compassion", [
+        ("Exploring compassion: a meta-analysis of the association between self-compassion and psychopathology", "MacBeth and Gumley, Clinical Psychology Review", "2012", "https://pubmed.ncbi.nlm.nih.gov/22796446/",
+         "Across studies, people who scored higher in self-compassion tended to report less depression, anxiety and stress. These are associations, not proof of cause, but they suggest that a kinder inner voice is closely tied to wellbeing."),
+        ("Self-compassion interventions and psychosocial outcomes: a meta-analysis of RCTs", "Ferrari et al., Mindfulness", "2019", "https://link.springer.com/10.1007/s12671-019-01134-6",
+         "Pooling randomized trials, the authors found that programs teaching self-compassion improved outcomes such as self-criticism, rumination, depression and anxiety compared with controls. Effects varied with program length and study quality, but the overall picture supports self-compassion as a learnable skill."),
+        ("The effect of loving-kindness meditation on positive emotions: a meta-analytic review", "Zeng et al., Frontiers in Psychology", "2015", "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4630307/",
+         "Pooling studies of loving-kindness meditation, in which people silently wish themselves and others well, the authors found it increased day-to-day positive emotions. Study designs varied and some were small, but the practice looks like a gentle, low-risk addition to a daily routine."),
+        ("Effect of kindness-based meditation on health and well-being: a systematic review and meta-analysis", "Galante, Galante, Bekkers and Gallacher, Journal of Consulting and Clinical Psychology", "2014", "https://pubmed.ncbi.nlm.nih.gov/24979314/",
+         "This review found kindness-based meditation improved wellbeing and reduced distress compared with doing nothing, but the evidence that it beats other active practices was weak. It is a balanced reminder to present such practices as helpful options, not proven superior ones."),
+    ]),
+    ("Building gentle habits", [
+        ("How are habits formed: modelling habit formation in the real world", "Lally et al., European Journal of Social Psychology", "2010", "https://core.ac.uk/download/70653523.pdf",
+         "Following volunteers who repeated a new daily behavior, the study found habits grew more automatic over time, but how long that took varied enormously between people and behaviors. Missing a single day did not undo progress, a reassuring finding for anyone building a daily practice."),
+        ("How to form a habit", "British Psychological Society Research Digest", "", "https://bps.org.uk/research-digest/how-form-habit",
+         "This digest explains research on habit formation in plain language, including the role of a consistent cue and repetition in the same context. It translates the science into simple advice: tie a small practice to something you already do each day."),
+    ]),
+    ("Phones, attention and digital wellbeing", [
+        ("The association between adolescent well-being and digital technology use", "Orben and Przybylski, Nature Human Behaviour (University of Oxford summary)", "2019", "https://www.oii.ox.ac.uk/technology-use-explains-at-most-0-4-of-adolescent-wellbeing/",
+         "Analyzing large youth datasets in many different ways, the researchers found that technology use explained only a very small share of differences in teen wellbeing. It argues against panic about screens, while leaving room for specific harmful uses to matter more than overall time."),
+        ("Batching smartphone notifications can improve well-being", "Fitz et al., Computers in Human Behavior", "2019", "https://static1.squarespace.com/static/57a40c19414fb54f51f8095f/t/614a55faa7b89e25f4e48ad1/1632261627146/2019+Fitz+Batching.pdf",
+         "In a field experiment, people who received phone notifications in a few batches a day reported better attention and wellbeing than those who got them as they arrived. It supports apps that send few, predictable reminders instead of frequent nudges."),
+    ]),
+    ("Community and peer support", [
+        ("Effectiveness and experiences of online mental health peer support: a systematic review", "Utrecht University research portal", "", "https://research-portal.uu.nl/en/publications/effectiveness-and-experiences-of-online-mental-health-peer-suppor/",
+         "This review gathers studies on online peer support for mental health, looking both at measured effects and at what participants say they gain. Peer spaces can offer belonging and shared experience, though measured effects are mixed and good moderation matters for keeping them safe."),
+    ]),
+]

@@ -1,0 +1,38 @@
+GROUPS = [
+    ("Speech recognition that runs on your own device", [
+        ("Streaming end-to-end speech recognition for mobile devices", "He et al., arXiv", "2018", "https://arxiv.org/abs/1811.06621v1",
+         "Researchers showed a single compact neural model that turns speech into text as you talk, small enough to run on a phone faster than real time, with accuracy close to larger server systems. It marked the shift that made private, offline dictation practical."),
+        ("Two-pass end-to-end speech recognition", "Sainath et al., arXiv", "2019", "https://arxiv.org/pdf/1908.10992",
+         "This paper adds a second, more careful pass that rescores the first quick guess, improving accuracy while keeping words appearing with little delay. It shows how on-device systems balance speed against precision."),
+        ("Exploring architectures, data and units for streaming end-to-end speech recognition with RNN-Transducer", "Rao, Sak and Prabhavalkar, arXiv", "2017", "https://arxiv.org/pdf/1801.00841",
+         "An early study of the streaming model design now common in phone and laptop dictation, testing how model shape, training data and word pieces affect accuracy. Useful background on why modern dictation can work without a network connection."),
+        ("Advances in speech recognition (WWDC 2019)", "Apple Developer", "2019", "https://developer.apple.com/videos/play/wwdc2019/256",
+         "Apple's developer session introduced on-device recognition in its Speech framework, so apps can transcribe without sending audio to a server. It also explains trade-offs, such as which languages are supported offline."),
+        ("requiresOnDeviceRecognition", "Apple Developer Documentation", "", "https://developer.apple.com/documentation/speech/sfspeechrecognitionrequest/requiresonDevicerecognition.md",
+         "The official reference for the setting that forces speech recognition to stay on the device rather than falling back to a network service. It is the technical switch behind a promise that audio never leaves the Mac."),
+        ("SFSpeechRecognizer", "Apple Developer Documentation", "", "https://developer.apple.com/documentation/speech/sfspeechrecognizer.md",
+         "Documentation for the system speech recognizer that Mac and iPhone apps use, including how to check availability, language support and permissions. It describes the platform tools a private dictation app builds on."),
+    ]),
+    ("Accuracy, accents and fairness", [
+        ("Automated speech recognition less accurate for Black speakers", "Stanford University News", "2020", "https://news.stanford.edu/stories/2020/03/automated-speech-recognition-less-accurate-blacks",
+         "The university summarizes a study that tested five major commercial speech systems and found error rates roughly twice as high for Black speakers as for white speakers. The gap seemed to come mainly from how the systems modeled sound, pointing to a need for more varied training data and easy corrections."),
+        ("Robust speech recognition via large-scale weak supervision", "Radford et al., arXiv", "2022", "https://arxiv.org/pdf/2212.04356",
+         "Training on a very large and varied collection of audio from the web produced a model that held up better across accents, background noise and topics than models tuned to one benchmark. It also occasionally invents words that were not said, a reminder to review dictated text."),
+        ("Automatic speech recognition in the modern era: architectures, training, and evaluation", "arXiv survey", "2025", "https://arxiv.org/pdf/2510.12827",
+         "A broad survey of how current speech recognition systems are built, trained and measured, including the limits of common accuracy scores. A helpful map for judging claims about dictation quality."),
+    ]),
+    ("Dictation for access and comfort", [
+        ("User performance with speech recognition: a literature review", "Assistive Technology (PubMed)", "2001", "https://pubmed.ncbi.nlm.nih.gov/12530839/",
+         "This review of studies on people using speech recognition, including people with physical disabilities, found that speed and accuracy vary widely with training, practice and correction strategy. Error correction often takes as much time as speaking, so good correction tools matter."),
+        ("Are you talking to your computer again?", "University of Washington, DO-IT", "", "https://www.washington.edu/doit/book/export/html/2075",
+         "A university accessibility program explains how speech recognition can help people who find typing painful or impossible, such as those with repetitive strain or limited hand use, and offers practical tips for getting started."),
+        ("Oral and written compositions of students with and without learning disabilities", "Penn State research portal", "", "https://pure.psu.edu/en/publications/oral-and-written-compositions-of-students-with-and-without-learni/",
+         "This study compares what students produce when they speak versus write their compositions. It belongs to a line of research suggesting that removing the mechanics of handwriting or typing can let some writers, especially those with learning disabilities, express more of what they know."),
+    ]),
+    ("Why keeping voice data local matters", [
+        ("FTC says a voice assistant maker did not protect users' or children's privacy", "Federal Trade Commission, consumer alert", "2023", "https://www.consumer.ftc.gov/consumer-alerts/2023/05/ftc-says-amazon-didnt-protect-alexa-users-or-childrens-privacy",
+         "The US consumer protection agency alleged that a major voice assistant kept children's voice recordings and location data longer than it should and did not honor deletion requests. It shows the risks that come with storing voice recordings on remote servers."),
+        ("Voice assistant and camera privacy settlement", "NPR", "2023", "https://www.npr.org/2023/06/01/1179381126/amazon-alexa-ring-settlement",
+         "A news report on the settlement of those privacy complaints, including requirements to delete data and limit how it is used. It is a concrete reason to design dictation so that audio is never sent to a company's servers at all."),
+    ]),
+]

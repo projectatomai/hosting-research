@@ -1,0 +1,48 @@
+GROUPS = [
+    ("Writing tasks down and making plans", [
+        ("Consider it done! Plan making can eliminate the cognitive effects of unfulfilled goals", "Masicampo and Baumeister, Journal of Personality and Social Psychology", "2011", "https://pubmed.ncbi.nlm.nih.gov/21688924/",
+         "Unfinished goals tended to keep popping into people's minds and get in the way of other work, but making a specific plan for them reduced that intrusion, even before the goal was done. Capturing a task with a next step can free up attention."),
+        ("Backward planning: effects of planning direction on predictions of task completion time", "Wiese, Buehler and Griffin, Judgment and Decision Making", "2016", "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/92802E42B5A5D987CAADA7F582C2AE0F/S1930297500007269a.pdf/backward-planning-effects-of-planning-direction-on-predictions-of-task-completion-time.pdf",
+         "Planning steps backward from the deadline led some people to more realistic time estimates than planning forward, though results were not uniform across studies. Working back from a due date is a cheap habit worth trying."),
+        ("Procrastination, deadlines, and performance: self-control by precommitment", "Ariely and Wertenbroch, Psychological Science", "2002", "https://pubmed.ncbi.nlm.nih.gov/12009041/",
+         "Students who set their own deadlines for pieces of work did better than those with a single final deadline, though evenly spaced deadlines set by others worked best. Breaking a project into dated steps helps people follow through."),
+    ]),
+    ("How people actually manage their tasks", [
+        ("What a to-do: studies of task management towards the design of a personal task list manager", "Bellotti et al., ACM CHI", "2004", "https://hci.rwth-aachen.de/materials/conferences/CHI2004/1p735.pdf",
+         "Observing busy professionals, researchers found that to-do lists are used for reminding, prioritizing and planning, and that people juggle lists across paper, email and calendars. A good task tool should be quick to add to and easy to review."),
+        ("Individual differences in personal task management: a field study in an academic setting", "Haraty et al., Graphics Interface", "2012", "https://www.cs.ubc.ca/~joanna/papers/GI2012_Haraty.pdf",
+         "Interviews showed that people manage tasks in very different ways, from heavy planners to people who keep almost nothing written down. One rigid workflow will not suit everyone, so a board should be flexible."),
+        ("How personal task management differs across individuals", "Haraty et al., International Journal of Human-Computer Studies", "2016", "https://www.cs.ubc.ca/labs/edapt/papers/haraty2016_2.pdf",
+         "A larger survey grouped people by how they capture, organize and review tasks, confirming wide differences. The authors suggest tools that start simple and let people add structure as they need it."),
+    ]),
+    ("Interruptions and switching between tasks", [
+        ("No task left behind? Examining the nature of fragmented work", "Mark, González and Harris, ACM CHI", "2005", "https://www.interruptions.net/literature/Mark-CHI05-p321-mark.pdf",
+         "Watching information workers, researchers found their days were broken into short stretches on each task, with frequent interruptions, and that interrupted work was often not picked back up right away. Keeping the state of each task visible helps people return to it."),
+        ("Two sides of the same coin: software developers' perceptions of task switching and task interruption", "Abad et al., EASE (arXiv)", "2018", "https://arxiv.org/abs/1805.05504",
+         "Developers described self-chosen switches very differently from interruptions by others, and found the latter more costly. Letting people choose when to pick up new work, rather than pushing it at them, respects focus."),
+        ("Examining the cognitive processes underlying resumption costs in task-interruption contexts", "Peer-reviewed study (PMC)", "2024", "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10896823/",
+         "Lab experiments examined why it takes time to get back into a task after an interruption, testing whether the old goal fades or is actively pushed aside. Either way, a visible reminder of where you left off can shorten the restart."),
+        ("Opportune moments for task interruptions: examining the cognitive mechanisms underlying interruption-timing effects", "Peer-reviewed study (PMC)", "2025", "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11775001/",
+         "Interruptions that land between steps of a task were less disruptive than those in the middle of one. Notifications from a task tool should wait for natural break points when possible."),
+        ("Why is it so hard to do my work? The challenge of attention residue when switching between work tasks", "Leroy, Organizational Behavior and Human Decision Processes", "2009", "https://ideas.repec.org/a/eee/jobhdp/v109y2009i2p168-181.html",
+         "People who moved to a new task while an earlier one was unfinished carried leftover thoughts about it and did worse on the next task. Closing out a task, or at least noting where it stands, before switching helped."),
+    ]),
+    ("Checklists and visible steps", [
+        ("A surgical safety checklist to reduce morbidity and mortality in a global population", "Haynes et al., New England Journal of Medicine", "2009", "https://pubmed.ncbi.nlm.nih.gov/19144931/",
+         "After eight hospitals in different countries began using a short checklist around surgery, complications and deaths fell. The study was a before-and-after design, not a randomized trial, but it is a strong example of how simple written steps prevent missed work."),
+    ]),
+    ("Boards, Kanban and limiting work in progress", [
+        ("Kanban in software engineering: a systematic mapping study", "Ahmad, Dennehy, Conboy and Oivo, Journal of Systems and Software", "2018", "https://lero.ie/bibliography/kanban-in-software-engineering-a-systematic-mapping-study/",
+         "Reviewing the published research, the authors found Kanban boards were linked with better visibility of work and team communication, though much of the evidence comes from case studies rather than controlled trials. The visual board itself seems to do much of the work."),
+        ("Kanban in software development: a systematic literature review", "Ahmad, Markkula and Oivo, Euromicro SEAA", "2013", "https://ieeexplore.ieee.org/document/6619482",
+         "An earlier review found reported benefits such as clearer view of work and better flow from limiting how many items are in progress at once, alongside challenges in adopting it. Limiting work in progress is a simple idea with real effects on focus."),
+    ]),
+    ("Working alongside AI agents safely", [
+        ("Why AI agents still need you: findings from developer-agent collaborations in the wild", "arXiv preprint", "2025", "https://arxiv.org/abs/2506.12347",
+         "Studying developers working with coding agents on real tasks, the authors found the most successful sessions kept a person involved, breaking work into steps and reviewing results along the way. Agents work best on a board where people can see and steer what they are doing."),
+        ("Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1)", "National Institute of Standards and Technology", "2024", "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+         "This public agency guide lists risks specific to generative AI, such as made-up answers and misuse of data, and suggests practices including human review of outputs. It supports keeping people in charge of what agents do with their tasks."),
+        ("AI Risk Management Framework", "National Institute of Standards and Technology", "2023", "https://www.nist.gov/itl/ai-risk-management-framework",
+         "The broader framework organizes AI risk work into governing, mapping, measuring and managing. Its emphasis on transparency and accountability fits a design where every agent action is visible on the board."),
+    ]),
+]
