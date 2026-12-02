@@ -1,0 +1,16 @@
+{
+  // Interest form for fieldofwhy.ai. Checks Cloudflare Turnstile, then emails the inbox through
+  // Cloudflare Email Service (send_email binding). No Gmail, no third-party mail service.
+  "name": "fieldofwhy-interest",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "routes": [{ "pattern": "fieldofwhy.ai/api/interest*", "zone_name": "fieldofwhy.ai" }],
+  "send_email": [{ "name": "EMAIL" }],
+  "vars": {
+    "INBOX": "hello@projectatom.ai",
+    "FROM_EMAIL": "hello@fieldofwhy.ai",
+    "FROM_NAME": "Field of Why AI",
+    "ALLOWED_ORIGINS": "https://fieldofwhy.ai"
+  }
+  // Secret: TURNSTILE_SECRET (wrangler secret put TURNSTILE_SECRET)
+}
