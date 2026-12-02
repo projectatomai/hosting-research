@@ -17,13 +17,13 @@
    "site": "clearmeadow.ai",
    "id": "checkup",
    "size": "1536x1024",
-   "prompt": "A nurse checking a man’s blood pressure in a bright exam room"
+   "prompt": "A nurse checking a man\u2019s blood pressure in a bright exam room"
   },
   {
    "site": "clearmeadow.ai",
    "id": "family",
    "size": "1536x1024",
-   "prompt": "A pediatric nurse listening to a young child’s heartbeat while the parent holds the child"
+   "prompt": "A pediatric nurse listening to a young child\u2019s heartbeat while the parent holds the child"
   },
   {
    "site": "clearmeadow.ai",
@@ -466,6 +466,114 @@
    "size": "1536x1024",
    "prompt": "A slatted Weathered Teak colored synthetic-lumber Adirondack leg rest topped with a fitted canvas beige outdoor fabric cushion, beside a garden path, close three-quarter view",
    "common": "Photorealistic product and lifestyle photograph, natural light, warm and inviting, true-to-life detail. The chairs are classic Adirondack chairs made of smooth solid synthetic plastic lumber with a subtle matte finish and visible stainless steel carriage bolt heads, not painted wood. No people. No text, no words, no letters, no logos, no watermarks."
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "lanai-g1",
+   "size": "1536x1024",
+   "prompt": "Custom Florida lanai and screen enclosure with crisp bright white aluminum frames and tall panoramic screen panels, two-story high screened roof over a long lap pool, sweeping panoramic view over a golf course lake at sunrise"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "lanai-g2",
+   "size": "1536x1024",
+   "prompt": "Custom Florida lanai and screen enclosure with crisp bright white aluminum frames and tall panoramic screen panels, mansard-style roof, wraparound enclosure around a pool and spa with a waterfall, wide panoramic view across the Gulf of Mexico at golden hour"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "lanai-g3",
+   "size": "1536x1024",
+   "prompt": "Custom Florida lanai and screen enclosure with crisp bright white aluminum frames and tall panoramic screen panels, picture-window style wide panels with no horizontal bars at eye level, uninterrupted panoramic view of a mangrove bay and sailboats"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "lanai-g4",
+   "size": "1536x1024",
+   "prompt": "Custom Florida lanai and screen enclosure with crisp bright white aluminum frames and tall panoramic screen panels, covered lanai section with white tongue-and-groove ceiling, fans and outdoor kitchen, opening to a screened pool deck with a panoramic river view"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "lanai-g5",
+   "size": "1536x1024",
+   "prompt": "Custom Florida lanai and screen enclosure with crisp bright white aluminum frames and tall panoramic screen panels, dome roof over a freeform pool with travertine deck and palms, panoramic sunset view over open water, evening lights glowing"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "lanai-g6",
+   "size": "1536x1024",
+   "prompt": "Custom Florida lanai and screen enclosure with crisp bright white aluminum frames and tall panoramic screen panels, aerial drone view of a luxury waterfront home with a large white screened pool enclosure on a canal opening to a wide bay"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "lanai-g7",
+   "size": "1536x1024",
+   "prompt": "Custom Florida lanai and screen enclosure with crisp bright white aluminum frames and tall panoramic screen panels, at blue hour with soft LED lighting along the white frames, glowing pool, panoramic lake view, very elegant"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "lanai-g8",
+   "size": "1536x1024",
+   "prompt": "Custom Florida lanai and screen enclosure with crisp bright white aluminum frames and tall panoramic screen panels, modest single-story ranch home with a new white screened lanai and dining set, wide panoramic view over a nature preserve pond"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "lanai-g9",
+   "size": "1536x1024",
+   "prompt": "Custom Florida lanai and screen enclosure with crisp bright white aluminum frames and tall panoramic screen panels, gable roof with a tall front entry, panoramic beach dune and ocean view beyond, white outdoor furniture"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "lanai-g10",
+   "size": "1536x1024",
+   "prompt": "Close-up architectural detail of a custom white aluminum lanai: slim white beams, clean welded joints, taut charcoal panoramic screen, the bay blurred beyond in the background"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "lanai-g11",
+   "size": "1536x1024",
+   "prompt": "Custom Florida lanai and screen enclosure with crisp bright white aluminum frames and tall panoramic screen panels, large screened porch with a hot tub, fire table and lounge seating, panoramic view over Florida marsh and sky at dusk"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "lanai-g12",
+   "size": "1536x1024",
+   "prompt": "Custom Florida lanai and screen enclosure with crisp bright white aluminum frames and tall panoramic screen panels, freshly built with a family relaxing by the pool, panoramic view of a lake and palm-lined shore, bright afternoon"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "work-deck",
+   "size": "1536x1024",
+   "prompt": "A new composite deck and pergola on a Florida home, white railings, potted plants, bright day"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "work-living",
+   "size": "1536x1024",
+   "prompt": "A freshly renovated open living room with new oak floors, built-in shelves and soft sage walls, sunny"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "work-exterior",
+   "size": "1536x1024",
+   "prompt": "A Florida stucco home freshly painted soft white with new black-framed impact windows and a new front door, landscaped yard"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "work-garden",
+   "size": "1536x1024",
+   "prompt": "A lush new front-yard landscape with native plants, paver walkway and soft path lights at dusk"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "work-laundry",
+   "size": "1536x1024",
+   "prompt": "A new bright laundry room with white cabinets, new washer and dryer, and a utility sink"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "work-pool",
+   "size": "1536x1024",
+   "prompt": "A resurfaced pool with new tile line and pavers, crystal clear water, white screened enclosure, afternoon"
   }
  ]
 }

@@ -38,6 +38,7 @@ ul.ticks{list-style:none;padding:0;margin:0 0 20px;display:grid;grid-template-co
 details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 20px;margin:0 0 10px}summary{cursor:pointer;font-weight:700;padding:16px 0;min-height:48px;list-style-position:outside}details p{color:var(--mut);margin:0 0 16px}
 .notice{background:var(--soft);border-radius:18px;padding:16px 20px;font-size:16px;margin:0 0 28px;max-width:680px}.notice b{color:var(--a)}
 table.usd{border-collapse:collapse;width:100%%;max-width:560px;margin:8px 0 20px;background:var(--card);border-radius:14px;overflow:hidden}table.usd td{padding:12px 16px;border-bottom:1px solid var(--line)}table.usd td.r{text-align:right;font-weight:700}table.usd small{display:block;color:var(--mut);font-weight:400}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.gal figure{margin:0}.gal .ph{border-radius:18px}.gal figcaption{font-size:14px;color:var(--mut);padding:6px 4px 0}.gal .big{grid-column:span 2;grid-row:span 2}.gal .big .ph img{aspect-ratio:auto;height:100%%}.gal .big .ph{height:100%%}@media (max-width:820px){.gal{grid-template-columns:repeat(2,1fr)}}@media (max-width:520px){.gal{grid-template-columns:1fr}.gal .big{grid-column:auto;grid-row:auto}}
 .diagram{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px}.diagram svg{width:100%%;height:auto}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mut);font-size:14px;display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center}footer a{padding:10px 0}footer .count{margin-left:auto}
 section.priv{padding:20px 0 56px;max-width:720px}section.priv h2{font-size:24px;margin-top:28px}
@@ -48,6 +49,15 @@ section.priv{padding:20px 0 56px;max-width:720px}section.priv h2{font-size:24px;
 
 def img(name, alt, prio=False):
     return f'<div class="ph"><img src="/img/{name}.webp" width="840" height="560" alt="{esc(alt)}"{" fetchpriority=\"high\"" if prio else " loading=\"lazy\""}></div>'
+
+LANAI_GAL = [("lanai-g1","Lap pool and golf-course lake"),("lanai-g2","Pool and spa over the Gulf"),("lanai-g3","Picture-window panels, bay view"),("lanai-g4","Covered lanai and outdoor kitchen"),("lanai-g5","Dome roof at sunset"),("lanai-g6","Waterfront enclosure from above"),("lanai-g7","Evening lighting along the frames"),("lanai-g8","A new lanai on a ranch home"),("lanai-g9","Gable entry, ocean view"),("lanai-g10","Slim white beams, clean joints"),("lanai-g11","Hot tub and fire table at dusk"),("lanai-g12","Family afternoon by the lake")]
+WORK_GAL = [("work-deck","Deck and pergola"),("work-living","Living room renovation"),("work-exterior","Exterior paint and impact windows"),("work-garden","Front-yard landscape"),("work-laundry","Laundry room remodel"),("work-pool","Pool resurfacing")]
+def gallery(items, big_first=True):
+    out = []
+    for n, (im, cap) in enumerate(items):
+        cls = ' class="big"' if big_first and n == 0 else ""
+        out.append(f'<figure{cls}>{img(im, "Custom white panoramic lanai: " + cap if im.startswith("lanai") else cap)}<figcaption>{esc(cap)}</figcaption></figure>')
+    return '<div class="gal">' + "".join(out) + "</div>"
 
 def page(s, title, desc, body, path="/", ld=None):
     d = s["domain"]
@@ -230,6 +240,8 @@ def homegrove():
 <section class="sec split flip"><div>{img("lanai-view", "Inside a custom white Florida lanai with a panoramic water view")}</div><div><span class="eyebrow">Florida lanais</span><h2>Custom white lanais with panoramic views</h2>
 <p>Our construction team designs and builds custom lanais and pool enclosures in crisp white aluminum, with slim frames and tall panoramic screens that keep the bugs out and the view wide open. Our maintenance team keeps them bright, tight and storm-ready for years.</p>
 <a class="btn" href="/services/lanais/">Lanais and screen enclosures</a></div></section>
+<section class="sec"><h2>Panoramic lanais we design and build</h2><p class="sub">Every Homegrove lanai is custom: crisp white aluminum, slim frames and wide screens, so nothing stands between you and the view.</p>{gallery(LANAI_GAL[:6])}<p style="margin-top:20px"><a class="btn ghost" href="/services/lanais/">See all lanais</a></p></section>
+<section class="sec"><h2>Around the home</h2><p class="sub">A few of the kinds of projects our team takes on, inside and out.</p>{gallery(WORK_GAL, False)}</section>
 <section class="sec split"><div>{img("planning", "A Homegrove project lead reviewing a remodel plan with homeowners")}</div><div><h2>You call once. We coordinate the rest.</h2>
 <p>A kitchen remodel can need a plumber, an electrician, a carpenter, a tile setter and a painter. Usually that means five companies and five schedules. With us, one project lead plans every trade in the right order, and you get one plan, one written quote and one point of contact.</p>
 <a class="btn" href="/how-we-work/">How a project works</a></div></section>
@@ -258,7 +270,7 @@ def homegrove():
         prod = '<p>Our plumbers also install and service <a href="/products/">Pureloo integrated bidet toilets</a>.</p>' if sl == "plumbing" else ""
         body = f"""<section class="hero"><div><span class="eyebrow">Homegrove {esc(n.lower())}</span><h1 class="sm">{esc(n)}</h1><p class="lede">{esc(lede)}</p>{prelaunch}
 <div class="btns"><a class="btn ghost" href="/services/">All services</a></div></div>{img(im, n + " by Homegrove", True)}</section>
-<section class="sec"><h2>What we do</h2><ul class="ticks">{''.join(f'<li>{esc(x)}</li>' for x in items)}</ul>{prod}</section>
+<section class="sec"><h2>What we do</h2><ul class="ticks">{''.join(f'<li>{esc(x)}</li>' for x in items)}</ul>{prod}</section>{('<section class="sec"><h2>Our panoramic lanais</h2><p class="sub">Custom white frames, slim beams and tall screen panels, designed around the view.</p>' + gallery(LANAI_GAL) + '</section>') if sl == "lanais" else ""}
 <section class="sec split"><div><h2>How it works</h2><div class="steps" style="grid-template-columns:1fr">
 <div class="step"><h3>Tell us what you need</h3><p>One request covers this job and anything else on your list.</p></div>
 <div class="step"><h3>Get a written quote</h3><p>A clear, upfront quote before any work starts.</p></div>
