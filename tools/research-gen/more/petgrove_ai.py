@@ -38,7 +38,7 @@ GROUPS = [
          "Veterinary advice on lowering kennel cough risk when dogs board during busy seasons, including checking vaccines and watching for coughing afterward. Peak seasons are when crowding, and so risk, is highest."),
         ("Canine parvovirus", "ASPCApro", "", "https://www.aspcapro.org/parvo",
          "Guidance for animal facilities on parvovirus, a hardy virus that survives ordinary cleaners and spreads on surfaces and shoes. It explains why disinfectants proven against non-enveloped viruses and careful cleaning order matter."),
-        ("Parvovirus cleaning and disinfection", "Massachusetts Department of Agricultural Resources", "", "https://www.mass.gov/doc/parvovirus-cleaning-and-disinfection/download",
+        ("Parvovirus cleaning and disinfection", "Commonwealth of Massachusetts, mass.gov", "", "https://www.mass.gov/doc/parvovirus-cleaning-and-disinfection/download",
          "A publicly issued step-by-step on cleaning before disinfecting, contact times and which product types work against parvovirus. A ready template for a daily sanitation plan."),
     ]),
     ("Play groups and standards of care", [

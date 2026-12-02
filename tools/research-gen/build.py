@@ -141,11 +141,11 @@ def research_main(domain, name, site, imgs=None):
     return '\n'.join(out)
 
 
-def build(domain, site, d=None, name=None):
+def build(domain, site, d=None, name=None, tpl_file=None):
     d = d or os.path.join(ROOT, domain)
     if not os.path.isdir(d):
         print('skip (no folder)', domain); return
-    tpl_path = next((p for p in [os.path.join(d, 'careers', 'index.html'), os.path.join(d, 'privacy', 'index.html')] if os.path.exists(p)), None)
+    tpl_path = tpl_file or next((p for p in [os.path.join(d, 'careers', 'index.html'), os.path.join(d, 'privacy', 'index.html')] if os.path.exists(p)), None)
     if not tpl_path:
         print('skip (no template)', domain); return
     tpl = open(tpl_path).read()
@@ -196,6 +196,10 @@ def build(domain, site, d=None, name=None):
 
 
 if __name__ == '__main__':
+    if sys.argv[1:2] == ['--into']:  # build one site into another folder: --into DOMAIN DIR NAME [TEMPLATE.html]
+        _, dom, folder, nm, *t = sys.argv[1:]
+        build(dom, SITES[dom], d=folder, name=nm, tpl_file=t[0] if t else None)
+        sys.exit(0)
     only = set(sys.argv[1:])
     for domain, site in SITES.items():
         if only and domain not in only: continue
