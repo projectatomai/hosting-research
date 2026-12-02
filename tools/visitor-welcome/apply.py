@@ -15,7 +15,7 @@ ASSETS = ('visitor-odometer.v1.css', 'visitor-odometer.v1.js')
 SITES = {
     'brightiris.ai': 'brightiris', 'brightpatchstories.com': 'brightpatchstories', 'calendarley.ai': 'calendarley',
     'carryspan.ai': 'carryspan', 'champagnedamage.com': 'champagnedamage', 'chewandrinse.com': 'chewandrinse',
-    'clearmeadow.ai': 'clearmeadow', 'clothworks.ai': 'clothworks', 'commongrocer.ai': 'commongrocer',
+    'clearmeadow.ai': 'clearmeadow', 'clearwake.ai': 'clearwake', 'clothworks.ai': 'clothworks', 'commongrocer.ai': 'commongrocer',
     'commonwakemarine.org': 'commonwakemarine', 'cyclical.systems': 'cyclical', 'evenharbor.ai': 'evenharbor',
     'fieldofwhy.ai': 'fieldofwhy', 'groundroom.ai': 'groundroom', 'homeandroad.ai': 'homeandroad',
     'homegrove.ai': 'homegrove', 'jotkey.ai': 'jotkey', 'kindpaw.ai': 'kindpaw', 'laceless.ai': 'laceless',
