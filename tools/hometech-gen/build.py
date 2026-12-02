@@ -137,10 +137,10 @@ BOLT_SVG = """<div class="diagram"><svg viewBox="0 0 960 400" role="img" aria-la
 <rect x="640" y="160" width="120" height="80" rx="6" stroke-dasharray="6 5"/>
 <rect x="645" y="185" width="18" height="30" rx="3" fill="currentColor" stroke="none"/>
 <path d="M560 200h40" stroke="var(--a)" stroke-width="3" stroke-dasharray="4 4"/></g>
-<g stroke="currentColor" stroke-width="1.2"><path d="M535 180v-60h-90"/><path d="M654 185v-95h120"/><path d="M460 230v70"/><path d="M700 240v60"/></g>
+<g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M535 180v-84h-25"/><path d="M654 185v-95h120"/><path d="M460 230v70"/><path d="M700 240v60"/></g>
 <text x="60" y="150">Lock body</text><text class="m" x="60" y="170">motor, gears, secure chip</text>
-<text x="300" y="112">Bolt-tip sensor</text><text class="m" x="300" y="130">Hall-effect, sealed in the tip</text>
-<text x="780" y="86">Strike magnet</text><text class="m" x="780" y="104">tiny magnet in the strike plate</text>
+<text x="300" y="88">Bolt-tip sensor</text><text class="m" x="300" y="106">Hall-effect, sealed in the tip</text>
+<text x="780" y="86">Strike magnet</text><text class="m" x="780" y="104">set in the strike plate</text>
 <text x="400" y="318">Stainless deadbolt</text><text class="m" x="400" y="336">1 inch throw</text>
 <text x="660" y="318">Strike hole</text><text class="m" x="660" y="336">the bolt must line up with it</text>
 <text x="40" y="380" class="m">Strong, centered signal = door shut and lined up, so the bolt throws. Weak or off-center = door open or shifted, so it stays put and alerts you.</text>
