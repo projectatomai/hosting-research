@@ -106,7 +106,7 @@ P = {
   'An agent explaining a plain-language policy to a family at their kitchen table',
   'A small insurance team reviewing storm preparedness photos together in an office',
   'Close-up of house keys and car keys on a kitchen counter beside a folded paper form'],
- 'paygrove.ai': [
+ 'paywell.company': [
   'A cheerful cafe team behind the counter at the start of a shift, laughing together',
   'A team member checking a phone with a friendly expression on a break outside a shop',
   'A small crew gathered around a table for a weekly check-in, giving each other high fives',

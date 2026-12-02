@@ -423,15 +423,15 @@ SITES['neverwastv.com'] = dict(
      "A replication study from Raymond Mar's lab on the links between how much fiction people take in and how well they understand others."),
   ])
 
-SITES['paygrove.ai'] = dict(
-  intro="Paygrove pays a guaranteed wage plus daily Bitcoin bonuses and replaces tips with ratings. Here is the public research and rules behind that design.",
+SITES['paywell.company'] = dict(
+  intro="Paywell pays a guaranteed wage plus daily Bitcoin bonuses and replaces tips with ratings. Here is the public research and rules behind that design.",
   items=[
     ("Tipping culture in America: public sees a changed landscape", "Pew Research Center", "2023", "https://www.pewresearch.org/2023/11/09/tipping-culture-in-america-public-sees-a-changed-landscape/",
      "Most Americans say tipping is expected in more places than it used to be, and many are unsure how much to tip or feel pressured by tip screens."),
     ("Race differences in tipping", "Michael Lynn, Cornell University", "2020", "https://ecommons.cornell.edu/bitstream/handle/1813/71090/Lynn_202006_20Race_20differences.pdf",
      "Decades of research by Cornell's tipping expert show that tips depend on many things besides service quality, including the race of customers and workers. Ratings tied to a fair wage avoid that."),
     ("Minimum wages for tipped employees", "U.S. Department of Labor", "", "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped",
-     "The federal and state rules that let employers pay tipped workers a lower cash wage and count tips toward the minimum wage. Paygrove does not use a tip credit."),
+     "The federal and state rules that let employers pay tipped workers a lower cash wage and count tips toward the minimum wage. Paywell does not use a tip credit."),
     ("IRS virtual currency guidance (Notice 2014-21)", "Internal Revenue Service", "2014", "https://www.irs.gov/pub/irs-news/IR-14-036.pdf",
      "The IRS says virtual currency paid to employees counts as wages and is taxed like wages, with normal withholding and reporting. That is how our Bitcoin bonuses are handled."),
   ])

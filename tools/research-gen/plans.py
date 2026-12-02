@@ -265,16 +265,16 @@ PLANS['homeandroad.ai'] = dict(
     decided=['Florida first, auto and home first.', 'Plain-English policies.'],
     next=['Florida approval of our name and forms.'])
 
-PLANS['paygrove.ai'] = dict(
+PLANS['paywell.company'] = dict(
     status='Built in test mode. Nothing real moves yet.',
-    about=['Paygrove is a pay and ratings platform for teams with no tipping. Team members earn at least the legal minimum wage through normal payroll, plus a daily performance bonus, paid out automatically in Bitcoin, handled as wages with normal withholding.',
+    about=['Paywell is a pay and ratings platform for teams with no tipping. Team members earn at least the legal minimum wage through normal payroll, plus a daily performance bonus, paid out automatically in Bitcoin, handled as wages with normal withholding.',
            'The bonus comes from a score: customer reviews count for 60% and teammate reviews for 40%. Three levels, Explorer, Builder and Guide, set each person\'s share. Ratings never touch wages or bonuses already earned, and every team member can dispute a rating.'],
     how=[('Work', 'Team members are paid at least minimum wage through normal payroll.'),
          ('Rate', 'Customers rate visits; teammates review each other privately each week.'),
          ('Score', 'Scores roll over four weeks so one bad day does not matter.'),
          ('Bonus', 'Every day a performance bonus is paid out automatically in Bitcoin, on the pay stub as wages.'),
          ('Talk', 'Team chat with reactions and shout-outs keeps it friendly.')],
-    org=N('Paygrove', N('Team app', N('Pay and wallet'), N('Ratings'), N('Team chat')), N('Payroll partners'), N('Fairness review for disputes')),
+    org=N('Paywell', N('Team app', N('Pay and wallet'), N('Ratings'), N('Team chat')), N('Payroll partners'), N('Fairness review for disputes')),
     decided=['No tipping, ever.', 'Three levels: Explorer, Builder and Guide.', 'Passkey sign-in only.'],
     next=['Licensed payroll and custody partners.', 'Phone apps after the money flows are approved.'])
 
@@ -534,7 +534,7 @@ EARN = {
     'groundroom.ai': 'Groundroom is free while it is a design project. How it will sustain itself is still being decided.',
     'evenharbor.ai': 'Like any community bank, Evenharbor will earn mainly from the difference between the interest it earns on loans to neighbors and local shops and the interest it pays on deposits, plus ordinary account services. Starting capital comes from investors who buy shares, and new banks usually take a few years to break even.',
     'homeandroad.ai': 'Like any insurer, Home & Road collects premiums from policyholders, pays claims, and invests reserves held for future claims. Helping customers prevent losses keeps claims and premiums down.',
-    'paygrove.ai': 'Paygrove is planned as a service that companies use to run pay, ratings and team chat. How companies will pay for it is still being decided. Bonuses are always funded by the company, never by customers.',
+    'paywell.company': 'Paywell is planned as a service that companies use to run pay, ratings and team chat. How companies will pay for it is still being decided. Bonuses are always funded by the company, never by customers.',
     'cypressinbloom.com': 'The store earns from selling licensed cannabis products and our own Cypress One battery, under Washington rules. Team members earn steady pay plus performance bonuses.',
     'sunlaid.com': 'Homeowners pay for each solar, Solar Roof or battery installation, and for service afterward.',
     'hellolightwell.com': 'Lightwell plans to sell its own fixtures directly. It is still a concept.',

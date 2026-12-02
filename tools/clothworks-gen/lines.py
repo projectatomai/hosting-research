@@ -108,7 +108,7 @@ page('custom/', 'Custom printing', 'Custom printed Clothworks stretch tees for t
 <div class="pic">{img('graphic-tee', 'White stretch tee with a vivid abstract ribbon print', 1024, 1024)}</div></div></section>
 <p class="note">Custom printing opens after our first collection. It isn't available yet.</p>''')
 
-BONUS_DIAGRAM = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "paygrove-gen", "bonus_diagram.html")).read()
+BONUS_DIAGRAM = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "paywell-gen", "bonus_diagram.html")).read()
 # ---- Fair pay
 page('fair-pay/', 'Fair pay and Bitcoin basics', 'How Clothworks pays its team: part-time roles, a guaranteed wage, daily Bitcoin bonuses and no tipping. Plus Bitcoin basics: fees, price changes, taxes and wallet safety.', '''
 <section class="hero" style="grid-template-columns:1fr"><div><h1>Fair pay. No tipping.</h1><p class="lede" style="max-width:720px">How we pay the people who make and deliver our clothes, and what everyone on our team should know about Bitcoin.</p></div></section>

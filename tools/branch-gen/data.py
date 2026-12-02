@@ -70,8 +70,6 @@ SITES = {
    'Anyone can start their own branch of Noctvrne without asking us, and can give it a different name. ' + PD, False),
  'otherworldvision.com': ('Start your own branch',
    'Anyone can start their own branch of Otherworld Vision without asking us, and can give it a different name. ' + PD, False),
- 'paygrove.ai': ('Open your own branch',
-   'Anyone can open their own branch of Paygrove for their own team, without asking us, and can give it a different name. ' + PD, False),
  'paywell.company': ('Start your own branch',
    'Anyone can start their own branch of Paywell without asking us, and can give it a different name. ' + PD, False),
  'pureloo.ai': ('Start your own branch',

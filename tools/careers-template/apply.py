@@ -4,7 +4,7 @@
 - Rebuilds the content (<main>) of every domain-sites/<site>/careers/index.html from ONE
   template: "Join our team", the site's own role list, quick facts, the one-field form,
   our pay promise, how bonuses are worked out (the full-width bonus diagram from
-  tools/paygrove-gen/bonus_diagram.html), and fairness. Never says "application".
+  tools/paywell-gen/bonus_diagram.html), and fairness. Never says "application".
 - Adds "Careers" to the main menu of every page that has a header menu.
 - Adds a "Join our team" band to every home page, above the footer.
 Run after every generator and AFTER tools/site-shell/apply.py. Idempotent.
@@ -15,7 +15,7 @@ from bs4 import BeautifulSoup
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SITES = os.path.join(REPO, "domain-sites")
-DIAGRAM = open(os.path.join(REPO, "tools", "paygrove-gen", "bonus_diagram.html"), encoding="utf-8").read().strip()
+DIAGRAM = open(os.path.join(REPO, "tools", "paywell-gen", "bonus_diagram.html"), encoding="utf-8").read().strip()
 SKIP_DIRS = {"functions", "assets"}
 SKIP_PATHS = ("/x/", "/app/", "/research/img/")
 GENERIC_LEDE = re.compile(r"(always glad to hear from people|tell us (what|a little)|how we can reach you|send us a short request)", re.I)

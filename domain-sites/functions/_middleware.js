@@ -2,12 +2,12 @@
 // evenharbor.ai/x -> /evenharbor.ai/x. www. is redirected to the bare domain.
 // Brand aliases: these domains 301 to their main site.
 import { clearwakeFetch } from './clearwake-fetch.js';
-import { paygroveApi } from './paygrove-api.js';
+import { paywellApi } from './paywell-api.js';
 import { tradenookApi } from './tradenook-api.ts';
 import { NO_ORPHANS } from './_no-orphans.js';
 
 // Branch previews (<branch>.atom-domain-sites.pages.dev) for sites whose domain isn't attached yet.
-const PREVIEWS = { paygrove: 'paygrove.ai', sidestreet: 'sidestreetmakers.com' };
+const PREVIEWS = { sidestreet: 'sidestreetmakers.com' };
 
 const ALIASES = {
   'inkspring.si': 'inkspring.ai',
@@ -46,8 +46,8 @@ async function route({ request, env, next }) {
   if (host.endsWith('.pages.dev') && PREVIEWS[host.split('.')[0]]) host = PREVIEWS[host.split('.')[0]];
   // Local testing: `wrangler pages dev --binding DEV_HOST=tradenook.ai` serves that site on localhost.
   if (host === 'localhost' && env.DEV_HOST) host = env.DEV_HOST;
-  if (host === 'paygrove.ai') {
-    if (url.pathname.startsWith('/api/rate/') || url.pathname.startsWith('/api/vault/') || url.pathname === '/.well-known/assetlinks.json') return paygroveApi(request, env, url.pathname);
+  if (host === 'paywell.company') {
+    if (/^\/api\/(rate|vault|app|chain)\//.test(url.pathname)) return paywellApi(request, env, url.pathname);
     if (/^\/r\/[A-Za-z0-9_.-]+\/?$/.test(url.pathname)) url.pathname = '/rate/';
   }
   // Tradenook market API (TypeScript, D1). The market itself is static pages in /tradenook.ai/market/.
