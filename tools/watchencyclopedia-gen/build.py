@@ -69,7 +69,7 @@ def page(path, title, desc, body, full_title=None, schema=None, scripts="", imag
 <link rel="icon" href="{W.FAV}"><link rel="stylesheet" href="/assets/site.css?v={VER}">{ld}</head><body><div class="wrap">
 <header><a class="brand" href="/">{W.LOGO}{NAME}</a><button class="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav">{navh}</nav></header>
 {body}
-<footer><span>&copy; {NAME}</span><span><a href="/about/">About</a> &middot; <a href="/careers/">Careers</a> &middot; <a href="/privacy/">Privacy</a></span></footer>
+<footer><span>{NAME}</span><span><a href="/about/">About</a> &middot; <a href="/careers/">Careers</a> &middot; <a href="/privacy/">Privacy</a></span></footer>
 </div><script>(function(){{var b=document.querySelector('.menu'),n=document.getElementById('nav');b.addEventListener('click',function(){{var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}})}})();</script>{scripts}</body></html>"""
 
 W.page = page  # the wristwatch pages use the new shell

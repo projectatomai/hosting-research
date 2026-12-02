@@ -55,7 +55,7 @@ table.spec{border-collapse:collapse;width:100%;background:var(--card);border-rad
 def pg(title, desc, body, path, ld=None):
     out = page(S, title, desc, body, path, ld)
     out = out.replace("</head>", EXTRA_CSS + "</head>", 1)
-    foot = ('<footer><span>&copy; Everbuilt</span><a href="/designs/">Open designs</a><a href="/fair-pay/">Fair pay</a>'
+    foot = ('<footer><span>Everbuilt</span><a href="/designs/">Open designs</a><a href="/fair-pay/">Fair pay</a>'
             '<a href="/research/">Research</a><a href="/careers/">Careers</a><a href="/privacy/">Privacy</a></footer>')
     out = re.sub(r"<footer>.*?</footer>", lambda _: rel(foot, path), out, count=1, flags=re.S)
     return out

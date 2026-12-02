@@ -39,7 +39,7 @@ section.priv{padding:40px 0 56px;max-width:720px}section.priv h2{font-size:24px;
 @media (max-width:860px){.item.tall{grid-row:auto}.item.tall .pic{aspect-ratio:2/3}.hero,.split{grid-template-columns:1fr;padding-top:20px}.grid,.lab{grid-template-columns:1fr}nav{gap:14px}}
 """
 NAV = '<header><a class="brand" href="/">Clothworks</a><nav><a href="/#clothes">Clothes</a><a href="/#shoes">Shoes</a><a href="/#day-and-night">Day and night</a><a href="/#remade">Remade</a><a href="/fabric/">Fabric</a></nav></header>'
-FOOT = '<footer>&copy; Clothworks</footer>'
+FOOT = '<footer>Clothworks</footer>'
 
 def page(path, title, desc, body, extra=''):
     url = D + path

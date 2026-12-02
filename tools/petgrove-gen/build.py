@@ -42,7 +42,7 @@ def page(path, title, desc, og, body, solid=False, extra=""):
 <main id="main">
 {body}
 </main>
-<footer><div class="wrap">&copy; Petgrove <span aria-hidden="true">·</span> <a href="/careers/">Careers</a> <span aria-hidden="true">·</span> <a href="/fair-pay/">Fair pay</a> <span aria-hidden="true">·</span> <a href="/privacy/">Privacy</a></div></footer>
+<footer><div class="wrap">Petgrove <span aria-hidden="true">·</span> <a href="/careers/">Careers</a> <span aria-hidden="true">·</span> <a href="/fair-pay/">Fair pay</a> <span aria-hidden="true">·</span> <a href="/privacy/">Privacy</a></div></footer>
 </body></html>
 '''
 

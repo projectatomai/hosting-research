@@ -66,7 +66,7 @@ def page(d,dom,body,title,desc):
 <style>{CSS.replace('ACCENT',d['accent'])}</style></head><body><div class="wrap">
 <header><a class="brand" href="/"><span class="dot"></span>{e(d['name'])}</a></header>
 {body}
-<footer><span>&copy; {e(d["name"])}</span></footer>
+<footer><span>{e(d["name"])}</span></footer>
 </div></body></html>"""
 HAND_BUILT={"watchencyclopedia.org"}  # built by tools/watchencyclopedia-gen/build.py
 for dom,d in SITES.items():

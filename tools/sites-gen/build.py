@@ -58,7 +58,7 @@ def page(s, title, desc, body, path="/"):
 <style>{CSS % s['c']}</style>{care_style}</head><body><div class="wrap">
 <header><a class="brand" href="/">{s['icon'].replace('<svg ', '<svg aria-hidden="true" ', 1)}{esc(s['name'])}</a><nav>{''.join(f'<a href="/#{a}">{esc(t)}</a>' for a, t in s['nav'])}</nav></header>
 {body}
-<footer>&copy; {esc(s['name'])} <span aria-hidden="true">·</span> {s.get('foot', '')}<a href="/careers/">Careers</a></footer>
+<footer>{esc(s['name'])} <span aria-hidden="true">·</span> {s.get('foot', '')}<a href="/careers/">Careers</a></footer>
 </div></body></html>"""
 
 def write(path, text):

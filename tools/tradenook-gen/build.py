@@ -39,7 +39,7 @@ def page(path, title, desc, og, body, solid=False):
 </head><body>
 <header class="top{" solid" if solid else ""}"><div class="wrap"><a class="brand" href="/">{LOGO}Tradenook</a><nav>{nav}</nav></div></header>
 {body}
-<footer><div class="wrap">&copy; Tradenook <span aria-hidden="true">·</span> <a href="/research/">Research</a> <span aria-hidden="true">·</span> <a href="/careers/">Careers</a></div></footer>
+<footer><div class="wrap">Tradenook <span aria-hidden="true">·</span> <a href="/research/">Research</a> <span aria-hidden="true">·</span> <a href="/careers/">Careers</a></div></footer>
 </body></html>
 '''
 

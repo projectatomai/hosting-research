@@ -39,7 +39,7 @@ def head(path, title, desc, extra=""):
 '''
 
 FOOT = '''</main>
-<div class="wrap"><footer class="site">&copy; Paygrove <span aria-hidden="true">·</span> <a href="/careers/">Careers</a></footer></div>
+<div class="wrap"><footer class="site">Paygrove <span aria-hidden="true">·</span> <a href="/careers/">Careers</a></footer></div>
 <script src="/assets/count.js" defer></script>
 </body>
 </html>

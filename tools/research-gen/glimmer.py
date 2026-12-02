@@ -27,7 +27,7 @@ def brand(domain):
     for rel in ('careers/index.html', 'privacy/index.html', 'index.html'):
         p = os.path.join(ROOT, domain, rel)
         if os.path.exists(p):
-            m = re.search(r'(?:&copy;|©)\s*([^<·]+?)\s*(?:<|·)', open(p).read())
+            m = re.search(r'(?:|)\s*([^<·]+?)\s*(?:<|·)', open(p).read())
             if m:
                 return html.unescape(m.group(1).strip())
     return domain

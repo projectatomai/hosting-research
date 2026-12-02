@@ -22,7 +22,7 @@ e = lambda s: html.escape(s, quote=True)
 
 
 def brand_name(page):
-    m = re.search(r'&copy;\s*([^<·]+?)\s*(?:<|·)', page) or re.search(r'©\s*([^<·]+?)\s*(?:<|·)', page)
+    m = re.search(r'\s*([^<·]+?)\s*(?:<|·)', page) or re.search(r'\s*([^<·]+?)\s*(?:<|·)', page)
     return html.unescape(m.group(1).strip()) if m else None
 
 

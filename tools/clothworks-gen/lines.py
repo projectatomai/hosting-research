@@ -10,7 +10,7 @@ D = 'https://clothworks.ai'
 
 NAV = ('<header><a class="brand" href="/">Clothworks</a><nav><a href="/#clothes">Clothes</a><a href="/everyday/">Everyday stretch</a>'
        '<a href="/#shoes">Shoes</a><a href="/tagless/">Tagless</a><a href="/custom/">Custom printing</a><a href="/#remade">Remade</a><a href="/fabric/">Fabric</a></nav></header>')
-FOOT = '<footer>&copy; Clothworks <span aria-hidden="true">·</span> <a href="/fair-pay/">Fair pay</a> <span aria-hidden="true">·</span> <a href="/careers/">Careers</a></footer>'
+FOOT = '<footer>Clothworks <span aria-hidden="true">·</span> <a href="/fair-pay/">Fair pay</a> <span aria-hidden="true">·</span> <a href="/careers/">Careers</a></footer>'
 EXTRA_CSS = ('.ticks{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:8px}.ticks li{padding-left:26px;position:relative;color:var(--mut)}'
              '.ticks li::before{content:"";position:absolute;left:4px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--fg)}'
              '.label{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);border:1.5px dashed var(--line);border-radius:20px;padding:22px;font-size:14.5px;line-height:1.7;color:var(--mut)}'
@@ -141,7 +141,7 @@ for root, _, files in os.walk(SITE):
         if not f.endswith('.html'): continue
         p = os.path.join(root, f); s = open(p).read(); o = s
         s = re.sub(r'<header><a class="brand" href="/">Clothworks</a><nav>.*?</nav></header>', NAV, s)
-        s = s.replace('<footer>&copy; Clothworks <span aria-hidden="true">·</span> <a href="/careers/">Careers</a></footer>', FOOT)
+        s = s.replace('<footer>Clothworks <span aria-hidden="true">·</span> <a href="/careers/">Careers</a></footer>', FOOT)
         s = s.replace("Fabric, sewing thread, waistband, drawcord and tag are all one fiber.", "Fabric, sewing thread, waistband, drawcord and the print inside are all one fiber.")
         s = s.replace("Each piece has a small tag that knows what it's made of. Scan it,", "Each piece has a small code printed inside, where a tag would be. Scan it,")
         if f == 'index.html' and root.rstrip('/').endswith('clothworks.ai') and 'id="everyday"' not in s:

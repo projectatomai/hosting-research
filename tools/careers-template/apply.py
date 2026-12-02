@@ -37,13 +37,14 @@ main.ct-main{max-width:1180px!important;width:100%;margin:0 auto!important;paddi
 .ct-cards h3{font-size:19px;margin:0 0 6px}.ct-cards p{font-size:16px;margin:0;opacity:.88}
 .ct-join{border:2px solid currentColor;border-radius:24px;padding:28px;max-width:760px}
 .ct-join label{display:block;font-weight:700;font-size:19px;margin:0 0 10px}
+.ct-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}.ct-join input{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px 16px;border-radius:14px;border:1.5px solid rgba(127,127,127,.5);background:transparent;color:inherit}
 .ct-join textarea{width:100%;min-height:150px;box-sizing:border-box;font:inherit;font-size:17px;padding:14px 16px;border-radius:16px;border:1.5px solid rgba(127,127,127,.5);background:transparent;color:inherit}
 .ct-join button{margin-top:14px;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:17px;padding:14px 28px;border-radius:999px;background:currentColor}
 .ct-join button span{color:#fff;mix-blend-mode:difference}
 .ct-hp{position:absolute;left:-9999px}
 .ct-main .ct-small{font-size:15px;opacity:.75}
 @media (max-width:900px){.ct-facts{grid-template-columns:1fr 1fr}.ct-cards{grid-template-columns:1fr}}
-@media (max-width:520px){.ct-facts{grid-template-columns:1fr}.ct-join{padding:20px}}
+@media (max-width:520px){.ct-facts,.ct-row{grid-template-columns:1fr}.ct-join{padding:20px}}
 </style>"""
 
 def site_name(soup, domain):
@@ -75,12 +76,14 @@ def careers_main(name, roles, has_fair_pay):
     more = '<p><a href="/fair-pay/">Read our full fair pay policy</a></p>' if has_fair_pay else ""
     return f"""{CSS}
 <section><span class="ct-eyebrow">Careers</span><h1>Join our team</h1>
-<p class="ct-lede">We're looking for people to join our team at {n}. No résumé needed. Tell us what you'd like to do and how to reach you, and we'll get back to you.</p>
+<p class="ct-lede">We're looking for people to join our team at {n}. No résumé needed. Tell us your name, your email and what you'd like to do, and we'll get back to you.</p>
 {roles_p}
 <div class="ct-facts"><div><b>Part-time</b>Up to 39 hours a week, hours you choose with us</div><div><b>Guaranteed wage</b>Paid in U.S. dollars, on time, every time</div><div><b>Daily Bitcoin bonus</b>Paid out automatically, every day</div><div><b>Holistic health care</b>Through the holistic clinics we work with</div></div></section>
 <section><form id="cr-form" class="ct-join" novalidate>
-<label for="cr-request">Tell us about you</label>
-<textarea id="cr-request" name="request" required maxlength="4000" rows="6" placeholder="What work would you like to do with us? Add an email or phone number so we can reply."></textarea>
+<div class="ct-row"><div><label for="cr-name">Name</label><input id="cr-name" name="name" required maxlength="120" autocomplete="name"></div>
+<div><label for="cr-email">Email</label><input id="cr-email" name="email" type="email" required maxlength="200" autocomplete="email"></div></div>
+<label for="cr-request">Message</label>
+<textarea id="cr-request" name="request" required maxlength="4000" rows="6" placeholder="What work would you like to do with us?"></textarea>
 <div class="ct-hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
 <button type="submit"><span>Join our team</span></button>
 <p id="cr-msg" class="cr-msg" role="status" aria-live="polite"></p>
@@ -141,6 +144,19 @@ def add_home_band(s):
         if i != -1: return s[:i] + HOME_BAND + s[i:]
     return s
 
+CAREERS_JS = """(function(){var f=document.getElementById('cr-form');if(!f)return;var m=document.getElementById('cr-msg');
+f.addEventListener('submit',function(e){e.preventDefault();
+var E=f.elements,n=(E['name'].value||'').trim(),em=(E['email'].value||'').trim(),t=E['request'].value.trim();
+if(!n){m.textContent='Please add your name.';return;}
+if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(em)){m.textContent='Please add a valid email.';return;}
+if(!t){m.textContent='Please write a short message.';return;}
+var b=f.querySelector('button');b.disabled=true;m.textContent='Sending…';
+fetch('/api/request',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({request:'Name: '+n+'\\nEmail: '+em+'\\n\\n'+t,name:n,email:em,message:t,site:location.hostname,website:E['website'].value})})
+.then(function(r){if(!r.ok)throw 0;f.reset();m.textContent='Thanks. We got your note and will be in touch about joining our team.';})
+.catch(function(){m.textContent='That didn’t go through. Please try again in a minute.';})
+.then(function(){b.disabled=false;});});})();
+"""
+
 def do_careers(path, domain):
     s = open(path, encoding="utf-8").read()
     soup = BeautifulSoup(s, "html.parser")
@@ -172,6 +188,7 @@ def main():
         cp = os.path.join(root, "careers", "index.html")
         has_careers = os.path.isfile(cp)
         if has_careers:
+            open(os.path.join(root, "careers", "careers.js"), "w", encoding="utf-8").write(CAREERS_JS)
             new = do_careers(cp, d)
             if new != open(cp, encoding="utf-8").read():
                 open(cp, "w", encoding="utf-8").write(new); nc += 1

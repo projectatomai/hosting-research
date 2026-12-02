@@ -23,7 +23,7 @@ ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 
 NAV = ('<header><a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="var(--a)"/>'
        '<circle cx="16" cy="16" r="9" fill="var(--ac)"/><circle cx="16" cy="16" r="4" fill="var(--a)"/><circle cx="19" cy="13" r="1.6" fill="#fff"/></svg>Bright Iris</a>'
        '<nav><a href="/#habits">Daily habits</a><a href="/desk-setup/">Desk setup</a><a href="/without-glasses/">Without glasses</a><a href="/medicines/">Medicines</a><a href="/research/">Research</a></nav></header>')
-FOOT = '<footer>&copy; Bright Iris <span aria-hidden="true">·</span> <a href="/research/">Research</a> <span aria-hidden="true">·</span> <a href="/privacy/">Privacy</a> <span aria-hidden="true">·</span> <a href="/careers/">Careers</a></footer>'
+FOOT = '<footer>Bright Iris <span aria-hidden="true">·</span> <a href="/research/">Research</a> <span aria-hidden="true">·</span> <a href="/privacy/">Privacy</a> <span aria-hidden="true">·</span> <a href="/careers/">Careers</a></footer>'
 PD = ('<p class="pd"><b>Public domain.</b> Everything we write on this site is public domain (CC0). Copy it, share it, translate it or build on it, no permission needed. '
       'The studies we link to belong to their own authors.</p>')
 NOTADVICE = ('<div class="warn"><b>Not medical advice.</b> We are a research group, not a clinic. We have no locations and offer no exams, treatments or appointments. '

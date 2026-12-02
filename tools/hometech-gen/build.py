@@ -314,7 +314,7 @@ def main():
     import re, glob
     for f in glob.glob(os.path.join(out, "**", "*.html"), recursive=True):
         t = open(f).read()
-        m = re.search(r'<footer><span>&copy; [^<]+</span><a href="([^"]*)fair-pay/">', t)
+        m = re.search(r'<footer><span>[^<]+</span><a href="([^"]*)fair-pay/">', t)
         if m and "concepts/\">Concepts" not in t:
             pre = m.group(1)
             t = t.replace(m.group(0), m.group(0)[:m.group(0).index("<a ")] + f'<a href="{pre}concepts/">Concepts</a><a href="{pre}recycling/">Recycling</a><a href="{pre}research/">Research</a>' + m.group(0)[m.group(0).index("<a "):], 1)

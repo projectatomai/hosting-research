@@ -74,7 +74,7 @@ def page(s, title, desc, body, path="/", ld=None):
 <main id="main">
 {body}
 </main>
-<footer><span>&copy; {esc(s['name'])}</span><a href="/fair-pay/">Fair pay</a><a href="/careers/">Careers</a><a href="/privacy/">Privacy</a></footer>
+<footer><span>{esc(s['name'])}</span><a href="/fair-pay/">Fair pay</a><a href="/careers/">Careers</a><a href="/privacy/">Privacy</a></footer>
 </div></body></html>"""
     return rel(out, path)
 
