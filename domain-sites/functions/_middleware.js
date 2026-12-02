@@ -2,6 +2,10 @@
 // evenharbor.ai/x -> /evenharbor.ai/x. www. is redirected to the bare domain.
 // Brand aliases: these domains 301 to their main site.
 import { clearwakeFetch } from './clearwake-fetch.js';
+import { paygroveApi } from './paygrove-api.js';
+
+// Branch previews (<branch>.atom-domain-sites.pages.dev) for sites whose domain isn't attached yet.
+const PREVIEWS = { paygrove: 'paygrove.ai' };
 
 const ALIASES = {
   'inkspring.si': 'inkspring.ai',
@@ -24,6 +28,11 @@ export async function onRequest({ request, env, next }) {
   }
   // Clearwake on the web loads pages through clearwake.ai/fetch (filter in Rust, clearwake_fetch.wasm).
   if (url.pathname === '/fetch' && host === 'clearwake.ai') return clearwakeFetch(request);
+  if (host.endsWith('.pages.dev') && PREVIEWS[host.split('.')[0]]) host = PREVIEWS[host.split('.')[0]];
+  if (host === 'paygrove.ai') {
+    if (url.pathname.startsWith('/api/rate/')) return paygroveApi(request, env, url.pathname);
+    if (/^\/r\/[A-Za-z0-9_.-]+\/?$/.test(url.pathname)) url.pathname = '/rate/';
+  }
   if (host.endsWith('.pages.dev') || host === 'localhost') return next();
   const assetUrl = new URL(url);
   assetUrl.pathname = '/' + host + url.pathname;

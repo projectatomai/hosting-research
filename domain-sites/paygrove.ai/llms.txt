@@ -1,0 +1,10 @@
+# Paygrove
+> Paygrove is a pay and customer-ratings platform in development. Team members get a guaranteed wage through normal payroll, a weekly company-funded Bitcoin bonus always shown in U.S. dollars, and a rating bonus that grows with great customer ratings. Customers rate visits through a one-time link (receipt QR code, text or email) with no app, no account and no tip.
+
+- [How it works](https://paygrove.ai/how-it-works/): pay parts, rating points, safeguards, disputes, fraud checks
+- [Fair pay. No tipping.](https://paygrove.ai/fair-pay/): the employment policy every Paygrove company follows
+- [Bitcoin basics](https://paygrove.ai/learn/): holding, sending, spending, converting, fees, price swings, taxes, security, recovery phrases
+- [Rate a visit](https://paygrove.ai/rate/): customer rating page
+- [Team app](https://paygrove.ai/app/): employee dashboard preview
+
+Ratings never lower wages, earned pay, wallet balances or paid bonuses. Status: in development; no real money moves yet.
