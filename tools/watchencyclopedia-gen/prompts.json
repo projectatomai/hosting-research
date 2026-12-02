@@ -63,12 +63,12 @@
   },
   {
    "id": "style-smart",
-   "prompt": "A modern smartwatch with a black rounded-square screen showing a simple analog watch face with no text, aluminum case and gray sport band, on a desk next to a notebook.",
+   "prompt": "A modern smartwatch with a round black screen showing a simple analog watch face with no text, a round brushed titanium case with two flat side buttons and a woven olive fabric band, a generic design that does not resemble any well-known smartwatch, on a desk next to a notebook.",
    "size": "1536x1024"
   },
   {
    "id": "styles",
-   "prompt": "Eight different unbranded wristwatches laid out in a neat row on natural linen: a dive watch, a pilot watch, a field watch, a thin dress watch, a racing chronograph, a travel watch, a digital watch and a smartwatch, seen from above.",
+   "prompt": "Eight different unbranded wristwatches laid out in a neat row on natural linen: a dive watch, a pilot watch, a field watch, a thin dress watch, a racing chronograph, a travel watch, a digital watch and a round-screen smartwatch, seen from above. Every watch is a generic design that does not resemble any well-known model; no red-and-blue bezels.",
    "size": "1536x1024"
   },
   {
