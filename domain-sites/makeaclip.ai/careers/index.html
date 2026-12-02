@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23c2410c'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}:root{--a:#c2410c;--bg:#fbfaf7;--fg:#1c1b19;--mut:#5f5b54;--card:#fff;--line:#e7e3db}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--fg:#f2efe9;--mut:#aaa59b;--card:#1b1b19;--line:#2c2b28}}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700;font-size:19px;color:var(--fg);text-decoration:none}
+.dot{width:26px;height:26px;border-radius:50%;background:var(--a);box-shadow:0 0 18px color-mix(in srgb,var(--a) 55%,transparent)}
+.hero{padding:72px 0 48px}h1{font-size:clamp(36px,6vw,60px);line-height:1.08;margin:0 0 18px;letter-spacing:-.02em}
+.lede{font-size:20px;color:var(--mut);max-width:640px;margin:0 0 28px}.btn{display:inline-block;padding:12px 22px;border-radius:999px;background:var(--a);color:#fff;text-decoration:none;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;padding:8px 0 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}.card h2{font-size:19px;margin:0 0 6px}.card p{margin:0;color:var(--mut)}
+.note{color:var(--mut);font-size:15px;padding-bottom:40px}footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mut);font-size:14px;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
+footer a{color:var(--mut)}section.priv{padding:40px 0}</style>
+<title>Careers · Make a Clip</title>
+<meta name="description" content="Careers at Make a Clip. Send us a short request to work with us.">
+<link rel="canonical" href="https://makeaclip.ai/careers/">
+<style>.cr{max-width:640px;margin:0 auto;padding:72px 20px 64px;color:inherit;box-sizing:border-box}
+.cr-home{display:inline-block;margin-bottom:28px;color:inherit;opacity:.75;text-decoration:none;font-size:15px}
+.cr-home:hover{opacity:1}
+.cr h1{font-size:clamp(34px,6vw,52px);line-height:1.1;margin:0 0 18px}
+.cr p{font-size:18px;line-height:1.6;margin:0 0 14px}
+.cr-bonus{font-weight:600}
+.cr form{margin-top:30px;display:grid;gap:12px}
+.cr label{font-weight:600;font-size:16px}
+.cr textarea{width:100%;box-sizing:border-box;min-height:160px;padding:14px 16px;border-radius:14px;border:1px solid rgba(128,128,128,.45);background:rgba(128,128,128,.08);color:inherit;font:inherit;font-size:17px;line-height:1.5;resize:vertical}
+.cr textarea:focus{outline:2px solid currentColor;outline-offset:2px}
+.cr button{justify-self:start;padding:12px 28px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:16px;font-weight:600}
+.cr button:hover{background:rgba(128,128,128,.14)}
+.cr button[disabled]{opacity:.6;cursor:default}
+.cr-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cr-msg{min-height:1.6em;font-size:16px;margin:4px 0 0}</style>
+</head>
+<body>
+<main class="cr">
+<a class="cr-home" href="/">&larr; Make a Clip</a>
+<h1>Careers</h1>
+<p>We’re always glad to hear from people who want to build with us. Tell us what kind of work you’d like to do and how we can reach you.</p>
+<p class="cr-bonus">Our team members can earn crypto bonuses.</p>
+<form id="cr-form" novalidate>
+<label for="cr-request">Your request</label>
+<textarea id="cr-request" name="request" required maxlength="4000" placeholder="What work would you like to do with us? Add an email or phone number so we can reply."></textarea>
+<div class="cr-hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+<button type="submit">Send request</button>
+<p id="cr-msg" class="cr-msg" role="status" aria-live="polite"></p>
+</form>
+</main>
+<script>(function(){var f=document.getElementById('cr-form');if(!f)return;var m=document.getElementById('cr-msg');
+f.addEventListener('submit',function(e){e.preventDefault();var t=f.request.value.trim();if(!t){m.textContent='Please write a few words first.';return;}
+var b=f.querySelector('button');b.disabled=true;m.textContent='Sending…';
+fetch('/api/request',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({request:t,site:location.hostname,website:f.website.value})})
+.then(function(r){if(!r.ok)throw 0;f.reset();m.textContent='Thanks. We got your request.';})
+.catch(function(){m.textContent='That didn’t go through. Please try again in a minute.';})
+.then(function(){b.disabled=false;});});})();</script>
+<footer><span>&copy; Make a Clip <span aria-hidden="true">·</span> <a href="/careers/">Careers</a></span></footer>
+</body>
+</html>
