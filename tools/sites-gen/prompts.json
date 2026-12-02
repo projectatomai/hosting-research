@@ -1278,12 +1278,6 @@
   },
   {
    "site": "platewell.ai",
-   "id": "orderlane",
-   "size": "1536x1024",
-   "prompt": "A long modern covered canopy of light wood and steel over two drive-through lanes at a restaurant, friendly crew members in green rain jackets and caps standing beside cars taking orders face to face on rugged handheld devices with hand straps, soft overcast daylight, plants along the lane, warm and welcoming, photo, no logos, no text"
-  },
-  {
-   "site": "platewell.ai",
    "id": "orderpad",
    "size": "1536x1024",
    "prompt": "Product photo of a rugged handheld order device about phone size with a thick rubber edge in deep green and a hand strap on the back, screen showing a simple clean menu grid of food pictures, resting on a wood counter in a bright restaurant, shallow depth of field, no logos, no readable text"

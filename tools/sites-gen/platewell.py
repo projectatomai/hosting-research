@@ -30,9 +30,9 @@ S = dict(domain="platewell.ai", name="Platewell", icon=ICON,
     c=dict(bg="#fbf8f1", fg="#1d2018", mut="#5d6355", card="#ffffff", line="#e7e2d4", a="#2e6b3f", aT="#ffffff", soft="#eff0e2",
            dbg="#11140f", dfg="#eef0e8", dmut="#a9b0a0", dcard="#191d16", dline="#2a3025", da="#8fd19e", daT="#11140f", dsoft="#20261c"),
     nav=[("/menu/", "Menu"), ("/restaurant/", "Dining room"), ("/drive-through/", "Drive-through"), ("/delivery/", "Delivery"), ("/farms/", "Farms"), ("/designs/", "Open designs")],
-    desc="Platewell is a restaurant chain with sit-down dining, a drive-through and our own delivery. Real food cooked from scratch, sourced locally from our partner farms, made and delivered by our own team. Nothing is outsourced.",
+    desc="Platewell is a restaurant chain with sit-down dining, a pickup-only drive-through and our own delivery. Order and pay ahead on our website. Real food cooked from scratch, sourced locally from our partner farms, made and delivered by our own team. Nothing is outsourced.",
     careers="We're building a team of cooks, bakers, servers, hosts, drive-through crew, delivery drivers, dishwashers, farm partners, food safety leads and restaurant managers. Every one of them works for Platewell. Tell us what you do and how we can reach you.",
-    llms="Platewell is a restaurant chain in planning, with three ways to eat: a sit-down dining room, a drive-through and its own delivery. Every cook, server, drive-through crew member and delivery driver is a Platewell employee; nothing is outsourced and we do not use third-party delivery apps. All food is made by Platewell or our partners and grown by our partner farms, sourced locally. Nothing is imported. Cooked from scratch on electric induction kitchens, with no tipping. The first restaurant is not open yet. Designs, recipes, plans and research are public domain (CC0).")
+    llms="Platewell is a restaurant chain in planning, with three ways to eat: a sit-down dining room, a pickup-only drive-through and its own delivery. Guests order and pay ahead on the Platewell website from their phone; there is no cash and no card payment at the restaurant, and our team works only inside the restaurant. Every cook, server, drive-through crew member and delivery driver is a Platewell employee; nothing is outsourced and we do not use third-party delivery apps. All food is made by Platewell or our partners and grown by our partner farms, sourced locally. Nothing is imported. Cooked from scratch on electric induction kitchens, with no tipping. The first restaurant is not open yet. Designs, recipes, plans and research are public domain (CC0).")
 
 PRE = '<p class="notice"><b>Coming soon.</b> Platewell is in planning. Our first restaurant is not open yet. We are writing the menu, designing the restaurant and drive-through, signing up partner farms and publishing everything as we go.</p>'
 OWN = '<p class="notice"><b>All Platewell, all the way.</b> Every cook, server, drive-through crew member and delivery driver works for Platewell. We do not outsource anything, and we do not use delivery apps. All our food is made by Platewell or our partners, grown by our partner farms and sourced locally. Nothing is imported, and nothing is made or grown overseas.</p>'
@@ -88,9 +88,6 @@ SRC_GASEOS = ("Eos: cooking with gas and work environments", "https://eos.org/ar
 SRC_QSR = ("QSR 2024 Drive-Thru Report", "https://www.qsrmagazine.com/growth/fast-casual/the-2024-qsr-drive-thru-report/")
 SRC_INTOUCH = ("Intouch Insight drive-thru study", "https://intouchinsight.com/resources/studies/drive-thru")
 SRC_ELEV = ("Chick-fil-A elevated drive-thru, 2024", "https://www.chick-fil-a.com/press-room/chick-fil-a-opens-first-elevated-drive-thru-concept")
-SRC_FACE = ("Chick-fil-A: behind the scenes of the drive-thru", "https://www.chick-fil-a.com/press-room/drive-thru-behind-the-scenes")
-SRC_QSR17 = ("QSR 2017 Drive-Thru Study", "https://www.qsrmagazine.com/reports/drive-thru-2017-chickfila/")
-SRC_IPAD = ("9to5Mac: handheld ordering in drive-through lanes, 2021", "https://9to5mac.com/2021/02/22/chick-fil-a-ipad-ordering-system/")
 SRC_MQTT = ("OASIS MQTT 5.0 standard", "https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html")
 SRC_SW = ("MDN: using service workers", "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers")
 SRC_OFFLINE = ("web.dev: the offline cookbook", "https://web.dev/articles/offline-cookbook")
@@ -117,6 +114,7 @@ FEATS = [
     ("Sourced locally", "Our vegetables, fruit, grains, eggs, dairy and meat are grown and raised by our partner farms, sourced locally. Nothing is imported and nothing comes from far away."),
     ("Our own team, every step", "The cook who makes your food, the server who brings it, the crew at the window and the driver at your door all work for Platewell. Nothing is outsourced."),
     ("No delivery apps", "We deliver our own food in our own vehicles with our own drivers. We never hand your meal to an app or a stranger."),
+    ("Pay ahead, on your phone", "Order and pay on our website. We take no cash and no cards at the restaurant, so nobody handles money at the window or the table."),
     ("Three ways to eat", "Sit down in the dining room, drive through on the way somewhere, or have it brought to your door, hot."),
     ("No tipping", "Our team is paid a guaranteed wage plus daily bonuses. You will never see a tip screen."),
     ("Open, all of it", "Our recipes, restaurant plans, kitchen layouts and research are public domain. Anyone can use them."),
@@ -132,7 +130,7 @@ def home():
 <section class="sec"><h2>Three ways to eat</h2><p class="sub">One kitchen in the middle of every restaurant feeds all three. The same food, the same cooks, the same care, whether you sit down, drive through or stay home.</p>
 <div class="tiles">
 <a class="d" href="/restaurant/">{img("dining", "Friends sharing plates at a long wooden table in the Platewell dining room")}<div class="t"><h3>Dining room</h3><p>Sit down, slow down. Real plates, real glasses, a server who knows the farm.</p></div></a>
-<a class="d" href="/drive-through/">{img("drive", "A covered two-lane drive-through with a wood canopy and plants at a Platewell restaurant")}<div class="t"><h3>Drive-through</h3><p>Two lanes under one covered roof, with crew who take your order face to face. Hot food in your hand, fast.</p></div></a>
+<a class="d" href="/drive-through/">{img("drive", "A covered two-lane drive-through with a wood canopy and plants at a Platewell restaurant")}<div class="t"><h3>Drive-through</h3><p>Pickup only. Order and pay ahead on our website, then drive up and we hand it out the window, hot.</p></div></a>
 <a class="d" href="/delivery/">{img("delivery", "A Platewell delivery driver handing a sealed, insulated bag to a neighbor at a front door")}<div class="t"><h3>Delivery</h3><p>Our own drivers, our own electric vehicles. Close enough to arrive hot.</p></div></a>
 </div></section>
 <section class="sec split"><div>{img("bowl", "A Platewell harvest bowl with roasted vegetables, grains, greens, a soft egg and herb sauce")}</div><div><h2>Food that is mostly food</h2>
@@ -272,7 +270,7 @@ def restaurant():
 <section class="sec">{floor_svg()}</section>
 <section class="sec split"><div>{img("counter", "A Platewell server bringing plates from the open kitchen counter to a table")}</div><div><h2>Service that knows the food</h2>
 <p>Our servers and hosts are Platewell employees who taste every dish and visit our partner farms. Ask where the carrots came from, and they will tell you.</p>
-<p>There is no tip line on our bill and no tip screen at the counter. Our team earns a guaranteed wage and a daily bonus. If someone made your meal better, you can say so with a free rating.</p>
+<p>Your bill comes to your phone and you pay on our website. We take no cash and no cards at the restaurant, and there is no tip line and no tip screen. Our team earns a guaranteed wage and a daily bonus. If someone made your meal better, you can say so with a free rating.</p>
 <a class="btn ghost" href="/fair-pay/">How our pay works</a></div></section>
 <section class="sec split flip"><div>{img("patio", "A shaded Platewell patio with plants, wood tables and string lights in the evening")}</div><div><h2>Built to last and to run clean</h2>
 <ul class="ticks" style="grid-template-columns:1fr"><li>All-electric building: induction cooking, heat pumps, no gas lines</li><li>Big windows and daylight, warm LED light at night</li><li>Real plates, glasses and cutlery in the dining room</li><li>Food scraps composted with our partner farms</li><li>Solar on the roof and canopy where the site allows</li></ul>
@@ -284,50 +282,45 @@ def restaurant():
 
 # ---------------------------------------------------------------- drive-through
 def drive_svg():
-    crew = "".join(f'<circle cx="{x}" cy="{y}" r="11" fill="var(--a)"/><circle cx="{x}" cy="{y}" r="20" fill="none" stroke="var(--a)" stroke-width="2" opacity=".45"/>' for x, y in [(330, 406), (520, 406), (710, 406), (330, 514), (520, 514)])
-    return f"""<figure class="diagram" aria-label="Plan of the Platewell two-lane drive-through with a covered order lane"><svg viewBox="0 0 1000 600" role="img">
-<rect class="z" x="20" y="20" width="960" height="560" rx="22"/>
-<rect class="k" x="400" y="150" width="300" height="160" rx="16"/><text x="550" y="222" text-anchor="middle">Restaurant and kitchen</text><text class="m" x="550" y="246" text-anchor="middle">kitchen screens at every station</text>
-<rect x="220" y="370" width="640" height="180" rx="18" fill="var(--a)" opacity=".1" stroke="var(--a)" stroke-width="2" stroke-dasharray="8 8"/>
-<text x="540" y="392" text-anchor="middle" class="m">Covered order lane: roof, shade, heaters and fans for the crew</text>
-<path d="M60 460 H880 Q940 460 940 400 V130 Q940 70 880 70 H330" fill="none" stroke="var(--line)" stroke-width="54" stroke-linecap="round"/>
-<path d="M60 460 H880 Q940 460 940 400 V130 Q940 70 880 70 H330" fill="none" stroke="var(--a)" stroke-width="3" stroke-dasharray="14 12" opacity=".7"/>
-<path d="M60 520 H900 Q960 520 960 460" fill="none" stroke="var(--line)" stroke-width="44" stroke-linecap="round"/>
-{crew}
-<text x="60" y="432" class="m">Lane 1</text><text x="60" y="552" class="m">Lane 2</text>
-<path class="ln" d="M520 395 V310"/><path class="ln" d="M710 395 Q720 340 690 310"/>
-<text x="740" y="352" class="m">orders reach the kitchen by Wi-Fi</text>
-<text x="400" y="62">Pay and pick up windows</text><text class="m" x="400" y="120">food handed out by the crew who packed it</text>
-<rect x="180" y="40" width="140" height="60" rx="12" class="z"/><text x="250" y="76" text-anchor="middle">Wait bay</text>
-<path class="ln" d="M550 150 V100"/>
-</svg><figcaption>Two lanes run side by side under a covered order lane. Crew members (green dots) walk the cars and take each order face to face on an Order Pad, and the order reaches the kitchen screens in about a second. The lanes merge at the windows, and a short wait bay keeps the line moving. Not to scale.</figcaption></figure>"""
+    return """<figure class="diagram" aria-label="Plan of the Platewell pickup-only drive-through"><svg viewBox="0 0 1000 540" role="img">
+<rect class="z" x="20" y="20" width="960" height="500" rx="22"/>
+<path d="M60 450 H850 Q910 450 910 390 V170 Q910 110 850 110 H300" fill="none" stroke="var(--line)" stroke-width="54"/>
+<path d="M60 450 H850 Q910 450 910 390 V170 Q910 110 850 110 H300" fill="none" stroke="var(--a)" stroke-width="3" stroke-dasharray="14 12" opacity=".7"/>
+<rect x="160" y="83" width="140" height="54" rx="12" class="z"/><text x="230" y="116" text-anchor="middle">Wait bay</text>
+<text x="560" y="66" text-anchor="middle">Pickup windows</text><text x="800" y="66" text-anchor="middle" class="m">covered canopy over the lanes</text>
+<rect class="k" x="400" y="180" width="320" height="160" rx="16"/><text x="560" y="252" text-anchor="middle">Restaurant and kitchen</text><text class="m" x="560" y="276" text-anchor="middle">all staff work inside</text>
+<path class="ln" d="M560 180 V137"/><text x="575" y="165" class="m">food handed out from inside</text>
+<rect x="150" y="350" width="200" height="48" rx="12" class="z"/><text x="250" y="380" text-anchor="middle">Arrival reader</text>
+<path class="ln" d="M350 374 Q380 300 400 300"/><text x="300" y="320" text-anchor="end" class="m">"I'm here"</text>
+<text x="60" y="505" class="m">Two pickup lanes. Every order is paid ahead on our website.</text>
+</svg><figcaption>Guests order and pay ahead on our website. At the lane, a reader scans the order code on their phone (or they tap "I'm here"), so the kitchen knows they have arrived and finishes the order. Staff hand food out the pickup window from inside. Nobody works outside, and no money changes hands. Not to scale.</figcaption></figure>"""
 
 
 def drive():
-    body = f"""<section class="hero"><div><span class="eyebrow">Drive-through</span><h1 class="sm">Real food, through the window</h1>
-<p class="lede">The same kitchen, the same cooks and the same food as the dining room, packed for the road. Two lanes under one roof, a person to talk to, and food you can eat with one hand.</p>{PRE}</div>
+    body = f"""<section class="hero"><div><span class="eyebrow">Drive-through</span><h1 class="sm">Order ahead, pick up hot</h1>
+<p class="lede">Our drive-through is pickup only. Order and pay on our website from your phone, drive up, and our team hands your food out the window. The same kitchen, the same cooks and the same food as the dining room, packed for the road.</p>{PRE}</div>
 {img("drive", "A covered two-lane drive-through with a wood canopy and plants at a Platewell restaurant", True)}</section>
 <section class="sec"><h2>How it works</h2><div class="steps">
-<div class="step"><h3>Pull in</h3><p>Choose a lane: order at the board, or the ordered-ahead lane if you ordered on our site.</p></div>
-<div class="step"><h3>Talk to a person</h3><p>A crew member under the covered order lane comes to your window and takes your order face to face on an <a href="/order-pad/">Order Pad</a>. No crackly speaker.</p></div>
-<div class="step"><h3>We cook</h3><p>The order reaches the kitchen screens in about a second, and cooks start while you are still in line.</p></div>
-<div class="step"><h3>Pick up</h3><p>The person who packed your order hands it to you, checks it with you and sends you on your way.</p></div></div></section>
+<div class="step"><h3>Order and pay ahead</h3><p>Choose your food on our website, mark any allergens and pay there. We take no cash and no cards at the restaurant.</p></div>
+<div class="step"><h3>Pull in</h3><p>Either lane. Show the order code on your phone to the reader, or tap "I'm here."</p></div>
+<div class="step"><h3>We finish</h3><p>The kitchen sees you arrive and finishes and packs your order.</p></div>
+<div class="step"><h3>Pick up</h3><p>The person who packed your order hands it to you through the window, checks it with you and sends you on your way.</p></div></div></section>
 <section class="sec">{drive_svg()}</section>
-<section class="sec split"><div>{img("orderlane", "Platewell crew in rain jackets under a long covered canopy taking orders face to face from drivers on handheld devices")}</div><div><h2>The covered order lane</h2>
-<p>Instead of a speaker box, our crew walk the line and take orders face to face. A long roof runs over both lanes, so the people taking orders stay dry, shaded and comfortable all shift, with heaters for cold days and fans for hot ones.</p>
-<p>Each crew member carries an Order Pad, a tough handheld that sends the order to the kitchen screens the moment you finish. When the line is long, more crew step out and the line keeps moving. Talking to a person means fewer mistakes, a real smile, and help for anyone with questions about allergens.</p>
-<ul class="ticks" style="grid-template-columns:1fr"><li>One roof over both lanes, from the menu board to the windows</li><li>Painted spots for crew, with safe walkways away from moving cars</li><li>Bright lights at night, heaters and fans, a rest bench and water</li><li>Up to four crew taking orders at once in the busiest hours</li><li>No card payments at the car: guests pay at the window</li></ul>
-{src(SRC_FACE, SRC_QSR17, SRC_IPAD)}<a class="btn" href="/order-pad/">See the Order Pad</a></div></section>
+<section class="sec"><h2>Why pickup only</h2><div class="cards">
+<div class="card"><h3>Our team stays inside</h3><p>Nobody works out in the lane, in traffic, rain or heat. Every Platewell worker is inside the restaurant.</p></div>
+<div class="card"><h3>No money at the window</h3><p>Every order is paid on our website before you arrive. No cash, no card readers, no tip screens.</p></div>
+<div class="card"><h3>Fewer mistakes</h3><p>You choose your own food and allergens on your phone, so nothing is lost in a noisy lane.</p></div>
+<div class="card"><h3>Faster</h3><p>No waiting to order or pay. Most of the wait is gone before you pull in.</p></div></div></section>
 <section class="sec split"><div>{img("window", "A smiling Platewell crew member handing a bag and a drink through a drive-through window")}</div><div><h2>Fast, without cutting corners</h2>
-<p>Drive-through studies show that order accuracy, friendliness and speed all matter, and that two lanes and ordering ahead help most when a restaurant is busy. We design for all three, and we time and publish our own results.</p>
-<ul class="ticks" style="grid-template-columns:1fr"><li>Two lanes, one for ordered-ahead pickups</li><li>A short "road menu" of dishes that travel well and eat with one hand</li><li>A dedicated drive-through station on the line</li><li>Every bag checked at the window, every time</li><li>A covered order lane so crew stay dry and shaded</li></ul>
+<p>Drive-through studies show that order accuracy, friendliness and speed all matter, and that ordering ahead and two lanes help most when a restaurant is busy. We design for all three, and we time and publish our own results.</p>
+<ul class="ticks" style="grid-template-columns:1fr"><li>Two pickup lanes, both for orders paid ahead</li><li>A short "road menu" of dishes that travel well and eat with one hand</li><li>A dedicated drive-through station on the line</li><li>Every bag checked at the window, every time</li><li>A covered canopy over the lanes and windows</li></ul>
 {src(SRC_QSR, SRC_INTOUCH, SRC_ELEV)}</div></section>
 <section class="sec split flip"><div>{img("bag", "A Platewell paper drive-through bag and fiber bowls with snap lids on a car seat")}</div><div><h2>Packed to travel</h2>
 <p>Our bags and bowls are fiber and paper with no PFAS grease-proofing, sealed with a paper tab so you know nobody opened them after the kitchen. Hot food and cold food are packed apart, and every bag has a list of what is inside.</p>
 {src(SRC_PFAS)}</div></section>
 <section class="sec"><h2>The road menu</h2><p class="sub">Every dish on our menu can be ordered at the window. These are the ones built to eat in a car.</p>
 <div class="pills"><span class="pill">Morning wrap</span><span class="pill">Oat and berry bowl</span><span class="pill">Chicken sandwich</span><span class="pill">Burger and veggie burger</span><span class="pill">Turkey and greens wrap</span><span class="pill">Harvest bowl</span><span class="pill">Chicken and rice bowl</span><span class="pill">Fruit cup</span><span class="pill">Oat cookie</span><span class="pill">Lemonade and iced tea</span></div></section>"""
-    write(os.path.join(OUT, "drive-through", "index.html"), pg("Drive-through | Platewell", "The Platewell drive-through: two lanes under one roof, a person who takes your order, a road menu built for one hand, PFAS-free packaging and food from the same kitchen as the dining room.", body, "/drive-through/"))
+    write(os.path.join(OUT, "drive-through", "index.html"), pg("Drive-through | Platewell", "The Platewell drive-through: pickup only, ordered and paid ahead on our website, two lanes under one roof, a road menu built for one hand, PFAS-free packaging and food from the same kitchen as the dining room.", body, "/drive-through/"))
 
 
 # ---------------------------------------------------------------- delivery
@@ -344,7 +337,7 @@ def delivery():
 <div class="card"><h3>No tips at the door</h3><p>Our drivers never ask for a tip. If they did a great job, rate them; it raises their bonus.</p></div></div>
 <p class="src" style="margin-top:20px">Large delivery apps in many places treat drivers as independent contractors, not employees; California voters and courts upheld that model in 2020 and 2024. We chose the other path. Sources: <a href="https://calmatters.org/economy/2024/07/prop-22-california-gig-work-law-upheld/" rel="noopener">CalMatters: Prop 22 upheld, 2024</a></p></section>
 <section class="sec"><h2>How a delivery works</h2><div class="steps">
-<div class="step"><h3>Order</h3><p>On our own site or by phone. We show the time we expect to arrive before you order.</p></div>
+<div class="step"><h3>Order</h3><p>Order and pay on our own website. We show the time we expect to arrive before you order. No cash or cards at the door.</p></div>
 <div class="step"><h3>Cook</h3><p>Your order is cooked to leave the kitchen the minute your driver is ready, not before.</p></div>
 <div class="step"><h3>Pack and seal</h3><p>Hot and cold go in separate insulated compartments, sealed with a numbered tab.</p></div>
 <div class="step"><h3>Ride</h3><p>Your driver takes our bike or car straight to you. One order at a time when the trip is long, never a pile of stops.</p></div>
@@ -402,21 +395,21 @@ DESIGNS = [
         "Screens show each order with its allergens, where it is going and when it must leave."],
      "Plan: time each station in a test kitchen with the full menu, then adjust the line before the first restaurant is built.",
      [SRC_CODE, SRC_ALLERGY, SRC_GAS]),
-    ("drive-through", "drive", "The two-lane drive-through", "Drive-through", [
-        "Two lanes side by side under a covered order lane, merging at the pay and pickup windows.",
-        "Crew walk the lanes and take every order face to face on an Order Pad that sends it straight to the kitchen screens.",
-        "The roof covers the crew from the menu board to the windows, with lights, heaters, fans and safe walkways.",
-        "Lane 2 is for orders placed ahead on our site: scan a code and go to the window.",
+    ("drive-through", "drive", "The pickup-only drive-through", "Drive-through", [
+        "Pickup only: every order is placed and paid ahead on our website. Nobody orders or pays in the lane.",
+        "Two pickup lanes under a covered canopy, merging at the pickup windows.",
+        "An arrival reader scans the order code on the guest's phone, or the guest taps \"I'm here\", so the kitchen knows they have arrived.",
+        "All staff work inside. Food is handed out the window by the crew who packed it.",
+        "No cash, no card readers and no tip screens anywhere at the restaurant.",
         "A short wait bay so one slow order never stops the line.",
-        "Road menu of dishes that travel well and eat with one hand.",
         "Every bag checked with the guest at the window."],
-     "Plan: time each order from arrival to exit, track accuracy and ask guests to rate the visit; publish monthly results.",
-     [SRC_QSR, SRC_INTOUCH, SRC_FACE]),
+     "Plan: time each pickup from arrival to exit, track accuracy and ask guests to rate the visit; publish monthly results.",
+     [SRC_QSR, SRC_INTOUCH, SRC_ELEV]),
     ("order-pad", "orderpad", "The Order Pad", "Device", [
-        "Our own open handheld for taking orders face to face at the car, at the table or at the counter.",
-        "Tough enough for a whole shift outdoors: rain, sun, heat, cold, drops and gloves.",
+        "Our own open handheld for the team inside the restaurant: taking orders at the table, running the pass and checking pickups.",
+        "Tough enough for a busy kitchen and dining room: spills, steam, heat, drops and wet hands.",
         "Sends each order to the kitchen screens in about a second over the restaurant Wi-Fi, and keeps it safe if the Wi-Fi drops.",
-        "Takes no payments and stores no card numbers. Guests pay at the window.",
+        "Takes no payments and stores no card numbers. Guests pay only on our website, on their own phone.",
         "Staff sign in with passkeys. No passwords.",
         "Full requirements, kitchen message format, software, parts and build steps on its own page."],
      "Plan: start with off-the-shelf rugged handhelds running our open app, then build our own device from the open board and case files.",
@@ -427,7 +420,7 @@ DESIGNS = [
         "Insulated box with a heated compartment and a cold compartment; fits our cargo bikes and small electric cars.",
         "Bags sealed in the kitchen with a numbered tab; a broken seal means a remake.",
         "Orders fire so food leaves the kitchen as the driver is ready; long trips carry one order at a time.",
-        "Ordering on our own website and by phone; passkey sign-in only, no passwords."],
+        "Ordering and paying only on our own website; passkey sign-in only, no passwords."],
      "Plan: probe food temperature at the door on test deliveries across each zone, in every season, and redraw zones from the results.",
      [SRC_DELIVTEMP, SRC_CODE, SRC_CARGO]),
     ("food-safety", "prep", "Food safety plan", "Safety", [
@@ -475,37 +468,37 @@ def designs():
         parts.append(f"""<section class="dz" id="{k}"><div class="split{flip}"><div>{img(im, title)}</div><div><span class="tag">{esc(who)}</span><h2>{esc(title)}</h2>
 <ul class="ticks">{lis}</ul><p>{esc(test)}</p>{src(*links)}</div></div>{('<div style="margin-top:28px">' + extra + '</div>') if extra else ''}</section>""")
     body = f"""<section class="hero" style="grid-template-columns:1fr"><div><span class="eyebrow">Open designs</span><h1 class="sm">Every plan, in the open</h1>
-<p class="lede">These are the plans we are working on: the building, the kitchen, the drive-through, our own order device, delivery, food safety, packaging, how we work with farms and our recipes. They are written so a cook, builder or neighbor anywhere can use them. They are public domain: no license, no permission, no fee.</p>
+<p class="lede">These are the plans we are working on: the building, the kitchen, the pickup-only drive-through, our own order device, delivery, food safety, packaging, how we work with farms and our recipes. They are written so a cook, builder or neighbor anywhere can use them. They are public domain: no license, no permission, no fee.</p>
 <p class="notice"><b>Plans, not a finished restaurant.</b> Nothing here has been built yet. Anyone opening a restaurant must follow the health, building and food rules where they are and get every local permit.</p>
 <div class="jump">{jump}</div></div></section>
 {''.join(parts)}
 <section class="sec"><h2>Build on it</h2><p class="sub">Drawings, equipment lists, recipes and test results will be posted here as each plan matures. Use them, change them and share what you learn. Our designs and summaries are public domain (<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0</a>).</p><a class="btn" href="/research/">See the research</a></section>"""
-    write(os.path.join(OUT, "designs", "index.html"), pg("Open designs | Platewell", "Platewell's open plans for the restaurant building, kitchen line, two-lane drive-through, delivery system, food safety plan, packaging, farm partnerships and recipes. Public domain.", body, "/designs/"))
+    write(os.path.join(OUT, "designs", "index.html"), pg("Open designs | Platewell", "Platewell's open plans for the restaurant building, kitchen line, pickup-only drive-through, Order Pad, delivery system, food safety plan, packaging, farm partnerships and recipes. Public domain.", body, "/designs/"))
 
 
 # ---------------------------------------------------------------- order pad
 def pad_svg():
     return """<figure class="diagram" aria-label="How the Order Pad talks to the kitchen"><svg viewBox="0 0 1000 440" role="img">
 <rect class="z" x="20" y="20" width="960" height="400" rx="22"/>
-<rect class="k" x="50" y="70" width="190" height="120" rx="16"/><text x="145" y="118" text-anchor="middle">Order Pads</text><text class="m" x="145" y="142" text-anchor="middle">at the cars and tables</text><text class="m" x="145" y="164" text-anchor="middle">orders saved on the pad</text>
+<rect class="k" x="50" y="70" width="190" height="120" rx="16"/><text x="145" y="118" text-anchor="middle">Order Pads</text><text class="m" x="145" y="142" text-anchor="middle">at the tables and the pass</text><text class="m" x="145" y="164" text-anchor="middle">used only inside</text>
 <rect class="k" x="50" y="250" width="190" height="120" rx="16"/><text x="145" y="298" text-anchor="middle">Headsets</text><text class="m" x="145" y="322" text-anchor="middle">push to talk</text><text class="m" x="145" y="344" text-anchor="middle">with the kitchen</text>
 <rect class="k" x="400" y="140" width="220" height="160" rx="16"/><text x="510" y="200" text-anchor="middle">Store hub</text><text class="m" x="510" y="224" text-anchor="middle">small computer in the back</text><text class="m" x="510" y="246" text-anchor="middle">order queue and log</text><text class="m" x="510" y="268" text-anchor="middle">works with no internet</text>
 <rect class="k" x="770" y="50" width="190" height="90" rx="16"/><text x="865" y="92" text-anchor="middle">Kitchen screens</text><text class="m" x="865" y="116" text-anchor="middle">one per station</text>
-<rect class="k" x="770" y="175" width="190" height="90" rx="16"/><text x="865" y="217" text-anchor="middle">Window screen</text><text class="m" x="865" y="241" text-anchor="middle">pay and pick up</text>
-<rect class="k" x="770" y="300" width="190" height="90" rx="16"/><text x="865" y="342" text-anchor="middle">Our website</text><text class="m" x="865" y="366" text-anchor="middle">ordered-ahead orders</text>
+<rect class="k" x="770" y="175" width="190" height="90" rx="16"/><text x="865" y="217" text-anchor="middle">Pickup window</text><text class="m" x="865" y="241" text-anchor="middle">pickup only</text>
+<rect class="k" x="770" y="300" width="190" height="90" rx="16"/><text x="865" y="342" text-anchor="middle">Our website</text><text class="m" x="865" y="366" text-anchor="middle">orders paid ahead</text>
 <path class="ln" d="M240 130 Q330 130 400 190"/><path class="ln" d="M240 310 Q320 300 400 260"/>
 <path class="ln" d="M620 190 Q700 100 770 95"/><path class="ln" d="M620 220 H770"/><path class="ln" d="M620 250 Q700 340 770 345"/>
 <text x="315" y="116" text-anchor="middle" class="m">Wi-Fi</text><text x="712" y="160" text-anchor="middle" class="m">order sent</text><text x="700" y="210" text-anchor="middle" class="m">ticket number back</text>
-</svg><figcaption>The Order Pad sends each order over the restaurant Wi-Fi to a small hub in the back. The hub hands each dish to the right kitchen screen, tells the window what is coming and sends a ticket number back to the pad, all in about a second. If the Wi-Fi drops, the pad keeps every order and sends it the moment the connection returns.</figcaption></figure>"""
+</svg><figcaption>The Order Pad sends each order over the restaurant Wi-Fi to a small hub in the back. The hub hands each dish to the right kitchen screen, tells the pickup window what is coming and sends a ticket number back to the pad, all in about a second. If the Wi-Fi drops, the pad keeps every order and sends it the moment the connection returns.</figcaption></figure>"""
 
 
 PAD_REQ = [
-    ("In the hand", ["About a 6.5 inch screen, readable in full sun (1,000 nits or brighter)", "Works with wet fingers and with gloves on", "Light enough to hold all shift, about 350 grams or less", "Hand strap and a belt holster", "Big buttons and one-handed use, left or right hand"]),
-    ("Tough", ["Sealed against rain and dust (IP67)", "Survives drops onto concrete from about 1.5 meters", "Works from about 14°F to 122°F (−10°C to 50°C)", "Screen glass that resists scratches", "Easy to wipe clean with food-safe sanitizer"]),
+    ("In the hand", ["About a 6.5 inch screen, readable in bright light (1,000 nits or brighter)", "Works with wet fingers and with gloves on", "Light enough to hold all shift, about 350 grams or less", "Hand strap and a belt holster", "Big buttons and one-handed use, left or right hand"]),
+    ("Tough", ["Sealed against spills, steam and dust (IP67)", "Survives drops onto tile and concrete from about 1.5 meters", "Works in a hot kitchen and a cold walk-in, about 32°F to 113°F (0°C to 45°C)", "Screen glass that resists scratches", "Easy to wipe clean with food-safe sanitizer"]),
     ("Power", ["A full shift of 10 hours or more on one battery", "Swappable battery, changed in seconds without turning off", "Charging cradle at the pass, so a fresh pad is always ready", "Battery anyone can replace with no tools", "Safety-tested lithium cells (IEC 62133-2)"]),
-    ("Talks to the kitchen", ["Restaurant Wi-Fi (Wi-Fi 6) with strong encryption (WPA3)", "Order on the kitchen screen in about one second", "Kitchen sends back a ticket number so the crew know it arrived", "Bluetooth headset with push-to-talk to the kitchen", "Camera reads the code on ordered-ahead orders"]),
+    ("Talks to the kitchen", ["Restaurant Wi-Fi (Wi-Fi 6) with strong encryption (WPA3)", "Order on the kitchen screen in about one second", "Kitchen sends back a ticket number so the crew know it arrived", "Bluetooth headset with push-to-talk to the kitchen", "Camera reads the order code on a guest's phone"]),
     ("Never loses an order", ["Every order is saved on the pad first, then sent", "If the Wi-Fi drops, orders wait on the pad and send when it returns", "Each order carries the pad's number and a count, so none are lost or sent twice", "Menu and allergens are stored on the pad, so it works with no connection", "The hub keeps a log of every order for the shift"]),
-    ("Safe and private", ["Takes no payments and stores no card numbers", "Staff sign in with a passkey at the start of a shift. No passwords", "Each pad has its own certificate, so only our pads can send orders", "Software updates are signed, so nobody can slip in fake ones", "A lost pad can be locked from the hub in seconds", "Orders keep no names or phone numbers after the shift"]),
+    ("Safe and private", ["Takes no payments and stores no card numbers. Guests pay only on our website", "Staff sign in with a passkey at the start of a shift. No passwords", "Each pad has its own certificate, so only our pads can send orders", "Software updates are signed, so nobody can slip in fake ones", "A lost pad can be locked from the hub in seconds", "Orders keep no names or phone numbers after the shift"]),
     ("Easy for everyone", ["Large text and high contrast modes", "Pictures of every dish, with allergens shown in bold", "Light buzz to confirm each tap", "Works in English and Spanish to start, with more languages to follow", "Training mode for new crew, with practice orders that never reach the kitchen"]),
 ]
 
@@ -515,7 +508,7 @@ PAD_PARTS = [
     ("Battery", "A swappable lithium pack with a safety circuit, plus a small backup cell so the pad stays on during a swap."),
     ("Radios", "Wi-Fi 6 and Bluetooth with antennas placed away from the hand."),
     ("Camera", "A small fixed-focus camera for reading codes."),
-    ("Sound and touch", "A speaker loud enough for a busy lane, a microphone and a small vibration motor."),
+    ("Sound and touch", "A speaker loud enough for a busy dining room, a microphone and a small vibration motor."),
     ("Case", "A two-part case with rubber edges and gaskets, screwed together so any part can be replaced."),
     ("Cradle", "A charging cradle that holds several pads and spare batteries at the pass."),
 ]
@@ -526,8 +519,7 @@ def order_pad():
     parts = "".join(f'<div class="card"><h3>{esc(t)}</h3><p>{esc(d)}</p></div>' for t, d in PAD_PARTS)
     msg = esc("""{
   "order": "pad-07-0412",
-  "lane": 1, "spot": 3,
-  "car": "blue hatchback",
+  "where": "table 12", "seats": 4,
   "items": [
     {"dish": "chicken-sandwich", "qty": 1,
      "changes": ["no onion"], "allergens": ["wheat", "egg"]},
@@ -537,19 +529,19 @@ def order_pad():
   "sent": "2027-03-01T12:04:31Z"
 }""")
     body = f"""<section class="hero"><div><span class="eyebrow">Open design</span><h1 class="sm">The Order Pad</h1>
-<p class="lede">Our own open handheld for taking orders face to face. Crew carry it down the covered drive-through lane, through the dining room and behind the counter, and every order lands on the kitchen screens in about a second.</p>
+<p class="lede">Our own open handheld for the team inside our restaurants. Servers take orders at the table, the pass checks every plate and pickup, and every order lands on the kitchen screens in about a second. It is used only inside: nobody at Platewell works outside the restaurant.</p>
 <p class="notice"><b>An open plan, not a product for sale.</b> We are writing the full plan for this device in the open, so anyone can build one. Everything here is public domain.</p></div>
 {img("orderpad", "A rugged handheld order device with a rubber edge and hand strap, showing a simple menu with dish pictures", True)}</section>
 <section class="sec"><h2>What it does</h2><div class="steps">
 <div class="step"><h3>Sign in</h3><p>At the start of a shift, a crew member picks up a charged pad from the cradle and signs in with a passkey.</p></div>
-<div class="step"><h3>Take the order</h3><p>Tap the dishes, changes and allergens while you talk with the guest. Note the car and its spot in the lane.</p></div>
+<div class="step"><h3>Take the order</h3><p>Tap the dishes, changes and allergens while you talk with the guest at the table.</p></div>
 <div class="step"><h3>Send</h3><p>One tap sends the order to the kitchen. A ticket number comes back in about a second.</p></div>
-<div class="step"><h3>Hand off</h3><p>The window sees the order and the car coming, takes payment and hands out the food.</p></div></div></section>
+<div class="step"><h3>Pay on the phone</h3><p>The bill goes to the guest's phone and they pay on our website. Staff never handle money.</p></div></div></section>
 <section class="sec">{pad_svg()}</section>
 <section class="sec"><h2>Requirements</h2><p class="sub">What the Order Pad must do, written so anyone can check a device against it.</p><div class="cards">{req}</div>
 {src(SRC_IP, SRC_RUGGED, SRC_CELL, SRC_EUBATT, SRC_WPA3, SRC_WEBAUTHN)}</section>
-<section class="sec split flip"><div>{img("kds", "A bright kitchen screen above a cooking station showing orders with allergens highlighted, cooks working below")}</div><div><h2>No payments at the car</h2>
-<p>The Order Pad never takes cards and never stores card numbers. Guests pay at the window, where payments are handled by equipment built for it.</p>
+<section class="sec split flip"><div>{img("kds", "A bright kitchen screen above a cooking station showing orders with allergens highlighted, cooks working below")}</div><div><h2>No payments on the pad</h2>
+<p>The Order Pad never takes cash or cards and never stores card numbers. Guests pay only on our website, on their own phone, when they order ahead or at the end of a meal. Platewell takes no cash and no cards at the restaurant: no card readers, no registers, no tip screens.</p>
 <p>That keeps the pad simple, cheap to replace and outside the strict card-security rules that cover anything touching card data. A lost pad holds nothing a thief can use.</p>
 {src(SRC_PCI)}</div></section>
 <section class="sec"><h2>How it talks to the kitchen</h2><p class="sub">The pads, the hub and the kitchen screens speak an open, standard message system called MQTT. Anyone can build a pad or a screen that joins in.</p>
@@ -570,8 +562,8 @@ def order_pad():
 </div>{src(SRC_SW, SRC_OFFLINE, SRC_PMOS, SRC_WEBAUTHN)}</section>
 <section class="sec split"><div>{img("orderpad-parts", "The parts of an open handheld laid out neatly on a workbench: circuit board, small computer module, screen, battery pack and rubber case halves")}</div><div><h2>Three steps to our own device</h2>
 <ol class="steps" style="display:block;padding-left:20px">
-<li><b>Now: off-the-shelf.</b> Run our open app on rugged handhelds that already meet the requirements, so the first restaurant can open with face-to-face ordering from day one.</li>
-<li><b>Next: our own prototype.</b> Design our own circuit board around a small computer module in KiCad and a case in FreeCAD, build a handful, and test them in a real drive-through lane.</li>
+<li><b>Now: off-the-shelf.</b> Run our open app on rugged handhelds that already meet the requirements, so the first restaurant can open with it from day one.</li>
+<li><b>Next: our own prototype.</b> Design our own circuit board around a small computer module in KiCad and a case in FreeCAD, build a handful, and test them in a real dining room and kitchen.</li>
 <li><b>Then: our own device.</b> Fix what the tests find, build pads for every restaurant, and publish every file so anyone else can build them too.</li>
 </ol>{src(SRC_CM5, SRC_KICAD, SRC_OSHWA)}</div></section>
 <section class="sec"><h2>What is inside</h2><p class="sub">The parts list for our own device, by part. Exact parts will be listed in the open files.</p><div class="cards">{parts}</div></section>
@@ -583,10 +575,10 @@ def order_pad():
 <div class="step"><h3>5. Load the software</h3><p>Flash the open operating system, which starts the order app and asks to join your hub.</p></div>
 <div class="step"><h3>6. Test it</h3><p>Run the test plan below before the pad ever takes a real order.</p></div></div></section>
 <section class="sec"><h2>Test plan</h2><p class="sub">Every design and every batch is checked against the requirements.</p>
-<ul class="ticks"><li>Spray and dunk test for water, and a dust test</li><li>Repeated drops onto concrete on every edge and face</li><li>A full 10-hour shift outdoors in summer and in winter</li><li>Glove and wet-finger touch tests</li><li>Order speed: time from tap to kitchen screen, every order logged</li><li>Wi-Fi pulled mid-shift: no order lost, none sent twice</li><li>A security review of the app, the hub and updates by an outside tester</li><li>Crew feedback after every test shift</li></ul></section>
+<ul class="ticks"><li>Spray and dunk test for water, and a dust test</li><li>Repeated drops onto concrete on every edge and face</li><li>A full 10-hour shift in a hot kitchen and a cold walk-in</li><li>Glove and wet-finger touch tests</li><li>Order speed: time from tap to kitchen screen, every order logged</li><li>Wi-Fi pulled mid-shift: no order lost, none sent twice</li><li>A security review of the app, the hub and updates by an outside tester</li><li>Crew feedback after every test shift</li></ul></section>
 <section class="sec"><h2>Free to copy</h2><p class="sub">The requirements, message format, software, board and case files for the Order Pad are public domain (<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0</a>). We plan to apply for open hardware certification when the first device is finished. Anyone can build, sell or improve it, with no license and no permission.</p>
 <div class="btns"><a class="btn" href="/drive-through/">See the drive-through</a><a class="btn ghost" href="/research/">See the research</a></div></section>"""
-    write(os.path.join(OUT, "order-pad", "index.html"), pg("The Order Pad | Platewell", "The Platewell Order Pad: our own open handheld for taking orders face to face. Full requirements, how it talks to the kitchen, software, parts, build steps and test plan. Public domain.", body, "/order-pad/"))
+    write(os.path.join(OUT, "order-pad", "index.html"), pg("The Order Pad | Platewell", "The Platewell Order Pad: our own open handheld for the team inside the restaurant. Full requirements, how it talks to the kitchen, software, parts, build steps and test plan. Public domain.", body, "/order-pad/"))
 
 
 # ---------------------------------------------------------------- shared pages

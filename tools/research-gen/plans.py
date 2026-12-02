@@ -140,16 +140,16 @@ PLANS['everbuilt.ai'] = dict(
 
 PLANS['platewell.ai'] = dict(
     status='In planning. The first Platewell restaurant is not open yet.',
-    about=['Platewell is a restaurant chain with three ways to eat: a sit-down dining room, a two-lane drive-through and our own delivery. One kitchen in the middle of each restaurant cooks for all three, from scratch.',
+    about=['Platewell is a restaurant chain with three ways to eat: a sit-down dining room, a pickup-only drive-through and our own delivery. One kitchen in the middle of each restaurant cooks for all three, from scratch.', 'Guests order and pay ahead on our website, from their own phone. We take no cash and no cards at the restaurant. Our team works only inside the restaurant: nobody takes orders or payments outside, and the drive-through is pickup only.',
            'Every cook, server, drive-through crew member and delivery driver works for Platewell. Nothing is outsourced and we never use delivery apps. All our food is made by Platewell or our partners, grown and raised by our partner farms and sourced locally.'],
     how=[('Farms', 'Partner farms near each restaurant grow and raise our food, planned with our chefs before the season.'),
          ('Kitchen', 'We bake, butcher, cook and make every sauce in our own all-electric kitchens.'),
-         ('Dining room', 'Servers bring food to the table on real plates; no tipping.'),
-         ('Drive-through', 'Two lanes, a person to talk to, food packed to travel.'),
+         ('Dining room', 'Servers take orders on our open Order Pads and bring food on real plates; guests pay on their phone; no tipping.'),
+         ('Drive-through', 'Pickup only: order and pay ahead on our website, drive up, and our team hands it out the window from inside.'),
          ('Delivery', 'Our own employee drivers in our own electric vehicles, only as far as food stays hot.'),
          ('Back to the farm', 'Scraps go back to our farms as compost; good surplus goes to food banks.')],
-    org=N('Platewell', N('Restaurants', N('Kitchen'), N('Dining room'), N('Drive-through'), N('Delivery drivers')), N('Farm partners'), N('Menu and recipes'), N('Food safety'), N('Building and equipment')),
-    decided=['Every worker, including every driver, is a Platewell employee. Nothing outsourced.', 'No third-party delivery apps.', 'All food sourced locally from partner farms.', 'Cooked from scratch on electric kitchens; no deep fryers.', 'No tipping.', 'All plans and recipes public domain.'],
+    org=N('Platewell', N('Restaurants', N('Kitchen'), N('Dining room'), N('Pickup window'), N('Delivery drivers')), N('Website: ordering and payments'), N('Farm partners'), N('Menu and recipes'), N('Food safety'), N('Building and equipment')),
+    decided=['Every worker, including every driver, is a Platewell employee. Nothing outsourced.', 'No third-party delivery apps.', 'All food sourced locally from partner farms.', 'Cooked from scratch on electric kitchens; no deep fryers.', 'No tipping.', 'Staff work only inside the restaurant. Nobody takes orders outside.', 'Guests order and pay ahead on our website. No cash and no cards at the restaurant.', 'The drive-through is pickup only.', 'All plans and recipes public domain.'],
     next=['Finish the menu in a test kitchen.', 'Sign the first partner farms.', 'Choose the first location.', 'Publish the full building and kitchen plans.', 'Test delivery zones and food temperatures.'])
 
 PLANS['stridewell.ai'] = dict(
@@ -524,7 +524,7 @@ EARN = {
     'homegrove.ai': 'Homeowners pay for each job and for ongoing maintenance plans. Because every trade is in-house, one company earns from the whole home instead of many contractors each taking a cut.',
     'pureloo.ai': 'Pureloo earns from each toilet and its installation, and from service visits over the life of the toilet.',
     'everbuilt.ai': 'Families buy an Everbuilt home the way they would any house. Because we make every part ourselves in one factory, with no middle layers and almost no waste, more of what they pay goes into the house. Parts and modules can be swapped or remade later, so a home keeps its value for a very long time.',
-    'platewell.ai': 'Guests pay for their meals in the dining room, at the drive-through and for delivery. Because one kitchen cooks for all three, and we buy directly from partner farms instead of through layers of distributors and apps, more of what guests pay goes to the food and to the people who make it.',
+    'platewell.ai': 'Guests pay on our website, from their own phone, for meals in the dining room, drive-through pickups and delivery. No cash or cards change hands at the restaurant. Because one kitchen cooks for all three, and we buy directly from partner farms instead of through layers of distributors and apps, more of what guests pay goes to the food and to the people who make it.',
     'stridewell.ai': 'Stridewell plans to earn from each leg it builds and fits, and from service and parts over the life of the leg. Public and private health plans usually pay for prosthetic legs when a clinician shows they are needed.',
     'clothworks.ai': 'Clothworks sells its own clothes directly. Take-back returns become yarn for new clothes, which lowers what new material costs over time.',
     'laceless.ai': 'Laceless sells its own shoes directly. Returned shoes are ground into material for new soles and foam.',

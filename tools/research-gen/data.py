@@ -618,7 +618,7 @@ SITES['everbuilt.ai'] = dict(
      "A large factory builder that tried to own every step shut down in 2021. We do the same thing on purpose, so we grow slowly and keep one product line."),
   ])
 SITES['platewell.ai'] = dict(
-  intro="We are building a restaurant chain with a dining room, a drive-through and our own delivery, cooked from scratch with food sourced locally from our partner farms. Here is the public research on food and health, food safety, restaurant and drive-through operations, delivery and local farms behind our plans. This is not medical advice.",
+  intro="We are building a restaurant chain with a dining room, a pickup-only drive-through and our own delivery, cooked from scratch with food sourced locally from our partner farms. Here is the public research on food and health, food safety, restaurant and drive-through operations, delivery and local farms behind our plans. Guests order and pay ahead on our website, there is no cash at the restaurant, and our team works only inside. This is not medical advice.",
   items=[
     ("Ultra-processed diets cause excess calorie intake and weight gain", "Hall et al., Cell Metabolism (NIH news release)", "2019", "https://www.nih.gov/news-events/news-releases/nih-study-finds-heavily-processed-foods-cause-overeating-weight-gain",
      "In a tightly controlled NIH study, 20 adults ate about 500 more calories a day and gained weight on an ultra-processed diet compared with a whole-food diet matched for sugar, fat, salt and fiber. It is a small study, but the clearest evidence yet that processing itself changes how much people eat. It is why we cook from whole foods."),

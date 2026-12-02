@@ -27,7 +27,7 @@ SITES = {
  'everbuilt.ai': ('Build your own',
    'Anyone can build homes from our designs in their own town, without asking us, and can give them a different name. Our drawings, specs, test plans and research are public domain and free to use.', True),
  'platewell.ai': ('Open your own restaurant',
-   'Anyone can open their own Platewell restaurant in their own town, with farms near them, without asking us. Keep our name or give it a new one. Our recipes, plans, research and open specs are public domain and free to use.', True),
+   'Anyone can open their own Platewell restaurant in their own town, with farms near them, without asking us. Keep our name or give it a new one. Our model: the team works only inside, guests order and pay ahead on the website, the drive-through is pickup only and no cash is taken. Our recipes, plans, research and open specs are public domain and free to use.', True),
  'petgrove.ai': ('Open your own branch',
    'Anyone can open their own branch of Petgrove in their own town, without asking us. Keep our name or pick one of your own. ' + PD, True),
 
@@ -92,7 +92,7 @@ SITES = {
    'Anyone can start their own branch of Watch Encyclopedia without asking us, and can give it a different name. ' + PD, False),
 
  'platewell.ai': ('Open your own restaurant',
-   'Anyone can open their own Platewell restaurant in their own town, with farms near them, without asking us. Keep our name or give it a new one. ' + PD.replace('designs, research', 'recipes, designs, research'), True),
+   'Anyone can open their own Platewell restaurant in their own town, with farms near them, without asking us. Keep our name or give it a new one. Our model: the team works only inside, guests order and pay ahead on the website, the drive-through is pickup only and no cash is taken. ' + PD.replace('designs, research', 'recipes, designs, research'), True),
  'stridewell.ai': ('Open your own branch',
    'Anyone can open their own branch of Stridewell, fitting and building legs where they live, without asking us. Keep our name or choose your own. ' + PD, True),
  'swapwell.ai': ('Build your own',

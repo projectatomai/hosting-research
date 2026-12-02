@@ -61,14 +61,6 @@ GROUPS = [
         ("Reimagining hospitality in a digital-focused world", "Chick-fil-A press room", "2023", "https://www.chick-fil-a.com/press-room/reimagining-hospitality-in-a-digital-world",
          "Notes on new restaurant designs built for drive-through, pickup and delivery, with separate lanes and kitchens sized to match."),
     ]),
-    ("Face-to-face ordering", [
-        ("Behind the scenes of the drive-thru", "Chick-fil-A press room", "", "https://www.chick-fil-a.com/press-room/drive-thru-behind-the-scenes",
-         "How one large chain runs its drive-throughs: team members walk the lanes and take orders face to face on handheld devices, under covered canopies, and send them straight to the kitchen. The model our covered order lane is built on."),
-        ("QSR Drive-Thru Study 2017", "QSR Magazine", "2017", "https://www.qsrmagazine.com/reports/drive-thru-2017-chickfila/",
-         "A yearly drive-through study that found face-to-face ordering with handheld devices helped keep accuracy and friendliness high while cars waited longer in very busy lines."),
-        ("Handheld ordering in the drive-through lane", "9to5Mac", "2021", "https://9to5mac.com/2021/02/22/chick-fil-a-ipad-ordering-system/",
-         "A look at the handheld tablets crews use to take orders in the lane, the cases and straps that make them tough, and how orders reach the kitchen."),
-    ]),
     ("Building our own order device", [
         ("MQTT Version 5.0", "OASIS", "2019", "https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html",
          "The open standard for small messages between devices. Its \"exactly once\" delivery setting is why we use it to carry orders from the pads to the kitchen screens."),
