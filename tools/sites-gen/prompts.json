@@ -1062,6 +1062,12 @@
    "id": "run-double",
    "size": "1536x1024",
    "prompt": "a joyful athletic man with both legs amputated below the knee sprinting on an outdoor running track at golden hour on two C-shaped curved black carbon fiber running blades with no shoes, matte charcoal sockets, mid-stride, motion and energy, candid sports photography"
+  },
+  {
+   "site": "stridewell.ai",
+   "id": "walk-double",
+   "size": "1536x1024",
+   "prompt": "the same joyful athletic man with both legs amputated below the knee, now walking down a sunny city sidewalk in casual clothes and shorts on two below-knee prosthetic legs (matte charcoal carbon sockets, slim titanium pylons) with prosthetic feet wearing ordinary matching sneakers, relaxed natural stride, candid street photography"
   }
  ]
 }

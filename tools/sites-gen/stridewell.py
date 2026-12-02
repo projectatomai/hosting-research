@@ -110,10 +110,11 @@ def legs():
 <ul class="ticks" style="grid-template-columns:1fr"><li>Energy-storing composite foot</li><li>Quick-release pylon, height set by your prosthetist</li><li>Standard pyramid adapters</li><li>A water-safe version for showers and the beach</li></ul></div></section>
 <section class="sec" id="snap"><h2>Snap-on feet: Walk and Run</h2>
 <p class="sub">Every Stridewell leg ends in the same snap connector. Change feet in seconds by hand: press the release, lift one off, click the other on. No tools, no wrench, no trip to the clinic.</p>
-<div class="tiles" style="grid-template-columns:repeat(3,1fr)">
+<div class="tiles" style="grid-template-columns:repeat(2,1fr)">
 <div class="d">{img("snap-walk", "The Stridewell Walk foot, wearing an ordinary sneaker, clicking onto the snap connector")}<div class="t"><h3>Walk</h3><p>An everyday energy-storing foot shaped to wear your normal shoes. For work, home and errands.</p></div></div>
 <div class="d">{img("snap-run", "The Stridewell Run blade, a curved carbon running foot with a rubber sole and no shoe")}<div class="t"><h3>Run</h3><p>A curved carbon blade with its own grippy sole. No shoe needed. For the track, the trail and the park.</p></div></div>
-<div class="d">{img("run-double", "A runner with two below-knee amputations sprinting on two Stridewell Run blades")}<div class="t"><h3>Two legs, two blades</h3><p>People missing both legs snap a Run blade onto each side, and a Walk foot back on when the run is done.</p></div></div>
+<div class="d">{img("run-double", "A runner with two below-knee amputations sprinting on two Stridewell Run blades")}<div class="t"><h3>Two legs, two blades</h3><p>People missing both legs snap a Run blade onto each side for the run.</p></div></div>
+<div class="d">{img("walk-double", "The same man with two below-knee amputations walking down a city street on two Stridewell Walk feet wearing sneakers")}<div class="t"><h3>Two legs, two Walk feet</h3><p>Then a Walk foot back on each side, shoes on, ready for the rest of the day.</p></div></div>
 </div>
 <ul class="ticks" style="margin-top:24px"><li>One snap connector on every socket and pylon</li><li>Clicks in with a sound and a visible green mark when it is locked</li><li>Two-step release so it can't come off by accident</li><li>Your prosthetist sets each foot's height and angle once; it stays set</li></ul></section>
 <section class="sec split" id="knee"><div>{img("knee", "The Stridewell microprocessor knee")}</div><div><h2>Stridewell Knee, above the knee</h2>
