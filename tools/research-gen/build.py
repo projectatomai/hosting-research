@@ -77,7 +77,13 @@ def build(domain, site, d=None, name=None):
         print('skip (no template)', domain); return
     tpl = open(tpl_path).read()
     name = name or brand_name(tpl) or domain
-    page = re.sub(r'<main\b.*?</main>', lambda _: research_main(domain, name, site), tpl, count=1, flags=re.S)
+    body = research_main(domain, name, site)
+    if re.search(r'<main\b', tpl):
+        page = re.sub(r'<main\b.*?</main>', lambda _: body, tpl, count=1, flags=re.S)
+    else:  # no <main>: replace everything between the header and the footer
+        page = re.sub(r'(</header>).*?(<footer)', lambda m: m.group(1) + '\n' + body + '\n' + m.group(2), tpl, count=1, flags=re.S)
+    if 'class="rs-list"' not in page:
+        raise SystemExit(f'research page for {domain} did not get its content')
     # drop the careers form script, fix head
     page = re.sub(r'\s*<script[^>]*careers[^>]*>\s*</script>', '', page)
     page = re.sub(r'<title>.*?</title>', f'<title>Research · {e(name)}</title>', page, count=1, flags=re.S)

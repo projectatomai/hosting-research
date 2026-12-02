@@ -39,7 +39,7 @@ def page(path, title, desc, og, body, solid=False):
 </head><body>
 <header class="top{" solid" if solid else ""}"><div class="wrap"><a class="brand" href="/">{LOGO}Tradenook</a><nav>{nav}</nav></div></header>
 {body}
-<footer><div class="wrap">&copy; Tradenook <span aria-hidden="true">·</span> <a href="/careers/">Careers</a></div></footer>
+<footer><div class="wrap">&copy; Tradenook <span aria-hidden="true">·</span> <a href="/research/">Research</a> <span aria-hidden="true">·</span> <a href="/careers/">Careers</a></div></footer>
 </body></html>
 '''
 
@@ -121,7 +121,7 @@ for path, title, desc, og, body, solid in [
 (D/"privacy").mkdir(exist_ok=True)
 (D/"privacy"/"index.html").write_text(page("/privacy/","Tradenook | Privacy","How this website handles your information.","hero",sec('<h2>Privacy</h2><p class="sub">This website has no accounts, no cookies and no tracking. The only form is the request on our Careers page, and we use what you send there only to reply to you.</p><h3>Where we host</h3><p class="sub">This site is hosted on Cloudflare, which processes basic request data (such as IP addresses) to deliver pages and keep the site secure.</p>'), True))
 (D/"404.html").write_text(page("/404","Tradenook | Not found","Page not found","hero",sec('<h2>Page not found</h2><p class="sub">That page isn\'t here. <a href="/">Go home</a>.</p>'), True))
-(D/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>https://tradenook.ai{p}</loc></url>" for p in ["/","/how-it-works/","/nooks/","/good-trades/","/careers/"]) + "</urlset>\n")
+(D/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>https://tradenook.ai{p}</loc></url>" for p in ["/","/how-it-works/","/nooks/","/good-trades/","/research/","/careers/"]) + "</urlset>\n")
 (D/"robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://tradenook.ai/sitemap.xml\n")
 shutil.copy(HERE/"style.css", D/"style.css")
 print("built")
