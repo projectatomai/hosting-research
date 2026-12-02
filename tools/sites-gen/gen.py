@@ -10,7 +10,7 @@ def one(it):
     d = os.path.join(root, it["site"], "img"); os.makedirs(d, exist_ok=True)
     dst = os.path.join(d, it["id"] + ".webp")
     if os.path.exists(dst): return "skip " + dst
-    body = json.dumps({"model": model, "prompt": it["prompt"] + ". " + cfg["common"], "n": 1, "size": it["size"], "quality": "high"}).encode()
+    body = json.dumps({"model": model, "prompt": it["prompt"] + ". " + it.get("common", cfg["common"]), "n": 1, "size": it["size"], "quality": "high"}).encode()
     req = urllib.request.Request("https://api.openai.com/v1/images/generations", data=body, headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
     try:
         r = json.load(urllib.request.urlopen(req, timeout=900))

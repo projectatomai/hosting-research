@@ -174,6 +174,219 @@
    "id": "horizon",
    "size": "1536x1024",
    "prompt": "A container ship on the open ocean at golden hour heading toward the horizon"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "hero",
+   "size": "1536x1024",
+   "prompt": "A friendly team of four tradespeople, an electrician, a plumber, a carpenter and a painter, standing together on the front walk of a bright modern craftsman home with a dark green work van in the driveway, golden morning light. Homegrove tradespeople wear plain forest-green work shirts with no printing"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "electrical",
+   "size": "1536x1024",
+   "prompt": "An electrician carefully working on a neat, modern residential breaker panel in a clean garage, testing with a multimeter. Homegrove tradespeople wear plain forest-green work shirts with no printing"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "plumbing",
+   "size": "1536x1024",
+   "prompt": "A plumber installing a new chrome kitchen faucet under a bright kitchen sink, tools laid out neatly on a mat. Homegrove tradespeople wear plain forest-green work shirts with no printing"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "hvac",
+   "size": "1536x1024",
+   "prompt": "An HVAC technician servicing a modern outdoor heat pump unit beside a house with green landscaping, gauges attached. Homegrove tradespeople wear plain forest-green work shirts with no printing"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "garage-doors",
+   "size": "1536x1024",
+   "prompt": "A technician adjusting the track and spring of a new modern insulated garage door on a suburban home, door half open. Homegrove tradespeople wear plain forest-green work shirts with no printing"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "handyman",
+   "size": "1536x1024",
+   "prompt": "A handyman mounting a wooden shelf in a bright living room with a level, homeowner watching and smiling. Homegrove tradespeople wear plain forest-green work shirts with no printing"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "construction",
+   "size": "1536x1024",
+   "prompt": "A residential home addition under construction, fresh timber framing against a blue sky, two builders reviewing plans. Homegrove tradespeople wear plain forest-green work shirts with no printing"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "kitchen",
+   "size": "1536x1024",
+   "prompt": "A just-finished remodeled kitchen with white oak cabinets, quartz counters, green tile backsplash and pendant lights, warm daylight, empty and spotless"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "bathroom",
+   "size": "1536x1024",
+   "prompt": "A just-finished remodeled bathroom with a walk-in glass shower, terrazzo floor, floating oak vanity and soft daylight, empty and spotless"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "carpentry",
+   "size": "1536x1024",
+   "prompt": "A finish carpenter installing custom built-in bookshelves in a living room, sawdust and fine wood grain, warm light. Homegrove tradespeople wear plain forest-green work shirts with no printing"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "flooring",
+   "size": "1536x1024",
+   "prompt": "A flooring installer laying wide-plank light oak floorboards in a sunny empty room, kneeling with a tapping block. Homegrove tradespeople wear plain forest-green work shirts with no printing"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "painting",
+   "size": "1536x1024",
+   "prompt": "Two painters rolling a soft sage green color on a living room wall with drop cloths and painter's tape, bright and tidy. Homegrove tradespeople wear plain forest-green work shirts with no printing"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "windows-doors",
+   "size": "1536x1024",
+   "prompt": "An installer fitting a large new black-framed energy-efficient window into a home wall, daylight streaming in. Homegrove tradespeople wear plain forest-green work shirts with no printing"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "appliances",
+   "size": "1536x1024",
+   "prompt": "A technician sliding a new stainless steel dishwasher into place in a modern kitchen, toolbag at his feet. Homegrove tradespeople wear plain forest-green work shirts with no printing"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "landscaping",
+   "size": "1536x1024",
+   "prompt": "A landscaper adjusting a drip irrigation line in a lush front yard garden bed with native plants and fresh mulch. Homegrove tradespeople wear plain forest-green work shirts with no printing"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "pool-spa",
+   "size": "1536x1024",
+   "prompt": "A technician testing water in a sparkling backyard swimming pool with a hot tub beside it, palm trees, clear afternoon. Homegrove tradespeople wear plain forest-green work shirts with no printing"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "water",
+   "size": "1536x1024",
+   "prompt": "A technician installing a whole-home water filtration and softener system with blue tanks in a clean utility room. Homegrove tradespeople wear plain forest-green work shirts with no printing"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "smart-home",
+   "size": "1536x1024",
+   "prompt": "A technician setting up a smart thermostat on a hallway wall while a homeowner holds a tablet, small wifi access point on the ceiling. Homegrove tradespeople wear plain forest-green work shirts with no printing"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "pest",
+   "size": "1536x1024",
+   "prompt": "A pest control technician inspecting the exterior foundation of a home with a flashlight, tidy and calm, no chemicals spraying. Homegrove tradespeople wear plain forest-green work shirts with no printing"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "cleaning",
+   "size": "1536x1024",
+   "prompt": "Two home cleaners wiping a bright kitchen island and vacuuming a rug in an airy, sunlit open-plan home. Homegrove tradespeople wear plain forest-green work shirts with no printing"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "van",
+   "size": "1536x1024",
+   "prompt": "A row of three clean dark forest-green work vans with no lettering parked in front of a modern workshop at sunrise"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "planning",
+   "size": "1536x1024",
+   "prompt": "A project coordinator and a homeowner couple reviewing a remodel plan on a tablet at a kitchen table, samples of tile and wood on the table. Homegrove tradespeople wear plain forest-green work shirts with no printing"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "emergency",
+   "size": "1536x1024",
+   "prompt": "A plumber arriving at night at a home's front door with a toolbag, porch light on, calm and reassuring. Homegrove tradespeople wear plain forest-green work shirts with no printing"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "maintenance",
+   "size": "1536x1024",
+   "prompt": "A technician replacing an air filter in a home furnace closet, holding a clipboard checklist. Homegrove tradespeople wear plain forest-green work shirts with no printing"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "toilet-install",
+   "size": "1536x1024",
+   "prompt": "A plumber setting a sleek modern one-piece white toilet onto its floor flange in a newly tiled bathroom. Homegrove tradespeople wear plain forest-green work shirts with no printing"
+  },
+  {
+   "site": "pureloo.ai",
+   "id": "hero",
+   "size": "1536x1024",
+   "prompt": "a sleek one-piece tankless toilet with an integrated bidet, matte white glazed ceramic, soft rounded rectangular form, a slim brushed stainless steel control dial on the right side of the seat, a thin seam where the warm seat meets the bowl, in a calm minimalist bathroom with pale limestone tile, a small window with morning light and a green plant",
+   "common": "Premium product photography, photorealistic, soft natural light, true-to-life materials, clean modern industrial design. No people. No text, no words, no letters, no logos, no brand marks, no watermarks."
+  },
+  {
+   "site": "pureloo.ai",
+   "id": "studio",
+   "size": "1536x1024",
+   "prompt": "a sleek one-piece tankless toilet with an integrated bidet, matte white glazed ceramic, soft rounded rectangular form, a slim brushed stainless steel control dial on the right side of the seat, a thin seam where the warm seat meets the bowl, three-quarter view on a seamless light gray studio background, soft shadow",
+   "common": "Premium product photography, photorealistic, soft natural light, true-to-life materials, clean modern industrial design. No people. No text, no words, no letters, no logos, no brand marks, no watermarks."
+  },
+  {
+   "site": "pureloo.ai",
+   "id": "nozzle",
+   "size": "1536x1024",
+   "prompt": "Macro close-up of a slim stainless steel bidet wand extended from under a white ceramic toilet seat rim, a gentle fan of clear warm water mist, droplets catching light",
+   "common": "Premium product photography, photorealistic, soft natural light, true-to-life materials, clean modern industrial design. No people. No text, no words, no letters, no logos, no brand marks, no watermarks."
+  },
+  {
+   "site": "pureloo.ai",
+   "id": "control",
+   "size": "1536x1024",
+   "prompt": "Close-up of a brushed stainless steel rotary dial and two small tactile buttons with simple raised dot icons on the side of a matte white heated toilet seat",
+   "common": "Premium product photography, photorealistic, soft natural light, true-to-life materials, clean modern industrial design. No people. No text, no words, no letters, no logos, no brand marks, no watermarks."
+  },
+  {
+   "site": "pureloo.ai",
+   "id": "family",
+   "size": "1536x1024",
+   "prompt": "a sleek one-piece tankless toilet with an integrated bidet, matte white glazed ceramic, soft rounded rectangular form, a slim brushed stainless steel control dial on the right side of the seat, a thin seam where the warm seat meets the bowl, in a warm family bathroom with a white oak vanity, green tiles and a folded towel, afternoon light",
+   "common": "Premium product photography, photorealistic, soft natural light, true-to-life materials, clean modern industrial design. No people. No text, no words, no letters, no logos, no brand marks, no watermarks."
+  },
+  {
+   "site": "pureloo.ai",
+   "id": "dark",
+   "size": "1536x1024",
+   "prompt": "a sleek one-piece tankless toilet with an integrated bidet, matte white glazed ceramic, soft rounded rectangular form, a slim brushed stainless steel control dial on the right side of the seat, a thin seam where the warm seat meets the bowl, in a dark moody bathroom with charcoal stone tile and warm brass lights",
+   "common": "Premium product photography, photorealistic, soft natural light, true-to-life materials, clean modern industrial design. No people. No text, no words, no letters, no logos, no brand marks, no watermarks."
+  },
+  {
+   "site": "pureloo.ai",
+   "id": "service",
+   "size": "1536x1024",
+   "prompt": "A side service panel opened on a modern white bidet toilet seat revealing neat modular components: a small water heater block, a pump and a fan, each in a clean labeled-free housing, studio lighting",
+   "common": "Premium product photography, photorealistic, soft natural light, true-to-life materials, clean modern industrial design. No people. No text, no words, no letters, no logos, no brand marks, no watermarks."
+  },
+  {
+   "site": "pureloo.ai",
+   "id": "cutaway",
+   "size": "1536x1024",
+   "prompt": "Clean technical cutaway illustration of a modern one-piece integrated bidet toilet, side view, showing internal water heater, pump, retractable nozzle, warm-air dryer fan and efficient flush valve, white background, precise engineering render with soft color coding",
+   "common": "Premium product photography, photorealistic, soft natural light, true-to-life materials, clean modern industrial design. No people. No text, no words, no letters, no logos, no brand marks, no watermarks."
+  },
+  {
+   "site": "pureloo.ai",
+   "id": "install",
+   "size": "1536x1024",
+   "prompt": "A plumber kneeling to connect the water supply line to a sleek new white one-piece integrated bidet toilet in a freshly tiled bathroom, toolbag nearby. The plumber wears a plain forest-green work shirt with no printing",
+   "common": "Photorealistic editorial photograph, natural light, true-to-life detail. No text, no words, no letters, no logos, no watermarks."
   }
  ]
 }
