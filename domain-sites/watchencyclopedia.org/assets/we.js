@@ -46,6 +46,11 @@
       opts.forEach(function (op) { var v = op[0], b = el('button', '', op[1]); b.type = 'button'; b.dataset.v = v; row.appendChild(b); b.addEventListener('click', function () { o.set(v); if (cb) cb(v); }); });
       o.set(val); return o;
     };
+    S.input = function (label, val, cb, max) {
+      var w = el('label', 'c-sl c-in'), top = el('span', 'c-lab', label), inp = el('input'); inp.type = 'text'; inp.value = val; inp.maxLength = max || 60; inp.autocomplete = 'off'; inp.spellcheck = false;
+      w.appendChild(top); w.appendChild(inp); ui.appendChild(w); var o = { v: val, el: inp };
+      inp.addEventListener('input', function () { o.v = inp.value; S.dirty = true; if (cb) cb(o.v); }); return o;
+    };
     S.note = function (txt) { var p = el('span', 'c-note', txt); ui.appendChild(p); return p; };
     // ---- pointer (canvas coords in CSS px)
     S.ptr = { x: -1, y: -1, down: false };
