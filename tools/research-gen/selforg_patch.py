@@ -15,9 +15,21 @@ NEW_SEC = re.compile(r'<h3 class="rs-h3" id="team">How we organize ourselves</h3
 OLD_STEP = 'Start with the roles in the chart above. One person can hold several roles at first.'
 
 
+def strip_team(s):
+    """Remove the team section, its photo, jump link, glance items and 'Build the team' step (non-hiring sites)."""
+    s = re.sub(r'<h3 class="rs-h3" id="team">.*?<p class="rs-small">Everyone (?:on the team )?grows.*?</p>(?:\s*<p class="rs-small"><strong>Roles the law requires.*?</p>)?(?:\s*<figure class="rs-fig rs-wide-fig">.*?</figure>)?', '', s, count=1, flags=re.S)
+    s = re.sub(r'<a href="#team">[^<]*</a>', '', s)
+    s = re.sub(r'<div><b>\d+</b><span>(?:equal circles of work|teams)</span></div>(?:<div><b>0</b><span>managers</span></div>)?', '', s)
+    s = s.replace('the steps, the team, what we have decided', 'the steps, what we have decided')
+    s = re.sub(r'<li><b>Build the team</b><span>.*?</span></li>', '', s, flags=re.S)
+    return s
+
+
 def patch_html(s, domain, name):
     p = PLANS.get(domain)
-    if not p or not p.get('org'):
+    if p and not p.get('org'):
+        return strip_team(s)
+    if not p:
         return s
     sec = org_html(name, p)
     s2 = OLD_SEC.sub(lambda _: sec, s, count=1)

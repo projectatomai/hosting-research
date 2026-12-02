@@ -127,7 +127,7 @@ def research_main(domain, name, site, imgs=None):
     hero = imgs.get('hero')
     head = (f'<div class="rs-hero-text"><p class="rs-eyebrow">Research</p><h1>Research</h1>'
             f'<p class="rs-intro">{e(site["intro"])}</p>'
-            f'<p class="rs-lede">Everything about how {e(name)} works is on this page: the steps, the team, what we have decided, and how to start your own. Then the public research behind it, with a link to every source.</p></div>')
+            f'<p class="rs-lede">Everything about how {e(name)} works is on this page: the steps, {"the team, " if p.get("org") else ""}what we have decided, and how to start your own. Then the public research behind it, with a link to every source.</p></div>')
     if hero:
         head += f'<figure class="rs-hero-fig"><img src="{e(hero[0])}" alt="{e(hero[1])}" fetchpriority="high" decoding="async"></figure>'
     out = [f'<main class="cr rs" id="main">',

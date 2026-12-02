@@ -582,7 +582,7 @@ EARN = {
     'projectatom.ai': 'Project ATOM is run as a nonprofit and kept going by volunteers and supporters. Everything it makes is free.',
     'protomota.com': 'Protomota is kept going by building apps, websites and AI tools for the people and groups who ask us to.',
     'moontrace.ai': 'The Communicator is still in design. We will publish how it is made and sold here once that is decided.',
-    'brightiris.ai': 'Bright Iris sells nothing and runs no ads. It is a small research team, and everything it makes is free.',
+    'brightiris.ai': 'Bright Iris sells nothing and runs no ads. Everything it makes is free and belongs to everyone.',
     'chewandrinse.com': 'Chew & Rinse sells nothing and runs no ads. It is a free public guide.',
     'clearmeadow.ai': 'Care is free to patients. The clinics are planned to be funded by partners and community support, with prevention keeping long-term costs low. The exact funding plan is still being decided, and we will publish it here when it is.',
     'kindpaw.ai': 'KindPaw will sell its own products directly, and sell spare parts so products last instead of being replaced.',
@@ -611,7 +611,7 @@ EARN = {
     'tradenook.ai': 'Trades between neighbors are free. Items left at a nook on consignment are split between the person who brought them and the nook: 50-50 to start, rising to 55% and then 60% for the seller as their trust tier grows. The nook share keeps the nooks open.',
     'fieldofwhy.ai': 'Learning is free for every learner. The centers are planned to be funded by partners and community support. The exact plan is still being decided.',
 }
-DEFAULT_EARN = 'It is free. It is built and kept going by our own small team, with no ads and no selling of anyone\'s data.'
+DEFAULT_EARN = 'It is free, with no ads and no selling of anyone\'s data. It belongs to everyone, and anyone can help build it.'
 
 
 def copy_steps(name, plan):
@@ -624,3 +624,15 @@ def copy_steps(name, plan):
     steps.append(('Follow the steps', 'Run it the way the "How it works" steps describe, then improve on it.'))
     steps.append(('Share back', 'Publish what you learn, so the next person can start further ahead.'))
     return steps
+
+
+# Brad 2026-12-02: app, tool, media and reference sites have no jobs, so their pages never show a team or
+# "how we organize ourselves" section. Hiring brands only (same idea as tools/careers-template/no_careers.txt).
+_NO_CAREERS = {l.strip() for l in open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', 'careers-template', 'no_careers.txt')) if l.strip() and not l.startswith('#')}
+NO_TEAM = _NO_CAREERS | {'bucksley.ai', 'textley.ai', 'jobley.ai', 'voxley.si', 'pulsecanvas.ai', 'jotley.ai', 'inkspring.ai',
+                         'skillfarm.ai', 'airesourcepro.com', 'plainsearch.ai', 'glimmertoday.ai', 'opentalon.ai'}
+# Brad 2026-12-02 (later, HARD): NO research page ever shows teams, org charts or who is behind it.
+# "There's nobody behind this. This is all everybody's work. This doesn't belong to anybody."
+# The `org` data stays here for reference only; it is never rendered. No-managers wording lives on Careers.
+for _d in PLANS:
+    PLANS[_d]['org'] = None
