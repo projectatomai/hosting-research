@@ -40,7 +40,7 @@ nav{display:flex;gap:22px;flex-wrap:wrap}nav a{color:rgba(255,255,255,.9);text-d
 .gal img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/2;transition:transform .6s ease}
 .gal figure:hover img{transform:scale(1.03)}
 .gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 18px 14px;color:#fff;font-size:15px;font-weight:600;background:linear-gradient(180deg,transparent,rgba(0,0,0,.6))}
-.g3{grid-column:span 3}.g2{grid-column:span 2}.g4{grid-column:span 4}
+.g3{grid-column:span 3}.g2{grid-column:span 2}.g4{grid-column:span 4}.g6{grid-column:span 6}
 .band{position:relative;color:#fff;overflow:hidden;background:var(--deep)}
 .band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
 .band:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,20,10,.85),rgba(14,20,10,.35) 70%,rgba(14,20,10,.1))}

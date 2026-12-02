@@ -82,7 +82,7 @@ nooks += sec(k("Inside a nook")+'<h2>Everything a good trade needs.</h2><p class
   ("box","Tool wall","Borrow a drill or a ladder for the weekend and bring it back."),("leaf","Plant table","Trade cuttings, seedlings and herbs by the window."),("people","Community table","Coffee, sorting days and room to sit and talk.")]), id="inside")
 nooks += sec(gal([
   (4,"repair","An older person teaching a teenager to fix a lamp at a repair bench","The repair bench"),(2,"lockers","Wooden pickup lockers with a toaster inside","Pickup lockers"),
-  (3,"sorting","Staff in green aprons checking and cleaning incoming items","Every item checked"),(3,"kids","Kids choosing books in a cozy corner","The kids' corner"),
+  (3,"plants","Neighbors trading plant cuttings at a sunny window table","The plant table"),(3,"kids","Kids choosing books in a cozy corner","The kids' corner"),
   (6,"table","Neighbors gathered at a long community table on a weekend morning","Saturday morning at the nook")]), style="padding-top:0")
 nooks += band("street","Aerial view of a leafy neighborhood with a small shop on the corner","Where they go","Walking distance, on purpose.",
   "We want a nook within an easy walk or bike ride of home, on ordinary neighborhood corners, so trading fits into a normal day instead of becoming an errand.")
