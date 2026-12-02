@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://petgrove.ai/sitemap.xml
