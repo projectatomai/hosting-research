@@ -1,0 +1,90 @@
+{
+ "common": "Realistic editorial photograph for a reference encyclopedia. The watch is completely unbranded: no logos, no words, no letters, no brand names, no signatures or trademarks anywhere on the dial, crown, clasp, strap or case. Natural soft daylight, warm neutral tones, shallow depth of field, calm and timeless, no people's faces.",
+ "items": [
+  {
+   "id": "hero",
+   "prompt": "Extreme close-up of an open mechanical wristwatch movement seen through a sapphire caseback: brass-colored gear wheels, red synthetic ruby jewels, a golden balance wheel with a fine blued hairspring, polished steel screws, warm light glinting off the parts.",
+   "size": "1536x1024"
+  },
+  {
+   "id": "movement",
+   "prompt": "A mechanical watch movement removed from its case, resting on a soft gray watchmaker's cloth, viewed from above at an angle, showing the mainspring barrel, gear train, escape wheel, pallet fork and balance wheel clearly.",
+   "size": "1536x1024"
+  },
+  {
+   "id": "quartz",
+   "prompt": "The inside of an unbranded quartz analog watch with the caseback removed: a small silver coin battery, a tiny cylindrical quartz crystal, a green circuit board and a stepper motor coil, sharp macro detail on a light linen surface.",
+   "size": "1536x1024"
+  },
+  {
+   "id": "anatomy",
+   "prompt": "A plain stainless steel three-hand wristwatch with a white dial and simple baton markers, photographed straight on, lying on pale linen, crown on the right, leather strap, clean and uncluttered.",
+   "size": "1536x1024"
+  },
+  {
+   "id": "moonphase",
+   "prompt": "Close-up of a dress watch dial with a moon-phase window near the bottom showing a gold moon on a deep blue starry disc, a cream dial, slim gold hands, no text on the dial.",
+   "size": "1536x1024"
+  },
+  {
+   "id": "style-dive",
+   "prompt": "A rugged stainless steel dive watch with a black rotating bezel marked only with plain minute ticks (no numbers or text), bold glowing round markers, resting on a wet rock by the sea with water droplets.",
+   "size": "1536x1024"
+  },
+  {
+   "id": "style-pilot",
+   "prompt": "A large pilot's wristwatch with a matte black dial, big white Arabic numerals, a triangle marker at 12, an oversized crown and a brown riveted leather strap, resting on a vintage aviation map.",
+   "size": "1536x1024"
+  },
+  {
+   "id": "style-field",
+   "prompt": "A compact field watch with a matte khaki green dial, white Arabic numerals with a small inner 24-hour track, a brushed steel case and an olive canvas strap, on a weathered wooden table with a compass beside it.",
+   "size": "1536x1024"
+  },
+  {
+   "id": "style-dress",
+   "prompt": "A very thin dress watch with a plain silvery white dial, slim gold hands and simple applied markers, polished gold case and black leather strap, resting beside a folded white shirt cuff.",
+   "size": "1536x1024"
+  },
+  {
+   "id": "style-racing",
+   "prompt": "A racing chronograph with a white dial, three black subdials and a black tachymeter-style bezel with only tick marks (no words), two round pushers, on a dark leather driving glove.",
+   "size": "1536x1024"
+  },
+  {
+   "id": "style-travel",
+   "prompt": "A travel watch with an extra 24-hour hand tipped in red and a two-color blue and red bezel with only tick marks, on a stainless bracelet, resting on a passport-style blank leather notebook next to an airplane window.",
+   "size": "1536x1024"
+  },
+  {
+   "id": "style-digital",
+   "prompt": "A classic rectangular digital watch with a gray LCD display showing 10:09, black resin case and strap, four side buttons, on a concrete surface, no logos or words.",
+   "size": "1536x1024"
+  },
+  {
+   "id": "style-smart",
+   "prompt": "A modern smartwatch with a black rounded-square screen showing a simple analog watch face with no text, aluminum case and gray sport band, on a desk next to a notebook.",
+   "size": "1536x1024"
+  },
+  {
+   "id": "styles",
+   "prompt": "Eight different unbranded wristwatches laid out in a neat row on natural linen: a dive watch, a pilot watch, a field watch, a thin dress watch, a racing chronograph, a travel watch, a digital watch and a smartwatch, seen from above.",
+   "size": "1536x1024"
+  },
+  {
+   "id": "materials",
+   "prompt": "Small round watch case samples arranged in a grid on a slate surface: polished stainless steel, gray titanium, warm 18k gold, glossy black ceramic, patinated bronze and marbled forged carbon, each without any dial or markings.",
+   "size": "1536x1024"
+  },
+  {
+   "id": "history",
+   "prompt": "An antique open-face pocket watch with a white enamel dial and black Roman numerals, its chain coiled beside it, on an old wooden writing desk with a brass loupe and aged paper, soft window light.",
+   "size": "1536x1024"
+  },
+  {
+   "id": "care",
+   "prompt": "A watchmaker's bench under a lamp: an open mechanical watch movement in a holder, fine screwdrivers, brass tweezers, a loupe and an air blower, tidy and calm.",
+   "size": "1536x1024"
+  }
+ ]
+}

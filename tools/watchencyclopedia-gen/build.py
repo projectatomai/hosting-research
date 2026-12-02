@@ -485,7 +485,15 @@ def privacy_page():
 <h2>Where we host</h2><p>This site is hosted on Cloudflare, which processes basic request data (such as IP addresses) to deliver pages and keep the site secure.</p></article>"""
     return page("/privacy/", "Privacy", "Watch Encyclopedia privacy: no accounts, cookies, ads or tracking.", body)
 
+def make_og():
+    src, dst = os.path.join(SITE, "img", "hero.webp"), os.path.join(SITE, "img", "og.jpg")
+    if os.path.exists(src) and not os.path.exists(dst):
+        from PIL import Image
+        im = Image.open(src).convert("RGB"); w, h = im.size; th = int(w * 630 / 1200)
+        im.crop((0, (h - th) // 2, w, (h - th) // 2 + th)).resize((1200, 630)).save(dst, quality=85)
+
 def main():
+    make_og()
     write("index.html", home())
     write("how-watches-work/index.html", how_page())
     write("movements/index.html", article_page("/movements/", "Engines", "Movements", "The movement is the engine inside a watch. Here is every major kind, how each works, and what it is like to live with.", movements_page(), "Every kind of watch movement explained: hand-wound, automatic, quartz, solar, self-charging, hybrid, radio-controlled and smartwatch."))
