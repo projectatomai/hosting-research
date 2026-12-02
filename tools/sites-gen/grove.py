@@ -390,8 +390,8 @@ def pureloo():
     common(s, out, ["/", "/toilet/", "/how-it-works/", "/installation/"])
 
 if __name__ == "__main__":
-    homegrove(); pureloo()
-    print("built homegrove.ai, pureloo.ai")
+    homegrove()  # pureloo.ai is built by tools/pureloo-gen/build.py now
+    print("built homegrove.ai")
     # Keep the shared visitor welcome on the homepage after every rebuild.
     import subprocess as _sp, sys as _sys, pathlib as _pl
     _sp.run([_sys.executable, str(_pl.Path(__file__).resolve().parents[2] / "tools/visitor-welcome/apply.py")], check=True)
