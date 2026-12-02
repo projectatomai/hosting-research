@@ -1,0 +1,179 @@
+{
+ "common": "Photorealistic editorial photograph, natural light, warm and welcoming, real people with natural diverse appearances, true-to-life detail, shallow depth of field. No text, no words, no letters, no logos, no signage text, no watermarks.",
+ "items": [
+  {
+   "site": "clearmeadow.ai",
+   "id": "hero",
+   "size": "1536x1024",
+   "prompt": "A doctor sitting at eye level with an older patient in a calm, sunlit clinic room, both smiling"
+  },
+  {
+   "site": "clearmeadow.ai",
+   "id": "waiting",
+   "size": "1536x1024",
+   "prompt": "A bright, quiet clinic waiting room with wood benches, plants and soft daylight"
+  },
+  {
+   "site": "clearmeadow.ai",
+   "id": "checkup",
+   "size": "1536x1024",
+   "prompt": "A nurse checking a man\u2019s blood pressure in a bright exam room"
+  },
+  {
+   "site": "clearmeadow.ai",
+   "id": "family",
+   "size": "1536x1024",
+   "prompt": "A pediatric nurse listening to a young child\u2019s heartbeat while the parent holds the child"
+  },
+  {
+   "site": "clearmeadow.ai",
+   "id": "ongoing",
+   "size": "1536x1024",
+   "prompt": "A doctor and a middle-aged woman reviewing a simple food and activity plan on paper at a table"
+  },
+  {
+   "site": "clearmeadow.ai",
+   "id": "talk",
+   "size": "1536x1024",
+   "prompt": "Two people talking quietly in comfortable chairs in a softly lit counseling room"
+  },
+  {
+   "site": "clearmeadow.ai",
+   "id": "women",
+   "size": "1536x1024",
+   "prompt": "A woman doctor talking warmly with a young woman patient in a clinic room"
+  },
+  {
+   "site": "clearmeadow.ai",
+   "id": "lab",
+   "size": "1536x1024",
+   "prompt": "A clean small clinic lab counter with a microscope, sample rack and daylight"
+  },
+  {
+   "site": "clearmeadow.ai",
+   "id": "team",
+   "size": "1536x1024",
+   "prompt": "A small group of doctors and nurses in a clinic hallway, relaxed and talking together"
+  },
+  {
+   "site": "clearmeadow.ai",
+   "id": "street",
+   "size": "1536x1024",
+   "prompt": "A small, welcoming neighborhood clinic storefront with large windows and green plants on a tree-lined street"
+  },
+  {
+   "site": "evenharbor.ai",
+   "id": "hero",
+   "size": "1536x1024",
+   "prompt": "A warm, modern neighborhood bank branch on a Seattle street at dusk, lights glowing through big windows"
+  },
+  {
+   "site": "evenharbor.ai",
+   "id": "harbor",
+   "size": "1536x1024",
+   "prompt": "Seattle waterfront at morning with calm water, ferries and the city skyline under soft clouds"
+  },
+  {
+   "site": "evenharbor.ai",
+   "id": "everyday",
+   "size": "1536x1024",
+   "prompt": "A person checking a simple, clean banking app on a phone at a cafe table"
+  },
+  {
+   "site": "evenharbor.ai",
+   "id": "makers",
+   "size": "1536x1024",
+   "prompt": "A baker and a ceramics maker standing proudly in front of their small neighborhood shops"
+  },
+  {
+   "site": "evenharbor.ai",
+   "id": "home",
+   "size": "1536x1024",
+   "prompt": "A young family carrying boxes into a modest craftsman home on a rainy-green Seattle street"
+  },
+  {
+   "site": "evenharbor.ai",
+   "id": "savings",
+   "size": "1536x1024",
+   "prompt": "A parent and child counting coins into a glass jar at a kitchen table"
+  },
+  {
+   "site": "evenharbor.ai",
+   "id": "branch",
+   "size": "1536x1024",
+   "prompt": "A bright bank interior with wooden counters, plants, and a banker talking with a customer at a small round table"
+  },
+  {
+   "site": "evenharbor.ai",
+   "id": "community",
+   "size": "1536x1024",
+   "prompt": "Neighbors gathered in a community room for an evening workshop, a speaker at a whiteboard with no text"
+  },
+  {
+   "site": "evenharbor.ai",
+   "id": "street",
+   "size": "1536x1024",
+   "prompt": "A rainy Seattle neighborhood street with small shops, a coffee shop, and people with umbrellas, warm light in windows"
+  },
+  {
+   "site": "carryspan.ai",
+   "id": "hero",
+   "size": "1536x1024",
+   "prompt": "A container ship loaded with colorful containers at a tropical Costa Rican port at sunrise, green hills behind"
+  },
+  {
+   "site": "carryspan.ai",
+   "id": "pickup",
+   "size": "1536x1024",
+   "prompt": "A delivery driver picking up neatly packed boxes from the front door of a house, a clean white van behind"
+  },
+  {
+   "site": "carryspan.ai",
+   "id": "ocean",
+   "size": "1536x1024",
+   "prompt": "A large container ship sailing on calm blue ocean water, seen from above"
+  },
+  {
+   "site": "carryspan.ai",
+   "id": "air",
+   "size": "1536x1024",
+   "prompt": "Cargo pallets being loaded into the nose of a freight airplane on an airport apron at dusk"
+  },
+  {
+   "site": "carryspan.ai",
+   "id": "travel",
+   "size": "1536x1024",
+   "prompt": "A family at an airport with their luggage being handled by a friendly porter, bright terminal"
+  },
+  {
+   "site": "carryspan.ai",
+   "id": "warehouse",
+   "size": "1536x1024",
+   "prompt": "A clean, organized warehouse with labeled shelves of pallets and workers moving boxes"
+  },
+  {
+   "site": "carryspan.ai",
+   "id": "tracking",
+   "size": "1536x1024",
+   "prompt": "A person checking a simple shipment tracking map on a phone, a cargo port blurred in the background"
+  },
+  {
+   "site": "carryspan.ai",
+   "id": "costarica",
+   "size": "1536x1024",
+   "prompt": "Shipping containers stacked at a Costa Rican Pacific port with palm trees and mountains in the background"
+  },
+  {
+   "site": "carryspan.ai",
+   "id": "customs",
+   "size": "1536x1024",
+   "prompt": "A logistics coordinator reviewing shipping documents at a desk beside a window overlooking a port"
+  },
+  {
+   "site": "carryspan.ai",
+   "id": "horizon",
+   "size": "1536x1024",
+   "prompt": "A container ship on the open ocean at golden hour heading toward the horizon"
+  }
+ ]
+}

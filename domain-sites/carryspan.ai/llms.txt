@@ -1,0 +1,6 @@
+# Carryspan
+
+> Carryspan is a shipping and logistics company: door-to-door pickup and delivery, ocean freight, air cargo, storage and travel logistics. It is starting in Costa Rica by partnering with an established cargo operator instead of buying a ship, and is getting ready to launch its first lanes.
+
+- [Home](https://carryspan.ai/)
+- [Privacy](https://carryspan.ai/privacy/)
