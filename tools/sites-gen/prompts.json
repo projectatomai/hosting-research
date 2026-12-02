@@ -1254,6 +1254,195 @@
    "size": "1536x1024",
    "prompt": "Small jars and bowls of house-made sauces: green herb sauce, lemon tahini, chimichurri and smoky red pepper sauce, with herbs and lemons around them",
    "common": "Photorealistic editorial food photograph, natural window light, appetizing, true-to-life detail, shallow depth of field, served on simple handmade ceramic plates on a warm wooden table. No people. No text, no words, no letters, no logos, no watermarks."
+  },
+  {
+   "site": "everbuilt.ai",
+   "id": "hero",
+   "size": "1536x1024",
+   "prompt": "A single-story modern modular home with a simple gable roof and deep porch on a green lot at golden hour, large windows glowing warm, clad in seamless matte composite panels in warm stone-gray with soft white trim, a few young trees and native grasses around it",
+   "common": "Photorealistic architectural photograph, natural light, true-to-life materials, calm and welcoming, clean modern design. A concept of a home made from matte composite panels in warm stone-gray and soft white with slim charcoal trim, no wood, no brick. No text, no words, no letters, no numbers, no logos, no signage, no watermarks."
+  },
+  {
+   "site": "everbuilt.ai",
+   "id": "crane",
+   "size": "1536x1024",
+   "prompt": "A mobile crane gently lowering a finished house module, fully closed in with windows already installed, onto a prepared foundation on a sunny morning, two crew members guiding it with tag lines, a second module waiting on a low trailer",
+   "common": "Photorealistic architectural photograph, natural light, true-to-life materials, calm and welcoming, clean modern design. A concept of a home made from matte composite panels in warm stone-gray and soft white with slim charcoal trim, no wood, no brick. No text, no words, no letters, no numbers, no logos, no signage, no watermarks."
+  },
+  {
+   "site": "everbuilt.ai",
+   "id": "factory",
+   "size": "1536x1024",
+   "prompt": "A long factory hall with several house modules in a row moving down an assembly line, each at a different stage: bare composite frame, closed-in walls, roof on, crew working on each",
+   "common": "Photorealistic editorial photograph inside a clean, bright, modern factory with daylight from high windows, true-to-life detail, real people with natural diverse appearances wearing plain gray work clothes and safety glasses where people appear. No text, no words, no letters, no numbers, no logos, no signage, no watermarks."
+  },
+  {
+   "site": "everbuilt.ai",
+   "id": "profiles",
+   "size": "1536x1024",
+   "prompt": "Neat stacks of charcoal-gray glass-fiber reinforced composite structural beams, studs, joists and rafters with crisp pre-drilled holes and notches, on a clean factory floor",
+   "common": "Premium product and materials photography, photorealistic, soft natural light, true-to-life materials, clean modern industrial design. No people. No text, no words, no letters, no numbers, no logos, no brand marks, no watermarks."
+  },
+  {
+   "site": "everbuilt.ai",
+   "id": "panel",
+   "size": "1536x1024",
+   "prompt": "A cutaway sample of a thick wall panel on a pedestal showing its layers: a smooth matte stone-gray composite outer skin, a rainscreen gap, a dense mineral-wool insulation core inside a composite frame, and a smooth soft-white interior skin",
+   "common": "Premium product and materials photography, photorealistic, soft natural light, true-to-life materials, clean modern industrial design. No people. No text, no words, no letters, no numbers, no logos, no brand marks, no watermarks."
+  },
+  {
+   "site": "everbuilt.ai",
+   "id": "interior",
+   "size": "1536x1024",
+   "prompt": "Bright open living room inside a modern modular home with seamless smooth soft-white wall and ceiling panels with fine crisp reveals, no drywall texture, large windows, light composite floor, simple furniture, plants",
+   "common": "Photorealistic architectural photograph, natural light, true-to-life materials, calm and welcoming, clean modern design. A concept of a home made from matte composite panels in warm stone-gray and soft white with slim charcoal trim, no wood, no brick. No text, no words, no letters, no numbers, no logos, no signage, no watermarks."
+  },
+  {
+   "site": "everbuilt.ai",
+   "id": "kitchen",
+   "size": "1536x1024",
+   "prompt": "A bright simple kitchen inside a modern modular home with smooth white wall panels, matte sage cabinets, a quartz-look composite counter, an induction cooktop and a big window over the sink",
+   "common": "Photorealistic architectural photograph, natural light, true-to-life materials, calm and welcoming, clean modern design. A concept of a home made from matte composite panels in warm stone-gray and soft white with slim charcoal trim, no wood, no brick. No text, no words, no letters, no numbers, no logos, no signage, no watermarks."
+  },
+  {
+   "site": "everbuilt.ai",
+   "id": "bath",
+   "size": "1536x1024",
+   "prompt": "A calm bathroom inside a modern modular home with seamless one-piece molded composite walls and floor in soft warm white, a walk-in shower with no grout lines, a wall-hung vanity and a frosted window",
+   "common": "Photorealistic architectural photograph, natural light, true-to-life materials, calm and welcoming, clean modern design. A concept of a home made from matte composite panels in warm stone-gray and soft white with slim charcoal trim, no wood, no brick. No text, no words, no letters, no numbers, no logos, no signage, no watermarks."
+  },
+  {
+   "site": "everbuilt.ai",
+   "id": "spine",
+   "size": "1536x1024",
+   "prompt": "Inside a factory, an open service wall of a house module showing neat color-coded red and blue water lines running to a central manifold, gray drain lines, a heat-pump water heater and a tidy electrical panel, a technician checking a pressure gauge",
+   "common": "Photorealistic editorial photograph inside a clean, bright, modern factory with daylight from high windows, true-to-life detail, real people with natural diverse appearances wearing plain gray work clothes and safety glasses where people appear. No text, no words, no letters, no numbers, no logos, no signage, no watermarks."
+  },
+  {
+   "site": "everbuilt.ai",
+   "id": "electrical",
+   "size": "1536x1024",
+   "prompt": "A technician plugging a pre-made electrical wiring harness with color-coded connectors into an outlet box inside an open composite wall panel at a factory workstation",
+   "common": "Photorealistic editorial photograph inside a clean, bright, modern factory with daylight from high windows, true-to-life detail, real people with natural diverse appearances wearing plain gray work clothes and safety glasses where people appear. No text, no words, no letters, no numbers, no logos, no signage, no watermarks."
+  },
+  {
+   "site": "everbuilt.ai",
+   "id": "connector",
+   "size": "1536x1024",
+   "prompt": "Close-up of the joint between two house modules in a factory: a pair of quick-connect water couplings, a drain coupling and a keyed multi-pin electrical connector mounted in a neat service hatch, ready to be joined",
+   "common": "Premium product and materials photography, photorealistic, soft natural light, true-to-life materials, clean modern industrial design. No people. No text, no words, no letters, no numbers, no logos, no brand marks, no watermarks."
+  },
+  {
+   "site": "everbuilt.ai",
+   "id": "heatpump",
+   "size": "1536x1024",
+   "prompt": "The side of a modern modular home with a compact outdoor heat pump unit on a low pad and a small fresh-air vent hood, tidy gravel and native plants, clean simple composite siding",
+   "common": "Photorealistic architectural photograph, natural light, true-to-life materials, calm and welcoming, clean modern design. A concept of a home made from matte composite panels in warm stone-gray and soft white with slim charcoal trim, no wood, no brick. No text, no words, no letters, no numbers, no logos, no signage, no watermarks."
+  },
+  {
+   "site": "everbuilt.ai",
+   "id": "roof",
+   "size": "1536x1024",
+   "prompt": "A crew on a sunny day setting a pre-built roof cassette onto the top of a modular home with a crane, the roof already finished with a matte charcoal standing-seam composite surface",
+   "common": "Photorealistic architectural photograph, natural light, true-to-life materials, calm and welcoming, clean modern design. A concept of a home made from matte composite panels in warm stone-gray and soft white with slim charcoal trim, no wood, no brick. No text, no words, no letters, no numbers, no logos, no signage, no watermarks."
+  },
+  {
+   "site": "everbuilt.ai",
+   "id": "recycle",
+   "size": "1536x1024",
+   "prompt": "Large bales of sorted, cleaned recycled plastic stacked in a bright factory receiving bay, a forklift moving one bale, a conveyor leading into the plant",
+   "common": "Photorealistic editorial photograph inside a clean, bright, modern factory with daylight from high windows, true-to-life detail, real people with natural diverse appearances wearing plain gray work clothes and safety glasses where people appear. No text, no words, no letters, no numbers, no logos, no signage, no watermarks."
+  },
+  {
+   "site": "everbuilt.ai",
+   "id": "pellets",
+   "size": "1536x1024",
+   "prompt": "Two cupped hands holding gray and off-white recycled plastic pellets mixed with short chopped glass fibers, a sack of pellets blurred behind, soft daylight",
+   "common": "Premium product and materials photography, photorealistic, soft natural light, true-to-life materials, clean modern industrial design. No people. No text, no words, no letters, no numbers, no logos, no brand marks, no watermarks."
+  },
+  {
+   "site": "everbuilt.ai",
+   "id": "cnc",
+   "size": "1536x1024",
+   "prompt": "A large CNC router cutting precise window openings and holes in a composite wall panel on a flat bed, fine dust being extracted, an operator watching from a control station",
+   "common": "Photorealistic editorial photograph inside a clean, bright, modern factory with daylight from high windows, true-to-life detail, real people with natural diverse appearances wearing plain gray work clothes and safety glasses where people appear. No text, no words, no letters, no numbers, no logos, no signage, no watermarks."
+  },
+  {
+   "site": "everbuilt.ai",
+   "id": "test",
+   "size": "1536x1024",
+   "prompt": "A blower door fan fitted in the doorway of a finished house module inside a factory, a technician with a tablet measuring airtightness, other modules in the background",
+   "common": "Photorealistic editorial photograph inside a clean, bright, modern factory with daylight from high windows, true-to-life detail, real people with natural diverse appearances wearing plain gray work clothes and safety glasses where people appear. No text, no words, no letters, no numbers, no logos, no signage, no watermarks."
+  },
+  {
+   "site": "everbuilt.ai",
+   "id": "twostory",
+   "size": "1536x1024",
+   "prompt": "A two-story modern modular home made of four stacked modules with a flat-ish low-slope roof, large windows, a covered entry, in a quiet neighborhood at dusk",
+   "common": "Photorealistic architectural photograph, natural light, true-to-life materials, calm and welcoming, clean modern design. A concept of a home made from matte composite panels in warm stone-gray and soft white with slim charcoal trim, no wood, no brick. No text, no words, no letters, no numbers, no logos, no signage, no watermarks."
+  },
+  {
+   "site": "everbuilt.ai",
+   "id": "village",
+   "size": "1536x1024",
+   "prompt": "A small street of several modest modern modular homes of different sizes and soft colors with porches, shared green space, young trees and children's bikes, late afternoon",
+   "common": "Photorealistic architectural photograph, natural light, true-to-life materials, calm and welcoming, clean modern design. A concept of a home made from matte composite panels in warm stone-gray and soft white with slim charcoal trim, no wood, no brick. No text, no words, no letters, no numbers, no logos, no signage, no watermarks."
+  },
+  {
+   "site": "everbuilt.ai",
+   "id": "studio",
+   "size": "1536x1024",
+   "prompt": "A small one-module studio home in a leafy backyard with a little deck, a big glass door open, simple and calm",
+   "common": "Photorealistic architectural photograph, natural light, true-to-life materials, calm and welcoming, clean modern design. A concept of a home made from matte composite panels in warm stone-gray and soft white with slim charcoal trim, no wood, no brick. No text, no words, no letters, no numbers, no logos, no signage, no watermarks."
+  },
+  {
+   "site": "everbuilt.ai",
+   "id": "modules",
+   "size": "1536x1024",
+   "prompt": "A high aerial view of a building site where three closed-in house modules sit side by side on a foundation being joined into one home, a crane nearby, a fourth module arriving on a trailer",
+   "common": "Photorealistic architectural photograph, natural light, true-to-life materials, calm and welcoming, clean modern design. A concept of a home made from matte composite panels in warm stone-gray and soft white with slim charcoal trim, no wood, no brick. No text, no words, no letters, no numbers, no logos, no signage, no watermarks."
+  },
+  {
+   "site": "everbuilt.ai",
+   "id": "sprinkler",
+   "size": "1536x1024",
+   "prompt": "A clean white ceiling corner inside a home with a small flush concealed fire sprinkler cover and a round smoke and carbon monoxide alarm, soft daylight",
+   "common": "Premium product and materials photography, photorealistic, soft natural light, true-to-life materials, clean modern industrial design. No people. No text, no words, no letters, no numbers, no logos, no brand marks, no watermarks."
+  },
+  {
+   "site": "everbuilt.ai",
+   "id": "window",
+   "size": "1536x1024",
+   "prompt": "A corner sample of a slim charcoal fiberglass composite window frame with triple glazing, shown on a clean pedestal, the cross-section visible showing insulated chambers",
+   "common": "Premium product and materials photography, photorealistic, soft natural light, true-to-life materials, clean modern industrial design. No people. No text, no words, no letters, no numbers, no logos, no brand marks, no watermarks."
+  },
+  {
+   "site": "everbuilt.ai",
+   "id": "foundation",
+   "size": "1536x1024",
+   "prompt": "A small building site with a neat grid of galvanized steel screw piles set in the ground with steel caps, ready for house modules, a compact pile-driving machine at the edge, morning light",
+   "common": "Photorealistic architectural photograph, natural light, true-to-life materials, calm and welcoming, clean modern design. A concept of a home made from matte composite panels in warm stone-gray and soft white with slim charcoal trim, no wood, no brick. No text, no words, no letters, no numbers, no logos, no signage, no watermarks."
+  },
+  {
+   "site": "everbuilt.ai",
+   "id": "team",
+   "size": "1536x1024",
+   "prompt": "A factory team of builders, plumbers, electricians and engineers standing together beside a finished house module, smiling, in a bright factory hall",
+   "common": "Photorealistic editorial photograph inside a clean, bright, modern factory with daylight from high windows, true-to-life detail, real people with natural diverse appearances wearing plain gray work clothes and safety glasses where people appear. No text, no words, no letters, no numbers, no logos, no signage, no watermarks."
+  },
+  {
+   "site": "everbuilt.ai",
+   "id": "night",
+   "size": "1536x1024",
+   "prompt": "A modern single-story modular home at blue hour with warm light glowing through large windows, a deep porch with two chairs, rain-wet path, quiet and safe",
+   "common": "Photorealistic architectural photograph, natural light, true-to-life materials, calm and welcoming, clean modern design. A concept of a home made from matte composite panels in warm stone-gray and soft white with slim charcoal trim, no wood, no brick. No text, no words, no letters, no numbers, no logos, no signage, no watermarks."
+  },
+  {
+   "site": "everbuilt.ai",
+   "id": "floor",
+   "size": "1536x1024",
+   "prompt": "A pre-built floor cassette for a house module on factory supports, a composite frame of joists with plumbing and electrical channels already routed through, and a smooth composite deck being laid on top",
+   "common": "Premium product and materials photography, photorealistic, soft natural light, true-to-life materials, clean modern industrial design. No people. No text, no words, no letters, no numbers, no logos, no brand marks, no watermarks."
   }
  ]
 }
