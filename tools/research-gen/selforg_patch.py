@@ -21,7 +21,7 @@ def strip_team(s):
     s = re.sub(r'<a href="#team">[^<]*</a>', '', s)
     s = re.sub(r'<div><b>\d+</b><span>(?:equal circles of work|teams)</span></div>(?:<div><b>0</b><span>managers</span></div>)?', '', s)
     s = s.replace('the steps, the team, what we have decided', 'the steps, what we have decided')
-    s = re.sub(r'<li><b>Build the team</b><span>.*?</span></li>', '', s, flags=re.S)
+    s = re.sub(r'<li><b>Build the team</b><span>Start with the (?:circles|roles).*?</span></li>', '', s, flags=re.S)
     return s
 
 
