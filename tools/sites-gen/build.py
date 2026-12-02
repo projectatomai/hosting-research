@@ -72,6 +72,11 @@ def build(s):
     write(os.path.join(out, "robots.txt"), f"User-agent: *\nAllow: /\nSitemap: https://{s['domain']}/sitemap.xml\n")
     write(os.path.join(out, "sitemap.xml"), f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://{s["domain"]}/</loc></url><url><loc>https://{s["domain"]}/privacy/</loc></url></urlset>\n')
     write(os.path.join(out, "llms.txt"), f"# {s['name']}\n\n> {s['llms']}\n\n- [Home](https://{s['domain']}/)\n- [Privacy](https://{s['domain']}/privacy/)\n")
+    for slug, t, dsc, fn in s.get("extra", []):
+        write(os.path.join(out, slug, "index.html"), page(s, t, dsc, fn(s), f"/{slug}/"))
+        sm = os.path.join(out, "sitemap.xml"); x = open(sm).read()
+        write(sm, x.replace("</urlset>", f"<url><loc>https://{s['domain']}/{slug}/</loc></url></urlset>"))
+        lt = os.path.join(out, "llms.txt"); open(lt, "a").write(f"- [{t.split(' | ')[0]}](https://{s['domain']}/{slug}/)\n")
     print("built", s["domain"])
 
 # ---------------------------------------------------------------- Clearmeadow
@@ -111,6 +116,9 @@ def clearmeadow_body(s):
 <section class="sec"><div class="band"><div><h2>Close to home</h2><p>We picture Clearmeadow clinics on ordinary streets: next to the library, the grocery store and the bus stop, with hours that fit around a working day.</p><p>Every clinic is meant to feel like part of the neighborhood, not a place you have to brace yourself for.</p></div>
 {img(s,'street','A small, welcoming neighborhood clinic storefront with large windows and green plants on a tree-lined street')}</div></section>
 
+<section class="sec" id="guides"><h2>Health guides</h2><p class="sub">Plain, sourced answers to questions people often feel awkward asking.</p><div class="cards">
+<a class="card" href="/cannabis/" style="text-decoration:none"><h3>Using cannabis more safely &rarr;</h3><p>Why to skip smoking, what to choose instead, and how to keep kids safe.</p></a></div></section>
+
 <section class="sec" id="promise"><h2>What we promise</h2><div class="cards">
 <div class="card"><h3>Time to listen</h3><p>Visits long enough to understand the whole picture.</p></div>
 <div class="card"><h3>Respect for everyone</h3><p>Everyone is welcome, whoever they are and wherever they come from.</p></div>
@@ -118,15 +126,104 @@ def clearmeadow_body(s):
 <div class="card"><h3>Plain words</h3><p>No jargon. If something is unclear, we explain it again.</p></div></div></section>
 <p class="note">Clearmeadow is in planning, and no clinic is open yet. This site isn't medical advice. In an emergency, call 911.</p>"""
 
+
+# ---------------------------------------------------------------- Clearmeadow guide: cannabis harm reduction
+GUIDE_CSS = """<style>
+.g{max-width:780px;padding:24px 0 40px}.g h1{font-size:clamp(36px,5.4vw,58px)}.g h2{font-size:clamp(26px,3.4vw,34px);margin:44px 0 10px}
+.g p,.g li{font-size:18px}.g p{margin:0 0 14px}.g ul{padding-left:22px;margin:0 0 14px}.g li{margin:0 0 8px}
+.g .back{display:block;width:max-content;color:var(--mut);text-decoration:none;font-size:15px;margin-bottom:18px}
+.g .rec{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 26px;margin:24px 0}
+.g .rec h2{margin-top:0;font-size:24px}.g .rec ol{margin:0;padding-left:22px}.g .rec li{margin:0 0 10px}
+.g .heads{background:var(--soft);border-radius:18px;padding:18px 22px;margin:18px 0}.g .heads p{margin:0}
+.g sup a{color:var(--a);text-decoration:none;font-weight:700;font-size:13px}
+.g ol.src{padding-left:22px}.g ol.src li{font-size:16px;color:var(--mut)}.g ol.src a{color:var(--fg)}
+.g .fine{color:var(--mut);font-size:15px;margin-top:32px}
+</style>"""
+
+GUIDE_SOURCES = [
+    ("Lower-Risk Cannabis Use Guidelines: a comprehensive update of evidence and recommendations", "Fischer et al., American Journal of Public Health, 2017", "https://pubmed.ncbi.nlm.nih.gov/28644037/"),
+    ("Lower-Risk Cannabis Use Guidelines (LRCUG) for reducing health harms from non-medical cannabis use: a comprehensive evidence and recommendations update", "Fischer et al., International Journal of Drug Policy, 2022", "https://discovery.ucl.ac.uk/id/eprint/10135676"),
+    ("A comparison of mainstream and sidestream marijuana and tobacco cigarette smoke produced under two machine smoking conditions", "Moir et al., Chemical Research in Toxicology, 2008", "https://pubmed.ncbi.nlm.nih.gov/18062674/"),
+    ("The Health Effects of Cannabis and Cannabinoids: The Current State of Evidence and Recommendations for Research", "National Academies of Sciences, Engineering, and Medicine, 2017", "https://nap.nationalacademies.org/catalog/24625"),
+    ("Vaporization as a smokeless cannabis delivery system: a pilot study", "Abrams et al., Clinical Pharmacology and Therapeutics, 2007", "https://pubmed.ncbi.nlm.nih.gov/17429350/"),
+    ("Decreased respiratory symptoms in cannabis users who vaporize", "Earleywine and Barnwell, Harm Reduction Journal, 2007", "https://pubmed.ncbi.nlm.nih.gov/17437626/"),
+    ("Acute illness associated with cannabis use, by route of exposure", "Monte et al., Annals of Internal Medicine, 2019", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6788289/"),
+    ("Outbreak of lung injury associated with the use of e-cigarette, or vaping, products", "Centers for Disease Control and Prevention, 2020", "https://archive.cdc.gov/www_cdc_gov/tobacco/basic_information/e-cigarettes/severe-lung-disease.html"),
+    ("Vitamin E acetate in bronchoalveolar-lavage fluid associated with EVALI", "Blount et al., New England Journal of Medicine, 2020", "https://doi.org/10.1056/NEJMoa1916433"),
+    ("An analysis of lithium-ion battery fires in waste management and recycling", "U.S. Environmental Protection Agency, 2021", "https://www.epa.gov/system/files/documents/2021-08/lithium-ion-battery-report-update-7.01_508.pdf"),
+    ("The importance of sending consumers' used lithium-ion batteries to electronic recyclers or hazardous waste collectors", "U.S. Environmental Protection Agency", "https://www.epa.gov/recycle/importance-sending-consumers-used-lithium-ion-batteries-electronic-recyclers-or-hazardous"),
+    ("Pediatric edible cannabis exposures and acute toxicity: 2017 to 2021", "Tweet et al., Pediatrics, 2023", "https://doi.org/10.1542/peds.2022-057761"),
+]
+
+def cannabis_guide(s):
+    def r(*n): return "<sup>" + ",".join(f'<a href="#s{i}">{i}</a>' for i in n) + "</sup>"
+    src = "".join(f'<li id="s{i}"><a href="{esc(u)}" rel="noopener" target="_blank">{esc(t)}</a>. {esc(w)}.</li>' for i, (t, w, u) in enumerate(GUIDE_SOURCES, 1))
+    return GUIDE_CSS + f"""<article class="g"><a class="back" href="/">&larr; Clearmeadow</a>
+<p class="eyebrow">Health guide</p><h1>Using cannabis more safely</h1>
+<p class="lede">If you use cannabis, how you take it matters. Here is what the research says about lowering the risks, in plain words, with every source linked.</p>
+
+<div class="rec"><h2>What we recommend</h2><ol>
+<li><strong>Don't smoke it.</strong> Choose a live rosin vape or an edible instead of burning the flower.</li>
+<li><strong>Use a reusable battery</strong> with refillable or recyclable cartridges. Skip disposable all-in-one vapes.</li>
+<li><strong>Buy only tested products from licensed stores.</strong> Never buy cartridges from the street, friends or unlicensed online sellers.</li>
+<li><strong>Start low and go slow,</strong> especially with edibles, and keep everything locked away from kids and pets.</li></ol></div>
+
+<h2 id="smoke">Why skip the smoke</h2>
+<p>Burning any plant makes smoke. Lab tests of cannabis smoke found tar, carbon monoxide and many of the same harmful chemicals found in tobacco smoke, some at higher levels.{r(3)}</p>
+<p>A major national review found that regular cannabis smoking is linked to more coughing, more phlegm and more episodes of bronchitis, and that these often get better after people stop smoking.{r(4)}</p>
+<p>That is why the most widely used lower-risk guidelines advise people who use cannabis to avoid smoking it, and to choose a vaporizer or an edible instead.{r(1,2)}</p>
+
+<h2 id="rosin">Why live rosin vapes</h2>
+<p>A vaporizer heats cannabis enough to release its active compounds, but not enough to burn it. In a small hospital study, a vaporizer delivered the same THC as smoking while producing very little carbon monoxide.{r(5)} In a large survey, people who used vaporizers reported fewer breathing problems than people who smoked.{r(6)}</p>
+<p>Live rosin is made from fresh-frozen plants using only ice water, gentle heat and pressure. No butane, propane or other chemical solvents are used, so there is no leftover solvent, and good live rosin cartridges hold only rosin, with nothing added to thin it.</p>
+<div class="heads"><p><strong>Honest note:</strong> vaping is lower risk than smoking, not risk-free. Long-term effects of vaping concentrates are still being studied, and rosin is much stronger than flower. Take one small puff and wait about 15 minutes before taking another.</p></div>
+
+<h2 id="edibles">Why edibles</h2>
+<p>Edibles avoid smoke and vapor entirely, so nothing reaches your lungs.{r(1,2)}</p>
+<div class="heads"><p><strong>Honest note:</strong> edibles take 30 minutes to 2 hours to kick in, and the effects can last many hours. The most common problem is taking more because the first dose "isn't working." A large emergency room study found edibles led to far more ER visits per amount sold than smoked cannabis, with more psychiatric and heart symptoms.{r(7)}</p></div>
+<ul><li>If you're new, start with a small dose, such as 2.5 mg of THC or less.</li>
+<li>Wait at least 2 hours before taking any more.</li>
+<li>Don't mix with alcohol.</li></ul>
+
+<h2 id="hardware">Reusable batteries, not disposables</h2>
+<p>A disposable all-in-one vape has a lithium battery sealed inside, and the whole thing is thrown away when it runs out. That means more waste and more batteries in the trash.</p>
+<p>Lithium batteries thrown in the trash or the recycling bin start fires in garbage trucks, recycling centers and landfills. The EPA found hundreds of these fires at waste facilities.{r(10,11)}</p>
+<ul><li>Choose a reusable battery and keep it for years.</li>
+<li>Pick cartridges that can be refilled or recycled, such as glass and metal ones.</li>
+<li>When a battery wears out, take it to a battery drop-off or household hazardous waste site. Never put it in the trash or the recycling bin.{r(11)}</li>
+<li>Charge with the charger made for it, don't leave it charging unattended, and don't carry it loose with keys or coins.</li></ul>
+
+<h2 id="tested">Buy tested, licensed products only</h2>
+<p>In 2019 and 2020, more than 2,800 people in the U.S. were hospitalized with a serious lung injury called EVALI, and 68 died. Most had used THC vape cartridges bought from friends, family or the street. Investigators found vitamin E acetate, a thickener added to fake and diluted cartridges, in the lungs of nearly all the patients tested.{r(8,9)}</p>
+<p>Licensed stores sell products that are lab-tested and labeled. Buy only from them, and never add anything to a cartridge yourself.</p>
+
+<h2 id="kids">Keep it away from kids and pets</h2>
+<p>Many edibles look just like candy. Edible cannabis poisonings in young children rose sharply from 2017 to 2021, and many of those children needed hospital care.{r(12)}</p>
+<ul><li>Store all cannabis in its child-resistant package, in a locked box, out of sight and reach.</li>
+<li>Never use or store edibles where children might find them, and never call them candy.</li>
+<li>If a child eats cannabis, call Poison Help at 1-800-222-1222. If they are very sleepy, hard to wake or having trouble breathing, call 911.</li>
+<li>Pets get sick from cannabis too. Call your vet right away if a pet eats some.</li></ul>
+
+<h2 id="basics">A few more basics</h2>
+<ul><li>Don't drive or run machinery after using cannabis. The guidelines say to wait at least 6 hours, and longer after edibles or a strong dose.{r(1,2)}</li>
+<li>Avoid cannabis if you're pregnant or breastfeeding.{r(2)}</li>
+<li>Lower-THC products and less frequent use carry lower risk.{r(1,2)}</li>
+<li>Never use synthetic cannabinoids ("spice" or "K2"). They are far more dangerous.{r(1)}</li></ul>
+
+<h2 id="sources">Sources</h2><ol class="src">{src}</ol>
+<p class="fine">This guide is public domain (<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener" target="_blank">CC0</a>): copy and share it freely. Each original source belongs to its authors. This guide is general health information, not medical advice. Follow your local laws. In an emergency, call 911. Updated December 2026.</p>
+</article>"""
+
 CLEAR = dict(domain="clearmeadow.ai", name="Clearmeadow",
     title="Clearmeadow | Community clinics that take their time",
     desc="Clearmeadow is planning neighborhood clinics at no cost to patients, with a steady team of doctors and nurses who look after your whole health.",
     llms="Clearmeadow is planning neighborhood community clinics at no cost to patients: longer visits, the same small team of licensed doctors and nurses each time, checkups, family care, ongoing conditions, mental health support, women's health and on-site labs. In planning; no clinic is open yet.",
-    nav=[("why", "Why"), ("visit", "A visit"), ("care", "Care"), ("team", "Team")],
+    nav=[("why", "Why"), ("visit", "A visit"), ("care", "Care"), ("team", "Team"), ("guides", "Guides")],
     icon="<svg viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='#2e6b5e'/><path d='M4 24c4-3 8-3 12 0s8 3 12 0' stroke='#cfe8d8' stroke-width='2' fill='none' stroke-linecap='round'/><rect x='14' y='7' width='4' height='12' rx='1' fill='#fff'/><rect x='10' y='11' width='12' height='4' rx='1' fill='#fff'/></svg>",
     c=dict(bg="#f5f8f4", fg="#17261f", mut="#566660", card="#ffffff", line="#dde6df", a="#2e6b5e", aT="#f5f8f4", soft="#e3eee7",
            dbg="#101614", dfg="#eaf2ed", dmut="#9fb1a8", dcard="#17201c", dline="#26322d", da="#8fd0b9", daT="#101614", dsoft="#1b2722"),
-    body=clearmeadow_body)
+    body=clearmeadow_body,
+    extra=[("cannabis", "Using cannabis more safely | Clearmeadow", "A sourced guide to lower-risk cannabis use: skip smoking, choose live rosin vapes or edibles, use reusable batteries, buy tested products and keep it away from kids.", cannabis_guide)])
 
 # ---------------------------------------------------------------- Evenharbor
 def evenharbor_body(s):

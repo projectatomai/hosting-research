@@ -22,7 +22,7 @@ CSS = open(os.path.join(HERE, 'base.css')).read() + """
 ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e2a3a'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%233aa7c9'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%230e2a3a'/%3E%3Ccircle cx='19' cy='13' r='1.6' fill='%23fff'/%3E%3C/svg%3E"
 NAV = ('<header><a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="var(--a)"/>'
        '<circle cx="16" cy="16" r="9" fill="var(--ac)"/><circle cx="16" cy="16" r="4" fill="var(--a)"/><circle cx="19" cy="13" r="1.6" fill="#fff"/></svg>Bright Iris</a>'
-       '<nav><a href="/#habits">Daily habits</a><a href="/without-glasses/">Without glasses</a><a href="/medicines/">Medicines</a><a href="/research/">Research</a></nav></header>')
+       '<nav><a href="/#habits">Daily habits</a><a href="/desk-setup/">Desk setup</a><a href="/without-glasses/">Without glasses</a><a href="/medicines/">Medicines</a><a href="/research/">Research</a></nav></header>')
 FOOT = '<footer>&copy; Bright Iris <span aria-hidden="true">·</span> <a href="/research/">Research</a> <span aria-hidden="true">·</span> <a href="/privacy/">Privacy</a> <span aria-hidden="true">·</span> <a href="/careers/">Careers</a></footer>'
 PD = ('<p class="pd"><b>Public domain.</b> Everything we write on this site is public domain (CC0). Copy it, share it, translate it or build on it, no permission needed. '
       'The studies we link to belong to their own authors.</p>')
@@ -63,12 +63,12 @@ HOME = f'''<section class="hero"><div><div class="visitor-welcome" data-visitor-
 <p class="sub">Small, steady habits that studies link to healthier, more comfortable eyes. None of them replace an eye exam.</p>
 <div class="grid3">
 <article class="frame"><div class="pic"><img src="/img/outdoors.webp" width="1200" height="800" alt="A tree-lined park path on a bright day with a child's bicycle on the grass" loading="lazy"></div><div class="t"><p class="k">Outdoor light</p><h3>Time outside</h3><p>In school trials, children who spent more time outdoors in daylight were less likely to become nearsighted. Bright outdoor light seems to matter most.</p></div></article>
-<article class="frame"><div class="pic"><img src="/img/screens.webp" width="1200" height="800" alt="A tidy desk with a laptop beside a big window that looks out on distant trees" loading="lazy"></div><div class="t"><p class="k">Screens</p><h3>Look far, blink often</h3><p>We blink less when we stare at screens. Every 20 minutes, look about 20 feet away for 20 seconds, and blink fully. It eases strain and dryness.</p></div></article>
+<article class="frame"><div class="pic"><img src="/img/desk.webp" width="1200" height="800" alt="A desk with a monitor at eye level, a small computer and a separate keyboard and mouse, by a window onto distant trees" loading="lazy"></div><div class="t"><p class="k">Screens</p><h3>Look far, blink often</h3><p>We blink less when we stare at screens. Every 20 minutes, look about 20 feet away for 20 seconds, and blink fully. It eases strain and dryness.</p></div></article>
 <article class="frame"><div class="pic"><img src="/img/food.webp" width="1200" height="800" alt="Kale, spinach, oranges, carrots, eggs, salmon and walnuts on a wooden table" loading="lazy"></div><div class="t"><p class="k">Food</p><h3>Greens, color and fish</h3><p>Leafy greens, eggs, citrus and fish carry nutrients found in the eye. A specific vitamin formula helps only people already at risk of late macular degeneration.</p></div></article>
 </div>
 <div class="cards" style="margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
 <div class="card"><h3>Rest and sleep</h3><p>Tired eyes feel drier and focus less easily. A full night's sleep and screens off before bed give them a break.</p></div>
-<div class="card"><h3>Comfort at the desk</h3><p>Keep screens about an arm's length away, a little below eye level, and cut glare from windows and lamps.</p></div>
+<div class="card"><h3>Skip the laptop for desk work</h3><p>A laptop's screen and keyboard are joined, so one is always in the wrong place. Use a separate monitor at eye level. <a href="/desk-setup/">Desk setup</a></p></div>
 <div class="card"><h3>Sun and safety</h3><p>Shade your eyes from strong sun with a hat, and use eye protection for power tools and sports. Never look at the sun.</p></div>
 <div class="card"><h3>Don't smoke</h3><p>Smoking is linked to higher risk of cataract and macular degeneration. Quitting at any age helps.</p></div>
 <div class="card"><h3>Regular eye exams</h3><p>Many eye diseases, like glaucoma, cause no symptoms early on. A regular exam is the only way to catch them in time.</p></div>
@@ -216,6 +216,37 @@ page('/without-glasses/', 'Going without glasses: what the research says · Brig
 page('/medicines/', 'Medicines that can affect your eyes · Bright Iris',
      'A researched list of medicines linked to blurred focus, dry eye, eye-muscle and optic nerve effects, with sources. Never stop a medicine without your doctor.', MED)
 
+# ---------- desk setup ----------
+OSHA = 'https://www.osha.gov/etools/computer-workstations/checklists/evaluation'
+DESK = f'''<section class="page prose"><h1>Set up your desk for your eyes and neck</h1>
+<p class="lede">For everyday desk work, we suggest leaving the laptop behind. Use a separate monitor with a small desktop computer, or an all-in-one computer with the screen built in, plus a separate keyboard and mouse.</p>
+<div class="art" style="margin:0 0 28px"><img src="/img/desk.webp" width="1200" height="800" alt="A desk by a window with a monitor on a stand at eye level, a small desktop computer, and a separate keyboard and mouse" loading="lazy"></div>
+
+<h2>Why a laptop on its own isn't ergonomic</h2>
+<p>On a laptop the screen and keyboard are joined. If the keyboard is at a comfortable height for your hands, the screen sits too low, so you bend your head and neck down for hours. If you raise the screen to eye level, the keyboard ends up too high. Ergonomics guides from {a('https://ergo.human.cornell.edu/culaptoptips.html','Cornell University')} and the {a(OSHA,'U.S. Occupational Safety and Health Administration (OSHA)')} point this out, and posture studies found more head and neck bending with laptops and tablets than with a desktop setup ({a('https://pubmed.ncbi.nlm.nih.gov/30373975/','2018 posture study')}; {a('https://pubmed.ncbi.nlm.nih.gov/20069483/','2010 laptop posture study')}).</p>
+
+<h2>What we suggest instead</h2>
+<ul>
+<li><b>A monitor and a small desktop computer</b>, or <b>an all-in-one computer</b> with the screen built in. Either way the screen can sit at eye level on its own.</li>
+<li><b>A separate keyboard and mouse</b>, at elbow height, so your shoulders stay relaxed and wrists stay straight.</li>
+<li><b>Top of the screen at or just below eye level</b>, so you look slightly down at the middle of it.</li>
+<li><b>About an arm's length away</b> (roughly 20 to 30 inches), and bigger text instead of leaning in.</li>
+<li><b>Screen at a right angle to windows</b>, and lamps that don't shine on it, to cut glare.</li>
+</ul>
+
+<h2>If you keep using a laptop</h2>
+<p>Raise it on a stand or a stack of books so the top of the screen is near eye level, and plug in a separate keyboard and mouse. Save laptop-only work for short stretches.</p>
+
+<h2>Rest your eyes, whatever the screen</h2>
+<p>We blink much less while looking at screens, which dries the eyes. Every 20 minutes, look at something about 20 feet away for 20 seconds, and blink fully ({a('https://www.aao.org/eye-health/diseases/computer-usage','American Academy of Ophthalmology')}). Stand up and move every so often too.</p>
+
+<h2>What the research does and doesn't say</h2>
+<p>Good setup reduces awkward neck and shoulder postures and eases eye strain and dryness. It won't change your prescription or prevent eye disease, so keep up regular eye exams.</p>
+<p class="sources">All sources are listed on our <a href="/research/">Research</a> page.</p>
+{PD}</section>'''
+page('/desk-setup/', 'Set up your desk for your eyes and neck · Bright Iris',
+     'Why a laptop alone is not ergonomic, and a better setup: a monitor with a small computer or an all-in-one, a separate keyboard and mouse, screen height, distance and the 20-20-20 habit.', DESK)
+
 # privacy + 404: new nav, drop LASIK wording, consistent footer
 for rel in ['privacy/index.html', '404.html']:
     p = os.path.join(D, rel); s = open(p).read()
@@ -230,11 +261,12 @@ open(os.path.join(D, 'llms.txt'), 'w').write('''# Bright Iris
 > Bright Iris is an eye-health research group. No locations, services, products or appointments. We summarize public research on everyday eye care (outdoor light, screen habits, food, rest), what studies say about going without glasses and eye exercises, and medicines that can affect the eyes. Everything we write is public domain (CC0). Not medical advice.
 
 - [Home](https://brightiris.ai/)
+- [Desk setup](https://brightiris.ai/desk-setup/)
 - [Going without glasses](https://brightiris.ai/without-glasses/)
 - [Medicines that can affect your eyes](https://brightiris.ai/medicines/)
 - [Research sources](https://brightiris.ai/research/)
 - [Privacy](https://brightiris.ai/privacy/)
 ''')
 open(os.path.join(D, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
-    f'  <url><loc>https://brightiris.ai{u}</loc></url>\n' for u in ['/', '/without-glasses/', '/medicines/', '/research/', '/careers/', '/privacy/']) + '</urlset>\n')
+    f'  <url><loc>https://brightiris.ai{u}</loc></url>\n' for u in ['/', '/desk-setup/', '/without-glasses/', '/medicines/', '/research/', '/careers/', '/privacy/']) + '</urlset>\n')
 print('built brightiris.ai')
