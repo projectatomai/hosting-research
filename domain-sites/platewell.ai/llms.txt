@@ -9,6 +9,7 @@
 - https://platewell.ai/delivery/
 - https://platewell.ai/farms/
 - https://platewell.ai/designs/
+- https://platewell.ai/order-pad/
 - https://platewell.ai/fair-pay/
 - https://platewell.ai/careers/
 - https://platewell.ai/privacy/

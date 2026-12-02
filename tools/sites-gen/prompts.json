@@ -1275,6 +1275,30 @@
    "size": "1536x1024",
    "prompt": "A pre-built floor cassette for a house module on factory supports, a composite frame of joists with plumbing and electrical channels already routed through, and a smooth composite deck being laid on top",
    "common": "Premium product and materials photography, photorealistic, soft natural light, true-to-life materials, clean modern industrial design. No people. No text, no words, no letters, no numbers, no logos, no brand marks, no watermarks."
+  },
+  {
+   "site": "platewell.ai",
+   "id": "orderlane",
+   "size": "1536x1024",
+   "prompt": "A long modern covered canopy of light wood and steel over two drive-through lanes at a restaurant, friendly crew members in green rain jackets and caps standing beside cars taking orders face to face on rugged handheld devices with hand straps, soft overcast daylight, plants along the lane, warm and welcoming, photo, no logos, no text"
+  },
+  {
+   "site": "platewell.ai",
+   "id": "orderpad",
+   "size": "1536x1024",
+   "prompt": "Product photo of a rugged handheld order device about phone size with a thick rubber edge in deep green and a hand strap on the back, screen showing a simple clean menu grid of food pictures, resting on a wood counter in a bright restaurant, shallow depth of field, no logos, no readable text"
+  },
+  {
+   "site": "platewell.ai",
+   "id": "orderpad-parts",
+   "size": "1536x1024",
+   "prompt": "Neat knolling flat lay on a workbench of the parts of an open handheld device: green circuit board, a small computer module, a bare touch screen, a flat lithium battery pack, rubber gaskets, two halves of a deep green rugged case and small screws, soft daylight, top-down photo, no logos, no text"
+  },
+  {
+   "site": "platewell.ai",
+   "id": "kds",
+   "size": "1536x1024",
+   "prompt": "A bright kitchen display screen mounted above a stainless induction cooking station in a clean restaurant kitchen, the screen showing order tickets with some items highlighted in orange, cooks in aprons working below, warm light, photo, no logos, no readable text"
   }
  ]
 }
