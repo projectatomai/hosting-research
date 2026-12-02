@@ -34,11 +34,11 @@ def brand(domain):
 def collect(protomota):
     out = {}
     for d, s in SITES.items():
-        out[d] = ({'moontrace.ai': 'Moontrace'}.get(d) or brand(d), s['intro'], [tuple(x) for x in s['items']])
+        out[d] = ({'moontrace.ai': 'Moontrace', 'hellolightwell.com': 'Lightwell', 'sunlaid.com': 'Sunlaid'}.get(d) or brand(d), s['intro'], [tuple(x) for x in s['items']])
     for d, (_, name, s) in APPS.items():
         out[d] = (name, s['intro'], [tuple(x) for x in s['items']])
     names = {'jotley.ai': 'Jotley', 'inkspring.ai': 'Inkspring', 'skillfarm.ai': 'Skillfarm',
-             'airesourcepro.com': 'AI Resource Pro', 'lumengesso.com': 'Lumen & Gesso', 'moontrace.ai': 'Moontrace'}
+             'airesourcepro.com': 'AI Resource Pro', 'lumengesso.com': 'Lumen & Gesso', 'moontrace.ai': 'Moontrace', 'hellolightwell.com': 'Lightwell', 'sunlaid.com': 'Sunlaid'}
     for d, s in EXTRA.items():
         out[d] = (names.get(d, d), s['intro'], [tuple(x) for x in s['items']])
     if protomota:

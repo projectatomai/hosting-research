@@ -143,5 +143,57 @@ EXTRA = {
     "After 45 minutes of making art, most adults in the study had lower levels of the stress hormone cortisol, whatever their skill level. You do not need to be an expert to benefit."
    ]
   ]
+ },
+ "hellolightwell.com": {
+  "intro": "Lightwell is a lighting and home automation project. Here is the public research on light, energy and sleep that shapes our designs.",
+  "items": [
+   [
+    "LED lighting",
+    "U.S. Department of Energy, Energy Saver",
+    "",
+    "https://www.energy.gov/energysaver/led-lighting",
+    "Quality LED bulbs use far less energy than old incandescent bulbs and last many times longer. Efficient light is the starting point for every fixture we design."
+   ],
+   [
+    "Blue light has a dark side",
+    "Harvard Health Publishing",
+    "",
+    "https://www.health.harvard.edu/staying-healthy/blue-light-has-a-dark-side",
+    "Bright, blue-rich light at night can shift the body clock and make it harder to fall asleep. Warmer, dimmer light in the evening is kinder to sleep."
+   ],
+   [
+    "Evening use of light-emitting eReaders negatively affects sleep, circadian timing and next-morning alertness",
+    "Chang et al., PNAS",
+    "2015",
+    "https://www.pnas.org/doi/10.1073/pnas.1418490112",
+    "People who read on a glowing screen before bed took longer to fall asleep and felt less alert the next morning than when reading a printed book. Light that changes through the day is one answer."
+   ]
+  ]
+ },
+ "sunlaid.com": {
+  "intro": "Sunlaid is getting ready to install home solar and batteries in Bradenton, Florida. Here is the public research we use to plan honest installs.",
+  "items": [
+   [
+    "Tracking the Sun",
+    "Lawrence Berkeley National Laboratory",
+    "",
+    "https://emp.lbl.gov/tracking-the-sun",
+    "Berkeley Lab tracks millions of US home solar systems every year: how they are designed, how big they are and how the market is changing. It is the best public picture of residential solar."
+   ],
+   [
+    "Homeowner's guide to going solar",
+    "U.S. Department of Energy",
+    "",
+    "https://www.energy.gov/eere/solar/homeowners-guide-going-solar",
+    "A plain guide to the questions to ask before going solar, from roof condition and shading to permits and choosing an installer."
+   ],
+   [
+    "PVWatts Calculator",
+    "National Renewable Energy Laboratory",
+    "",
+    "https://pvwatts.nrel.gov/",
+    "A free tool from NREL that estimates how much electricity a solar system on a given roof could make, using local weather data."
+   ]
+  ]
  }
 }
