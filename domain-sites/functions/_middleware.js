@@ -37,6 +37,13 @@ export async function onRequest({ request, env, next }) {
   const assetUrl = new URL(url);
   assetUrl.pathname = '/' + host + url.pathname;
   let res = await env.ASSETS.fetch(new Request(assetUrl, request));
+  // Pages adds a trailing slash with a redirect to the internal /<host>/... path; send the visitor's own path instead.
+  const location = res.headers.get('location');
+  if (res.status >= 300 && res.status < 400 && location && location.startsWith('/' + host + '/')) {
+    const headers = new Headers(res.headers);
+    headers.set('location', location.slice(host.length + 1));
+    return new Response(null, { status: res.status, headers });
+  }
   if (res.status === 404) {
     const nf = await env.ASSETS.fetch(new Request(new URL('/' + host + '/404.html', url), request));
     if (nf.ok) return new Response(nf.body, { status: 404, headers: nf.headers });
