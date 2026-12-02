@@ -112,7 +112,7 @@ ratings: function(){
   '<div class="tile"><h3>Fair rules</h3><p>Teammate reviews are private, one per teammate per week, and you can’t review yourself. Low ratings are checked before they count. Ratings about prices, scheduling or company policy don’t count. You can dispute any rating within 14 days, and a disputed rating has no effect until it’s reviewed. <a href="/how-it-works/#disputes">How disputes work</a></p></div></div>';
 },
 wallet: function(){
-  var dest = payout.mode==='own' ? '<b>Your own wallet</b><span>'+esc(short(payout.addr))+'. Bonuses are sent there each Friday.</span>' : '<b>Your Paygrove wallet</b><span>Made with your account. Your passkey locks its backup.</span>';
+  var dest = payout.mode==='own' ? '<b>Your own wallet</b><span>'+esc(short(payout.addr))+'. Your bonus is sent there automatically every day.</span>' : '<b>Your Paygrove wallet</b><span>Made with your account. Your passkey locks its backup.</span>';
   return '<div class="pg"><div class="tile"><h3>Where your bonus goes</h3><div class="row"><div class="l">'+dest+'</div><div class="r"><button class="btn o" style="min-height:44px;padding:8px 18px" data-payout>Change</button></div></div></div><div class="tile"><h3>Wallet balance</h3><div class="usd big">'+usd(walletBtc*BTC)+'</div>'+sub(walletBtc)+'<p>Held in Bitcoin, shown in dollars.</p></div>'+toggle()+
   '<div class="acts"><button class="btn" data-w="convert">Trade</button><button class="btn o" data-w="send">Send</button><button class="btn o" data-w="receive">Receive</button></div>'+
   '<div id="wbox"></div>'+

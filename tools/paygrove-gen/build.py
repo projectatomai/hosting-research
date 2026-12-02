@@ -174,7 +174,7 @@ write("how-it-works/index.html", head("/how-it-works/", "How Paygrove works | Wa
 <p>Bonuses are wages too. They show on your pay stub at their dollar value on the day they’re paid, and taxes are withheld and reported the same way as the rest of your pay.</p>
 
 <h2 id="score">2. Your score: customers and teammates</h2>
-<p>Your score runs from 0 to 100 and uses the last four weeks of reviews, so one bad day can’t sink it.</p>
+<p>Your score runs from 0 to 100 and uses recent reviews and updates every day, so one bad day can’t sink it.</p>
 <table class="t">
 <tr><th>Part of your score</th><th>Where it comes from</th><th>Weight</th></tr>
 <tr><td><b>Customer reviews</b></td><td>After each visit, the customer can give 1 to 5 stars through a one-time link. No app, no account, no tip.</td><td>60%</td></tr>
