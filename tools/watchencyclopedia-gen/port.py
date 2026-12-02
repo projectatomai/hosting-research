@@ -24,6 +24,8 @@ def clean(s, slug, src_slug):
     s = s.replace('https://media.protomota.com/everything-launched/', '/media/everything-launched/')
     s = s.replace('--site-top: 52px', '--site-top: 0px')
     s = s.replace('</head>', '<meta name="robots" content="noindex"></head>', 1)
+    # inside the entry page's frame: keep scrolling, hide the scroll bar (Brad 2026-12-02)
+    s = s.replace('</head>', '<style id="framed-noscroll">html.framed,html.framed body{scrollbar-width:none;-ms-overflow-style:none}html.framed::-webkit-scrollbar,html.framed body::-webkit-scrollbar{display:none;width:0;height:0}</style><script>if(self!==top)document.documentElement.classList.add("framed")</script></head>', 1)
     return s
 
 for slug, src_slug, extra in (("everything-launched", "everything-launched", ["models", "search.txt"]), ("phone-teardown", "iphone-duo-teardown", [])):
