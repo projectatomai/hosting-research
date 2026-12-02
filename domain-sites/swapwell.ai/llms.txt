@@ -7,6 +7,10 @@
 - https://swapwell.ai/battery/
 - https://swapwell.ai/pool/
 - https://swapwell.ai/open-specs/
+- https://swapwell.ai/hub/
+- https://swapwell.ai/how-swapping-works/
+- https://swapwell.ai/recycling/
+- https://swapwell.ai/concepts/
 - https://swapwell.ai/fair-pay/
 - https://swapwell.ai/careers/
 - https://swapwell.ai/privacy/

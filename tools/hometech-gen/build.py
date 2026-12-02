@@ -18,8 +18,14 @@ table.spec th{text-align:left;font-size:13px;text-transform:uppercase;letter-spa
 table.spec td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}table.spec tr:last-child td{border-bottom:0}table.spec td:first-child{font-weight:700;min-width:150px}
 .src{list-style:none;padding:0;margin:0;display:grid;gap:12px}.src li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px}.src a{font-weight:700}.src span{display:block;color:var(--mut);font-size:14px}.src p{margin:6px 0 0;color:var(--mut);font-size:16px}
 .diagram text{fill:currentColor;font:600 15px system-ui,sans-serif}.diagram .m{opacity:.7;font-weight:500;font-size:13px}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}.cg figure{margin:0}.cg .ph{border-radius:18px}.cg figcaption{font-size:15px;color:var(--mut);padding:8px 4px 0}.cg figcaption b{color:var(--fg);display:block}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.fact{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--a);border-radius:14px;padding:18px 20px}.fact b{display:block;font-size:19px;margin-bottom:4px}.fact p{margin:0;color:var(--mut);font-size:16px}
 .open{background:var(--soft);border-radius:18px;padding:18px 22px;max-width:760px}.open p{margin:0;color:var(--fg)}
 </style>"""
+
+
+def gal(img, items):
+    return '<div class="cg">' + "".join(f'<figure>{img(i, alt)}<figcaption><b>{t}</b> {alt}</figcaption></figure>' for i, t, alt in items) + "</div>"
 
 
 def sources(items):
@@ -164,6 +170,7 @@ def build(s, out, page, img, esc, write, os):
 <p>When a module comes out of a home, a fresh one goes in right away. The old one comes back to our workshop, where we test it, rebuild it and send it back out, or recover its materials.</p>
 <p>Our own technicians care for this equipment, and we publish everything they know so any technician, installer or homeowner can do the same.</p>
 <a class="btn ghost" href="/open-specs/">Specs and repair notes</a></div></section>
+<section class="sec split flip"><div>{img("c-team", "Our team of engineers and technicians around prototypes")}</div><div><h2>Made to be copied</h2><p>Every drawing, spec, test and repair note we make is public domain. We want other companies to build compatible parts, and we want any technician to be able to fix what we make.</p><div class="btns"><a class="btn" href="/how-swapping-works/">How swapping works</a><a class="btn ghost" href="/concepts/">See every concept</a></div></div></section>
 <section class="sec"><h2>What we are designing next</h2><div class="cards">
 <div class="card"><h3>Heat-pump water heater module</h3><p>A water heater that plugs into the same hub and heats water when the sun is strongest.</p></div>
 <div class="card"><h3>Solar lanai panels</h3><p>See-through solar panels sized to fit the top of a screen enclosure, for shade and power.</p></div>
@@ -181,6 +188,22 @@ def build(s, out, page, img, esc, write, os):
 <section class="sec"><h2>What's inside</h2><p class="sub">Five layers and a pod. Nothing is glued that could be bolted, and nothing is plastic that could be glass.</p>{PANEL_SVG}</section>
 <section class="sec split"><div><h2>The power pod</h2><p>In most systems, the small electronics that turn the panel's power into household power are bolted under the panel or hidden in a box on the wall. They are also the part most likely to fail.</p>
 <p>Ours snap into a cradle on the back of each panel. A technician can slide one out and a new one in without tools and without taking the panel off its rails. Each pod also handles the fast shut-off that firefighters need.</p></div>{img("tech-panel-back", "A gloved hand sliding the power pod out of the back of the panel")}</section>
+<section class="sec"><h2>What the research tells us</h2><div class="facts">
+<div class="fact"><b>Panels age slowly</b><p>Field data from thousands of systems show most silicon panels lose about half a percent of output a year. The glass can outlive the electronics on it.</p></div>
+<div class="fact"><b>Electronics fail first</b><p>Junction boxes, diodes, connectors and inverters cause a large share of real-world failures. So we moved them where hands can reach.</p></div>
+<div class="fact"><b>Glass on glass lasts</b><p>Glass on both sides keeps moisture out and resists cracking better than a plastic back sheet, and makes recycling cleaner.</p></div>
+<div class="fact"><b>Glue blocks recycling</b><p>Recycling studies agree: panels that are glued and laminated with mixed plastics are the hardest to take apart. Bolts and heat-release layers help.</p></div></div>
+<p style="margin-top:18px"><a class="btn ghost" href="/research/">All solar research</a></p></section>
+<section class="sec"><h2>Concept drawings</h2><p class="sub">Concept images of the parts we are designing. Final parts will change as we test them.</p>{gal(img, [
+ ("c-panel-exploded", "Every layer, apart", "The panel's layers, frame pieces and power pod, pulled apart."),
+ ("c-power-pod", "The power pod", "A book-sized micro-inverter with a spring latch and a status light."),
+ ("c-junction-box", "Open junction box", "Diodes sit in clips under a screwed lid, not sealed in resin."),
+ ("c-frame-corner", "Bolted corner", "Stainless bolts and a gasket hold the glass. No glue."),
+ ("c-lab-test", "Hail testing", "Every design will be shot with ice balls and storm-tested before sale."),
+ ("c-roof-tile", "On a tile roof", "Low rails keep the panels neat on Florida tile roofs."),
+ ("c-roof-metal", "On a metal roof", "Clamps grip standing seams with no holes in the roof."),
+ ("c-carport", "As a carport", "Glass-on-glass panels let soft light through when used as a roof over a car."),
+])}</section>
 <section class="sec"><h2>Design targets</h2>{table([
  ("Cells", "N-type monocrystalline silicon, half-cut, all black, with reduced silver contacts"),
  ("Construction", "Glass on glass, no plastic backsheet, no fluoropolymers, lead-free solder"),
@@ -213,6 +236,20 @@ def build(s, out, page, img, esc, write, os):
 <section class="sec"><h2>How the stack works</h2><p class="sub">The inverter, the battery modules and the cooling are separate parts. Each one can be replaced without touching the others.</p>{BATTERY_SVG}</section>
 <section class="sec split"><div><h2>Safe chemistry, safe place</h2><p>We use lithium iron phosphate (LFP) cells. They store a little less energy for their size than the cells in most phones and cars, but they are far more stable when hot, they last for thousands of cycles, and they contain no cobalt or nickel.</p>
 <p>In Florida, the bracket mounts the stack high on the wall, above the level that flood water usually reaches in a garage, and the whole system is designed to meet the home battery rules in NFPA 855.</p></div>{img("tech-battery-swap", "A technician sliding one module out of the battery stack")}</section>
+<section class="sec"><h2>What the research tells us</h2><div class="facts">
+<div class="fact"><b>LFP is the calmer chemistry</b><p>Lab tests show iron phosphate cells release far less heat and gas in a failure than nickel-rich cells. That is why we chose them.</p></div>
+<div class="fact"><b>Heat ages batteries</b><p>Batteries kept hot wear out faster. Our modules keep air moving with a fan you can swap, and the hub avoids sitting at full charge in summer heat.</p></div>
+<div class="fact"><b>Flood water and batteries don't mix</b><p>Salt water can short battery packs. Codes and storm guides say to mount equipment above expected flood levels, so our bracket sits high.</p></div>
+<div class="fact"><b>A little goes a long way</b><p>National outage studies find a modest battery with solar keeps essential loads running for days, if the home uses power wisely.</p></div></div>
+<p style="margin-top:18px"><a class="btn ghost" href="/research/">All battery research</a></p></section>
+<section class="sec"><h2>Concept drawings</h2><p class="sub">Concept images of the battery we are designing. Final parts will change as we test them.</p>{gal(img, [
+ ("c-battery-exploded", "Inside a module", "Cells in a bolted carrier, a safety board, a fuse and two handles."),
+ ("c-battery-module", "One module", "Light enough for one person, with one sturdy connector."),
+ ("c-battery-stack", "A full stack", "Eight modules, an inverter unit on top and a side fan cartridge."),
+ ("c-colorways", "Three finishes", "Warm white, graphite and sage, so it fits any garage or utility room."),
+ ("c-battery-flood", "Mounted high", "Above the floor, out of the way of flood water."),
+ ("c-install", "Simple to mount", "One wall bracket, level and secure, then modules click in."),
+])}</section>
 <section class="sec"><h2>Design targets</h2>{table([
  ("Chemistry", "Lithium iron phosphate (LFP). No cobalt, no nickel"),
  ("Module", "About 2.5 kWh each, light enough for one person with two handles"),
@@ -251,7 +288,7 @@ def build(s, out, page, img, esc, write, os):
 <section class="sec split"><div><h2>The pump</h2><p>A permanent-magnet, variable-speed motor that runs slow and quiet most of the day and speeds up only when it has to, like when the cleaner is running or the spa jets are on.</p>
 <p>Because pump power rises steeply with speed, running slower and longer uses a small fraction of the energy of an old single-speed pump. The motor and the wet end separate, so a worn seal never means a new motor.</p></div>{img("tech-pump", f"The {N} pool pump module on its slide-out tray")}</section>
 <section class="sec split flip"><div>{img("tech-heater", f"The {N} heat-pump pool heater module")}</div><div><h2>The electric heater</h2><p>Instead of burning gas, a heat pump pulls warmth out of the air and puts it into the water, so it delivers several times more heat than the electricity it uses. It can also run in reverse to cool the pool on hot summer days.</p>
-<p>It uses a small, sealed circuit of propane refrigerant (R-290), which has almost no climate impact, and a titanium heat exchanger that stands up to salt water. For spas, an optional electric boost drawer heats water fast.</p></div></section>
+<p>It is designed around a small, sealed circuit of propane refrigerant (R-290), which has almost no climate impact, and a titanium heat exchanger that stands up to salt water. For spas, an optional electric boost drawer heats water fast.</p></div></section>
 <section class="sec split"><div><h2>Runs on the sun</h2><p>The controller talks to the energy hub. On sunny days, it runs the pump and heater when the solar panels are making extra power, and it backs off when the house or the battery needs it. With no solar, it simply runs on the best schedule for the pool.</p>
 <p>It also watches water flow, pressure, temperature and water balance, and tells you when the filter needs cleaning, before the water turns.</p></div>{img("tech-pool-night", "A warm pool at blue hour with a family relaxing")}</section>
 <section class="sec"><h2>Design targets</h2>{table([
@@ -276,6 +313,22 @@ def build(s, out, page, img, esc, write, os):
  ("Salt cell and UV lamp", "Twist-lock fittings. Minutes."),
  ("Controller and sensors", "Plug-in boards and probes with standard connectors."),
 ], ("Part", "How it is replaced"))}</div></section>
+<section class="sec"><h2>What the research tells us</h2><div class="facts">
+<div class="fact"><b>Half the speed, a fraction of the power</b><p>Pump power drops steeply as speed drops. Running a pump at half speed for longer uses a small fraction of the energy and still turns the water over.</p></div>
+<div class="fact"><b>Florida homes proved it</b><p>Metered Florida homes cut pump energy by about two-thirds after switching to variable-speed pumps.</p></div>
+<div class="fact"><b>Covers matter most</b><p>Most pool heat escapes through evaporation. A cover can cut heating energy roughly in half or more, so our controller plans around one.</p></div>
+<div class="fact"><b>Propane has limits today</b><p>Current U.S. safety rules cap how much propane refrigerant this kind of equipment may hold. We are designing a very small sealed circuit, and where it can't fit the rules, we'll use the lowest-impact refrigerant that does.</p></div>
+<div class="fact"><b>UV helps, honestly</b><p>Field studies show UV can break down some of the chlorine byproducts that cause the "pool smell", though results vary from pool to pool.</p></div>
+<div class="fact"><b>Pumps can follow the sun</b><p>Studies of flexible pool pumps show they can shift run time to sunny hours and still keep water clean.</p></div></div>
+<p style="margin-top:18px"><a class="btn ghost" href="/research/">All pool research</a></p></section>
+<section class="sec"><h2>Concept drawings</h2><p class="sub">Concept images of the pool system we are designing. Final parts will change as we test them.</p>{gal(img, [
+ ("c-pool-exploded", "Every drawer, out", "The cabinet shell lifted off and every drawer pulled out on its rails."),
+ ("c-pool-drawer", "Filter drawer", "A reusable cartridge filter with hand-tightened unions."),
+ ("c-pool-sanitizer", "Salt and UV", "A clear salt cell and a UV lamp on one small tray, with twist-lock fittings."),
+ ("c-pool-old-new", "Before and after", "A cluttered old pad next to one tidy cabinet."),
+ ("c-pool-spa", "Spa nights", "The spa boost drawer heats a spa fast; the heat pump keeps the pool warm."),
+ ("c-pool-cooling", "Cool on hot days", "Run in reverse, the heater cools the water in a Florida summer."),
+])}</section>
 <section class="sec"><h2>Retrofits, too</h2><p class="sub">The cabinet fits on a typical existing equipment pad and connects to the pipes already there. Old gas heaters, single-speed pumps and timer boxes come out, and one cabinet goes in.</p></section>
 <section class="sec"><h2>Research behind this design</h2>{sources(SRC_POOL)}</section>
 <section class="sec">{OPEN_NOTE}</section>"""
@@ -317,6 +370,65 @@ def build(s, out, page, img, esc, write, os):
 <section class="sec">{OPEN_NOTE}</section>"""
     write(os.path.join(out, "open-specs", "index.html"), page(s, f"Open specs | {N}", f"Open specs for {N} home technology: shared module rules, the energy hub protocol, repair guides, manufacturing plan and research. Public domain.", specs, "/open-specs/"))
     paths.append("/open-specs/")
+    hub_pg = f"""{TECH_CSS}<section class="hero"><div><span class="eyebrow">{N} energy hub</span><h1 class="sm">One small box that runs it all, at home</h1>
+<p class="lede">The hub is the brain that ties our panels, battery and pool system together. It decides where the sun's power goes, keeps your home running in an outage, and does it all on your own network, with no account and no cloud.</p>
+{STATUS}<div class="btns"><a class="btn ghost" href="/">All products</a></div></div>{img("c-hub", "The energy hub on a wall", True)}</section>
+<section class="sec"><h2>How it decides</h2><p class="sub">You set the order. By default, the sun powers the house first, then fills the battery, then runs the pool, and only then flows to the grid.</p>{SYSTEM_SVG}</section>
+<section class="sec split"><div><h2>Storm mode</h2><p>When a tropical storm or hurricane is forecast, the hub fills the battery to the top, cools the house a little extra, and pauses the pool, so you start the outage with as much stored power as possible.</p><p>When the power goes out, it switches to backup on its own and keeps your chosen circuits on.</p></div>{img("c-storm", "A home with its lights on before a storm while nearby homes are dark")}</section>
+<section class="sec split flip"><div>{img("c-hub-phone", "A homeowner glancing at a simple energy view on a phone")}</div><div><h2>Simple to read</h2><p>A plain view shows where your power is coming from and going right now. It runs from the hub itself in any browser on your home network, so it works even when the internet doesn't.</p></div></section>
+<section class="sec"><h2>Open by design</h2>{table([
+ ("Device data", "SunSpec Modbus, the free open standard for inverters and batteries"),
+ ("Utility programs", "IEEE 2030.5 where utilities use it"),
+ ("Your apps", "An open, documented local API"),
+ ("Security", "Local accounts only, signed updates you can roll back, no open ports to the internet"),
+ ("Offline", "Every feature works with no internet"),
+], ("Part", "Design"))}</section>
+<section class="sec">{OPEN_NOTE}</section>"""
+    write(os.path.join(out, "hub", "index.html"), page(s, f"Energy hub | {N}", f"The {N} energy hub: one local, open controller for solar, battery and pool, with storm mode and no cloud.", hub_pg, "/hub/"))
+    paths.append("/hub/")
+
+    swap = f"""{TECH_CSS}<section class="hero"><div><span class="eyebrow">How swapping works</span><h1 class="sm">Replace the part, not the machine</h1>
+<p class="lede">Every {N} product is made of modules. When one wears out, it is swapped in minutes, the rest keeps working, and the old one comes back to be rebuilt.</p>
+{STATUS}</div>{img("tech-battery-swap", "A technician sliding a battery module out of the stack", True)}</section>
+<section class="sec"><h2>Five steps</h2><div class="steps">
+<div class="step"><h3>The hub notices</h3><p>Every module reports its health. The hub spots a problem early and tells you which part it is.</p></div>
+<div class="step"><h3>The right part ships</h3><p>A fresh or rebuilt module is sent in a reusable crate, or brought by a technician.</p></div>
+<div class="step"><h3>Swap in minutes</h3><p>Slide out, slide in. Most swaps need no tools at all, and the others use common ones.</p></div>
+<div class="step"><h3>The old one goes back</h3><p>It returns in the same crate. Nothing goes in the trash.</p></div>
+<div class="step"><h3>Rebuilt or recovered</h3><p>We test it, rebuild it and send it out again, or recover its materials.</p></div></div></section>
+<section class="sec split"><div><h2>Anyone can do it</h2><p>Repair guides, part numbers and wiring are public. A homeowner can swap a filter cartridge or a fan. A technician can swap a battery module or a pump. Another company can build compatible parts.</p><p>We will sell every module as a spare, to anyone, for as long as our products are in use.</p></div>{img("c-install", "An installer mounting a battery bracket")}</section>
+<section class="sec">{gal(img, [
+ ("c-return-box", "The return crate", "Reusable, padded and sent back with every swap."),
+ ("c-workshop", "Our workshop", "Returned modules are tested and rebuilt in the U.S."),
+ ("tech-pool-open", "A pool drawer swap", "Isolation valves keep the pool full while a drawer is out."),
+])}</section>
+<section class="sec">{OPEN_NOTE}</section>"""
+    write(os.path.join(out, "how-swapping-works", "index.html"), page(s, f"How swapping works | {N}", f"How {N} modules are diagnosed, swapped in minutes and rebuilt: parts for life and public repair guides.", swap, "/how-swapping-works/"))
+    paths.append("/how-swapping-works/")
+
+    rec = f"""{TECH_CSS}<section class="hero"><div><span class="eyebrow">Take-back and recycling</span><h1 class="sm">Everything comes back</h1>
+<p class="lede">Every panel, battery module and pool drawer we make has a way home. First we try to reuse it, then rebuild it, and only then recover its materials.</p>
+{STATUS}</div>{img("tech-recycle", "A worker unbolting the frame from an old solar panel", True)}</section>
+<section class="sec"><h2>Reuse, rebuild, recover</h2><div class="cards">
+<div class="card"><h3>Reuse</h3><p>Modules that test healthy go back into service as tested spares.</p></div>
+<div class="card"><h3>Rebuild</h3><p>Worn parts inside, like seals, fans or cell groups, are replaced and the module is tested like new.</p></div>
+<div class="card"><h3>Recover</h3><p>At the true end, aluminum, glass, copper, silicon, lithium and iron go to recyclers who make new material from them.</p></div></div></section>
+<section class="sec split"><div><h2>Designed to come apart</h2><p>Recycling research is clear: the hardest products to recycle are the ones glued together. Our panels are bolted, with a layer that releases with heat. Our battery cells sit in bolted carriers. Our pool drawers use unions, not glued pipe.</p></div>{img("c-workshop", "A workshop where returned modules are rebuilt")}</section>
+<section class="sec"><h2>Research behind this</h2>{sources([x for x in SRC_SOLAR + SRC_BATTERY if any(k in x[0].lower() for k in ("recycl", "removab", "circular", "battery recycling"))])}</section>
+<section class="sec">{OPEN_NOTE}</section>"""
+    write(os.path.join(out, "recycling", "index.html"), page(s, f"Take-back and recycling | {N}", f"How {N} takes back every product to reuse, rebuild or recycle it.", rec, "/recycling/"))
+    paths.append("/recycling/")
+
+    conc = f"""{TECH_CSS}<section class="hero" style="grid-template-columns:1fr"><div class="prose"><span class="eyebrow">Concepts</span><h1 class="sm">Every concept we are working on</h1>
+<p class="lede">These are concept images, made to show ideas while we design and test. They are not photos of finished products. Like everything here, they are public domain.</p></div></section>
+<section class="sec"><h2>Solar</h2>{gal(img, [("tech-panel","The panel","All black, glass on glass."),("c-panel-exploded","Layers","Each layer, apart."),("c-power-pod","Power pod","Swaps by hand."),("tech-panel-back","Pod swap","Slides out of its cradle."),("c-junction-box","Junction box","Diodes in clips."),("c-frame-corner","Corner","Bolted, gasketed."),("c-carport","Carport","Light through the glass."),("c-lab-test","Hail test","Tested before sale.")])}</section>
+<section class="sec"><h2>Battery</h2>{gal(img, [("tech-battery","On the wall","Slim and high."),("c-battery-stack","Full stack","Up to 12 modules."),("c-battery-module","Module","One-person lift."),("c-battery-exploded","Inside","Bolted cell carrier."),("c-colorways","Finishes","White, graphite, sage."),("c-battery-flood","Flood smart","Mounted above the floor.")])}</section>
+<section class="sec"><h2>Pool</h2>{gal(img, [("tech-pool-core","The cabinet","One quiet box."),("c-pool-exploded","Drawers out","Six modules."),("tech-pump","Pump","Variable speed."),("tech-heater","Heater","Heat pump, heats and cools."),("c-pool-drawer","Filter","Reusable cartridge."),("c-pool-sanitizer","Sanitizer","Salt and UV."),("c-pool-old-new","Before and after","From clutter to one cabinet."),("tech-pool-night","Warm nights","Heated by the air.")])}</section>
+<section class="sec"><h2>What we are designing next</h2>{gal(img, [("c-hub","Energy hub","The local brain."),("c-waterheater","Heat-pump water heater","Same hub, same modules."),("c-lanai-solar","Solar lanai roof","Shade and power over a pool."),("c-ev-charger","EV charger","Charges from extra sun."),("c-smart-panel","Smart breaker panel","Stretches a battery in an outage."),("c-robot-dock","Pool robot dock","Charges from the pool system.")])}</section>
+<section class="sec"><h2>The people and the place</h2>{gal(img, [("c-team","Our team","Engineers and technicians."),("c-workshop","Workshop","Rebuilds in the U.S."),("tech-bench","Repair bench","Fixed, not thrown away."),("c-return-box","Return crate","Everything comes back.")])}</section>
+<section class="sec">{OPEN_NOTE}</section>"""
+    write(os.path.join(out, "concepts", "index.html"), page(s, f"Concepts | {N}", f"Concept images of every {N} product and idea: solar panel, home battery, pool system, energy hub and what comes next.", conc, "/concepts/"))
+    paths.append("/concepts/")
     return paths
 
 
@@ -342,7 +454,7 @@ def main():
     s = dict(domain=DOMAIN, name=NAME, icon=ICON,
              c=dict(bg="#f6f3ec", fg="#1d252c", mut="#5b6268", card="#fffdf8", line="#e3ded3", a="#b5562a", aT="#fffaf3", soft="#ece6da",
                     dbg="#11161a", dfg="#eef0f1", dmut="#a6adb3", dcard="#182027", dline="#28323a", da="#eba06a", daT="#11161a", dsoft="#1c252c"),
-             nav=[("/solar/", "Solar"), ("/battery/", "Battery"), ("/pool/", "Pool"), ("/open-specs/", "Open specs")],
+             nav=[("/solar/", "Solar"), ("/battery/", "Battery"), ("/pool/", "Pool"), ("/hub/", "Hub"), ("/how-swapping-works/", "Swapping"), ("/open-specs/", "Open specs")],
              desc=f"{NAME} designs modular home technology built to be repaired: solar panels, a stackable home battery and an all-in-one electric pool system.",
              careers="We're building a team of electrical, mechanical and firmware engineers, battery and solar technicians, pool technicians, repair techs and builders. Tell us what you do and how we can reach you.",
              llms=f"{NAME} designs and will make modular home technology built to be repaired: a glass-on-glass solar panel with a swappable power pod, a stackable LFP home battery with a swappable inverter, and an all-in-one electric pool system (variable-speed pump, R-290 heat-pump heater, filter, salt and UV sanitizer, controller) in slide-out drawers, tied together by an open, local energy hub. All designs are open (CC0). In design; not for sale yet.")
@@ -361,6 +473,15 @@ def main():
         im.crop((0, (h - t) // 2, w, (h - t) // 2 + t)).resize((1200, 630)).save(og, quality=85)
     paths = build(s, out, G.page, G.img, G.esc, G.write, os)
     G.common(s, out, paths)
+    # footer: add Concepts, Recycling and Research links on every page (relative paths already applied)
+    import re, glob
+    for f in glob.glob(os.path.join(out, "**", "*.html"), recursive=True):
+        t = open(f).read()
+        m = re.search(r'<footer><span>&copy; [^<]+</span><a href="([^"]*)fair-pay/">', t)
+        if m and "concepts/\">Concepts" not in t:
+            pre = m.group(1)
+            t = t.replace(m.group(0), m.group(0)[:m.group(0).index("<a ")] + f'<a href="{pre}concepts/">Concepts</a><a href="{pre}recycling/">Recycling</a><a href="{pre}research/">Research</a>' + m.group(0)[m.group(0).index("<a "):], 1)
+            open(f, "w").write(t)
     print("built", DOMAIN, len(paths) + 3, "pages")
 
 
