@@ -197,3 +197,23 @@ EXTRA = {
   ]
  }
 }
+
+EXTRA['plainsearch.ai'] = {
+ 'intro': 'PlainSearch gives plain answers with the sources right beside them, so you can check them yourself. This is the public research behind that idea.',
+ 'items': [
+  ['Google effects on memory: cognitive consequences of having information at our fingertips', 'Sparrow, Liu and Wegner, Science', '2011', 'https://doi.org/10.1126/science.1207745',
+   'When people expect to look something up again later, they remember the facts less and remember where to find them more. Search has become part of how we remember.'],
+  ["In Google we trust: users' decisions on rank, position, and relevance", 'Pan et al., Journal of Computer-Mediated Communication', '2007', 'https://doi.org/10.1111/j.1083-6101.2007.00351.x',
+   'In an eye-tracking study, people clicked the top results far more often, even when the order was secretly swapped. Many trust the ranking more than the content.'],
+  ['The search engine manipulation effect (SEME) and its possible impact on the outcomes of elections', 'Epstein and Robertson, PNAS', '2015', 'https://doi.org/10.1073/pnas.1419828112',
+   'In five experiments, biased search rankings shifted undecided voters’ preferences by 20% or more, and most people did not notice the bias. How results are ordered matters.'],
+  ['Retrieval-augmented generation for knowledge-intensive NLP tasks', 'Lewis et al., NeurIPS', '2020', 'https://arxiv.org/abs/2005.11401',
+   'This paper showed that letting a language model look up real documents before it answers makes its answers more specific and more factual than the model alone.'],
+  ['Evaluating verifiability in generative search engines', 'Liu, Zhang and Liang, Findings of EMNLP', '2023', 'https://arxiv.org/abs/2304.09848',
+   'Checking popular AI search engines, researchers found that only about half of their sentences were fully backed by the sources they cited. Answers need sources you can actually check.'],
+  ['Google users are less likely to click on links when an AI summary appears in the results', 'Pew Research Center', '2025', 'https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/',
+   'Tracking real browsing, Pew found people clicked a regular result about half as often when an AI summary was shown, and rarely clicked the summary’s own sources.'],
+  ['Lateral reading and the nature of expertise: reading less and learning more when evaluating digital information', 'Wineburg and McGrew, Teachers College Record', '2019', 'https://doi.org/10.1177/016146811912101102',
+   'Professional fact checkers judged websites better than historians and students because they quickly left the page to see what other sources said about it.'],
+ ]
+}

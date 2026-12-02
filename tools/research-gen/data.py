@@ -216,6 +216,14 @@ SITES['clearwake.ai'] = dict(
      "The FBI warned that criminals buy search ads that imitate real brands to lead people to fake sites, and suggested using an ad blocking extension as one way to stay safe."),
     ("Ad-blocking: a study on performance, privacy and counter-measures", "Garimella, Kostakis and Mathioudakis (arXiv)", "2017", "https://arxiv.org/abs/1705.03193",
      "Measuring real page loads, researchers found that blocking ads made pages load faster, used less data and cut the number of third-party trackers contacted."),
+    ("A proactive approach to more secure code", "Microsoft Security Response Center", "2019", "https://msrc.microsoft.com/blog/2019/07/a-proactive-approach-to-more-secure-code/",
+     "Microsoft found that about 70% of the security fixes it shipped each year were for memory safety bugs, the kind of mistake that memory-safe languages like Rust rule out."),
+    ("Eliminating memory safety vulnerabilities at the source", "Google Security Blog", "2024", "https://security.googleblog.com/2024/09/eliminating-memory-safety-vulnerabilities-Android.html",
+     "As Android wrote new code in memory-safe languages, memory safety bugs fell from 76% of its vulnerabilities in 2019 to 24% in 2024, without rewriting the old code."),
+    ("How unique is your web browser?", "Eckersley, Privacy Enhancing Technologies Symposium", "2010", "https://doi.org/10.1007/978-3-642-14527-8_1",
+     "Of nearly half a million browsers tested, about 84% could be told apart by their settings alone, with no cookies at all. Browsers can track people just by how they are set up."),
+    ("Online tracking: a 1-million-site measurement and analysis", "Englehardt and Narayanan, ACM CCS", "2016", "https://doi.org/10.1145/2976749.2978313",
+     "Crawling the top million websites, researchers found tracking on most of them, run by a small number of large companies, and documented new hidden ways sites fingerprint visitors."),
   ])
 
 SITES['clothworks.ai'] = dict(
