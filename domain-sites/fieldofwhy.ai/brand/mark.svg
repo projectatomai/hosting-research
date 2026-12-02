@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Field of Why AI">
+  <title>Field of Why AI mark</title>
+  <!-- Editable brand mark: green field tile, rising sun, a question mark that grows like a sprout, seed for its dot. -->
+  <rect width="64" height="64" rx="16" fill="#1F6B4F"/>
+  <circle cx="47" cy="17" r="7.5" fill="#F4B63F"/>
+  <path d="M9 52c9-3.5 17-3.5 23 0s14 3.5 23 0" fill="none" stroke="#8FD19E" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>
+  <path d="M21.5 24.5a10.5 10.5 0 1 1 16 8.9c-3.4 2-5.5 4-5.5 7.6v2.5" fill="none" stroke="#FFF8EC" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32.6 38.2c2.2-5.3 7.6-7.6 12.4-6.6-1.4 5.3-7 8.2-12.4 6.6z" fill="#8FD19E"/>
+  <circle cx="32" cy="51" r="3.6" fill="#E5604A"/>
+</svg>
