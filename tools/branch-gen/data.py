@@ -77,7 +77,7 @@ SITES = {
  'quillflow.ai': ('Make your own branch',
    'Anyone can make their own branch of Quillflow without asking us, and can give it a different name. ' + PD, False),
  'rootwardgardens.ai': ('Open your own branch',
-   'Anyone can open their own branch of Rootward Gardens in their own town, without asking us, and can give it a different name. ' + PD, False),
+   'Anyone can open their own branch of Rootward Gardens in their own town, without asking us, and can give it a different name. ' + PD, True),
  'sidestreetmakers.com': ('Open your own shop',
    'Anyone can open their own branch of Side Street Makers, building chairs where they live, without asking us. Keep our name or choose your own. ' + PD, False),
  'tradenook.ai': ('Open your own nook',

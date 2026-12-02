@@ -540,7 +540,7 @@ SITES['quillflow.ai'] = dict(
   ])
 
 SITES['rootwardgardens.ai'] = dict(
-  intro="We plant and care for yards and gardens. Here is the public research on native plants, trees and water that guides our designs.",
+  intro="We sell plants, design and plant gardens, care for them, and handle pests and rodents the natural way first. Here is the public research on native plants, trees, water and pest care that guides our work.",
   items=[
     ("Native plants improve breeding and foraging habitat for an insectivorous bird", "Narango, Tallamy and Marra, PNAS (Smithsonian summary)", "2018", "https://nationalzoo.si.edu/news/new-smithsonian-study-links-declines-suburban-backyard-birds-presence-nonnative-plants",
      "Chickadees only kept their numbers up in yards where most of the plants were native, because native plants feed the caterpillars that baby birds need."),

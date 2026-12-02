@@ -234,16 +234,21 @@ PLANS['commongrocer.ai'] = dict(
     next=['Sign our first farmer partners.', 'Choose the store site.'])
 
 PLANS['rootwardgardens.ai'] = dict(
-    status='Getting started. Services are not available yet.',
-    about=['Rootward Gardens is a landscape and garden company: healthy plants and trees suited to where you live, thoughtful design and installation, delivery, and steady care through the seasons.',
-           'We lean on native plants, healthy trees and careful watering because the research shows they support wildlife, cool the ground and need less upkeep over time.'],
-    how=[('Listen', 'We walk the yard with you and learn what you want from it.'),
-         ('Design', 'We plan with native plants and trees that fit the site.'),
-         ('Install', 'Our own crew plants and builds.'),
-         ('Care', 'Seasonal visits keep everything healthy.')],
-    org=N('Rootward Gardens', N('Design'), N('Installation crews'), N('Plant and tree care'), N('Nursery and delivery')),
-    decided=['Native plants first.', 'Care that keeps going after installation.'],
-    next=['Hire the first crew.', 'Choose our first service area.'])
+    status='Getting ready to open. Our first garden center is planned for Bradenton, Florida. We are not open or booking work yet.',
+    about=['Rootward Gardens is a one-stop garden company. A garden center sells plants, trees, palms, soil, mulch and pots. The same team draws full garden designs, plants and builds them, looks after them through the seasons, and handles pest and rodent control in the yard and around the home, inside and out.',
+           'We lean on native plants, trees planted to live and careful watering, because the research shows they support wildlife, cool the ground and need less upkeep over time. Our pest care is natural first: find the cause, seal, clean and trap, bring in helpful insects, and use the gentlest product only when one is needed. We never use rodent poisons.',
+           'We start in Bradenton and plan to grow nationwide. Every garden center gets a plant list made for its own region and holds its own local licenses. Pest control for hire needs a state license, and we will not offer it anywhere until we hold one there.'],
+    how=[('Garden center', 'Plants come in from our own growing benches and from growers we know, checked for healthy roots.'),
+         ('Walk the yard', 'We look at sun, shade, soil and water, and listen to what you want from the space.'),
+         ('Design', 'A measured plan with every plant named and placed for its grown size.'),
+         ('Plant and build', 'Our own crews plant, set drip irrigation and build paths and patios.'),
+         ('Care', 'Watering through the first seasons, then seasonal visits.'),
+         ('Pest watch', 'Inspect, fix the cause, seal and trap. Natural and low-risk products only when needed.')],
+    org=N('Rootward Gardens', N('Garden center'), N('Growing'), N('Design'), N('Planting and build crews'), N('Water and irrigation'), N('Tree care'), N('Garden care'), N('Pest and rodent care'), N('Delivery'),
+          N('Roles the law requires', N('Certified pest control operator'), N('Licensed irrigation and building trades'))),
+    required='Pest control law requires a certified operator in charge at each location, and some trades need a licensed person to sign for the work. Those roles carry legal duties. They do not manage the team.',
+    decided=['One team for garden center, design, installation, care and pest control.', 'Native plants first. Nothing listed as invasive is sold.', 'Trees planted to the university specifications.', 'Natural-first pest care built on integrated pest management.', 'No rodent poisons. Seal, trap and clean up.', 'No pest control anywhere until we hold that state\'s license.', 'First garden center in Bradenton, Florida, then nationwide.', 'All plant lists, specs and plans public domain.'],
+    next=['Choose the site for the first garden center.', 'Register as a nursery and earn the pest control license.', 'Build the first team.', 'Plant the demo gardens and publish their plans.', 'Publish the Gulf coast plant list as a table.'])
 
 PLANS['groundroom.ai'] = dict(
     status='An early design project. Nothing to download yet.',
@@ -593,7 +598,7 @@ EARN = {
     'laceless.ai': 'Laceless sells its own shoes directly. Returned shoes are ground into material for new soles and foam.',
     'sidestreetmakers.com': 'Side Street Makers sells its furniture directly and sells replacement boards, bolts and cushions so each piece lasts a lifetime.',
     'commongrocer.ai': 'Common Grocer earns the difference between what it pays farmers and what shoppers pay at the register. Selling only its own label and buying direct removes the middle steps, so quality stays high while prices stay low.',
-    'rootwardgardens.ai': 'Customers pay for design, installation, plant and tree delivery, and seasonal care plans.',
+    'rootwardgardens.ai': 'Customers buy plants, trees, soil, mulch and pots at the garden center, and pay for garden designs, planting and building work, delivery, seasonal care plans, and pest and rodent care. Every job gets a written quote first. Because one team does all of it, a plant that struggles is our problem to fix, which is every reason to choose well and plant well.',
     'groundroom.ai': 'Groundroom is free while it is a design project. How it will sustain itself is still being decided.',
     'evenharbor.ai': 'Like any community bank, Evenharbor will earn mainly from the difference between the interest it earns on loans to neighbors and local shops and the interest it pays on deposits, plus ordinary account services. Starting capital comes from investors who buy shares, and new banks usually take a few years to break even.',
     'homeandroad.ai': 'Like any insurer, Home & Road collects premiums from policyholders, pays claims, and invests reserves held for future claims. Helping customers prevent losses keeps claims and premiums down.',
