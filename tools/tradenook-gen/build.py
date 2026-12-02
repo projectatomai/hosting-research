@@ -35,7 +35,7 @@ def page(path, title, desc, og, body, solid=False):
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}"><link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Tradenook"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="https://tradenook.ai/img/hi/{og}.webp"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1f2d1a"><link rel="icon" href="{FAV}"><link rel="stylesheet" href="/style.css">
+<meta name="theme-color" content="#1f2d1a"><link rel="icon" href="{FAV}"><link rel="stylesheet" href="/style.css?v=2">
 </head><body>
 <header class="top{" solid" if solid else ""}"><div class="wrap"><a class="brand" href="/">{LOGO}Tradenook</a><nav>{nav}</nav></div></header>
 {body}
