@@ -546,3 +546,13 @@ SITES['moontrace.ai'] = dict(
     ("Digging into the new QD-OLED TVs", "IEEE Spectrum", "2022", "https://spectrum.ieee.org/qd-oled-2656060973",
      "How QD-OLED panels work: a blue OLED layer lights quantum dots that turn the light into red and green, for bright, saturated color. This is the panel type we target for our optional monitor."),
   ])
+
+
+# Home technology brand (name pending). Sources mirror tools/hometech-gen/build.py.
+import importlib.util as _ilu, os as _os
+_spec = _ilu.spec_from_file_location("_ht", _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "hometech-gen", "build.py"))
+_ht_src = open(_spec.origin).read().split("# ---------- pages ----------")[0]
+_ht = {}; exec(_ht_src, _ht)
+SITES['hearthwell.ai'] = dict(
+  intro="We design solar panels, home batteries and pool systems that are built to be repaired. Here is the public research behind every design choice.",
+  items=[(t, who, "", u, why) for t, who, u, why in _ht["SRC_SOLAR"] + _ht["SRC_BATTERY"] + _ht["SRC_POOL"]])

@@ -98,6 +98,19 @@ PLANS['homegrove.ai'] = dict(
     decided=['20 services, all by our own team.', 'No roofing.', 'Lanais in white or black only, panoramic panels.'],
     next=['Finish licensing and insurance in every trade.', 'Hire the first project leads.'])
 
+PLANS['hearthwell.ai'] = dict(
+    status='In design. Our products are open designs being built and tested now, not for sale yet.',
+    about=['We design and make home technology: a glass-on-glass solar panel with a power pod you swap by hand, a stackable home battery, and an all-in-one electric pool system with a variable-speed pump and a heat-pump heater.',
+           'Every product is built from modules with standard parts, so a worn part is replaced, never the whole machine. Old modules come back to be rebuilt or recycled.'],
+    how=[('Design in the open', 'Drawings, specs and research are public as soon as they exist.'),
+         ('Prototype', 'Small batches are built and tested in real homes and real weather.'),
+         ('Certify', 'Independent labs test every product for safety before any sale.'),
+         ('Build', 'Final assembly and module rebuilds in our own U.S. workshop.'),
+         ('Care', 'Spare modules for life, public repair guides, and take-back at the end.')],
+    org=N('Our company', N('Product design', N('Solar'), N('Battery'), N('Pool')), N('Testing and certification'), N('Workshop and rebuilds'), N('Technicians and repair guides')),
+    decided=['Modular everything, standard parts, no glue where a bolt works.', 'LFP battery cells only.', 'All-electric pool heating with a natural refrigerant.', 'Works fully offline on open standards.'],
+    next=['Build first prototypes of the power pod, battery module and pump drawer.', 'Start safety certification.', 'Publish full repair guides.'])
+
 PLANS['pureloo.ai'] = dict(
     status='In design. Pureloo toilets are not available yet.',
     about=['Pureloo is a complete toilet with the bidet built in: warm adjustable water, a heated seat, warm-air drying, self-cleaning nozzles and efficient flushing, in one clean design rather than a seat bolted on.',
@@ -464,6 +477,7 @@ EARN = {
     'clearmeadow.ai': 'Care is free to patients. The clinics are planned to be funded by partners and community support, with prevention keeping long-term costs low. The exact funding plan is still being decided, and we will publish it here when it is.',
     'kindpaw.ai': 'KindPaw will sell its own products directly, and sell spare parts so products last instead of being replaced.',
     'petgrove.ai': 'Families pay for daycare, grooming and overnight stays. Team members earn steady pay plus weekly performance bonuses from customer and teammate ratings, with no tipping.',
+    'hearthwell.ai': 'Homeowners and installers buy our products and spare modules, and we rebuild returned modules. Because parts last and come back, each product keeps earning through service instead of being replaced.',
     'homegrove.ai': 'Homeowners pay for each job and for ongoing maintenance plans. Because every trade is in-house, one company earns from the whole home instead of many contractors each taking a cut.',
     'pureloo.ai': 'Pureloo earns from each toilet and its installation, and from service visits over the life of the toilet.',
     'clothworks.ai': 'Clothworks sells its own clothes directly. Take-back returns become yarn for new clothes, which lowers what new material costs over time.',

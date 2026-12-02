@@ -1,0 +1,12 @@
+# Hearthwell
+
+> Hearthwell designs and will make modular home technology built to be repaired: a glass-on-glass solar panel with a swappable power pod, a stackable LFP home battery with a swappable inverter, and an all-in-one electric pool system (variable-speed pump, R-290 heat-pump heater, filter, salt and UV sanitizer, controller) in slide-out drawers, tied together by an open, local energy hub. All designs are open (CC0). In design; not for sale yet.
+
+- https://hearthwell.ai/
+- https://hearthwell.ai/solar/
+- https://hearthwell.ai/battery/
+- https://hearthwell.ai/pool/
+- https://hearthwell.ai/open-specs/
+- https://hearthwell.ai/fair-pay/
+- https://hearthwell.ai/careers/
+- https://hearthwell.ai/privacy/

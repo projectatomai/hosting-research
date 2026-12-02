@@ -389,9 +389,9 @@ def pureloo():
     write(os.path.join(out, "installation", "index.html"), page(s, "Installation | Pureloo", "Every Pureloo toilet is professionally installed and maintained by Homegrove's licensed plumbers: old toilet removal, installation, testing and ongoing repairs.", inst, "/installation/"))
     common(s, out, ["/", "/toilet/", "/how-it-works/", "/installation/"])
 
-homegrove(); pureloo()
-print("built homegrove.ai, pureloo.ai")
-
-# Keep the shared visitor welcome on the homepage after every rebuild.
-import subprocess as _sp, sys as _sys, pathlib as _pl
-_sp.run([_sys.executable, str(_pl.Path(__file__).resolve().parents[2] / "tools/visitor-welcome/apply.py")], check=True)
+if __name__ == "__main__":
+    homegrove(); pureloo()
+    print("built homegrove.ai, pureloo.ai")
+    # Keep the shared visitor welcome on the homepage after every rebuild.
+    import subprocess as _sp, sys as _sys, pathlib as _pl
+    _sp.run([_sys.executable, str(_pl.Path(__file__).resolve().parents[2] / "tools/visitor-welcome/apply.py")], check=True)
