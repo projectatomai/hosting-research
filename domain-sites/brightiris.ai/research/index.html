@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e2a3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e2a3a'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%233aa7c9'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%230e2a3a'/%3E%3Ccircle cx='19' cy='13' r='1.6' fill='%23fff'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}:root{--bg:#f5f7f8;--fg:#10222d;--mut:#55656f;--card:#ffffff;--line:#dde4e8;--a:#0e2a3a;--ac:#1f8fb3;--tint:#e6f2f6}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1419;--fg:#eef4f6;--mut:#9fb0b9;--card:#121f26;--line:#1f3039;--a:#eef4f6;--ac:#5cc3e3;--tint:#11252e}}
+html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%;height:auto;display:block}.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.02em;color:var(--fg);text-decoration:none}.brand svg{width:28px;height:28px}
+nav{display:flex;gap:20px;flex-wrap:wrap}nav a{color:var(--mut);text-decoration:none;font-size:15px}nav a:hover{color:var(--fg)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center;padding:44px 0 60px}
+h1{font-size:clamp(40px,6.4vw,70px);line-height:1.03;margin:0 0 18px;letter-spacing:-.035em}
+.lede{font-size:20px;color:var(--mut);max-width:530px;margin:0 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-block;padding:13px 24px;border-radius:999px;background:var(--a);color:var(--bg);text-decoration:none;font-weight:600}.btn.o{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.art{border-radius:28px;overflow:hidden}.art img{width:100%;aspect-ratio:3/2;object-fit:cover}
+h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.025em;line-height:1.1;margin:0 0 12px}
+.sec{padding:56px 0;border-top:1px solid var(--line)}.sub{color:var(--mut);max-width:640px;margin:0 0 32px;font-size:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.frame{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}.frame .pic{background:#dfe5ea}.frame .pic img{width:100%;aspect-ratio:3/2;object-fit:cover}.photo{border-radius:22px;overflow:hidden;margin-top:18px}.photo img{width:100%;aspect-ratio:3/2;object-fit:cover}.frame .t{padding:20px 22px 24px}.frame h3{margin:0 0 4px;font-size:21px}.k{margin:0 0 8px;font-size:13px;color:var(--ac);text-transform:uppercase;letter-spacing:.1em;font-weight:700}.frame p{margin:0;color:var(--mut)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}.card h3{font-size:19px;margin:0 0 6px}.card p{margin:0;color:var(--mut)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+ol.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:14px}ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px 18px 66px;position:relative}ol.steps li:before{content:counter(s);position:absolute;left:20px;top:18px;width:30px;height:30px;border-radius:999px;background:var(--a);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:15px}ol.steps b{display:block;margin-bottom:2px}ol.steps span{color:var(--mut)}
+.sw{display:flex;gap:6px;margin:12px 0 0;flex-wrap:wrap}.sw button{display:flex;align-items:center;gap:7px;padding:6px 11px 6px 6px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}.sw button[aria-pressed=true]{border-color:var(--fg)}.sw i{width:18px;height:18px;border-radius:999px;border:1px solid rgba(128,128,128,.6);display:block}
+.callout{background:var(--tint);border-radius:18px;padding:20px 22px;color:var(--fg);font-size:16px}
+.note{color:var(--mut);font-size:15px;padding:8px 0 40px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mut);font-size:14px}
+section.priv{padding:40px 0 56px;max-width:720px}section.priv h2{font-size:24px;margin-top:28px}a{color:inherit}
+@media (max-width:820px){.hero,.split{grid-template-columns:1fr}.hero{padding:20px 0 44px}.grid3{grid-template-columns:1fr}nav{gap:14px}}</style>
+<title>Research · Bright Iris</title>
+<meta name="description" content="Public research Bright Iris has read on its work, summarized in plain words with links to every source.">
+<link rel="canonical" href="https://brightiris.ai/research/">
+<link rel="stylesheet" href="/careers/careers.css">
+<link rel="stylesheet" href="/research/research.css">
+</head>
+<body>
+<main class="cr rs" id="main">
+<a class="cr-home" href="/">&larr; Bright Iris</a>
+<h1>Research</h1>
+<p class="rs-intro">We read the public research on eyesight, eye care and laser vision correction. Here is what we found most useful, in our own words, with links to the original sources.</p>
+<p class="rs-note">We summarize public research in our own words and link every original source so you can read it yourself. Nothing here is medical, legal or financial advice.</p>
+<ol class="rs-list">
+<li class="rs-item"><h2><a href="https://www.who.int/publications/i/item/9789241516570" rel="noopener" target="_blank">World report on vision</a></h2><p class="rs-src">World Health Organization · 2019</p><p>The first global WHO report on eyesight found that at least 2.2 billion people live with a vision problem, and that about a billion of those cases could have been prevented or have not yet been treated, often for lack of a simple exam or glasses.</p></li>
+<li class="rs-item"><h2><a href="https://www.unsw.edu.au/newsroom/news/2016/02/nearly-5-billion-people-to-be-short-sighted-by-2050" rel="noopener" target="_blank">Global prevalence of myopia and high myopia, 2000 to 2050</a></h2><p class="rs-src">Holden et al., Ophthalmology (UNSW news summary) · 2016</p><p>Researchers pooled 145 studies and projected that about half the world could be short-sighted by 2050, with close to a billion people at high myopia, which raises the risk of serious eye disease later in life.</p></li>
+<li class="rs-item"><h2><a href="https://jamanetwork.com/journals/jama/article-abstract/2441261" rel="noopener" target="_blank">Effect of time spent outdoors at school on the development of myopia</a></h2><p class="rs-src">He et al., JAMA · 2015</p><p>In a randomized trial in Guangzhou schools, adding an extra 40 minutes of outdoor time each school day lowered the number of children who became short-sighted over three years.</p></li>
+<li class="rs-item"><h2><a href="https://www.aao.org/eye-health/tips-prevention/should-you-be-worried-about-blue-light" rel="noopener" target="_blank">Should you be worried about blue light?</a></h2><p class="rs-src">American Academy of Ophthalmology</p><p>Eye doctors say there is no good evidence that blue light from screens damages the eye. Screen strain is real, and the simple fix is to rest your eyes, for example with the 20-20-20 habit: every 20 minutes, look 20 feet away for 20 seconds.</p></li>
+<li class="rs-item"><h2><a href="https://www.fda.gov/medical-devices/lasik/what-should-i-expect-during-and-after-surgery" rel="noopener" target="_blank">LASIK: what should I expect before, during and after surgery?</a></h2><p class="rs-src">U.S. Food and Drug Administration</p><p>The FDA walks through a full LASIK journey: the eye exam that decides if you are a good candidate, what happens in the room, and the normal recovery, plus the warning signs that mean you should call your surgeon.</p></li>
+<li class="rs-item"><h2><a href="https://www.fda.gov/medical-devices/lasik/lasik-surgery-checklist" rel="noopener" target="_blank">LASIK surgery checklist</a></h2><p class="rs-src">U.S. Food and Drug Administration</p><p>A plain list of questions to ask before choosing LASIK, including whether your prescription is stable, how your corneas measured, and what the surgeon expects for your eyes specifically.</p></li>
+<li class="rs-item"><h2><a href="https://jamanetwork.com/journals/jamaophthalmology/article-abstract/2587831" rel="noopener" target="_blank">Symptoms and satisfaction of patients in the PROWL studies</a></h2><p class="rs-src">Eydelman et al., JAMA Ophthalmology · 2017</p><p>FDA-backed studies followed people after LASIK. Most were satisfied with their results, but some reported new visual symptoms such as glare, halos or dry eyes, which is why careful screening and honest expectations matter.</p></li>
+</ol>
+<p class="rs-updated">Updated December 2026.</p>
+</main>
+<footer>&copy; Bright Iris <span aria-hidden="true">·</span> <a href="/research/">Research</a> <span aria-hidden="true">·</span> <a href="/careers/">Careers</a></footer>
+</body>
+</html>

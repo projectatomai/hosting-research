@@ -1,0 +1,406 @@
+# Public research shown on each site's /research/ page.
+# Rules: summarize in our own words, link the original, no prices/money, no medical or legal advice,
+# no mentions of other brands we run. Each entry: (title, source, year, url, summary).
+
+SITES = {}
+
+SITES['brightiris.ai'] = dict(
+  intro="We read the public research on eyesight, eye care and laser vision correction. Here is what we found most useful, in our own words, with links to the original sources.",
+  items=[
+    ("World report on vision", "World Health Organization", "2019", "https://www.who.int/publications/i/item/9789241516570",
+     "The first global WHO report on eyesight found that at least 2.2 billion people live with a vision problem, and that about a billion of those cases could have been prevented or have not yet been treated, often for lack of a simple exam or glasses."),
+    ("Global prevalence of myopia and high myopia, 2000 to 2050", "Holden et al., Ophthalmology (UNSW news summary)", "2016", "https://www.unsw.edu.au/newsroom/news/2016/02/nearly-5-billion-people-to-be-short-sighted-by-2050",
+     "Researchers pooled 145 studies and projected that about half the world could be short-sighted by 2050, with close to a billion people at high myopia, which raises the risk of serious eye disease later in life."),
+    ("Effect of time spent outdoors at school on the development of myopia", "He et al., JAMA", "2015", "https://jamanetwork.com/journals/jama/article-abstract/2441261",
+     "In a randomized trial in Guangzhou schools, adding an extra 40 minutes of outdoor time each school day lowered the number of children who became short-sighted over three years."),
+    ("Should you be worried about blue light?", "American Academy of Ophthalmology", "", "https://www.aao.org/eye-health/tips-prevention/should-you-be-worried-about-blue-light",
+     "Eye doctors say there is no good evidence that blue light from screens damages the eye. Screen strain is real, and the simple fix is to rest your eyes, for example with the 20-20-20 habit: every 20 minutes, look 20 feet away for 20 seconds."),
+    ("LASIK: what should I expect before, during and after surgery?", "U.S. Food and Drug Administration", "", "https://www.fda.gov/medical-devices/lasik/what-should-i-expect-during-and-after-surgery",
+     "The FDA walks through a full LASIK journey: the eye exam that decides if you are a good candidate, what happens in the room, and the normal recovery, plus the warning signs that mean you should call your surgeon."),
+    ("LASIK surgery checklist", "U.S. Food and Drug Administration", "", "https://www.fda.gov/medical-devices/lasik/lasik-surgery-checklist",
+     "A plain list of questions to ask before choosing LASIK, including whether your prescription is stable, how your corneas measured, and what the surgeon expects for your eyes specifically."),
+    ("Symptoms and satisfaction of patients in the PROWL studies", "Eydelman et al., JAMA Ophthalmology", "2017", "https://jamanetwork.com/journals/jamaophthalmology/article-abstract/2587831",
+     "FDA-backed studies followed people after LASIK. Most were satisfied with their results, but some reported new visual symptoms such as glare, halos or dry eyes, which is why careful screening and honest expectations matter."),
+  ])
+
+SITES['brightpatchstories.com'] = dict(
+  intro="We are making warm, hopeful stories. Here is the public research on why reading together, and reading for joy, matters so much.",
+  items=[
+    ("Literacy promotion: an essential component of primary care pediatric practice", "American Academy of Pediatrics, Pediatrics", "2014", "https://pubmed.ncbi.nlm.nih.gov/24962987/",
+     "The AAP asked pediatricians to encourage parents to read aloud to children from infancy, because shared reading builds language, early literacy and the bond between parent and child."),
+    ("AAP promotes shared reading starting in infancy", "American Academy of Pediatrics", "2024", "https://www.aap.org/en/news-room/news-releases/aap/2024/american-academy-of-pediatrics-promotes-shared-reading-starting-in-infancy-as-a-positive-parenting-practice-with-lifelong-benefits/",
+     "An updated AAP statement describes shared reading as a positive parenting practice with benefits that reach past literacy, including emotional connection and healthy relationships."),
+    ("Beyond literacy: shared reading starting in infancy offers lifelong benefits", "HealthyChildren.org (AAP)", "2024", "https://www.healthychildren.org/English/news/Pages/beyond-literacy-shared-reading-starting-in-infancy-offers-lifelong-benefits.aspx",
+     "A parent-friendly summary of why a few minutes of reading together every day helps children feel safe, talk more and learn to love books."),
+    ("Does reading a single passage of literary fiction really improve theory of mind?", "Panero et al., Journal of Personality and Social Psychology", "2016", "https://pubmed.ncbi.nlm.nih.gov/27642659/",
+     "A careful replication found that reading one short story does not instantly make people better at reading others' feelings. Lifelong reading habits may still matter, which is why we care about stories children return to again and again."),
+  ])
+
+SITES['calendarley.ai'] = dict(
+  intro="We are building a calm calendar. Here is the public research on planning, time and follow-through that shapes how we think about it.",
+  items=[
+    ("Implementation intentions and goal achievement: a meta-analysis", "Gollwitzer and Sheeran, Advances in Experimental Social Psychology", "2006", "https://www.socmot.uni-konstanz.de/publications/implementation-intentions-and-goal-achievement-meta-analysis-effects-and-processes",
+     "Across 94 studies, people who decided in advance when and where they would act (\"if it is 7 am, I will walk\") reached their goals far more often than people who only set the goal."),
+    ("Implementation intentions", "National Cancer Institute, Behavioral Research Program", "", "https://cancercontrol.cancer.gov/brp/research/constructs/implementation-intentions",
+     "A public research summary explaining how simple if-then plans help people turn intentions into action, from health habits to everyday tasks."),
+    ("Exploring the planning fallacy", "Buehler, Griffin and Ross, Journal of Personality and Social Psychology", "1994", "https://bear.warrington.ufl.edu/brenner/mar7588/Papers/buehler-et-al-1994.pdf",
+     "People reliably underestimate how long their own tasks will take, even when they remember past delays. Leaving honest buffers in a calendar is one of the simplest fixes."),
+    ("Checking email less frequently reduces stress", "Kushlev and Dunn, Computers in Human Behavior (UBC summary)", "2015", "https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/",
+     "When people batched their email into a few checks a day instead of checking constantly, they felt less stressed. Fewer interruptions leave more room for the day you planned."),
+  ])
+
+SITES['carryspan.ai'] = dict(
+  intro="We are planning door-to-door shipping, ocean and air freight, starting with Costa Rica. These are the public sources we study to plan routes honestly.",
+  items=[
+    ("Review of Maritime Transport 2024", "UNCTAD", "2024", "https://unctad.org/publication/review-maritime-transport-2024",
+     "The UN's yearly review of world shipping tracks cargo volumes, port performance and the effect of chokepoints. The 2024 edition focused on disruption in the Red Sea and the Panama Canal and how longer routes ripple into delays."),
+    ("Logistics Performance Index 2023", "World Bank", "2023", "https://lpi.worldbank.org/report",
+     "The World Bank compares how easily goods move through 139 countries. A key finding is that reliability, not raw speed, drives good logistics, and that most delays happen in ports and at borders rather than at sea."),
+    ("Moín Container Terminal", "APM Terminals", "", "https://www.apmterminals.com/en/moin",
+     "Costa Rica's deep-water container terminal on the Caribbean coast near Limón opened in 2019 and handles large ships and refrigerated cargo such as bananas and pineapples, connecting the country with Europe, North America and Asia."),
+    ("Moín Container Terminal reaches one million TEUs", "APM Terminals", "2019", "https://www.apmterminals.com/en/news/news-releases/2019/191213-moin-container-terminal-reaches-1-million-te-us",
+     "Within its first year the terminal moved a million twenty-foot container units, a sign of how much of Costa Rica's trade now runs through one modern port."),
+    ("2023 IMO Strategy on Reduction of GHG Emissions from Ships", "International Maritime Organization", "2023", "https://www.imo.org/en/OurWork/Environment/Pages/2023-IMO-Strategy-on-Reduction-of-GHG-Emissions-from-Ships.aspx",
+     "Shipping nations agreed to reach net-zero greenhouse gas emissions from international shipping by or around 2050, with checkpoints in 2030 and 2040. Any new shipping service should plan for cleaner fuels from the start."),
+  ])
+
+SITES['clearmeadow.ai'] = dict(
+  intro="We are planning neighborhood clinics at no cost to patients, with a steady team who knows you. This is the public research behind that plan.",
+  items=[
+    ("Continuity of care with doctors: a matter of life and death?", "Pereira Gray et al., BMJ Open", "2018", "https://pubmed.ncbi.nlm.nih.gov/29959146/",
+     "A systematic review found that in most studies, seeing the same doctor over time was linked with fewer deaths. Knowing a patient well appears to be good medicine, not just good manners."),
+    ("Association of primary care physician supply with population mortality", "Basu et al., JAMA Internal Medicine", "2019", "https://pubmed.ncbi.nlm.nih.gov/30776056/",
+     "Across US counties, more primary care doctors per person was associated with longer life expectancy, a bigger link than seen for specialists."),
+    ("More primary care physicians lead to longer life spans", "Stanford Medicine", "2019", "https://med.stanford.edu/news/all-news/2019/02/more-primary-care-physicians-lead-to-longer-life-spans.html",
+     "A plain-language summary of the study above, and of the finding that the number of primary care doctors per person in the US has been falling."),
+    ("Free and charitable clinics served 5.8 million people in 2022", "National Association of Free and Charitable Clinics", "2023", "https://www.globenewswire.com/news-release/2023/04/26/2655159/0/en/Free-and-Charitable-Clinics-Served-5-8-million-People-in-2022.html",
+     "Free and charitable clinics across the US cared for millions of people in one year, many of them working adults who could not otherwise get regular care."),
+  ])
+
+SITES['clearwake.ai'] = dict(
+  intro="Clearwake is a quiet browser written in Rust with ad blocking always on. Here is the public research on why both choices matter.",
+  items=[
+    ("Memory safety", "The Chromium Projects", "2020", "https://www.chromium.org/Home/chromium-security/memory-safety/",
+     "The team behind the most widely used browser engine found that around 70 percent of its serious security bugs were memory safety problems, the kind of bug that memory-safe languages such as Rust are designed to prevent."),
+    ("The case for memory safe roadmaps", "CISA, NSA, FBI and international partners", "2023", "https://www.cisa.gov/case-memory-safe-roadmaps",
+     "Cybersecurity agencies from several countries urged software makers to move to memory-safe languages, naming Rust among the options, because it removes a whole class of common vulnerabilities."),
+    ("Cyber criminals impersonating brands using search engine ads", "FBI Internet Crime Complaint Center", "2022", "https://www.ic3.gov/PSA/2022/PSA221221",
+     "The FBI warned that criminals buy search ads that imitate real brands to lead people to fake sites, and suggested using an ad blocking extension as one way to stay safe."),
+    ("Ad-blocking: a study on performance, privacy and counter-measures", "Garimella, Kostakis and Mathioudakis (arXiv)", "2017", "https://arxiv.org/abs/1705.03193",
+     "Measuring real page loads, researchers found that blocking ads made pages load faster, used less data and cut the number of third-party trackers contacted."),
+  ])
+
+SITES['clothworks.ai'] = dict(
+  intro="We are developing our own thread and fabric so our clothes can be remade into new clothes. Here is the public research on textiles, waste and recycling that guides us.",
+  items=[
+    ("Textiles: material-specific data", "U.S. Environmental Protection Agency", "", "https://www.epa.gov/facts-and-figures-about-materials-waste-and-recycling/textiles-material-specific-data",
+     "The EPA estimates that Americans throw away millions of tons of textiles each year, and that most of it ends up in landfills. Only a small share is recycled."),
+    ("A new textiles economy: redesigning fashion's future", "Ellen MacArthur Foundation", "2017", "https://www.unccd.int/sites/default/files/library/1356_A-New-Textiles-Economy_Full-Report_Updated_1-12-17.pdf",
+     "This landmark report found that less than 1 percent of the material used to make clothing is recycled into new clothing. It calls for clothes designed from the start to be remade."),
+    ("Materials Market Report 2025", "Textile Exchange", "2025", "https://www.textileexchange.org/resources/materials-market-report-2025/",
+     "Textile Exchange tracks every major fibre. Polyester is now more than half of all fibre made worldwide, and only a small share of it is recycled, mostly from bottles rather than old clothes."),
+    ("Release of synthetic microplastic fibres from domestic washing machines", "Napper and Thompson, Marine Pollution Bulletin", "2016", "https://pubmed.ncbi.nlm.nih.gov/27686821/",
+     "Washing synthetic fabrics releases tiny fibres. In lab tests a single load could shed hundreds of thousands of them, which is why fabric construction and finishing matter for any synthetic garment."),
+    ("Quantifying shedding of synthetic fibers from textiles", "Peer-reviewed study (PubMed)", "2017", "https://pubmed.ncbi.nlm.nih.gov/29081044/",
+     "A study measuring how many fibres synthetic textiles shed, adding to the evidence that how clothes are made and washed affects microplastic pollution."),
+  ])
+
+SITES['commongrocer.ai'] = dict(
+  intro="We are opening a grocery store that sells only our own products, grown and made with local farmers. Here is the public research on local food and food waste.",
+  items=[
+    ("Local foods", "USDA Economic Research Service", "", "https://www.ers.usda.gov/topics/food-markets-prices/local-foods",
+     "The USDA tracks how farms sell food locally, through farmers markets, stores, restaurants and schools, and how those sales have grown."),
+    ("Local food sales continue to grow through a variety of marketing channels", "USDA ERS, Amber Waves", "2021", "https://ers.usda.gov/amber-waves/2021/october/local-food-sales-continue-to-grow-through-a-variety-of-marketing-channels",
+     "Most local food now reaches people through grocery stores, restaurants and institutions rather than farm stands, which is the path we are building."),
+    ("Food-miles and the relative climate impacts of food choices in the United States", "Weber and Matthews, Environmental Science & Technology", "2008", "https://pubmed.ncbi.nlm.nih.gov/18546681/",
+     "Transport is a smaller part of food's climate footprint than most people think; how food is produced matters more. Local is a good start, and how it is grown matters too."),
+    ("You want to reduce the carbon footprint of your food? Focus on what you eat, not whether your food is local", "Our World in Data", "2020", "https://ourworldindata.org/food-choice-vs-eating-local",
+     "A clear chart-based explainer on where food's emissions actually come from, supporting the finding above."),
+    ("Food loss and waste", "U.S. Department of Agriculture", "", "https://www.usda.gov/foodlossandwaste",
+     "The USDA estimates that 30 to 40 percent of the US food supply is wasted. Shorter supply chains and buying from farms we know can help cut that."),
+  ])
+
+SITES['commonwakemarine.org'] = dict(
+  intro="We are designing a nuclear-electric cruise ship, quiet electric boats and underwater robots. Here is the public research and history we build on.",
+  items=[
+    ("NS Savannah", "U.S. Maritime Administration", "", "https://www.maritime.dot.gov/nssavannah",
+     "The world's first nuclear-powered merchant ship carried passengers and cargo in the 1960s as a public demonstration. It proved the technology could work at sea, and its history is a guide for anyone trying again."),
+    ("2023 IMO Strategy on Reduction of GHG Emissions from Ships", "International Maritime Organization", "2023", "https://www.imo.org/en/OurWork/Environment/Pages/2023-IMO-Strategy-on-Reduction-of-GHG-Emissions-from-Ships.aspx",
+     "Shipping nations agreed to reach net-zero greenhouse gas emissions from international shipping by or around 2050."),
+    ("The return of the cruise: how luxury cruises are polluting Europe's cities", "Transport & Environment", "2023", "https://www.transportenvironment.org/discover/europes-luxury-cruise-ships-emit-as-much-toxic-sulphur-as-1bn-cars-study/",
+     "A study of Europe's cruise fleet found that in 2022 its ships emitted as much sulphur oxide pollution as about a billion cars, much of it in port cities. A ship with no smokestack avoids that entirely."),
+    ("Ship noise", "International Maritime Organization", "2023", "https://www.imo.org/en/MediaCentre/HotTopics/Pages/Noise.aspx",
+     "Underwater noise from ships can disturb whales and other marine life. The IMO's revised 2023 guidelines describe quieter propellers, hulls and machinery, goals our electric designs aim for."),
+    ("How much of the ocean has been explored?", "NOAA Ocean Exploration", "", "https://oceanexplorer.noaa.gov/facts/explored.html",
+     "Most of the deep ocean has never been seen directly or mapped in high detail. Underwater robots are one of the main ways that is changing."),
+    ("Seabed 2030", "NOAA Ocean Service", "2022", "https://oceanservice.noaa.gov/news/jun22/seabed-2030.html",
+     "An international effort aims to map the entire seafloor by 2030, and every ship and robot that collects depth data can help."),
+  ])
+
+SITES['cyclical.systems'] = dict(
+  intro="Cyclical organizes and plays movies, TV and music. Here is the public research on open media formats and keeping media playable for the long run.",
+  items=[
+    ("Recommended Formats Statement: moving image works", "Library of Congress", "", "https://www.loc.gov/preservation/resources/rfs/moving.html",
+     "The Library of Congress lists the video formats it prefers for long-term keeping, favoring open, well-documented formats that many tools can read."),
+    ("Recommended Formats Statement: audio works", "Library of Congress", "", "https://www.loc.gov/preservation/resources/rfs/audio.html",
+     "The same guidance for sound recordings, which favors uncompressed or openly documented formats for anything you want to keep."),
+    ("Embracing FFV1 and Matroska as a preferred format", "Library of Congress, The Signal", "2023", "https://blogs.loc.gov/thesignal/2023/12/embracing-ffv1-matroska-container-preferred/",
+     "The Library explains why it added an open, royalty-free video codec and the open Matroska container to its preferred formats for preservation."),
+    ("An overview of coding tools in AV1", "APSIPA Transactions on Signal and Information Processing", "2020", "https://www.cambridge.org/core/product/5972E00494363BE37E3439FAE382DB10/core-reader",
+     "A technical overview of AV1, the open, royalty-free video codec from the Alliance for Open Media, and how it compresses video efficiently."),
+  ])
+
+SITES['cypressinbloom.com'] = dict(
+  intro="Cypress is a planned Seattle storefront built around medical patients. It is not open. Here is the public research and law we are studying. This is not medical advice; talk with your doctor.",
+  items=[
+    ("The health effects of cannabis and cannabinoids", "National Academies of Sciences, Engineering, and Medicine", "2017", "https://www.nationalacademies.org/news/2017/01/health-effects-of-marijuana-and-cannabis-derived-products-presented-in-new-report",
+     "A review of more than 10,000 studies found good evidence that cannabis or cannabinoids can help with chronic pain in adults, nausea from chemotherapy and muscle spasms in multiple sclerosis. It also found evidence of real risks, including car crashes and psychosis in some people."),
+    ("The health effects of cannabis and cannabinoids (full report)", "National Academies Press, via NCBI Bookshelf", "2017", "https://www.ncbi.nlm.nih.gov/books/NBK425767/",
+     "The full report, including where the evidence is strong, where it is weak and which research is still missing."),
+    ("Medical cannabis", "Washington State Liquor and Cannabis Board", "", "https://lcb.wa.gov/medical-cannabis",
+     "Washington's regulator explains how medical patients are served in the state, including stores that hold a medical endorsement and trained staff called consultants."),
+    ("RCW 69.50.375: Medical cannabis endorsement", "Washington State Legislature", "", "https://lawfilesext.leg.wa.gov/Law/RCW/RCW%20%2069%20%20TITLE/RCW%20%2069%20.%2050%20%20CHAPTER/RCW%20%2069%20.%2050%20.375.htm",
+     "The state law that sets the rules for a store's medical endorsement, which is the model Cypress is planning around."),
+  ])
+
+SITES['evenharbor.ai'] = dict(
+  intro="We are organizing a community bank in Seattle. These are the public studies we read about what community banks do well and who still lacks good banking.",
+  items=[
+    ("FDIC Community Banking Study", "Federal Deposit Insurance Corporation", "2020", "https://www.fdic.gov/community-banking-research-program/community-banking-studies",
+     "The FDIC's in-depth studies show that community banks remain a major source of small business and farm loans and are the only bank offices in many US counties."),
+    ("Small banks, big impact: community banks and their role in small business lending", "Federal Reserve Bank of St. Louis", "2023", "https://www.stlouisfed.org/publications/regional-economist/2023/oct/small-banks-big-impact-community-banks-small-business-lending",
+     "Community banks lend to small businesses well beyond their size, partly because local bankers know their borrowers and can judge them on more than a score."),
+    ("Small businesses more satisfied with small bank lending", "Federal Reserve Bank of St. Louis", "2016", "https://www.stlouisfed.org/on-the-economy/2016/march/small-businesses-more-satisfied-small-bank-lending",
+     "In Federal Reserve surveys, small businesses that borrowed from small banks reported higher satisfaction than those that borrowed from large banks or online lenders."),
+    ("2023 FDIC National Survey of Unbanked and Underbanked Households", "Federal Deposit Insurance Corporation", "2024", "https://fdic.gov/household-survey/2023-fdic-national-survey-unbanked-and-underbanked-households-executive-summary",
+     "About 4 percent of US households had no bank account in 2023, a record low, but gaps remain for lower-income households and some communities. Plain, low-friction accounts help close them."),
+    ("Understanding deposit insurance", "Federal Deposit Insurance Corporation", "", "https://www.fdic.gov/resources/deposit-insurance/understanding-deposit-insurance",
+     "How federal deposit insurance protects people's money at insured banks, and what it covers. Any new bank must earn this insurance before it can open."),
+  ])
+
+SITES['fieldofwhy.ai'] = dict(
+  intro="Field of Why AI Learning Centers are planned free, teacher-led centers where people learn by asking questions and building things. Here is the research we build on.",
+  items=[
+    ("The impressive effects of tutoring on PreK-12 learning", "Nickow, Oreopoulos and Quan, NBER", "2020", "https://www.nber.org/papers/w27476",
+     "A review of 96 randomized trials found that tutoring produces large, reliable learning gains, strongest when tutors are teachers or trained staff and sessions happen often."),
+    ("AI tutoring outperforms in-class active learning", "Kestin et al., Scientific Reports", "2025", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12179260/",
+     "In a Harvard physics course, students using a carefully designed AI tutor learned more in less time than in an active-learning class. The tutor was built on teaching best practices, not just a chatbot."),
+    ("Professor tailored AI tutor to physics course; engagement doubled", "Harvard Gazette", "2024", "https://news.harvard.edu/gazette/story/2024/09/professor-tailored-ai-tutor-to-physics-course-engagement-doubled/",
+     "A plain-language account of how the AI tutor above was designed to guide students to answers instead of giving them away."),
+    ("Active learning increases student performance in science, engineering and mathematics", "Freeman et al., PNAS", "2014", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4060654/",
+     "Across 225 studies, students in classes built around doing and discussing did better on exams and were much less likely to fail than students in traditional lectures."),
+  ])
+
+SITES['groundroom.ai'] = dict(
+  intro="Groundroom is for planning rooms and gardens. Here is the public research on why light, plants and a view of green matter to people.",
+  items=[
+    ("View through a window may influence recovery from surgery", "Ulrich, Science", "1984", "https://pubmed.ncbi.nlm.nih.gov/6143402/",
+     "Patients whose hospital rooms looked out on trees had shorter stays and needed fewer strong pain medicines than patients facing a brick wall. What we see from a room matters."),
+    ("Tree and forest effects on air quality and human health in the United States", "Nowak et al., Environmental Pollution (USDA Forest Service)", "2014", "https://www.itreetools.org/documents/628/nrs_2014_nowak_001.pdf",
+     "Forest Service scientists estimated that trees across the US remove millions of tons of air pollution a year, with real benefits to human health."),
+    ("Native plants improve breeding and foraging habitat for an insectivorous bird", "Narango, Tallamy and Marra, PNAS (Smithsonian summary)", "2018", "https://nationalzoo.si.edu/news/new-smithsonian-study-links-declines-suburban-backyard-birds-presence-nonnative-plants",
+     "Backyards planted mostly with native plants raised more chickadees, because native plants feed the caterpillars the birds need. A garden plan can help wildlife."),
+  ])
+
+SITES['homeandroad.ai'] = dict(
+  intro="We are getting ready to offer Florida auto and home insurance. Here is the public research on Florida's market and on homes that hold up in storms.",
+  items=[
+    ("OIR provides update on Florida's strengthening property insurance market", "Florida Office of Insurance Regulation", "2024", "https://floir.gov/home/2024/05/18/oir-provides-update-on-florida-s-strengthening-property-insurance-market",
+     "Florida's regulator describes the 2022 and 2023 reforms and reports new insurers entering the state, after years when many left."),
+    ("2023 legislative summary", "Florida Office of Insurance Regulation", "2023", "https://floir.gov/docs-sf/default-source/legislative-summary/2023-legislative-summary.pdf",
+     "A plain summary of the 2023 Florida insurance laws, including changes to lawsuits and claims handling."),
+    ("Performance of IBHS FORTIFIED Home construction in Hurricane Sally", "University of Alabama Center for Risk and Insurance Research", "2025", "https://crir.culverhouse.ua.edu/2025/05/19/performance-of-ibhs-fortified-hometm-construction-in-hurricane-sally/",
+     "Homes built or re-roofed to the FORTIFIED standard had fewer claims and smaller losses in Hurricane Sally than similar homes nearby. Stronger roofs protect families and lower claims."),
+    ("Fortified homes performed better during Hurricane Sally", "Alabama Department of Insurance", "", "https://aldoi.gov/currentnewsitem.aspx?ID=1321",
+     "Alabama's insurance department summarizes the same findings for homeowners."),
+  ])
+
+SITES['homegrove.ai'] = dict(
+  intro="We take care of everything a home needs. Here is the public research we use to keep homes safe, efficient and comfortable.",
+  items=[
+    ("Smoke alarms in U.S. home fires", "National Fire Protection Association (via Connecticut State Fire Administrator)", "", "https://portal.ct.gov/cfpc/_old/state-fire-administrator/general/smoke-alarms-in-us-home-fires",
+     "Roughly two-thirds of home fire deaths happen in homes with no smoke alarms or with alarms that do not work. Testing alarms and replacing old ones saves lives."),
+    ("Heat pump water heaters", "ENERGY STAR (U.S. EPA and DOE)", "", "https://www.energystar.gov/products/heat_pump_water_heaters",
+     "A heat pump water heater moves heat from the air into the water instead of making heat, so it uses far less electricity than a standard electric tank."),
+    ("WaterSense statistics and facts", "U.S. Environmental Protection Agency", "", "https://www.epa.gov/watersense/statistics-and-facts",
+     "Household leaks waste large amounts of water every year, and outdoor watering is a big share of home water use. Fixing leaks and tuning irrigation are simple wins."),
+    ("Residential toilets", "U.S. EPA WaterSense", "", "https://www.epa.gov/watersense/residential-toilets",
+     "Toilets are the largest source of water use inside most homes. Newer efficient models use much less water per flush without losing performance."),
+  ])
+
+SITES['kindpaw.ai'] = dict(
+  intro="We design products for cats, dogs and backyard birds. Here is the public research on animal health and wildlife that shapes what we make.",
+  items=[
+    ("2022 State of U.S. Pet Obesity Report", "Association for Pet Obesity Prevention", "2022", "https://petobesityprevention.org/2022-state-of-pet-obesity-report-summary",
+     "Veterinary clinics reported that well over half of dogs and cats they see are overweight or obese. Feeding tools, play and portion control all help."),
+    ("Effects of diet restriction on life span and age-related changes in dogs", "Kealy et al., JAVMA", "2002", "https://pubmed.ncbi.nlm.nih.gov/11991408/",
+     "In a lifelong study of Labrador retrievers, dogs kept lean lived longer than their littermates, by close to two years on average, and showed age-related problems later."),
+    ("The impact of free-ranging domestic cats on wildlife of the United States", "Loss, Will and Marra, Nature Communications", "2013", "https://www.nature.com/articles/ncomms2380",
+     "Researchers estimated that free-roaming cats kill billions of birds and small mammals in the US each year. Indoor play, catios and supervised outdoor time protect both cats and wildlife."),
+    ("Bird-building collisions in the United States", "Loss et al., The Condor", "2014", "https://media.audubon.org/documents/loss_et_al_bird-building_collisons_condor_2014.pdf",
+     "Hundreds of millions of birds die each year hitting windows, many of them at homes. Feeder placement and window markings help backyard birds."),
+    ("Will a hiding box provide stress reduction for shelter cats?", "Vinke et al., Applied Animal Behaviour Science", "2014", "https://research-portal.uu.nl/en/publications/will-a-hiding-box-provide-stress-reduction-for-shelter-cats/",
+     "Cats given a simple place to hide settled faster and showed less stress in a new space. Hiding spots are not a luxury for cats."),
+  ])
+
+SITES['laceless.ai'] = dict(
+  intro="We make shoes with nothing to tie. Here is the public research on footwear, fit and falls, and on what happens to shoes after they wear out.",
+  items=[
+    ("Optimizing footwear for older people at risk of falls", "Menant et al., Journal of Rehabilitation Research and Development", "2008", "https://pubmed.ncbi.nlm.nih.gov/19235118/",
+     "A research review recommends shoes that fit well and stay secure on the foot, with low, broad heels and firm, slip-resistant soles, to lower the risk of falls."),
+    ("Effect of foot orthoses and shoe characteristics on balance in healthy older subjects", "Systematic review (PubMed)", "2015", "https://pubmed.ncbi.nlm.nih.gov/26112468/",
+     "A review of how shoe features such as sole thickness, hardness and heel height affect balance in healthy older adults."),
+    ("Textiles: material-specific data", "U.S. Environmental Protection Agency", "", "https://www.epa.gov/facts-and-figures-about-materials-waste-and-recycling/textiles-material-specific-data",
+     "Clothing and footwear make up a large share of the textiles Americans throw away each year, and most of it goes to landfill. We design shoes to be taken apart and remade instead."),
+  ])
+
+SITES['makeaclip.ai'] = dict(
+  intro="We are building a simple tool for turning a moment from your video into a clip. Here is the public research on making video clear and easy to share.",
+  items=[
+    ("Who benefits from captions on videos?", "University of Washington DO-IT Center", "", "https://www.washington.edu/doit/node/6528",
+     "Captions help deaf and hard-of-hearing viewers, and also people watching in noisy places, people learning a language and anyone watching with the sound off."),
+    ("Video captions benefit everyone", "Gernsbacher, Policy Insights from the Behavioral and Brain Sciences", "2015", "https://www.adaccessibility.org/adaccessibility/2015/10/01/video-captions-benefit-everyone",
+     "A review of more than 100 studies found captions improve attention, understanding and memory of video for many kinds of viewers."),
+    ("An overview of coding tools in AV1", "APSIPA Transactions on Signal and Information Processing", "2020", "https://www.cambridge.org/core/product/5972E00494363BE37E3439FAE382DB10/core-reader",
+     "AV1 is an open, royalty-free video codec that keeps clips small without losing quality, useful for fast sharing."),
+  ])
+
+SITES['neverwastv.com'] = dict(
+  intro="We make original shows and stories. Here is the public research on what stories do for the people who watch and read them.",
+  items=[
+    ("Does reading a single passage of literary fiction really improve theory of mind?", "Panero et al., Journal of Personality and Social Psychology", "2016", "https://pubmed.ncbi.nlm.nih.gov/27642659/",
+     "Three labs tried to repeat a famous finding that one short story boosts empathy, and could not. Honest science matters, including when results are smaller than hoped."),
+    ("Fiction and empathy: a replication", "Mar et al., York University", "", "https://www.yorku.ca/mar/Mar%20et%20al_in%20press_fiction%20and%20empathy%20replication.pdf",
+     "A replication study from Raymond Mar's lab on the links between how much fiction people take in and how well they understand others."),
+  ])
+
+SITES['paygrove.ai'] = dict(
+  intro="Paygrove pays a guaranteed wage plus weekly Bitcoin bonuses and replaces tips with ratings. Here is the public research and rules behind that design.",
+  items=[
+    ("Tipping culture in America: public sees a changed landscape", "Pew Research Center", "2023", "https://www.pewresearch.org/2023/11/09/tipping-culture-in-america-public-sees-a-changed-landscape/",
+     "Most Americans say tipping is expected in more places than it used to be, and many are unsure how much to tip or feel pressured by tip screens."),
+    ("Race differences in tipping", "Michael Lynn, Cornell University", "2020", "https://ecommons.cornell.edu/bitstream/handle/1813/71090/Lynn_202006_20Race_20differences.pdf",
+     "Decades of research by Cornell's tipping expert show that tips depend on many things besides service quality, including the race of customers and workers. Ratings tied to a fair wage avoid that."),
+    ("Minimum wages for tipped employees", "U.S. Department of Labor", "", "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped",
+     "The federal and state rules that let employers pay tipped workers a lower cash wage and count tips toward the minimum wage. Paygrove does not use a tip credit."),
+    ("IRS virtual currency guidance (Notice 2014-21)", "Internal Revenue Service", "2014", "https://www.irs.gov/pub/irs-news/IR-14-036.pdf",
+     "The IRS says virtual currency paid to employees counts as wages and is taxed like wages, with normal withholding and reporting. That is how our Bitcoin bonuses are handled."),
+  ])
+
+SITES['petgrove.ai'] = dict(
+  intro="We care for dogs and cats through daycare, boarding, grooming and private cat suites. Here is the public research behind how we design their days.",
+  items=[
+    ("Will a hiding box provide stress reduction for shelter cats?", "Vinke et al., Applied Animal Behaviour Science", "2014", "https://research-portal.uu.nl/en/publications/will-a-hiding-box-provide-stress-reduction-for-shelter-cats/",
+     "Cats given a place to hide adjusted to a new space faster and showed less stress. Every cat suite we plan has hiding spots."),
+    ("The effect of a hiding box on stress levels in Dutch shelter cats: a randomized controlled trial", "van der Leij et al., PLOS ONE", "2019", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6791553/",
+     "A larger trial confirmed that a hiding box lowered stress in cats during their first days in a new place."),
+    ("2015 AAHA Canine and Feline Behavior Management Guidelines", "American Animal Hospital Association", "2015", "https://www.aaha.org/aaha-guidelines/behavior-management/",
+     "Veterinary guidelines on reading stress in dogs and cats, using reward-based handling and giving animals enrichment and choice."),
+    ("2022 State of U.S. Pet Obesity Report", "Association for Pet Obesity Prevention", "2022", "https://petobesityprevention.org/2022-state-of-pet-obesity-report-summary",
+     "Most dogs and cats seen by vets are overweight. Daily play and exercise in daycare help keep pets fit."),
+    ("The impact of free-ranging domestic cats on wildlife of the United States", "Loss, Will and Marra, Nature Communications", "2013", "https://www.nature.com/articles/ncomms2380",
+     "Free-roaming cats kill billions of birds and small mammals a year. Secure catios let cats enjoy fresh air safely while protecting wildlife."),
+  ])
+
+SITES['pureloo.ai'] = dict(
+  intro="We make complete toilets with the bidet built in. Here is the public research on bidets, hygiene and water use. This is not medical advice.",
+  items=[
+    ("Be kind to your behind: a systematic review of the habitual use of bidets in benign perianal disease", "Systematic review, PMC", "2022", "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9173983/",
+     "A review of the medical studies on regular bidet use found the evidence is still limited and mixed. We think gentle, adjustable water pressure is the sensible design, and that is what we build."),
+    ("Bidet toilet use and incidence of hemorrhoids or urogenital infections: a one-year follow-up", "Follow-up web survey study (PMC)", "2017", "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5345955/",
+     "A large Japanese follow-up survey did not find that regular bidet toilet use raised the risk of hemorrhoids or urogenital infections."),
+    ("Residential toilets", "U.S. EPA WaterSense", "", "https://www.epa.gov/watersense/residential-toilets",
+     "Toilets are the largest use of water inside most homes. Efficient toilets use much less water per flush while still clearing the bowl."),
+  ])
+
+SITES['quillflow.ai'] = dict(
+  intro="We are building a calm, private place to write. Here is the public research on what writing does for people.",
+  items=[
+    ("Writing about emotional experiences as a therapeutic process", "Pennebaker, Psychological Science", "1997", "https://sanlab.psych.ucla.edu/wp-content/uploads/sites/31/2016/03/Pennebaker_Psychscience_1997.pdf",
+     "James Pennebaker's research found that writing about difficult experiences for a few short sessions was linked with better mood and health in many studies."),
+    ("Writing about emotions may ease stress and trauma", "Harvard Health Publishing", "", "https://www.health.harvard.edu/healthbeat/writing-about-emotions-may-ease-stress-and-trauma",
+     "A plain-language summary of expressive writing research and how to try it."),
+    ("The pen is mightier than the keyboard", "Mueller and Oppenheimer, Psychological Science", "2014", "https://pubmed.ncbi.nlm.nih.gov/24760141/",
+     "Students who took notes by hand wrote less word-for-word and understood ideas better than students typing on laptops."),
+    ("Replication finds no immediate advantage to writing notes by hand", "Association for Psychological Science", "2019", "https://www.psychologicalscience.org/news/releases/no-benefit-handwriting-notes.html",
+     "A later replication did not find the same advantage, a reminder that how you write, slowly and in your own words, may matter more than the tool."),
+  ])
+
+SITES['rootwardgardens.ai'] = dict(
+  intro="We plant and care for yards and gardens. Here is the public research on native plants, trees and water that guides our designs.",
+  items=[
+    ("Native plants improve breeding and foraging habitat for an insectivorous bird", "Narango, Tallamy and Marra, PNAS (Smithsonian summary)", "2018", "https://nationalzoo.si.edu/news/new-smithsonian-study-links-declines-suburban-backyard-birds-presence-nonnative-plants",
+     "Chickadees only kept their numbers up in yards where most of the plants were native, because native plants feed the caterpillars that baby birds need."),
+    ("Non-native plants, birds and insects", "University of Delaware UDaily", "2018", "https://www.udel.edu/udaily/2018/october/non-native-plants-birds-insects-washington-chickadee-desiree-narango-doug-tallamy/",
+     "The research team explains how even small changes, like swapping some ornamental shrubs for native ones, make a yard more alive."),
+    ("Tree and forest effects on air quality and human health in the United States", "Nowak et al., Environmental Pollution (USDA Forest Service)", "2014", "https://www.itreetools.org/documents/628/nrs_2014_nowak_001.pdf",
+     "US trees remove millions of tons of air pollution each year, preventing illness and saving lives, mostly in cities."),
+    ("WaterSense statistics and facts", "U.S. Environmental Protection Agency", "", "https://www.epa.gov/watersense/statistics-and-facts",
+     "Outdoor watering is a large share of household water use, and much of it is wasted through overwatering. Smart irrigation and the right plants cut that waste."),
+  ])
+
+SITES['sidestreetmakers.com'] = dict(
+  intro="We build Adirondack chairs from solid recycled-plastic lumber, with every board and bolt replaceable. Here is the public research on synthetic lumber and the chair itself.",
+  items=[
+    ("ASTM D6662: Standard specification for polyolefin-based plastic lumber decking boards", "ASTM International", "2022", "https://store.astm.org/d6662-22.html",
+     "The industry standard for plastic lumber made from polyethylene and similar plastics sets tests for strength, stiffness, slip resistance and weathering. It is the benchmark we hold our boards to."),
+    ("Structural properties of recycled HDPE plastic lumber decking planks", "Missouri State University / Missouri S&T", "", "https://scholarsmine.mst.edu/mec_aereng_facwork/769",
+     "Engineers tested recycled high-density polyethylene planks and measured how they bend and creep under load. Plastic lumber is less stiff than wood, so thicker boards and good support spacing matter."),
+    ("Plastics: material-specific data", "U.S. Environmental Protection Agency", "", "https://www.epa.gov/facts-and-figures-about-materials-waste-and-recycling/plastics-material-specific-data",
+     "Only a small share of US plastic is recycled. HDPE bottles and jugs are among the most recycled plastics, which makes them a good source for long-lasting lumber."),
+    ("PE: protecting against the sun", "UL Prospector", "", "https://ulprospector.ul.com/21276/pe-protecting-against-the-sun-guide-to-platic-us-resistance/",
+     "Sunlight breaks down plain polyethylene over time. UV stabilizers and pigments added during manufacturing are what let outdoor plastic lumber keep its color and strength for years."),
+    ("Adirondack chair", "Wikipedia", "", "https://en.wikipedia.org/wiki/Adirondack_chair",
+     "The design began as the Westport chair, made by Thomas Lee in Westport, New York, around 1903, and patented by Harry Bunnell in 1905. Its wide arms and low, sloped seat are why it stays so comfortable."),
+    ("How the Adirondack chair became the feel-good recliner", "Smithsonian Magazine", "", "https://www.smithsonianmag.com/innovation/how-adirondack-chair-became-feel-good-recliner-cures-what-ails-you-180978322/",
+     "The story of how a simple plank chair from the mountains became an American classic."),
+  ])
+
+SITES['tradenook.ai'] = dict(
+  intro="Tradenook helps neighbors swap and pass along good things. Here is the public research on reuse and its effect on waste.",
+  items=[
+    ("Reducing and reusing basics", "U.S. Environmental Protection Agency", "", "https://www.epa.gov/recycle/reducing-and-reusing-basics",
+     "Reusing things keeps them out of landfills and avoids the energy and materials needed to make new ones. The EPA ranks reuse above recycling for that reason."),
+    ("Measuring the environmental, economic and social impacts of reuse", "NSW Environment Protection Authority", "", "https://www.epa.nsw.gov.au/Working-together/Partnerships-with-the-EPA/Measuring-impacts-of-reuse",
+     "An Australian government project measured how reuse organizations save materials and greenhouse gas emissions while also building community."),
+    ("Resale grew 15 times faster than retail in 2023", "ThredUp Resale Report", "2024", "https://newsroom.thredup.com/news/thredup-12th-annual-resale-report",
+     "An industry report found secondhand clothing sales grew much faster than new clothing sales in 2023, as more people choose used goods."),
+  ])
+
+SITES['watchencyclopedia.org'] = dict(
+  intro="We explain how watches work. These are the public sources on timekeeping history and science we rely on.",
+  items=[
+    ("How NIST-F2 works", "National Institute of Standards and Technology", "", "https://www.nist.gov/pml/time-and-frequency-division/background-how-nist-f2-works",
+     "NIST explains how its cesium fountain clock defines the second by measuring the natural vibration of cesium atoms, the standard every watch is ultimately checked against."),
+    ("Who was John Harrison?", "Royal Museums Greenwich", "", "https://www.rmg.co.uk/stories/time/harrisons-clocks-longitude-problem",
+     "John Harrison's marine timekeepers, finished with H4 in 1759, solved the problem of finding longitude at sea by keeping accurate time aboard ship."),
+    ("Milestones: Electronic Quartz Wristwatch, 1969", "IEEE (Engineering and Technology History Wiki)", "", "https://ethw.org/Milestones:Electronic_Quartz_Wristwatch%2C_1969",
+     "The IEEE recognizes the Seiko Quartz Astron of 1969 as the first quartz wristwatch, the invention that made accurate watches affordable for everyone."),
+  ])
+
+SITES['moontrace.ai'] = dict(
+  intro="Moontrace is developing the Communicator, a desk setup and early civilian space research. Here is the public research we study, in our own words, with links to every original source.",
+  items=[
+    ("The attentional cost of receiving a cell phone notification", "Stothart, Mitchum and Yehnert, Journal of Experimental Psychology", "2015", "https://www.sciencedaily.com/releases/2015/07/150709133044.htm",
+     "Simply receiving a phone notification, without answering it, hurt people's performance on an attention task about as much as using the phone. A device with no notification stream is a design choice backed by research."),
+    ("The mere presence of your smartphone reduces brain power", "Ward et al., Journal of the Association for Consumer Research (UT Austin summary)", "2017", "https://news.utexas.edu/2017/06/26/the-mere-presence-of-your-smartphone-reduces-brain-power",
+     "Students did worse on memory and reasoning tests when their phone was on the desk, even face down and silent."),
+    ("Reexamining the brain drain effect: a replication of Ward et al. (2017)", "Ruiz Pardo and Minda, Acta Psychologica", "2022", "https://pubmed.ncbi.nlm.nih.gov/36007374/",
+     "A replication found weaker results than the original study, so the effect may be smaller than first reported. We share both so the picture is honest."),
+    ("Checking email less frequently reduces stress", "Kushlev and Dunn, Computers in Human Behavior (UBC summary)", "2015", "https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/",
+     "People who checked email a few times a day instead of constantly felt less stressed. Letting an agent sort messages and bring you only what matters follows the same idea."),
+    ("FCC makes AI-generated voices in robocalls illegal", "Federal Communications Commission", "2024", "https://www.fcc.gov/document/fcc-makes-ai-generated-voices-robocalls-illegal",
+     "The FCC ruled that AI-generated voices count as artificial voices under the Telephone Consumer Protection Act. Any AI agent that calls people must have consent and follow these rules."),
+    ("Single Network Future: Supplemental Coverage from Space (Report and Order)", "Federal Communications Commission", "2024", "https://docs.fcc.gov/public/attachments/FCC-24-28A1.pdf",
+     "The FCC created a framework that lets satellite operators partner with mobile carriers so ordinary devices can connect straight to satellites where there is no cell coverage."),
+    ("Non-Terrestrial Networks (NTN) overview", "3GPP", "", "https://www.3gpp.org/technologies/deep-dive/ntn-overview",
+     "The global mobile standards body explains how 5G was extended, starting with Release 17, to work over satellites and other non-ground networks, the technical basis for direct-to-device links."),
+    ("Streamlining licensing procedures for small satellites", "Federal Communications Commission (Federal Register)", "2020", "https://www.federalregister.gov/documents/2020/07/20/2020-12013/streamlining-licensing-procedures-for-small-satellites",
+     "The FCC created a simpler licensing path for small satellites on short missions, the kind of route a demonstration satellite through a licensed provider would follow."),
+    ("In-space Servicing, Assembly and Manufacturing (ISAM) State of Play 2023", "NASA", "2023", "https://ntrs.nasa.gov/api/citations/20230013986/downloads/ISAM_State_of_Play_2023.pdf",
+     "NASA's survey of robots and missions that inspect, repair, refuel and build things in orbit, from past demonstrations to programs in development."),
+    ("Astrobee", "NASA Ames Research Center", "", "https://www.nasa.gov/ames/astrobee/",
+     "Astrobee is a set of free-flying robots aboard the International Space Station used to test how robots can help astronauts and work on their own in space."),
+    ("Digging into the new QD-OLED TVs", "IEEE Spectrum", "2022", "https://spectrum.ieee.org/qd-oled-2656060973",
+     "How QD-OLED panels work: a blue OLED layer lights quantum dots that turn the light into red and green, for bright, saturated color. This is the panel type we target for our optional monitor."),
+  ])
