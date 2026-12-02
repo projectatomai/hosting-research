@@ -1,0 +1,192 @@
+#!/usr/bin/env python3
+"""One careers template for every site (Brad 2026-12-02).
+
+- Rebuilds the content (<main>) of every domain-sites/<site>/careers/index.html from ONE
+  template: "Join our team", the site's own role list, quick facts, the one-field form,
+  our pay promise, how bonuses are worked out (the full-width bonus diagram from
+  tools/paygrove-gen/bonus_diagram.html), and fairness. Never says "application".
+- Adds "Careers" to the main menu of every page that has a header menu.
+- Adds a "Join our team" band to every home page, above the footer.
+Run after every generator and AFTER tools/site-shell/apply.py. Idempotent.
+    python3 tools/careers-template/apply.py [domain ...]
+"""
+import html, os, re, sys
+from bs4 import BeautifulSoup
+
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SITES = os.path.join(REPO, "domain-sites")
+DIAGRAM = open(os.path.join(REPO, "tools", "paygrove-gen", "bonus_diagram.html"), encoding="utf-8").read().strip()
+SKIP_DIRS = {"functions", "assets"}
+SKIP_PATHS = ("/x/", "/app/", "/research/img/")
+GENERIC_LEDE = re.compile(r"(always glad to hear from people|tell us (what|a little)|how we can reach you|send us a short request)", re.I)
+esc = html.escape
+
+CSS = """<style id="ct-style">
+main.ct-main{max-width:1180px!important;width:100%;margin:0 auto!important;padding:56px 20px 80px!important;box-sizing:border-box;display:block!important}
+.ct-main .ct-eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin:0 0 10px}
+.ct-main h1{font-size:clamp(36px,6vw,60px);line-height:1.05;margin:0 0 16px}
+.ct-main h2{font-size:clamp(24px,3.4vw,34px);line-height:1.15;margin:0 0 10px}
+.ct-main p{font-size:18px;line-height:1.6;margin:0 0 14px}
+.ct-main .ct-lede{font-size:21px;max-width:820px}
+.ct-main section{margin:0 0 56px}
+.ct-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0 0}
+.ct-facts div{border:1px solid rgba(127,127,127,.35);border-radius:18px;padding:16px 18px;font-size:16px;line-height:1.4}
+.ct-facts b{display:block;font-size:17px;margin-bottom:2px}
+.ct-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.ct-cards div{border:1px solid rgba(127,127,127,.35);border-radius:20px;padding:20px 22px}
+.ct-cards h3{font-size:19px;margin:0 0 6px}.ct-cards p{font-size:16px;margin:0;opacity:.88}
+.ct-join{border:2px solid currentColor;border-radius:24px;padding:28px;max-width:760px}
+.ct-join label{display:block;font-weight:700;font-size:19px;margin:0 0 10px}
+.ct-join textarea{width:100%;min-height:150px;box-sizing:border-box;font:inherit;font-size:17px;padding:14px 16px;border-radius:16px;border:1.5px solid rgba(127,127,127,.5);background:transparent;color:inherit}
+.ct-join button{margin-top:14px;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:17px;padding:14px 28px;border-radius:999px;background:currentColor}
+.ct-join button span{color:#fff;mix-blend-mode:difference}
+.ct-hp{position:absolute;left:-9999px}
+.ct-main .ct-small{font-size:15px;opacity:.75}
+@media (max-width:900px){.ct-facts{grid-template-columns:1fr 1fr}.ct-cards{grid-template-columns:1fr}}
+@media (max-width:520px){.ct-facts{grid-template-columns:1fr}.ct-join{padding:20px}}
+</style>"""
+
+def site_name(soup, domain):
+    t = soup.find("meta", attrs={"property": "og:site_name"})
+    if t and t.get("content"): return t["content"].strip()
+    title = soup.title.get_text() if soup.title else ""
+    for sep in ("|", "·", "—", "-"):
+        if sep in title: return title.split(sep)[-1].strip()
+    return domain.split(".")[0].capitalize()
+
+def roles_text(main):
+    if not main: return ""
+    if "ct-main" in (main.get("class") or []):
+        r = main.find("p", class_="ct-roles")
+        return r.get_text(" ", strip=True) if r else ""
+    for p in main.find_all("p"):
+        cls = " ".join(p.get("class") or [])
+        if "ct-" in cls and "ct-roles" not in cls: continue
+        t = p.get_text(" ", strip=True)
+        if "ct-roles" in cls: return t
+        if not t or "39 hours" in t or p.find_parent("form"): continue
+        sents = [x for x in re.split(r"(?<=[.!?])\s+", t) if x and not GENERIC_LEDE.search(x)]
+        return " ".join(sents)
+    return ""
+
+def careers_main(name, roles, has_fair_pay):
+    n = esc(name)
+    roles_p = f'<p class="ct-lede ct-roles">{esc(roles)}</p>' if roles else ""
+    more = '<p><a href="/fair-pay/">Read our full fair pay policy</a></p>' if has_fair_pay else ""
+    return f"""{CSS}
+<section><span class="ct-eyebrow">Careers</span><h1>Join our team</h1>
+<p class="ct-lede">We're looking for people to join our team at {n}. No résumé needed. Tell us what you'd like to do and how to reach you, and we'll get back to you.</p>
+{roles_p}
+<div class="ct-facts"><div><b>Part-time</b>Up to 39 hours a week, hours you choose with us</div><div><b>Guaranteed wage</b>Paid in U.S. dollars, on time, every time</div><div><b>Daily Bitcoin bonus</b>Paid out automatically, every day</div><div><b>Holistic health care</b>Through the holistic clinics we work with</div></div></section>
+<section><form id="cr-form" class="ct-join" novalidate>
+<label for="cr-request">Tell us about you</label>
+<textarea id="cr-request" name="request" required maxlength="4000" rows="6" placeholder="What work would you like to do with us? Add an email or phone number so we can reply."></textarea>
+<div class="ct-hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+<button type="submit"><span>Join our team</span></button>
+<p id="cr-msg" class="cr-msg" role="status" aria-live="polite"></p>
+</form></section>
+<section><h2>Our pay promise</h2><div class="ct-cards">
+<div><h3>Part-time roles</h3><p>All our roles are part-time, up to 39 hours a week. You choose your hours within that, and we plan schedules together.</p></div>
+<div><h3>A guaranteed base wage</h3><p>Every team member earns a guaranteed wage that meets or beats every wage law where they work, paid in U.S. dollars.</p></div>
+<div><h3>Daily Bitcoin bonuses</h3><p>On top of that wage, every team member gets a Bitcoin bonus every day, paid out automatically. It grows with how well they perform, and we fund it ourselves.</p></div>
+<div><h3>No tips, ever</h3><p>Our team does not ask for or accept tips. Customers thank great work with a free rating instead.</p></div>
+<div><h3>Fair ratings</h3><p>Every team member can see each rating that affects them and can dispute it. A real person reviews every dispute.</p></div>
+<div><h3>Holistic health care</h3><p>Team members get their health care through the holistic clinics we work with. Care outside those clinics is not covered.</p></div>
+</div></section>
+<section><h2>How bonuses are worked out</h2><p>Everyone gets a bonus every day, paid out automatically. Its size comes from what customers and teammates say about someone's work, and from their tier. There are three tiers.</p>
+{DIAGRAM}
+{more}<p class="ct-small">Bitcoin bonuses are pay and are taxed like pay. Bonuses are always shown in U.S. dollars first.</p></section>"""
+
+HOME_BAND = ('<!--ct-home--><section class="ct-home" style="max-width:1180px;margin:48px auto;padding:0 20px;box-sizing:border-box">'
+  '<div style="border:2px solid currentColor;border-radius:24px;padding:28px 28px 24px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between">'
+  '<div style="max-width:720px"><h2 style="margin:0 0 8px;font-size:clamp(24px,3.4vw,34px);line-height:1.15">Join our team</h2>'
+  '<p style="margin:0;font-size:18px;line-height:1.55">We\'re looking for people to join our team. Part-time roles, a guaranteed wage, a bonus paid out automatically every day, and holistic health care.</p></div>'
+  '<a href="/careers/" style="display:inline-block;padding:14px 28px;border-radius:999px;border:2px solid currentColor;font-weight:700;text-decoration:none;color:inherit;font-size:17px">See careers</a>'
+  '</div></section><!--/ct-home-->')
+HOME_PAT = re.compile(r"<!--ct-home-->.*?<!--/ct-home-->", re.S)
+
+def add_nav(s):
+    m = re.search(r"<header\b.*?</header>", s, re.S)
+    if not m: return s
+    h = m.group(0)
+    if re.search(r'href="(/|\.\./|\./)?careers/?"', h): return s
+    def link_like(a_tag):
+        cls = re.search(r'\sclass="([^"]*)"', a_tag)
+        c = cls.group(1) if cls else ""
+        c = " ".join(x for x in c.split() if x not in ("active", "current", "on", "btn-primary"))
+        return f'<a href="/careers/"{(" class=%s" % chr(34)+c+chr(34)) if c else ""}>Careers</a>'
+    navs = list(re.finditer(r"<nav\b.*?</nav>", h, re.S))
+    if navs:
+        nv = navs[0].group(0)
+        links = re.findall(r"<a\b[^>]*>", nv)
+        if not links: return s
+        # put Careers after the last plain text link (before buttons like "Get it")
+        last = list(re.finditer(r"<a\b[^>]*>.*?</a>", nv, re.S))[-1]
+        new_nv = nv[:last.end()] + link_like(links[-1]) + nv[last.end():]
+        h2 = h[:navs[0].start()] + new_nv + h[navs[0].end():]
+    else:
+        anchors = list(re.finditer(r"<a\b[^>]*>.*?</a>", h, re.S))
+        if len(anchors) >= 2:
+            last = anchors[-1]; tag = re.match(r"<a\b[^>]*>", last.group(0)).group(0)
+            h2 = h[:last.end()] + link_like(tag) + h[last.end():]
+        else:
+            i = h.rfind("</header>")
+            h2 = h[:i] + '<nav class="ct-nav" style="margin-left:auto"><a href="/careers/" style="font-weight:700;text-decoration:none;color:inherit">Careers</a></nav>' + h[i:]
+    return s[:m.start()] + h2 + s[m.end():]
+
+def add_home_band(s):
+    if HOME_PAT.search(s): return HOME_PAT.sub(lambda _: HOME_BAND, s)
+    for anchor in ("<footer", "</main>", "</body>"):
+        i = s.rfind(anchor)
+        if i != -1: return s[:i] + HOME_BAND + s[i:]
+    return s
+
+def do_careers(path, domain):
+    s = open(path, encoding="utf-8").read()
+    soup = BeautifulSoup(s, "html.parser")
+    main = soup.find("main")
+    name = site_name(soup, domain)
+    roles = roles_text(main)
+    body = careers_main(name, roles, os.path.isfile(os.path.join(SITES, domain, "fair-pay", "index.html")))
+    s = re.sub(r"<!--bonus-diagram-->.*?<!--/bonus-diagram-->", "", s, flags=re.S)
+    mm = re.search(r"<main\b([^>]*)>(.*)</main>", s, re.S)
+    if mm:
+        attrs = mm.group(1)
+        idm = re.search(r'\sid="([^"]*)"', attrs)
+        keep = ' data-site-shell="1"' if "data-site-shell" in attrs else ""
+        new = f'<main id="{idm.group(1) if idm else "main"}" class="ct-main"{keep}>{body}</main>'
+        s = s[:mm.start()] + new + s[mm.end():]
+    else:
+        i = s.rfind("<footer")
+        if i == -1: i = s.rfind("</body>")
+        s = s[:i] + f'<main id="main" class="ct-main">{body}</main>' + s[i:]
+    s = re.sub(r"<title>[^<]*</title>", f"<title>Careers | {esc(name)}</title>", s, count=1)
+    s = re.sub(r'(<meta name="description" content=")[^"]*', r"\g<1>" + f"Join our team at {esc(name)}. Part-time roles, a guaranteed wage, a Bitcoin bonus paid out automatically every day, and holistic health care.", s, count=1)
+    return s
+
+def main():
+    doms = sys.argv[1:] or sorted(d for d in os.listdir(SITES) if os.path.isdir(os.path.join(SITES, d)) and d not in SKIP_DIRS)
+    nc = nn = nh = 0
+    for d in doms:
+        root = os.path.join(SITES, d)
+        cp = os.path.join(root, "careers", "index.html")
+        has_careers = os.path.isfile(cp)
+        if has_careers:
+            new = do_careers(cp, d)
+            if new != open(cp, encoding="utf-8").read():
+                open(cp, "w", encoding="utf-8").write(new); nc += 1
+        if not has_careers: continue
+        for dp, dn, fn in os.walk(root):
+            for f in fn:
+                if not f.endswith(".html"): continue
+                p = os.path.join(dp, f); rel = "/" + os.path.relpath(p, root)
+                if any(x in rel for x in SKIP_PATHS) or f == "404.html": continue
+                s = open(p, encoding="utf-8").read(); t = add_nav(s)
+                if rel == "/index.html": t = add_home_band(t)
+                if t != s:
+                    open(p, "w", encoding="utf-8").write(t); nn += 1
+                    if rel == "/index.html": nh += 1
+    print(f"careers template: {nc} careers pages, {nn} pages with menu/home updates ({nh} home pages)")
+
+if __name__ == "__main__":
+    main()
