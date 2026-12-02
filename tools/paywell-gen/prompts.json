@@ -48,6 +48,30 @@
    "id": "dispute",
    "size": "1536x1024",
    "prompt": "Two coworkers sitting together at a small table in a bright break room, one listening carefully while the other explains, mugs of coffee, respectful and calm"
+  },
+  {
+   "site": "paywell.company",
+   "id": "checkin",
+   "size": "1536x1024",
+   "prompt": "Two coworkers at a cozy café counter after closing time, one tapping a five-star rating on her phone while the other wipes the counter and smiles at her, warm evening light"
+  },
+  {
+   "site": "paywell.company",
+   "id": "open",
+   "size": "1536x1024",
+   "prompt": "A laptop on a wooden workbench showing blurred lines of code, beside an open notebook with a hand-drawn diagram of circles and arrows, a mug of tea, soft daylight"
+  },
+  {
+   "site": "paywell.company",
+   "id": "keys",
+   "size": "1536x1024",
+   "prompt": "Close-up of a person unlocking a phone with their face at a bus stop in the morning, phone screen softly blurred, relaxed and secure feeling"
+  },
+  {
+   "site": "paywell.company",
+   "id": "takepay",
+   "size": "1536x1024",
+   "prompt": "A florist holding up her phone showing a blurred square code to a customer, who scans it with his own phone across a flower shop counter, both smiling"
   }
  ]
 }

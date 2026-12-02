@@ -266,18 +266,46 @@ PLANS['homeandroad.ai'] = dict(
     next=['Florida approval of our name and forms.'])
 
 PLANS['paywell.company'] = dict(
-    status='Built in test mode. Nothing real moves yet.',
-    about=['Paywell is a pay and ratings platform for teams with no tipping. Team members earn at least the legal minimum wage through normal payroll, plus a daily performance bonus, paid out automatically in Bitcoin, handled as wages with normal withholding.',
-           'The bonus comes from a score: customer reviews count for 60% and teammate reviews for 40%. Three levels, Explorer, Builder and Guide, set each person\'s share. Ratings never touch wages or bonuses already earned, and every team member can dispute a rating.'],
-    how=[('Work', 'Team members are paid at least minimum wage through normal payroll.'),
-         ('Rate', 'Customers rate visits; teammates review each other privately each week.'),
-         ('Score', 'Scores roll over four weeks so one bad day does not matter.'),
-         ('Bonus', 'Every day a performance bonus is paid out automatically in Bitcoin, on the pay stub as wages.'),
-         ('Talk', 'Team chat with reactions and shout-outs keeps it friendly.')],
-    org=N('Paywell', N('Team app', N('Pay and wallet'), N('Ratings'), N('Team chat')), N('Payroll partners'), N('Fairness review for disputes')),
-    decided=['No tipping, ever.', 'Three levels: Explorer, Builder and Guide.', 'Passkey sign-in only.'],
-    next=['Licensed payroll and custody partners.', 'Phone apps after the money flows are approved.'])
-
+  status="Working today in test mode: passkeys, teams, daily check-ins, rating links, take payment, a test-network wallet and team chat. No real money moves yet.",
+  about=[
+    "Paywell is an open pay and ratings platform for teams, with no tipping. Every role is part-time, up to 39 hours a week. Team members earn at least the legal minimum wage through normal payroll, on the same payday every time, plus a daily performance bonus paid out automatically in Bitcoin and handled as wages, with normal withholding.",
+    "The bonus comes from a score from 0 to 100: customer reviews count for 60% and the daily peer check-in for 40%. Three tiers, Explorer, Builder and Guide, set each person's bonus shares (1, 1 and a half, 2). Daily bonus = score × tier shares × the value of one share, set by the company and shown to the whole team.",
+    "Ratings never touch wages, payday, earned pay, wallet balances or bonuses already paid. Low customer ratings are checked before they count, any rating can be disputed, and a missing check-in is never counted as a yes or a no.",
+    "Each person picks where the bonus goes: a wallet we make for them, opened only by their passkey (we store a locked backup we cannot open), or a wallet they already have. Turning Bitcoin into dollars, or their own dollars into Bitcoin, is always optional and goes through licensed providers.",
+    "How it earns: companies that use Paywell would pay a small service fee for payroll, ratings and chat; bonuses are always funded by the company, never by customers. Everything, code included, is public domain so anyone can run their own copy.",
+  ],
+  how=[
+    ("Work", "Team members work part-time shifts and are paid at least minimum wage through normal payroll."),
+    ("Check in", "At the end of each shift, each person rates the teammates they worked with: 1 to 5 stars and an optional note. Private to the company."),
+    ("Rate", "Each customer gets a signed one-time rating link on the receipt, by text or email, or as a code at the end of the visit. No app, no account, no tip."),
+    ("Score", "Customer reviews 60% plus check-ins 40%, over the last four weeks, so one bad day doesn't matter."),
+    ("Bonus", "Every day, score × tier shares × share value is paid automatically in Bitcoin, on the pay stub as wages, counted in overtime's regular rate."),
+    ("Talk", "Team chat with channels, GIF stickers and shout-outs keeps it warm and fun."),
+  ],
+  org=["Paywell", [
+    ["Team app (web)", [["Pay and daily bonus", []], ["Daily check-in", []], ["Customer rating links", []], ["Take payment", []], ["Wallet (passkey-locked)", []], ["Team chat", []]]],
+    ["Each company's team", [["Guides (2 shares)", []], ["Builders (1½ shares)", []], ["Explorers (1 share)", []]]],
+    ["Fairness reviewers (disputes, outside the team)", []],
+    ["Licensed partners", [["Payroll provider", []], ["Bitcoin conversion provider", []]]],
+  ]],
+  decided=[
+    "No tipping, ever. No tip screens, no tip jars.",
+    "Part-time roles only, up to 39 hours a week.",
+    "Base pay and payday never depend on ratings.",
+    "Daily automatic Bitcoin bonuses, handled as wages.",
+    "Customer reviews 60%, daily peer check-ins 40%.",
+    "Three tiers: Explorer, Builder and Guide.",
+    "Passkey sign-in only. No passwords.",
+    "Non-custodial wallet: only the person's passkey opens it.",
+    "Website only, on every device. No app store apps.",
+    "All code, designs and the model are public domain.",
+  ],
+  next=[
+    "Licensed payroll and Bitcoin conversion partners, and state money rules, before any real money moves.",
+    "First real teams at our own brands' locations.",
+    "Disputes screen and fairness reviewer tools in the app.",
+  ],
+)
 PLANS['cypressinbloom.com'] = dict(
     status='A planned independent cannabis storefront in Seattle, Washington. Not open, no sales.',
     about=['Cypress in Bloom plans a calm neighborhood cannabis store built around medical patients, aiming for Washington\'s medical endorsement so registered patients get trained help.',
@@ -534,7 +562,7 @@ EARN = {
     'groundroom.ai': 'Groundroom is free while it is a design project. How it will sustain itself is still being decided.',
     'evenharbor.ai': 'Like any community bank, Evenharbor will earn mainly from the difference between the interest it earns on loans to neighbors and local shops and the interest it pays on deposits, plus ordinary account services. Starting capital comes from investors who buy shares, and new banks usually take a few years to break even.',
     'homeandroad.ai': 'Like any insurer, Home & Road collects premiums from policyholders, pays claims, and invests reserves held for future claims. Helping customers prevent losses keeps claims and premiums down.',
-    'paywell.company': 'Paywell is planned as a service that companies use to run pay, ratings and team chat. How companies will pay for it is still being decided. Bonuses are always funded by the company, never by customers.',
+    'paywell.company': 'Companies that use Paywell would pay a small service fee for running pay, check-ins, ratings and team chat. Bonuses are always funded by the company, never by customers, and anyone may run their own free copy of the open code.',
     'cypressinbloom.com': 'The store earns from selling licensed cannabis products and our own Cypress One battery, under Washington rules. Team members earn steady pay plus performance bonuses.',
     'sunlaid.com': 'Sunlaid is in design and earns nothing yet. Homeowners will pay for each roof, battery array or carport we install, and for service afterward.',
     'hellolightwell.com': 'Lightwell plans to sell its own fixtures directly. It is still a concept.',

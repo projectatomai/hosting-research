@@ -109,7 +109,7 @@ P = {
  'paywell.company': [
   'A cheerful cafe team behind the counter at the start of a shift, laughing together',
   'A team member checking a phone with a friendly expression on a break outside a shop',
-  'A small crew gathered around a table for a weekly check-in, giving each other high fives',
+  'A small crew at the end of a shift tapping stars for each other on their phones, smiling',
   'Close-up of a phone on a table next to a coffee cup and a name badge without text'],
  'cypressinbloom.com': [
   'A calm, upscale cannabis shop counter in Seattle with glass display jars, wood and plants, soft light, no people consuming',

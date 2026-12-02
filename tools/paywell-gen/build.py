@@ -3,13 +3,9 @@
 import os, html
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "domain-sites", "paywell.company")
 D = "https://paywell.company"
-LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f3d2e"/>'
-        '<circle cx="16" cy="23" r="5" fill="#e0a526"/><path d="M16 18V10" stroke="#e8f3ec" stroke-width="2" stroke-linecap="round"/>'
-        '<path d="M16 13c0-4.2 3-6.6 7.4-6.6 0 4.2-3 6.6-7.4 6.6z" fill="#7fd1a3"/><path d="M16 15.2c0-3.4-2.6-5.4-6.2-5.4 0 3.4 2.6 5.4 6.2 5.4z" fill="#7fd1a3"/></svg>')
-FAV = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f3d2e'/%3E"
-       "%3Ccircle cx='16' cy='23' r='5' fill='%23e0a526'/%3E%3Cpath d='M16 18V10' stroke='%23e8f3ec' stroke-width='2' stroke-linecap='round'/%3E"
-       "%3Cpath d='M16 13c0-4.2 3-6.6 7.4-6.6 0 4.2-3 6.6-7.4 6.6z' fill='%237fd1a3'/%3E%3Cpath d='M16 15.2c0-3.4-2.6-5.4-6.2-5.4 0 3.4 2.6 5.4 6.2 5.4z' fill='%237fd1a3'/%3E%3C/svg%3E")
-NAV = [("/how-it-works/", "How it works"), ("/fair-pay/", "Fair pay"), ("/learn/", "Bitcoin basics"), ("/rate/", "Rate a visit"), ("/app/", "Team app")]
+LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f3d2e"/><circle cx="16" cy="14.5" r="8.5" fill="#e0a526"/><circle cx="16" cy="14.5" r="6.6" fill="none" stroke="#0f3d2e" stroke-opacity=".35" stroke-width="1"/><path d="M16 9.6l1.5 3.1 3.4.5-2.5 2.4.6 3.4-3-1.6-3 1.6.6-3.4-2.5-2.4 3.4-.5z" fill="#0f3d2e"/><path d="M8.5 25.5c2.2 1.6 4.7 2.4 7.5 2.4s5.3-.8 7.5-2.4" fill="none" stroke="#7fd1a3" stroke-width="2.2" stroke-linecap="round"/></svg>'
+FAV = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f3d2e'/%3E%3Ccircle cx='16' cy='14.5' r='8.5' fill='%23e0a526'/%3E%3Ccircle cx='16' cy='14.5' r='6.6' fill='none' stroke='%230f3d2e' stroke-opacity='.35' stroke-width='1'/%3E%3Cpath d='M16 9.6l1.5 3.1 3.4.5-2.5 2.4.6 3.4-3-1.6-3 1.6.6-3.4-2.5-2.4 3.4-.5z' fill='%230f3d2e'/%3E%3Cpath d='M8.5 25.5c2.2 1.6 4.7 2.4 7.5 2.4s5.3-.8 7.5-2.4' fill='none' stroke='%237fd1a3' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E"
+NAV = [("/how-it-works/", "How it works"), ("/fair-pay/", "Fair pay"), ("/learn/", "Bitcoin basics"), ("/rate/", "Rate a visit"), ("/app/", "Team app"), ("/open/", "Open code")]
 
 def head(path, title, desc, extra=""):
     nav = "".join(f'<a href="{h}"{" aria-current=page" if h == path else ""}>{t}</a>' for h, t in NAV)
@@ -72,10 +68,10 @@ ORG = '''<script type="application/ld+json">{"@context":"https://schema.org","@t
 write("index.html", head("/", "Paywell | Fair pay you can see", "Paywell pays team members a guaranteed wage plus daily Bitcoin bonuses shown in dollars, and lets customers thank great service with a rating instead of a tip.", ORG) + f'''<div class="wrap">
 <section class="hero">
 <div>
-<p class="status">In development. No real money moves yet.</p>
+<p class="status">Open now in test mode. Test coins only, no real money moves.</p>
 <h1>Fair pay you can see.</h1>
 <p class="lede">A guaranteed wage, a daily Bitcoin bonus shown in plain dollars, and a simple way for customers to say thank you without spending a cent. No tip jars. No tip screens.</p>
-<div class="btns"><a class="btn" href="/how-it-works/">How it works</a><a class="btn o" href="/rate/">Rate a visit</a></div>
+<div class="btns"><a class="btn" href="/app/">Start a test team</a><a class="btn o" href="/how-it-works/">How it works</a></div>
 </div>
 <div class="art"><img src="/img/hero.webp" width="1536" height="1024" alt="A dog groomer in a bright salon smiling at her phone during a short break"></div>
 </section>
@@ -105,12 +101,26 @@ write("index.html", head("/", "Paywell | Fair pay you can see", "Paywell pays te
 </div>
 </div></section>
 
+<section class="sec"><div class="wrap split">
+<div>
+<p class="eyebrow">Daily check-in</p>
+<h2>Thirty seconds at the end of each shift.</h2>
+<p class="sub">Before you head home, rate each teammate you worked with today: one to five stars and a kind, honest note if you like. It takes less than a minute, and it is how good teamwork gets noticed.</p>
+<ol class="steps">
+<li><b>Only people you worked with</b><span>One check-in per teammate per day. You can’t rate yourself.</span></li>
+<li><b>Private to your company</b><span>Check-ins stay inside your own team. Nobody outside it ever sees them, and teammates see the stars and notes, not who wrote them.</span></li>
+<li><b>Skipping is fine</b><span>A missing check-in is never counted as a yes or a no. It simply doesn’t count.</span></li>
+</ol>
+</div>
+<div class="photo"><img src="/img/checkin.webp" width="1536" height="1024" alt="Two coworkers at a café counter after closing, one tapping stars on a phone while the other smiles" loading="lazy"></div>
+</div></section>
+
 <section class="sec"><div class="wrap">
 <p class="eyebrow">Our promises</p>
 <h2>What a rating can never do.</h2>
 <p class="sub">Ratings are a way to reward great work. They are not a way to take pay away.</p>
 <div class="never">
-<div>Lower your hourly wage</div><div>Take back pay you’ve earned</div><div>Touch your wallet balance</div><div>Claw back a bonus already paid</div>
+<div>Lower your hourly wage</div><div>Move your payday</div><div>Take back pay you’ve earned</div><div>Touch your wallet balance</div><div>Claw back a bonus already paid</div>
 </div>
 <p class="sub">A low rating only counts after it is checked, and you can always dispute it. If the facts are unclear, the team member gets the benefit of the doubt. <a href="/how-it-works/#safeguards">Read the safeguards</a>.</p>
 </div></section>
@@ -122,14 +132,15 @@ write("index.html", head("/", "Paywell | Fair pay you can see", "Paywell pays te
 <p class="sub">Your bonus is held in Bitcoin, but the app shows what it’s worth in U.S. dollars, right now. Bitcoin amounts and rates are one tap away when you want them. The point is to show what your money can buy, not to get you trading.</p>
 <div class="cards" style="grid-template-columns:1fr 1fr">
 <div class="card"><h3>See every paycheck</h3><p>Wage, score, tier and Bitcoin bonus, day by day.</p></div>
-<div class="card"><h3>Your wallet</h3><p>Hold, send, or turn Bitcoin into dollars through supported providers.</p></div>
+<div class="card"><h3>Your wallet, your keys</h3><p>We make a wallet that only you can open, or you use your own. Hold it, send it, or turn it into dollars through a licensed provider.</p></div>
 <div class="card"><h3>Your ratings</h3><p>See each rating and dispute any you think is wrong.</p></div>
 <div class="card"><h3>Learn as you go</h3><p>Short lessons on fees, price swings, taxes and keeping it safe.</p></div>
 <div class="card"><h3>Team chat</h3><p>Channels for your crew, shout-outs, GIFs and shift swaps. Friendly, not corporate.</p></div>
-<div class="card"><h3>Tap to pay</h3><p>Customers tap their phone to a team member’s phone to pay, then rate the visit. No kiosks, no tip screens.</p></div>
+<div class="card"><h3>Take payment</h3><p>Show a code or tap phones. The customer pays, then rates the visit. No kiosks, no tip screens.</p></div>
+<div class="card"><h3>Daily check-in</h3><p>Rate the teammates you worked with today, in under a minute.</p></div>
 <div class="card"><h3>Passkey sign-in</h3><p>Your face or fingerprint is your login. No usernames, no passwords.</p></div>
 </div>
-<p style="margin-top:22px"><a class="btn" href="/app/">See the team app</a></p>
+<p style="margin-top:22px"><a class="btn" href="/app/">Open the team app</a></p>
 </div>
 <div class="photo"><img src="/img/payday.webp" width="1536" height="1024" alt="A plumber sitting on the tailgate of a work truck at sunset, smiling at his phone" loading="lazy"></div>
 </div></section>
@@ -145,7 +156,7 @@ write("index.html", head("/", "Paywell | Fair pay you can see", "Paywell pays te
 </div></section>
 
 <section class="sec"><div class="wrap">
-<div class="callout"><b>Where things stand.</b> Paywell is being built now. The site, the team app preview and the rating pages are live so people can see exactly how it will work. Wages and bonuses will go through a licensed payroll provider, and no real money moves through Paywell until every legal and tax check is done.</div>
+<div class="callout"><b>Where things stand.</b> The team app works today in test mode: start a team, invite teammates, check in, send rating links, take test payments and chat. It uses Bitcoin’s test network, so the coins have no value. Real wages and bonuses will go through a licensed payroll provider, and no real money moves through Paywell until every legal and tax check is done. Everything we build is open for anyone to copy: <a href="/open/">see the code</a>.</div>
 </div></section>
 ''' + FOOT)
 
@@ -162,27 +173,27 @@ write("how-it-works/index.html", head("/how-it-works/", "How Paywell works | Wag
 </div>
 
 <section class="sec"><div class="wrap prose">
-<h2 id="pay">1. Your pay each week</h2>
+<h2 id="pay">1. Your pay</h2>
 <p>Your pay has two parts. The wage is fixed. The Bitcoin bonus grows with your reviews and your tier.</p>
 ''' + DIAGRAM + '''
 <table class="t">
 <tr><th>Part</th><th>How it’s paid</th><th>Can reviews change it?</th></tr>
-<tr><td><b>Guaranteed wage</b></td><td>Hourly, in U.S. dollars, through regular payroll with normal tax withholding. At or above the legal minimum wage where you work, plus overtime as the law requires.</td><td>Never.</td></tr>
-<tr><td><b>Daily Bitcoin bonus</b></td><td>Your score × your tier’s bonus shares × the value of one share, set by your company and shown to the team. Paid automatically every day in Bitcoin to your wallet, shown in dollars.</td><td>Only the current week’s unpaid bonus. It never goes below zero.</td></tr>
+<tr><td><b>Guaranteed wage</b></td><td>Hourly, in U.S. dollars, through regular payroll with normal tax withholding. At or above the legal minimum wage where you work, plus overtime as the law requires. Paid on the same payday every time.</td><td>Never. Base pay and payday never depend on ratings.</td></tr>
+<tr><td><b>Daily Bitcoin bonus</b></td><td>Your score × your tier’s bonus shares × the value of one share, set by your company and shown to the team. Paid automatically every day in Bitcoin to your wallet, shown in dollars.</td><td>Only today’s bonus, before it’s paid. It never goes below zero.</td></tr>
 </table>
-<p>Bonuses are wages too. They show on your pay stub at their dollar value on the day they’re paid, and taxes are withheld and reported the same way as the rest of your pay.</p>
+<p>Bonuses are wages too. They show on your pay stub at their dollar value on the day they’re paid, and taxes are withheld and reported the same way as the rest of your pay. If you work overtime, these bonuses are counted in your regular rate, so your overtime pay goes up with them, as federal law requires.</p>
 
 <h2 id="score">2. Your score: customers and teammates</h2>
 <p>Your score runs from 0 to 100 and uses recent reviews and updates every day, so one bad day can’t sink it.</p>
 <table class="t">
 <tr><th>Part of your score</th><th>Where it comes from</th><th>Weight</th></tr>
 <tr><td><b>Customer reviews</b></td><td>After each visit, the customer can give 1 to 5 stars through a one-time link. No app, no account, no tip.</td><td>60%</td></tr>
-<tr><td><b>Peer reviews</b></td><td>Each week, teammates who worked with you can give 1 to 5 stars on teamwork, care and reliability, with an optional note.</td><td>40%</td></tr>
+<tr><td><b>Peer reviews</b></td><td>The daily check-in: at the end of each shift, teammates who worked with you give 1 to 5 stars on teamwork, care and reliability, with an optional note.</td><td>40%</td></tr>
 </table>
-<p>Five stars counts as 100 and one star counts as 0. Customer reviews of 1 or 2 stars count only after they’re checked. No reviews in a week? Your score stays where it was.</p>
+<p>Five stars counts as 100 and one star counts as 0. Customer reviews of 1 or 2 stars count only after they’re checked. No new reviews? Your score stays where it was. A missing check-in is never counted as a yes or a no.</p>
 <ul>
-<li><b>Peer reviews are private.</b> You see the stars and notes, not who wrote them. Managers can’t see who wrote what either.</li>
-<li><b>One review per teammate per week.</b> You can’t review yourself, and trading five-star reviews or ganging up on someone is flagged and removed.</li>
+<li><b>Peer reviews are private.</b> You see the stars and notes, not who wrote them. Managers can’t see who wrote what either, and nobody outside your company ever sees them.</li>
+<li><b>One check-in per teammate per day.</b> You can’t review yourself, and trading five-star reviews or ganging up on someone is flagged and removed.</li>
 </ul>
 <div class="callout"><b>Example.</b> Maya’s customers gave her 4.8 stars on average (that’s 95) and her teammates 4.6 stars (that’s 90). Her score is 95 × 60% + 90 × 40% = 93. She’s a Builder (tier 2), so her bonus today is 93% of 1½ shares.</div>
 
@@ -219,17 +230,20 @@ write("how-it-works/index.html", head("/how-it-works/", "How Paywell works | Wag
 <p>Disputes never count against you, and nobody can be punished for raising one. You can also ask for a second review by a different person.</p>
 
 <h2 id="fraud">6. Keeping reviews honest</h2>
+<div class="photo" style="margin:14px 0 18px"><img src="/img/takepay.webp" width="1536" height="1024" alt="A florist showing a code on her phone to a customer who scans it with his own phone" loading="lazy"></div>
 <ul>
 <li><b>One visit, one link.</b> Each rating link is signed, tied to one real completed visit, works once, and expires after 14 days.</li>
-<li><b>Links go to the customer.</b> Links are sent only to the contact the customer gave, or printed on their receipt. Team members can’t send or see them.</li>
+<li><b>Links go to the customer.</b> Links are printed on the receipt, sent to the contact the customer gave, or shown to them once as a code at the end of the visit. A team member can’t rate their own visit, and a link can’t be used twice.</li>
 <li><b>Unusual patterns are flagged.</b> Bursts of ratings, many ratings from one device, or ratings from people connected to the team member are set aside for review.</li>
 <li><b>Nobody can edit a rating.</b> Not managers, not team members. Every change, review and decision is logged.</li>
 <li><b>No personal tracking.</b> We don’t use ad trackers. Rating pages keep only what’s needed to check the rating.</li>
 </ul>
 
 <h2 id="wallet">7. Your wallet, your choice</h2>
+<div class="photo" style="margin:14px 0 18px"><img src="/img/keys.webp" width="1536" height="1024" alt="A person unlocking a phone with their face at a bus stop in the morning" loading="lazy"></div>
 <p>When you sign up, you choose where your Bitcoin goes: <b>we create a wallet for you</b> with your account (your passkey locks its backup, nothing to write down), or <b>you paste the address of a wallet you already have</b> and bonuses go straight there. You can switch any time.</p>
-<p>Bonuses paid to your Paywell wallet land in the app. You can keep them there, send them to another wallet you control, spend them where Bitcoin is accepted, or turn them into dollars through a supported provider. <a href="/learn/">Learn the basics</a> before you move anything.</p>
+<p>Bonuses paid to your Paywell wallet land in the app. You can keep them there, send them to another wallet you control, spend them where Bitcoin is accepted, or turn them into dollars through a licensed provider. It works the other way too: if you’d like, you can choose to turn some of your own dollars into Bitcoin after payday, through a licensed provider, always your choice and never required. <a href="/learn/">Learn the basics</a> before you move anything.</p>
+<p><b>Your keys, not ours.</b> A wallet we make for you is opened only by your passkey. We keep a locked backup we cannot open, so we can never move your coins, and neither can anyone who breaks into our servers.</p>
 </div></section>
 ''' + FOOT)
 
@@ -448,6 +462,66 @@ write("app/index.html", head("/app/", "Team app | Paywell", "The Paywell team ap
 <script src="/app/app.js" defer></script>
 """ + FOOT)
 
+# ---------------- Open code ----------------
+import shutil
+GH = "https://github.com/projectatomai/hosting-research/blob/main/"
+SRC = [
+ ("domain-sites/functions/paywell-app.js", "paywell-app.js", "Team app server: passkey sign-up and sign-in (WebAuthn checked on our server), teams, setup links, daily check-ins, scores, daily bonus math, chat, rating links, and the test-network Bitcoin proxy."),
+ ("domain-sites/functions/paywell-api.js", "paywell-api.js", "Customer rating links (signed, one use, 14 days) and the wallet vault that stores a passkey-locked backup we cannot open."),
+ ("tools/paywell-gen/schema.sql", "schema.sql", "The whole database: teams, people, passkeys, sessions, check-ins, ratings, chat, vault."),
+ ("domain-sites/paywell.company/app/app.js", "app.js", "The team app in the browser: screens, passkeys, wallet lock (PRF + HKDF + AES-GCM), check-ins, payments, chat."),
+ ("tools/paywell-gen/app-src/wallet-src.js", "wallet-src.js", "The wallet: BIP39 words, BIP84 addresses, building and signing payments, QR codes. Built with audited open libraries (@scure)."),
+ ("domain-sites/paywell.company/assets/rate.js", "rate.js", "The customer rating page."),
+ ("tools/paywell-gen/bonus_diagram.html", "bonus_diagram.html", "The daily bonus diagram used on this site and on every brand’s fair pay page."),
+ ("tools/paywell-gen/logo.svg", "logo.svg", "Our logo: a gold coin with a rating star, over a smile."),
+ ("tools/paywell-gen/build.py", "build.py", "Builds every page of this website."),
+]
+REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+os.makedirs(os.path.join(ROOT, "open", "src"), exist_ok=True)
+for rel, name, _ in SRC:
+    shutil.copyfile(os.path.join(REPO, rel), os.path.join(ROOT, "open", "src", name + ".txt"))
+rows = "".join(f'<tr><td><b>{html.escape(n)}</b></td><td>{html.escape(d)}</td><td><a href="/open/src/{n}.txt">Read it here</a> · <a href="{GH}{r}">Source</a></td></tr>' for r, n, d in SRC)
+write("open/index.html", head("/open/", "Open code | Paywell", "All of Paywell is open: the team app, the server, the database, the wallet, the rating links, the logo and the pay model. Copy any of it, free, no permission needed.") + f'''<div class="wrap">
+<section class="hero">
+<div>
+<p class="eyebrow">Open code</p>
+<h1>Take it. It’s yours too.</h1>
+<p class="lede">Every line of Paywell is public and free to copy, change and use, for any reason, with no permission needed. The code, the database, the designs, the logo and the full pay model are all here. We give it away on purpose: fair pay should be easy for every company to start.</p>
+<div class="btns"><a class="btn" href="https://github.com/projectatomai/hosting-research">See it all on GitHub</a><a class="btn o" href="/research/">Read the research</a></div>
+</div>
+<div class="art"><img src="/img/open.webp" width="1536" height="1024" alt="A laptop on a workbench showing code beside a notebook with a hand-drawn diagram of the bonus formula" loading="lazy"></div>
+</section>
+</div>
+
+<section class="sec"><div class="wrap prose">
+<h2>What’s open</h2>
+<div class="scroll"><table class="t">
+<tr><th>File</th><th>What it does</th><th>Get it</th></tr>
+{rows}
+</table></div>
+<p>Everything is dedicated to the public domain (CC0 for words and pictures, the Unlicense for code). You don’t need to credit us.</p>
+
+<h2>How it fits together</h2>
+<ol class="steps">
+<li><b>A website, nothing to install</b><span>The site, the team app and the rating pages are plain web pages served from the edge. They work on any phone or computer, and you can add the app to your home screen.</span></li>
+<li><b>Passkeys only</b><span>Sign-in uses WebAuthn passkeys: your face, fingerprint or screen lock. There are no passwords to steal. Our server checks every passkey signature itself.</span></li>
+<li><b>A small database</b><span>One SQLite database (Cloudflare D1) holds teams, people, check-ins, ratings and chat. Sessions are stored only as a fingerprint (hash) of the token.</span></li>
+<li><b>A wallet we can’t open</b><span>The wallet is made in your browser. Its backup words are locked with a key that only your passkey can produce (the WebAuthn PRF extension), then stored with us as a sealed box.</span></li>
+<li><b>Signed rating links</b><span>Each visit gets a link signed by the server (HMAC-SHA256). It works once, for 14 days, and can’t be faked or reused.</span></li>
+<li><b>The math is public</b><span>Score = customer reviews 60% + peer check-ins 40%, from 0 to 100. Daily bonus = score × tier shares × the value of one share. Tiers: Explorer 1, Builder 1½, Guide 2.</span></li>
+</ol>
+
+<h2>Run your own copy</h2>
+<ol>
+<li>Copy the <code>domain-sites</code> folder and the <code>tools/paywell-gen</code> folder from the repository.</li>
+<li>Create a D1 database and load <code>schema.sql</code> into it.</li>
+<li>Deploy to Cloudflare Pages with that database bound as <code>PAYWELL_DB</code>.</li>
+<li>Change the domain name in <code>paywell-app.js</code> (it’s the passkey website ID), and you have your own Paywell.</li>
+</ol>
+<div class="callout"><b>Before real money moves.</b> Test mode uses Bitcoin’s test network. Paying real wages needs a licensed payroll provider, normal tax withholding and reporting, and the money transmitter rules in each state. Our <a href="/research/">research page</a> lists the sources.</div>
+</div></section>
+''' + FOOT)
+
 # ---------------- Pay (opened by an NFC tap or QR from a Paywell phone) ----------------
 write("pay/index.html", head("/pay/", "Pay | Paywell", "Pay with Bitcoin by tapping phones. Shown in dollars.", '<meta name="robots" content="noindex">\n<link rel="stylesheet" href="/assets/rate.css">\n') + """<div class="wrap rate">
 <p class="status">Test mode: test coins only, no real value.</p>
@@ -465,18 +539,20 @@ write("pay/index.html", head("/pay/", "Pay | Paywell", "Pay with Bitcoin by tapp
 <script src="/assets/pay.js" defer></script>
 """ + FOOT)
 
-pages = ["/", "/how-it-works/", "/fair-pay/", "/learn/", "/rate/", "/app/", "/careers/", "/privacy/"]
+pages = ["/", "/how-it-works/", "/fair-pay/", "/learn/", "/rate/", "/app/", "/open/", "/research/", "/careers/", "/privacy/"]
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{D}{p}</loc></url>\n" for p in pages) + "</urlset>\n")
 write("robots.txt", "User-agent: *\nAllow: /\nDisallow: /r/\nSitemap: https://paywell.company/sitemap.xml\n")
 write("llms.txt", """# Paywell
-> Paywell is a pay and customer-ratings platform in development. Team members get a guaranteed wage through normal payroll, a daily company-funded Bitcoin bonus, paid out automatically always shown in U.S. dollars, that grows with customer reviews (60%), peer reviews (40%) and tier (three tiers). Customers rate visits through a one-time link (receipt QR code, text or email) with no app, no account and no tip.
+> Paywell is an open pay and customer-ratings platform, working today in test mode. Team members get a guaranteed wage through normal payroll, a daily company-funded Bitcoin bonus, paid out automatically always shown in U.S. dollars, that grows with customer reviews (60%), peer reviews (40%) and tier (three tiers). Customers rate visits through a one-time link (receipt QR code, text or email) with no app, no account and no tip.
 
 - [How it works](https://paywell.company/how-it-works/): pay parts, score, three tiers, safeguards, disputes, fraud checks
 - [Fair pay. No tipping.](https://paywell.company/fair-pay/): the employment policy every Paywell company follows
 - [Bitcoin basics](https://paywell.company/learn/): holding, sending, spending, converting, fees, price swings, taxes, security, passkey-locked wallet backup
 - [Rate a visit](https://paywell.company/rate/): customer rating page
-- [Team app](https://paywell.company/app/): employee dashboard preview
+- [Team app](https://paywell.company/app/): working test-mode app: passkeys, teams, daily check-ins, rating links, take payment, test-network wallet, chat
+- [Open code](https://paywell.company/open/): all source code, database, logo and pay model, public domain
+- [Research](https://paywell.company/research/): sources and the full operating model
 
-Ratings never lower wages, earned pay, wallet balances or paid bonuses. Status: in development; no real money moves yet.
+Ratings never lower wages, earned pay, wallet balances or paid bonuses. Status: test mode; no real money moves yet.
 """)
 print("built", ROOT)
