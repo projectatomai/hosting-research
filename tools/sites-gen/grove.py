@@ -50,13 +50,13 @@ section.priv{padding:20px 0 56px;max-width:720px}section.priv h2{font-size:24px;
 def img(name, alt, prio=False):
     return f'<div class="ph"><img src="/img/{name}.webp" width="840" height="560" alt="{esc(alt)}"{" fetchpriority=\"high\"" if prio else " loading=\"lazy\""}></div>'
 
-LANAI_GAL = [("lanai-g1","Lap pool and golf-course lake"),("lanai-g2","Pool and spa over the Gulf"),("lanai-g3","Picture-window panels, bay view"),("lanai-g4","Covered lanai and outdoor kitchen"),("lanai-g5","Dome roof at sunset"),("lanai-g6","Waterfront enclosure from above"),("lanai-g7","Evening lighting along the frames"),("lanai-g8","A new lanai on a ranch home"),("lanai-g9","Gable entry, ocean view"),("lanai-g10","Slim white beams, clean joints"),("lanai-g11","Hot tub and fire table at dusk"),("lanai-g12","Family afternoon by the lake")]
+LANAI_GAL = [("lanai-g1","Golf-course lake at sunrise"),("lanai-g2","Pool and spa over the Gulf"),("lanai-g3","Mangrove bay view"),("lanai-g4","Outdoor kitchen, river view"),("lanai-g5","Sunset over open water"),("lanai-g6","Waterfront home from above"),("lanai-g7","Lake view at blue hour"),("lanai-g8","Ranch home, preserve view"),("lanai-g9","Beach and ocean view"),("lanai-g10","Slim white beams, solar screen"),("lanai-g11","Marsh view at dusk"),("lanai-g12","Family afternoon by the lake")]
 WORK_GAL = [("work-deck","Deck and pergola"),("work-living","Living room renovation"),("work-exterior","Exterior paint and impact windows"),("work-garden","Front-yard landscape"),("work-laundry","Laundry room remodel"),("work-pool","Pool resurfacing")]
 def gallery(items, big_first=True):
     out = []
     for n, (im, cap) in enumerate(items):
         cls = ' class="big"' if big_first and n == 0 else ""
-        out.append(f'<figure{cls}>{img(im, "Custom white panoramic lanai: " + cap if im.startswith("lanai") else cap)}<figcaption>{esc(cap)}</figcaption></figure>')
+        out.append(f'<figure{cls}>{img(im, "White panoramic solar-screen lanai: " + cap if im.startswith("lanai") else cap)}<figcaption>{esc(cap)}</figcaption></figure>')
     return '<div class="gal">' + "".join(out) + "</div>"
 
 def page(s, title, desc, body, path="/", ld=None):
@@ -167,9 +167,9 @@ HG_DIV = [
  ("hvac","Heating and cooling","hvac","Heat pumps, AC, furnaces, ductwork and clean indoor air.",
   "We keep your home comfortable all year, with honest advice on when to repair, when to replace and how to cut your energy use.",
   ["Heat pump installation and service","Central air conditioning","Furnaces and boilers","Ductless mini-splits","Duct repair, sealing and cleaning","Thermostats and zoning","Air filtration and purification","Humidity control","Seasonal tune-ups","Emergency no-heat and no-cool calls"]),
- ("lanais","Lanais and screen enclosures","lanai","Custom white Florida lanais with panoramic views, built and kept like new.",
-  "In Florida, the lanai is where life happens. Our construction team designs and builds custom white lanais and screen enclosures with slim frames and wide panoramic screens, so nothing stands between you and the view. Our maintenance team keeps them clean, tight and storm-ready.",
-  ["Custom white lanais with panoramic screen panels","New screened porches","Pool cages and screen enclosures","Covered and insulated lanai roofs","Rescreening with pool, no-see-um and privacy screen","Aluminum frame repair and repainting","Screen doors, kick plates and hardware","Lanai floors, pavers and coatings","Ceiling fans and lighting","Hurricane-rated enclosure upgrades","Pressure washing and yearly check-ups"]),
+ ("lanais","Lanais and screen enclosures","lanai","Custom white panoramic lanais with solar screen. One style, done right.",
+  "In Florida, the lanai is where life happens. We build one lanai, and we build it beautifully: a crisp white aluminum frame, solar screen and wide panoramic panels, so nothing stands between you and the view. Our construction team builds it, and our maintenance team keeps it clean, tight and storm-ready.",
+  ["Custom lanais and pool enclosures in our one style","Crisp white aluminum frames, always white","Solar screen on every panel","Wide panoramic panels with no bars at eye level","Rescreening with solar screen","White frame repair and repainting","Screen doors and hardware","Hurricane-rated enclosure upgrades","Pressure washing","Yearly check-ups"]),
  ("storm-shutters","Storm shutters","shutters","Shutter repair, parts and installs, ready before storm season.",
   "Our maintenance team repairs every common type of storm shutter and sources the parts to fix them, so a stuck track or a missing wing nut never leaves a window unprotected when a storm is coming.",
   ["Accordion shutter repair","Roll-down shutter motors, slats and manual overrides","Storm panel repair and replacement","Colonial and Bahama shutters","Hard-to-find parts sourced and replaced","Tracks, wheels, locks and hardware","Anchors, bolts and wing nuts","Pre-season test runs and lubrication","Storm-day shutter closing service","New shutter installation"]),
@@ -237,10 +237,10 @@ def homegrove():
 {img("hero", "A Homegrove team of tradespeople in front of a home", True)}</section>
 <section class="sec" id="services"><h2>20 trades. One team.</h2><p class="sub">Every service below is done by our own trained, employed tradespeople, never handed off to strangers. Roofing is the one thing we don't do.</p>
 <div class="tiles">{tiles}</div></section>
-<section class="sec split flip"><div>{img("lanai-view", "Inside a custom white Florida lanai with a panoramic water view")}</div><div><span class="eyebrow">Florida lanais</span><h2>Custom white lanais with panoramic views</h2>
-<p>Our construction team designs and builds custom lanais and pool enclosures in crisp white aluminum, with slim frames and tall panoramic screens that keep the bugs out and the view wide open. Our maintenance team keeps them bright, tight and storm-ready for years.</p>
+<section class="sec split flip"><div>{img("lanai-view", "Inside a custom white Florida lanai with a panoramic water view")}</div><div><span class="eyebrow">Florida lanais</span><h2>Custom white panoramic lanais with solar screen</h2>
+<p>We build one lanai style, and only one: a crisp white aluminum frame, solar screen and wide panoramic panels that keep the sun and bugs out and the view wide open. Our construction team builds it, and our maintenance team keeps it bright, tight and storm-ready for years.</p>
 <a class="btn" href="/services/lanais/">Lanais and screen enclosures</a></div></section>
-<section class="sec"><h2>Panoramic lanais we design and build</h2><p class="sub">Every Homegrove lanai is custom: crisp white aluminum, slim frames and wide screens, so nothing stands between you and the view.</p>{gallery(LANAI_GAL[:6])}<p style="margin-top:20px"><a class="btn ghost" href="/services/lanais/">See all lanais</a></p></section>
+<section class="sec"><h2>Panoramic lanais we design and build</h2><p class="sub">Every Homegrove lanai is the same signature style: white frame, solar screen, panoramic panels. Only the view changes.</p>{gallery(LANAI_GAL[:6])}<p style="margin-top:20px"><a class="btn ghost" href="/services/lanais/">See all lanais</a></p></section>
 <section class="sec"><h2>Around the home</h2><p class="sub">A few of the kinds of projects our team takes on, inside and out.</p>{gallery(WORK_GAL, False)}</section>
 <section class="sec split"><div>{img("planning", "A Homegrove project lead reviewing a remodel plan with homeowners")}</div><div><h2>You call once. We coordinate the rest.</h2>
 <p>A kitchen remodel can need a plumber, an electrician, a carpenter, a tile setter and a painter. Usually that means five companies and five schedules. With us, one project lead plans every trade in the right order, and you get one plan, one written quote and one point of contact.</p>
@@ -266,11 +266,11 @@ def homegrove():
     paths = ["/", "/services/", "/how-we-work/", "/products/"]
     for i, (sl, n, im, sh, lede, items) in enumerate(HG_DIV):
         others = [HG_DIV[(i + k) % len(HG_DIV)] for k in (1, 2, 3)]
-        extra = img("bathroom", "A finished remodeled bathroom") if sl == "remodeling" else img("lanai-work", "Homegrove crew rescreening a pool enclosure") if sl == "lanais" else img("shutters-work", "A Homegrove technician repairing an accordion storm shutter") if sl == "storm-shutters" else img("maintenance" if i % 2 else "planning", "A Homegrove technician at work")
+        extra = img("bathroom", "A finished remodeled bathroom") if sl == "remodeling" else img("lanai-work", "Homegrove crew installing solar screen on a white lanai") if sl == "lanais" else img("shutters-work", "A Homegrove technician repairing an accordion storm shutter") if sl == "storm-shutters" else img("maintenance" if i % 2 else "planning", "A Homegrove technician at work")
         prod = '<p>Our plumbers also install and service <a href="/products/">Pureloo integrated bidet toilets</a>.</p>' if sl == "plumbing" else ""
         body = f"""<section class="hero"><div><span class="eyebrow">Homegrove {esc(n.lower())}</span><h1 class="sm">{esc(n)}</h1><p class="lede">{esc(lede)}</p>{prelaunch}
 <div class="btns"><a class="btn ghost" href="/services/">All services</a></div></div>{img(im, n + " by Homegrove", True)}</section>
-<section class="sec"><h2>What we do</h2><ul class="ticks">{''.join(f'<li>{esc(x)}</li>' for x in items)}</ul>{prod}</section>{('<section class="sec"><h2>Our panoramic lanais</h2><p class="sub">Custom white frames, slim beams and tall screen panels, designed around the view.</p>' + gallery(LANAI_GAL) + '</section>') if sl == "lanais" else ""}
+<section class="sec"><h2>What we do</h2><ul class="ticks">{''.join(f'<li>{esc(x)}</li>' for x in items)}</ul>{prod}</section>{('<section class="sec"><h2>Our panoramic lanais</h2><p class="sub">One style, everywhere: white frame, solar screen, panoramic panels. Only the view changes.</p>' + gallery(LANAI_GAL) + '</section>') if sl == "lanais" else ""}
 <section class="sec split"><div><h2>How it works</h2><div class="steps" style="grid-template-columns:1fr">
 <div class="step"><h3>Tell us what you need</h3><p>One request covers this job and anything else on your list.</p></div>
 <div class="step"><h3>Get a written quote</h3><p>A clear, upfront quote before any work starts.</p></div>
