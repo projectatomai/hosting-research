@@ -18,7 +18,7 @@ SITES = {
     'clearmeadow.ai': 'clearmeadow', 'clearwake.ai': 'clearwake', 'clothworks.ai': 'clothworks', 'commongrocer.ai': 'commongrocer',
     'commonwakemarine.org': 'commonwakemarine', 'cyclical.systems': 'cyclical', 'evenharbor.ai': 'evenharbor',
     'fieldofwhy.ai': 'fieldofwhy', 'groundroom.ai': 'groundroom', 'homeandroad.ai': 'homeandroad',
-    'homegrove.ai': 'homegrove', 'jotkey.ai': 'jotkey', 'kindpaw.ai': 'kindpaw', 'laceless.ai': 'laceless',
+    'homegrove.ai': 'homegrove', 'jotkey.ai': 'jotkey', 'stridewell.ai': 'stridewell', 'kindpaw.ai': 'kindpaw', 'laceless.ai': 'laceless',
     'makeaclip.ai': 'makeaclip', 'neverwastv.com': 'neverwastv', 'noctvrne.ai': 'noctvrne',
     'otherworldvision.com': 'otherworldvision', 'paywell.company': 'paywell', 'petgrove.ai': 'petgrove',
     'quillflow.ai': 'quillflow', 'rootwardgardens.ai': 'rootwardgardens', 'tradenook.ai': 'tradenook',

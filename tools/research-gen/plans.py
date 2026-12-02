@@ -123,6 +123,20 @@ PLANS['pureloo.ai'] = dict(
     decided=['One complete toilet, not an add-on seat.', 'Installed and serviced by licensed plumbers only.'],
     next=['Finish the design and first samples.', 'Safety and water-efficiency testing.'])
 
+PLANS['stridewell.ai'] = dict(
+    status='In design. No Stridewell leg is available or cleared by a regulator yet.',
+    about=['Stridewell designs legs: prosthetic legs for people with below-knee and above-knee amputations, and robotic legs (powered exoskeletons) that help people who cannot walk stand up and walk. We do not make wheelchairs.',
+           'Every leg is built from standard, serviceable modules: an adjustable socket, a microprocessor knee, a powered ankle or a simple field leg. Every design, spec and test plan is public domain so clinics and workshops anywhere can build on it.'],
+    how=[('Design open', 'We publish every design and test plan as we go.'),
+         ('Bench test', 'Each part passes strength and endurance tests before anyone wears it.'),
+         ('Clinical trials', 'Supervised trials with prosthetists and physical therapists.'),
+         ('Clearance', 'We seek the regulatory clearance each device needs.'),
+         ('Fit and tune', 'Clinicians fit, tune and train each person.'),
+         ('Service', 'Parts are swapped and sockets adjusted for life.')],
+    org=N('Stridewell', N('Prosthetic legs', N('Sockets'), N('Knees'), N('Ankles and feet')), N('Robotic legs'), N('Clinical team', N('Prosthetists'), N('Physical therapists')), N('Testing and quality'), N('Field workshops')),
+    decided=['Legs, not wheelchairs.', 'Standard connectors so our parts work with any maker.', 'Every powered joint fails safe without power.', 'All designs public domain.'],
+    next=['Bench rigs for the socket and knee.', 'Structural tests to ISO 10328.', 'A first clinical partner for supervised trials.', 'A crutch-assisted robotic-legs prototype.'])
+
 PLANS['clothworks.ai'] = dict(
     status='Products are concepts in development. Nothing is for sale yet.',
     about=['Clothworks makes everyday clothes you can also sleep in: tailored pants, crew shirts, an Everyday stretch line and slip-on knit shoes, all without tags.',
@@ -480,6 +494,7 @@ EARN = {
     'swapwell.ai': 'Homeowners and installers buy our products and spare modules, and we rebuild returned modules. Because parts last and come back, each product keeps earning through service instead of being replaced.',
     'homegrove.ai': 'Homeowners pay for each job and for ongoing maintenance plans. Because every trade is in-house, one company earns from the whole home instead of many contractors each taking a cut.',
     'pureloo.ai': 'Pureloo earns from each toilet and its installation, and from service visits over the life of the toilet.',
+    'stridewell.ai': 'Stridewell plans to earn from each leg it builds and fits, and from service and parts over the life of the leg. Public and private health plans usually pay for prosthetic legs when a clinician shows they are needed.',
     'clothworks.ai': 'Clothworks sells its own clothes directly. Take-back returns become yarn for new clothes, which lowers what new material costs over time.',
     'laceless.ai': 'Laceless sells its own shoes directly. Returned shoes are ground into material for new soles and foam.',
     'sidestreetmakers.com': 'Side Street Makers sells its furniture directly and sells replacement boards, bolts and cushions so each piece lasts a lifetime.',

@@ -556,3 +556,23 @@ _ht = {}; exec(_ht_src, _ht)
 SITES['swapwell.ai'] = dict(
   intro="We design solar panels, home batteries and pool systems that are built to be repaired. Here is the public research behind every design choice.",
   items=[(t, who, "", u, why) for t, who, u, why in _ht["SRC_SOLAR"] + _ht["SRC_BATTERY"] + _ht["SRC_POOL"]])
+SITES['stridewell.ai'] = dict(
+  intro="We design prosthetic legs and robotic legs. Here is the public research on limb loss, prosthetic and powered legs, exoskeletons and the new science of restoring walking. This is not medical advice.",
+  items=[
+    ("Estimating the prevalence of limb loss in the United States: 2005 to 2050", "Ziegler-Graham et al., Archives of Physical Medicine and Rehabilitation", "2008", "https://pubmed.ncbi.nlm.nih.gov/18295618/",
+     "About 1.6 million Americans were living with the loss of a limb in 2005, and the authors projected 3.6 million by 2050. Most amputations came from poor blood flow, often linked to diabetes, followed by injury; cancer was a small share."),
+    ("WHO standards for prosthetics and orthotics", "World Health Organization and ISPO", "2017", "https://www.who.int/publications/i/item/9789241512480",
+     "The WHO estimates tens of millions of people need a prosthesis or brace, and only a small fraction in low- and middle-income countries have one. Its standards set out how countries can build fair, quality prosthetics services and train the people to run them."),
+    ("Design and clinical implementation of an open-source bionic leg", "Azocar et al., Nature Biomedical Engineering", "2020", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7581510",
+     "Researchers at the University of Michigan published a full open design for a powered knee and ankle, with parts, electronics and software, and showed people with above-knee amputations walking, standing and climbing stairs on it. It lowers the cost of entry for labs and shows what open hardware can do in this field."),
+    ("A prosthesis driven by the nervous system helps people with amputation walk naturally", "MIT News (Song et al., Nature Medicine)", "2024", "https://news.mit.edu/2024/prosthesis-helps-people-with-amputation-walk-naturally-0701",
+     "Seven people whose below-knee amputations kept leg muscles working in pairs controlled a powered ankle with their own muscle signals. They walked faster than people with a conventional amputation using the same ankle, and handled slopes, stairs and obstacles more naturally."),
+    ("Bionic ankle-foot prosthesis normalizes walking gait for persons with leg amputation", "Herr and Grabowski, Proceedings of the Royal Society B", "2012", "https://pmc.ncbi.nlm.nih.gov/articles/PMC3234569",
+     "A powered ankle that pushes off at the end of each step lowered the energy people used to walk and let them walk faster, bringing them close to people without an amputation. It is a small study, but a landmark for powered ankles."),
+    ("Clinical effectiveness and safety of powered exoskeleton-assisted walking in patients with spinal cord injury", "Miller et al., Medical Devices: Evidence and Research", "2016", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4809334",
+     "Across the studies reviewed, most people with spinal cord injury could walk in a powered exoskeleton after training, usually slowly and with crutches, and serious problems were rare. Some studies reported other benefits such as less pain and better bowel function, but the evidence for those is limited."),
+    ("Walking naturally after spinal cord injury using a brain-spine interface", "Lorach et al., Nature", "2023", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10709562",
+     "A man paralyzed for more than ten years walked again using implants that read his intention to move in the brain and stimulated his spinal cord to carry it out. He could stand, walk and climb stairs, and regained some movement even with the system off."),
+    ("Manufacturing guidelines: trans-tibial prosthesis", "International Committee of the Red Cross", "", "https://www.icrc.org/eng/assets/files/other/eng-transtibial.pdf",
+     "The ICRC's free step-by-step guide to making a durable below-knee leg from polypropylene in a small workshop. It is one of the most widely used open manuals in the world for making legs where resources are limited."),
+  ])

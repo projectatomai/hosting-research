@@ -1,0 +1,13 @@
+# Stridewell
+
+> Stridewell designs legs: prosthetic legs for people with lower-limb amputations (below-knee and above-knee, including microprocessor knees and powered ankles) and robotic legs (powered exoskeletons) that help people who cannot walk because of spinal cord injury, stroke or other conditions stand and walk. It does not make wheelchairs. Everything is in design; nothing is for sale or cleared by regulators yet. Designs, specs and research are public domain (CC0).
+
+- https://stridewell.ai/
+- https://stridewell.ai/legs/
+- https://stridewell.ai/robotic-legs/
+- https://stridewell.ai/fitting/
+- https://stridewell.ai/designs/
+- https://stridewell.ai/fair-pay/
+- https://stridewell.ai/careers/
+- https://stridewell.ai/privacy/
+- https://stridewell.ai/research/

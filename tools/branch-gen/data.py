@@ -56,6 +56,8 @@ SITES = {
    'Anyone can start their own branch of KindPaw, making products where they live, without asking us. Keep our name or choose your own. ' + PD, False),
  'laceless.ai': ('Start your own branch',
    'Anyone can start their own branch of Laceless, making shoes where they live, without asking us. Keep our name or choose your own. ' + PD, False),
+ 'stridewell.ai': ('Open your own branch',
+   'Anyone can open their own branch of Stridewell, fitting and building legs where they live, without asking us. Keep our name or choose your own. ' + PD, True),
  'makeaclip.ai': ('Make your own branch',
    'Anyone can make their own branch of Make a Clip without asking us, and can give it a different name. ' + PD, False),
  'neverwastv.com': ('Start your own branch',

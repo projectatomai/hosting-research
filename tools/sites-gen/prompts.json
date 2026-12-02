@@ -960,6 +960,88 @@
    "size": "1536x1024",
    "prompt": "An installer in a plain grey work shirt mounting a slim white battery wall bracket in a clean garage with a level and a cordless drill, calm and careful",
    "common": "Photorealistic architectural and lifestyle photograph, natural light, warm and calm, true-to-life detail, real people with natural diverse appearances where people appear. No text, no words, no letters, no logos, no signage text, no screens with readable text, no watermarks."
+  },
+  {
+   "site": "stridewell.ai",
+   "id": "hero",
+   "size": "1536x1024",
+   "prompt": "a confident woman in her thirties with a modern below-knee prosthetic leg (matte charcoal carbon socket, slim titanium pylon, wearing running shoes and shorts) walking along a tree-lined park path in warm morning light, natural stride, candid"
+  },
+  {
+   "site": "stridewell.ai",
+   "id": "step",
+   "size": "1536x1024",
+   "prompt": "a modern below-knee prosthetic leg standing upright: a matte charcoal carbon fiber socket with two flexible gray side panels and a small round dial, a slim titanium pylon, and a curved black carbon fiber blade-style foot inside a simple shoe shell, three-quarter view on a seamless light gray studio background, soft shadow",
+   "common": "Premium product photography, photorealistic, soft natural light, true-to-life materials, clean modern medical industrial design. No people. No text, no words, no letters, no logos, no brand marks, no watermarks."
+  },
+  {
+   "site": "stridewell.ai",
+   "id": "knee",
+   "size": "1536x1024",
+   "prompt": "a modern microprocessor prosthetic knee joint: compact matte graphite aluminum housing with a hydraulic cylinder, a slim pylon below and a standard pyramid adapter on top, a tiny status light, three-quarter view on a seamless pale lavender-gray studio background, soft shadow",
+   "common": "Premium product photography, photorealistic, soft natural light, true-to-life materials, clean modern medical industrial design. No people. No text, no words, no letters, no logos, no brand marks, no watermarks."
+  },
+  {
+   "site": "stridewell.ai",
+   "id": "ankle",
+   "size": "1536x1024",
+   "prompt": "a powered prosthetic ankle-foot: a compact matte graphite motor housing behind the shin pylon, a visible carbon fiber spring, and a black foot shell, side view on a seamless light gray studio background, soft shadow",
+   "common": "Premium product photography, photorealistic, soft natural light, true-to-life materials, clean modern medical industrial design. No people. No text, no words, no letters, no logos, no brand marks, no watermarks."
+  },
+  {
+   "site": "stridewell.ai",
+   "id": "stride",
+   "size": "1536x1024",
+   "prompt": "a man in his forties walking on a sunny city sidewalk wearing a slim powered lower-body exoskeleton (matte white and graphite frame along the outside of both legs, compact motors at the hips and knees, padded straps over jeans) using two forearm crutches, a friend walking beside him, candid and hopeful"
+  },
+  {
+   "site": "stridewell.ai",
+   "id": "stride-home",
+   "size": "1536x1024",
+   "prompt": "a woman standing at her kitchen counter making tea while wearing a slim powered lower-body exoskeleton (matte white and graphite frame along her legs, motors at hips and knees, padded straps), warm home kitchen, morning light, relaxed and proud"
+  },
+  {
+   "site": "stridewell.ai",
+   "id": "therapy",
+   "size": "1536x1024",
+   "prompt": "a physical therapist walking beside a young man taking steps in a powered lower-body exoskeleton with forearm crutches in a bright rehabilitation gym with parallel bars, encouraging"
+  },
+  {
+   "site": "stridewell.ai",
+   "id": "fitting",
+   "size": "1536x1024",
+   "prompt": "a prosthetist kneeling and adjusting a clear plastic test socket on the residual leg of a seated older man in a bright, modern clinic, both smiling, tools on a nearby cart"
+  },
+  {
+   "site": "stridewell.ai",
+   "id": "scan",
+   "size": "1536x1024",
+   "prompt": "a prosthetist using a small handheld 3D scanner on the below-knee residual limb of a seated woman wearing a gray liner, bright clinic, laptop nearby with an abstract 3D mesh, no readable text"
+  },
+  {
+   "site": "stridewell.ai",
+   "id": "workshop",
+   "size": "1536x1024",
+   "prompt": "a small, bright prosthetics workshop: technicians in aprons heat-forming white polypropylene sockets over plaster molds, an oven, hand tools and finished prosthetic legs on shelves"
+  },
+  {
+   "site": "stridewell.ai",
+   "id": "field",
+   "size": "1536x1024",
+   "prompt": "a simple sturdy low-cost prosthetic leg on a wooden workshop table: a white polypropylene socket, an aluminum pylon and a durable rubber foot, hand tools nearby, warm natural light",
+   "common": "Premium product photography, photorealistic, soft natural light, true-to-life materials, clean modern medical industrial design. No people. No text, no words, no letters, no logos, no brand marks, no watermarks."
+  },
+  {
+   "site": "stridewell.ai",
+   "id": "team",
+   "size": "1536x1024",
+   "prompt": "two engineers and a prosthetist testing a prosthetic knee mounted on a bench test rig with cables and sensors in a clean engineering lab, focused and collaborative, screens not readable"
+  },
+  {
+   "site": "stridewell.ai",
+   "id": "trail",
+   "size": "1536x1024",
+   "prompt": "a man in his fifties with an above-knee prosthetic leg (carbon socket, compact knee, trail shoe) hiking a forest trail with a small backpack, dappled sunlight, candid"
   }
  ]
 }

@@ -56,6 +56,11 @@ P = {
   'An installer kneeling to connect the water line of a bidet toilet in a bright bathroom',
   'Two installers carrying a boxed toilet up the front walk of a home',
   'Close-up of a bidet toilet side control knob and a clean white ceramic edge'],
+ 'stridewell.ai': [
+  'A young man with a below-knee prosthetic leg jogging along a waterfront path at sunrise, candid',
+  'A small prosthetics lab: a prosthetic knee on a bench test rig with sensors and cables, a carbon foot and tools on the table',
+  'A prosthetist and a physical therapist working together with a patient walking between parallel bars in a bright rehab gym',
+  'Close-up of hands adjusting the dial on a carbon fiber prosthetic socket'],
  'clothworks.ai': [
   'Neatly folded soft t-shirts and long sleeves in gray, navy and white on a light wooden table',
   'A small textile workshop: rolls of recycled yarn and a sewing machine stitching a shirt seam',
