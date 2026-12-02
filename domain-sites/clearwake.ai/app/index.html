@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Clearwake</title>
+<meta name="description" content="Clearwake in your browser. Less noise, more web.">
+<meta name="theme-color" content="#121618">
+<link rel="icon" href="icon.png">
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #faf9f6; }
+  @media (prefers-color-scheme: dark) { html, body { background: #121618; } }
+  canvas#clearwake { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    font: 17px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; color: #66706d; }
+</style>
+</head>
+<body>
+<canvas id="clearwake"></canvas>
+<div id="loading">Opening Clearwake…</div>
+<script type="module">
+  import init from "./clearwake.js";
+  init().catch((e) => {
+    document.getElementById("loading").textContent = "Clearwake needs a newer browser to run here.";
+    console.error(e);
+  });
+</script>
+</body>
+</html>

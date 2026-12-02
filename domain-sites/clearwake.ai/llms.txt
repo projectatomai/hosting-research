@@ -1,0 +1,8 @@
+# Clearwake
+
+> Clearwake is a quiet browser written in Rust for Mac, Windows, Linux, Android and the web. Ad and tracker blocking is built in and always on, with no toggle or exceptions. Page scripts never run; pages show as clean text, links and pictures. Bookmarks stay on the device, with no account.
+
+## Pages
+- [Home and downloads](https://clearwake.ai/)
+- [Clearwake in your browser](https://clearwake.ai/app/)
+- [Privacy](https://clearwake.ai/privacy/)

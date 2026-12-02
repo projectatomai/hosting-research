@@ -1,6 +1,8 @@
 // One Cloudflare Pages project serves every small domain site: the request's host picks the folder.
 // evenharbor.ai/x -> /evenharbor.ai/x. www. is redirected to the bare domain.
 // Brand aliases: these domains 301 to their main site.
+import { clearwakeFetch } from './clearwake-fetch.js';
+
 const ALIASES = {
   'inkspring.si': 'inkspring.ai',
   'jotley.si': 'jotley.ai',
@@ -20,6 +22,8 @@ export async function onRequest({ request, env, next }) {
     url.hostname = ALIASES[host];
     return Response.redirect(url.toString(), 301);
   }
+  // Clearwake on the web loads pages through clearwake.ai/fetch (filter in Rust, clearwake_fetch.wasm).
+  if (url.pathname === '/fetch' && host === 'clearwake.ai') return clearwakeFetch(request);
   if (host.endsWith('.pages.dev') || host === 'localhost') return next();
   const assetUrl = new URL(url);
   assetUrl.pathname = '/' + host + url.pathname;
