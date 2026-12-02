@@ -1,0 +1,10 @@
+name = "plainsearch"
+main = "src/worker.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+routes = [
+  { pattern = "plainsearch.ai", custom_domain = true },
+  { pattern = "www.plainsearch.ai", custom_domain = true }
+]
+[observability]
+enabled = true
