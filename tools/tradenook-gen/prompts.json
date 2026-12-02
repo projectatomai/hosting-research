@@ -1,19 +1,75 @@
 {
- "common": "Photorealistic, shot on a full-frame camera, natural light, true-to-life color, fine detail, warm documentary lifestyle photography. Real everyday people of many ages and backgrounds. No text, no words, no letters, no signs with writing, no logos, no watermarks, no price tags, no money, no cash registers, no phone screens visible.",
- "items": [
-  {"id": "hero", "size": "1536x1024", "prompt": "A small, inviting neighborhood trading shop on a tree-lined city street corner at golden hour. Big warm-lit front windows, a deep green painted storefront, wooden crates of books, plants and a bicycle out front. Neighbors of different ages chatting and carrying items in and out; one passes a potted plant to another. Cozy, friendly, local."},
-  {"id": "nook-shelves", "size": "1536x1024", "prompt": "Bright interior of a neighborhood swap shop: tidy light-wood shelves organized by kind, with books, board games, kitchenware, lamps, kids' toys, folded jackets and houseplants. Soft daylight from big front windows, a few people browsing calmly. Clean, cared-for, welcoming, like a well-kept library of things."},
-  {"id": "handoff", "size": "1536x1024", "prompt": "Two neighbors meeting on the sidewalk in front of a small green storefront: one hands a well-kept blue bicycle to the other, who hands back a wooden box of hand tools. Both smiling. Late afternoon light, leafy street. A simple, honest trade between neighbors."},
-  {"id": "listing", "size": "1536x1024", "prompt": "At home on a sunny kitchen table, a person holds up a phone to take a photo of a vintage brass table lamp, seen from behind the phone so its screen is not visible. A stack of children's books and a stand mixer wait nearby to be photographed too. Calm, tidy, natural morning light."},
-  {"id": "lockers", "size": "1536x1024", "prompt": "A wall of sturdy wooden pickup lockers with small brass handles inside a bright neighborhood shop, a few doors open showing a folded quilt and a toaster. A person reaches in to collect an item. Clean, modern, warm wood and green accents."},
-  {"id": "repair", "size": "1536x1024", "prompt": "A repair bench at the back of a neighborhood trading shop. A friendly older person shows a teenager how to fix a lamp cord; a sewing machine, a bike on a stand and neat pegboard tools behind them. Warm task lighting, workshop feel, everything tidy."},
-  {"id": "tools", "size": "1536x1024", "prompt": "A tool lending wall in a neighborhood shop: pegboard with drills, saws, ladders, garden tools and a pressure washer neatly hung, each in its outlined spot. A neighbor takes down a cordless drill. Daylight, clean, organized."},
-  {"id": "kids", "size": "1536x1024", "prompt": "A cozy children's corner in a neighborhood swap shop: low shelves of picture books and wooden toys, a small rug, two young kids choosing books while a parent kneels beside them. Soft daylight, gentle colors."},
-  {"id": "plants", "size": "1536x1024", "prompt": "A plant swap table by the sunny front window of a neighborhood shop, covered with potted cuttings, succulents, seedlings and herbs in reused jars and pots. Neighbors trading cuttings and laughing. Lush greens, warm light."},
-  {"id": "table", "size": "1536x1024", "prompt": "A long wooden community table in a neighborhood shop on a weekend morning, neighbors of many ages gathered around it sorting a box of donated kitchen goods, mugs and jars, coffee cups in hand. Friendly, relaxed, sunlit."},
-  {"id": "sorting", "size": "1536x1024", "prompt": "Behind the counter of a neighborhood trading shop, two staff members in plain green aprons gently check and clean incoming items: wiping a blender, folding a sweater, testing a lamp. Shelves of sorted items behind them. Careful, cared-for, daylight."},
-  {"id": "dusk", "size": "1536x1024", "prompt": "Wide street view at blue hour of a small neighborhood trading shop glowing warmly from inside on a quiet residential corner, light rain on the sidewalk reflecting the windows, a few people inside, trees and houses around. Peaceful, inviting."},
-  {"id": "outdoor", "size": "1536x1024", "prompt": "Outdoor and camping gear neatly arranged in a neighborhood swap shop: tents, backpacks, sleeping bags, kayak paddles and hiking boots on racks. A young couple looks over a backpack. Natural light, adventurous but calm."},
-  {"id": "street", "size": "1536x1024", "prompt": "Aerial view of a friendly mixed neighborhood with homes, trees, a small park and a little shop on the corner with a green awning where neighbors gather out front. Soft morning light, everything within walking distance."}
- ]
+  "common": "Photorealistic, shot on a full-frame camera, natural light, true-to-life color, fine detail, warm documentary lifestyle photography. Real everyday people of many ages and backgrounds. No text, no words, no letters, no signs with writing, no logos, no watermarks, no price tags, no money, no cash registers, no phone screens visible.",
+  "items": [
+    {
+      "id": "hero",
+      "size": "1536x1024",
+      "prompt": "A small, inviting neighborhood trading shop on a tree-lined city street corner at golden hour. Big warm-lit front windows, a deep green painted storefront, wooden crates of books, plants and a bicycle out front. Neighbors of different ages chatting and carrying items in and out; one passes a potted plant to another. Cozy, friendly, local."
+    },
+    {
+      "id": "nook-shelves",
+      "size": "1536x1024",
+      "prompt": "Bright interior of a neighborhood swap shop: tidy light-wood shelves organized by kind, with books, board games, kitchenware, lamps, kids' toys, folded jackets and houseplants. Soft daylight from big front windows, a few people browsing calmly. Clean, cared-for, welcoming, like a well-kept library of things."
+    },
+    {
+      "id": "handoff",
+      "size": "1536x1024",
+      "prompt": "Two neighbors meeting on the sidewalk in front of a small green storefront: one hands a well-kept blue bicycle to the other, who hands back a wooden box of hand tools. Both smiling. Late afternoon light, leafy street. A simple, honest trade between neighbors."
+    },
+    {
+      "id": "listing",
+      "size": "1536x1024",
+      "prompt": "At home on a sunny kitchen table, a person holds up a phone to take a photo of a vintage brass table lamp, seen from behind the phone so its screen is not visible. A stack of children's books and a stand mixer wait nearby to be photographed too. Calm, tidy, natural morning light."
+    },
+    {
+      "id": "lockers",
+      "size": "1536x1024",
+      "prompt": "A wall of sturdy wooden pickup lockers with small brass handles inside a bright neighborhood shop, a few doors open showing a folded quilt and a toaster. A person reaches in to collect an item. Clean, modern, warm wood and green accents."
+    },
+    {
+      "id": "repair",
+      "size": "1536x1024",
+      "prompt": "A repair bench at the back of a neighborhood trading shop. A friendly older person shows a teenager how to fix a lamp cord; a sewing machine, a bike on a stand and neat pegboard tools behind them. Warm task lighting, workshop feel, everything tidy."
+    },
+    {
+      "id": "tools",
+      "size": "1536x1024",
+      "prompt": "A tool lending wall in a neighborhood shop: pegboard with drills, saws, ladders, garden tools and a pressure washer neatly hung, each in its outlined spot. A neighbor takes down a cordless drill. Daylight, clean, organized. Power tools in plain muted colors (sage, grey, terracotta), not yellow and black, no recognizable tool brand color schemes."
+    },
+    {
+      "id": "kids",
+      "size": "1536x1024",
+      "prompt": "A cozy children's corner in a neighborhood swap shop: low shelves of picture books and wooden toys, a small rug, two young kids choosing books while a parent kneels beside them. Soft daylight, gentle colors."
+    },
+    {
+      "id": "plants",
+      "size": "1536x1024",
+      "prompt": "A plant swap table by the sunny front window of a neighborhood shop, covered with potted cuttings, succulents, seedlings and herbs in reused jars and pots. Neighbors trading cuttings and laughing. Lush greens, warm light."
+    },
+    {
+      "id": "table",
+      "size": "1536x1024",
+      "prompt": "A long wooden community table in a neighborhood shop on a weekend morning, neighbors of many ages gathered around it sorting a box of donated kitchen goods, mugs and jars, coffee cups in hand. Friendly, relaxed, sunlit."
+    },
+    {
+      "id": "sorting",
+      "size": "1536x1024",
+      "prompt": "Behind the counter of a neighborhood trading shop, two staff members in plain green aprons gently check and clean incoming items: wiping a blender, folding a sweater, testing a lamp. Shelves of sorted items behind them. Careful, cared-for, daylight."
+    },
+    {
+      "id": "dusk",
+      "size": "1536x1024",
+      "prompt": "Wide street view at blue hour of a small neighborhood trading shop glowing warmly from inside on a quiet residential corner, light rain on the sidewalk reflecting the windows, a few people inside, trees and houses around. Peaceful, inviting."
+    },
+    {
+      "id": "outdoor",
+      "size": "1536x1024",
+      "prompt": "Outdoor and camping gear neatly arranged in a neighborhood swap shop: tents, backpacks, sleeping bags, kayak paddles and hiking boots on racks. A young couple looks over a backpack. Natural light, adventurous but calm."
+    },
+    {
+      "id": "street",
+      "size": "1536x1024",
+      "prompt": "Aerial view of a friendly mixed neighborhood with homes, trees, a small park and a little shop on the corner with a green awning where neighbors gather out front. Soft morning light, everything within walking distance."
+    }
+  ]
 }
