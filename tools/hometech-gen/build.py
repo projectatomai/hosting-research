@@ -159,6 +159,41 @@ SRC_CARD = [
   "An early, widely read look at how easily cheap badges are cloned, and how slowly the industry moved to secure cards."),
 ]
 
+SRC_OPEN = [
+ ("Passkeys", "FIDO Alliance", "https://fidoalliance.org/passkeys/",
+  "The open, industry-wide passkey standard. Passkeys belong to no single company: any phone, computer or security key that follows FIDO can open our lock."),
+ ("Web Authentication (WebAuthn) Level 3", "W3C", "https://www.w3.org/TR/webauthn-3/",
+  "The public web standard for passkeys. Our hub's invite and sign-in pages use it, so they work in any modern browser on any phone."),
+ ("Client to Authenticator Protocol (CTAP 2.2)", "FIDO Alliance", "https://fidoalliance.org/specifications/",
+  "The open protocol a phone or key fob uses to talk to a passkey device over NFC or Bluetooth. The lock speaks it directly."),
+ ("OpenSK: open-source security key firmware", "Google (Apache 2.0)", "https://github.com/google/OpenSK",
+  "Open firmware written in Rust that implements FIDO2. A proven open base we can study and build our lock's passkey code on, with no closed parts."),
+ ("libfido2", "Yubico (BSD)", "https://github.com/Yubico/libfido2",
+  "An open library for talking to FIDO2 keys. We use it on the hub and in our test bench to check every passkey path."),
+ ("FIDO Certified program", "FIDO Alliance", "https://fidoalliance.org/certification/",
+  "Independent testing that proves a device follows the FIDO standard. We plan to certify the lock's passkey and NFC key paths."),
+ ("Matter", "Connectivity Standards Alliance", "https://csa-iot.org/all-solutions/matter/",
+  "The open smart-home standard. Our lock is a Matter door lock, so the hub, or any Matter controller you already own, can run it with no cloud."),
+ ("Aliro", "Connectivity Standards Alliance", "https://csa-iot.org/all-solutions/aliro/",
+  "The open standard for phone and wallet door keys, written by many companies together. We add it as an option so wallet keys work without tying the lock to any one phone maker."),
+ ("Thread", "Thread Group", "https://www.threadgroup.org/",
+  "The low-power mesh radio Matter runs on. It keeps the battery lasting months and keeps the lock off your Wi-Fi and the internet."),
+ ("47 CFR Part 15: radio frequency devices", "U.S. FCC (eCFR)", "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15",
+  "The U.S. rules every radio product must pass before sale. The lock has Thread, Bluetooth and NFC radios, so it must be tested and authorized."),
+ ("ISO/IEC 30107-3: presentation attack detection testing", "ISO", "https://www.iso.org/standard/79520.html",
+  "The international method for testing whether a face system can be fooled by photos, screens or masks. Face Unlock must pass it in an outside lab."),
+ ("Face Recognition Technology Evaluation (FRTE)", "NIST", "https://pages.nist.gov/frvt/",
+  "Ongoing public U.S. government testing of face matching accuracy, including across ages and skin tones. We will pick and tune our matching model against it."),
+ ("UL 437: key locks", "UL Standards & Engagement", "https://standardscatalog.ul.com/standards/en/standard_437",
+  "The high-security lock standard for picking, drilling and forcing resistance. Our goal for the mechanical deadbolt and key cylinder."),
+ ("ANSI/BHMA A156.40 residential deadbolts", "Builders Hardware Manufacturers Association", "https://www.buildershardware.com/",
+  "The residential deadbolt grades for strength, cycles and finish. We target Grade A (AAA where we can) and the commercial Grade 1 bolt strength."),
+ ("UL 294: access control system units", "UL Standards & Engagement", "https://standardscatalog.ul.com/standards/en/standard_294",
+  "The safety and performance standard for electronic access control. It covers the reader, controller and power parts of the lock."),
+ ("IEC 62368-1 and UN 38.3: safety and battery shipping", "IEC / United Nations", "https://unece.org/transport/dangerous-goods",
+  "The electrical product safety standard, and the test every lithium battery pack must pass before it can ship. Both apply to our swappable packs and dock."),
+]
+
 # ---------- pages ----------
 def build(s, out, page, img, esc, write, os):
     N = s["name"]
@@ -286,7 +321,7 @@ def build(s, out, page, img, esc, write, os):
     paths.append("/open-specs/")
     lock = f"""{TECH_CSS}<section class="hero"><div><span class="eyebrow">The {N} Passkey Lock</span><h1 class="sm">A front door that knows your face</h1>
 <p class="lede">Walk up and the door unlocks with Face Unlock. Walk away and it locks itself. A small camera on the lock recognizes your face, right on the lock, with nothing sent to the internet. Your phone's passkey works too. To let someone in, you send an invite and they add their own face or passkey. No codes to share, no app to download.</p>
-{STATUS}<div class="btns"><a class="btn" href="#share">How sharing works</a><a class="btn ghost" href="/open-specs/">Open specs</a></div></div>{img("c-lock-hero", f"The {N} Passkey Lock on a front door", True)}</section>
+{STATUS}<div class="btns"><a class="btn" href="/lock/requirements/">Requirements and research</a><a class="btn ghost" href="#share">How sharing works</a></div></div>{img("c-lock-hero", f"The {N} Passkey Lock on a front door", True)}</section>
 <section class="sec"><h2>Face Unlock: walk up, walk in</h2><div class="steps">
 <div class="step"><h3>Walk up</h3><p>A motion sensor wakes the lock as you reach the door. No phone needed, even with full hands.</p></div>
 <div class="step"><h3>It checks it's really you</h3><p>A camera with a depth sensor and infrared light checks the shape of a real face, so a photo, a screen or a mask does not fool it, day or night.</p></div>
@@ -392,10 +427,92 @@ def build(s, out, page, img, esc, write, os):
 <div class="step"><h3>Prove the bolt sensor</h3><p>Test the bolt-tip sensor and strike magnet on doors that sag, swell in humid weather and get slammed, until it never locks with the door open and always catches a misaligned bolt.</p></div>
 <div class="step"><h3>Break it on purpose</h3><p>Independent security researchers attack it, including relay and radio attacks, and we publish what they find.</p></div>
 <div class="step"><h3>Certify and test in homes</h3><p>Lock safety and durability testing, then a small run on real doors in Taylor, Texas homes.</p></div></div></section>
-<section class="sec"><h2>Research behind this design</h2>{sources(SRC_LOCK)}<h3 style="margin-top:28px">NFC cards</h3>{sources(SRC_CARD)}</section>
+<section class="sec"><h2>Research behind this design</h2><p class="sub">The full list of what the lock must do, every standard it must pass and all our research is on one page.</p><p><a class="btn" href="/lock/requirements/">Lock requirements and all research</a></p>{sources(SRC_LOCK)}<h3 style="margin-top:28px">NFC cards</h3>{sources(SRC_CARD)}</section>
 <section class="sec">{OPEN_NOTE}</section>"""
     write(os.path.join(out, "lock", "index.html"), page(s, f"Passkey Lock | {N}", f"The {N} Passkey Lock: your door unlocks with Face Unlock or the passkey on your phone, matched locally, shared by invite link. No codes, no app, no cloud. Open design.", lock, "/lock/"))
     paths.append("/lock/")
+
+    R = lambda rows: table(rows, ("Requirement", "What it must do"))
+    req = f"""{TECH_CSS}<section class="hero"><div><span class="eyebrow">The {N} Passkey Lock</span><h1 class="sm">Requirements and research</h1>
+<p class="lede">Everything the lock must do, every standard it must pass, and all the research behind it. Built only on open standards that no single company owns.</p>
+{STATUS}<div class="btns"><a class="btn" href="/lock/">Back to the lock</a><a class="btn ghost" href="#research">Jump to research</a></div></div>{img("c-lock-exploded", "Every part of the Passkey Lock laid out", True)}</section>
+<section class="sec"><h2>Open passkeys, explained simply</h2><div class="facts">
+<div class="fact"><b>What a passkey is</b><p>A secret key made on your phone or key fob. It never leaves the device. The lock sends a fresh challenge, your device signs it after you confirm with your face or fingerprint, and the lock checks the signature. Nothing reusable is ever sent.</p></div>
+<div class="fact"><b>Who owns the standard</b><p>No one company. Passkeys are FIDO2, written by the FIDO Alliance, and WebAuthn, a W3C web standard. Hundreds of companies built them together, and any device can follow them.</p></div>
+<div class="fact"><b>Nothing from Apple</b><p>We use no Apple Home Key, Wallet or HomeKit. Any phone that supports FIDO passkeys works, Android or iPhone, through the open standard alone.</p></div>
+<div class="fact"><b>Open code we build on</b><p>OpenSK (Rust, Apache 2.0) for the passkey code on the lock and libfido2 (BSD) for the hub and test bench. Our own code will be public domain.</p></div>
+</div></section>
+<section class="sec"><h2>Functional requirements</h2>{R([
+ ("F1 Face Unlock", "Wakes on approach, checks a live face with depth and infrared, and unlocks in under 1 second. Works day or night. Up to 20 faces per lock."),
+ ("F2 Hands-free entry", "Unlocks as an approved person walks up, with no phone, card or button."),
+ ("F3 Passkey unlock", "Opens with any FIDO2 passkey on a phone or key fob, over NFC or Bluetooth, after the person confirms on their device."),
+ ("F4 NFC cards and fobs", "Accepts MIFARE DESFire EV3 cards and FIDO2 NFC keys only. Never accepts 125 kHz proximity cards or plain card ID numbers."),
+ ("F5 Bolt-tip sensor", "A Hall sensor in the deadbolt tip and a magnet in the strike plate confirm the door is fully shut and lined up before the bolt moves."),
+ ("F6 Auto-lock", "Locks after the door is shut and no one is in front of it, after a delay the owner sets (30 seconds by default, 10 seconds to 10 minutes)."),
+ ("F7 Misalignment stop", "If the door is not lined up, the bolt does not throw. If the bolt meets resistance, it pulls back, stays unlocked and alerts the hub within 5 seconds."),
+ ("F8 Lock confirmed", "After locking, the sensor confirms the bolt is fully seated in the strike. A half-thrown bolt counts as a fault and sends an alert."),
+ ("F9 Auto-lock switch", "A physical slide switch on the inside turns auto-lock on or off, with a small light and the same state shown on the hub."),
+ ("F10 Sharing by link", "The owner makes a one-time invite link on the hub. The guest makes their own passkey with it. Access can be always, a schedule or one visit, and can be removed at any time."),
+ ("F11 Inside exit", "The inside thumb turn always works by hand, with no power and no sign-in. No one can ever be locked inside."),
+ ("F12 Key backup", "A standard key cylinder that any locksmith can rekey."),
+ ("F13 Entry log", "Every unlock, lock, fault and access change is logged on the lock and hub, kept at home and readable by the owner."),
+ ("F14 No app, no account", "Set up and managed from the home hub's web page. No phone app, no online account, no cloud."),
+])}</section>
+<section class="sec"><h2>Security and privacy requirements</h2>{R([
+ ("S1 Keys stay in a secure chip", "Passkey and card keys live in a certified secure element (Common Criteria EAL5+ or better) and can't be read out."),
+ ("S2 Face data stays on the lock", "Faces are stored only as an encrypted pattern inside the secure chip. No photos, no upload, no cloud, ever. Deleting a person wipes it."),
+ ("S3 Spoof resistance", "Face Unlock must pass ISO/IEC 30107-3 presentation attack testing (photos, screens, masks) at an outside lab. False accept rate 1 in 1,000,000 or better."),
+ ("S4 Fair matching", "Matching accuracy checked across ages, genders and skin tones against NIST methods, with results published."),
+ ("S5 Relay protection", "Distance checks and tight timing on NFC and Bluetooth, so an attacker can't relay a phone or card from far away."),
+ ("S6 No shared secrets", "No PIN codes, no fixed card numbers, no master keys. Every unlock is a fresh signed challenge."),
+ ("S7 Signed firmware", "Only firmware signed by us installs. Updates come from the hub over the home network, and the owner approves each one."),
+ ("S8 Open to testing", "Full source and designs public. Independent researchers attack each version before release, and we publish what they find."),
+ ("S9 Tamper alert", "Removing the outside reader or forcing the bolt sends an alert and wipes nothing a thief could use."),
+ ("S10 Owner control", "Only the owner can add or remove people. Every change needs the owner's own passkey."),
+])}</section>
+<section class="sec"><h2>Power requirements</h2>{R([
+ ("P1 Two packs", "Ships with 2 rechargeable lithium packs: one in the lock, one charging on the dock."),
+ ("P2 USB-C dock", "The dock charges a pack over USB-C in about 3 hours."),
+ ("P3 Battery life", "At least 3 months per pack with 20 entries a day and Face Unlock on. 12 months with Face Unlock off."),
+ ("P4 Tool-free swap", "Pull the low pack out from the inside and push in the charged one in under 10 seconds, with no tools and no lost settings."),
+ ("P5 Low warnings", "Warns on the lock light and the hub at 20%, then each day at 10%."),
+ ("P6 Dead battery", "The key and the inside thumb turn always work. A USB-C port on the outside can power the lock long enough to open it."),
+ ("P7 Wired option", "Can run from a low-voltage doorbell or 12 to 24 V wire, keeping a pack as backup."),
+ ("P8 Battery safety", "Packs pass UN 38.3 for shipping and the lock and dock meet IEC 62368-1 safety."),
+])}</section>
+<section class="sec"><h2>Mechanical requirements</h2>{R([
+ ("M1 Strength", "Deadbolt meets ANSI/BHMA Grade 1 bolt strength and 250,000 cycle test."),
+ ("M2 Fits standard doors", "Fits 1 3/8 to 2 1/4 inch doors with standard 2 3/8 or 2 3/4 inch backsets."),
+ ("M3 Weather", "Outside part rated IP65 and works from -30 to 60 C (-22 to 140 F), including humid Texas summers."),
+ ("M4 Modular parts", "Reader front, motor pack, bolt sensor, strike magnet, secure chip board and key cylinder each swap with a screwdriver."),
+ ("M5 Quiet motor", "Locks and unlocks in under 1.5 seconds and quieter than 45 dB at 1 meter."),
+])}</section>
+<section class="sec"><h2>Connectivity requirements</h2>{R([
+ ("C1 Matter over Thread", "A certified Matter door lock on Thread. Works with our hub or any Matter controller."),
+ ("C2 Works offline", "Face, passkey, card, key and auto-lock all work with no internet and with the hub turned off."),
+ ("C3 Optional wallet keys", "Aliro wallet keys as an option. No Apple Home Key, Wallet or HomeKit."),
+ ("C4 Door state", "Reports door open, shut, aligned, locked and fault using the Matter door lock states."),
+])}</section>
+<section class="sec"><h2>Certifications we must pass</h2>{table([
+ ("UL 437", "Key lock picking, drilling and forcing resistance", "Deadbolt and key cylinder"),
+ ("ANSI/BHMA A156.40 Grade 1", "Residential deadbolt strength, cycles and finish", "Whole lock"),
+ ("UL 294", "Access control safety and performance", "Reader, controller, power"),
+ ("FCC Part 15", "Radio rules for Thread, Bluetooth and NFC", "All radios, before sale in the U.S."),
+ ("ISED (Canada)", "Radio rules for sale in Canada", "All radios"),
+ ("Matter certification", "Interop as a Matter door lock", "Firmware and Thread radio"),
+ ("FIDO Certified", "Follows the FIDO2 passkey standard", "Passkey and NFC key paths"),
+ ("ISO/IEC 30107-3", "Face spoof (presentation attack) resistance", "Face Unlock camera and model"),
+ ("UN 38.3", "Lithium battery shipping safety", "Each battery pack"),
+ ("IEC 62368-1", "Electrical product safety", "Lock, dock and packs"),
+ ("IP65", "Dust and water resistance", "Outside reader"),
+], ("Standard", "What it proves", "Applies to"))}</section>
+<section class="sec" id="research"><h2>All research</h2><h3>Open standards: passkeys, Matter, radios, face testing and lock grades</h3>{sources(SRC_OPEN)}
+<h3 style="margin-top:28px">Smart locks and passkeys</h3>{sources(SRC_LOCK)}
+<h3 style="margin-top:28px">Deadbolt sensor and auto-lock</h3>{sources(SRC_BOLT)}
+<h3 style="margin-top:28px">NFC cards and fobs</h3>{sources(SRC_CARD)}</section>
+<section class="sec">{OPEN_NOTE}</section>"""
+    write(os.path.join(out, "lock", "requirements", "index.html"), page(s, f"Passkey Lock requirements and research | {N}", f"Every requirement for the {N} Passkey Lock: functional, security, power, mechanical, connectivity and certifications (UL 437, BHMA Grade 1, FCC, Matter, FIDO), plus all research. Open standards only.", req, "/lock/requirements/"))
+    paths.append("/lock/requirements/")
 
     hub_pg = f"""{TECH_CSS}<section class="hero"><div><span class="eyebrow">{N} home hub</span><h1 class="sm">One small box that runs it all, at home</h1>
 <p class="lede">The hub is the brain that runs our pool system and the equipment that comes after it. It picks the best time for each machine to run, gets the home ready for storms, and does it all on your own network, with no account and no cloud.</p>

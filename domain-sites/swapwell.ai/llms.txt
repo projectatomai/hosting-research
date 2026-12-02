@@ -6,6 +6,7 @@
 - https://swapwell.ai/pool/
 - https://swapwell.ai/open-specs/
 - https://swapwell.ai/lock/
+- https://swapwell.ai/lock/requirements/
 - https://swapwell.ai/hub/
 - https://swapwell.ai/how-swapping-works/
 - https://swapwell.ai/recycling/
