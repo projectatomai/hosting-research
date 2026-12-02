@@ -63,6 +63,15 @@
     var msg = document.getElementById('pk-msg');
     register('', msg).then(function (r) { if (r && r.ok) location.reload(); }).catch(fail(msg));
   });
+  // Approve or deny an app's push-key request (OpenTalon and other desktop apps).
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-key-approve],[data-key-deny]'); if (!t) return;
+    var msg = document.getElementById('ka-msg'), deny = t.hasAttribute('data-key-deny');
+    post('/api/keys/approve', { code: t.getAttribute(deny ? 'data-key-deny' : 'data-key-approve'), deny: deny }).then(function () {
+      say(msg, deny ? 'Denied. The app gets nothing.' : 'Approved. Go back to the app; it picks up its key in a few seconds.');
+      document.querySelectorAll('[data-key-approve],[data-key-deny]').forEach(function (b) { b.disabled = true; });
+    }).catch(fail(msg));
+  });
   // One-time link to add another device (10 minutes, single use).
   var mkl = document.getElementById('make-link');
   if (mkl) mkl.addEventListener('click', function () {

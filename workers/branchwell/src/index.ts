@@ -2,7 +2,7 @@
 // are kept or removed by votes. One Worker, one D1 database, one Durable Object per repository.
 import type { Env } from './env';
 import { page, esc, ago, sizeText, markdown, diffHtml, SITE, SECURITY } from './html';
-import { handleAuth, currentAccount, canVote, pusherFromBasic, RESERVED, type Account } from './auth';
+import { handleAuth, currentAccount, canVote, pusherFromBasic, RESERVED, sha256, randomId, type Account } from './auth';
 import { featuresApi, featureVote, WIDGET_JS } from './features';
 import { ODOMETER_CSS, ODOMETER_JS, APP_JS } from './static';
 import * as C from './content';
@@ -82,6 +82,11 @@ export default {
       if (path === '/api/feature-vote' && req.method === 'POST') return await featureVote(req, env);
       if (path === '/api/vote' && req.method === 'POST') return await vote(req, env);
       if (path === '/api/repos' && req.method === 'POST') return await apiCreateRepo(req, env);
+      if (path === '/api/repos' && req.method === 'GET') return await apiListRepos(env, url);
+      if (path === '/api/companies' && req.method === 'GET') return await apiCompanies(env);
+      if (path === '/api/keys/request' && req.method === 'POST') return await keyRequest(req, env);
+      if (path === '/api/keys/approve' && req.method === 'POST') return await keyApprove(req, env);
+      if (path === '/api/keys/poll' && req.method === 'POST') return await keyPoll(req, env);
       if (path === '/api/request') {
         if (!env.CAREERS) return json({ ok: false, error: 'Unavailable' }, 503);
         return await env.CAREERS.fetch(new Request('https://careers-intake/api/request', req));
@@ -110,6 +115,7 @@ export default {
         case '/companies': return companiesPage(env, P);
         case '/research': return researchPage(env, P);
         case '/signin': return P('Sign in', signinBody(me), { noindex: true });
+        case '/approve-key': return approveKeyPage(env, url, me, P);
         case '/add-device': return P('Add this device', `<section class="hero" style="grid-template-columns:1fr"><div class="prose"><span class="eyebrow">BioLock</span><h1 class="sm">Add this device</h1>
 <p class="lede">Use this device's fingerprint or face reader to sign in to your Branchwell account from now on.</p>
 <p><button class="btn" id="add-device" type="button">Add this device</button></p><p id="add-msg" role="status" aria-live="polite"></p>
@@ -188,6 +194,76 @@ async function vote(req: Request, env: Env): Promise<Response> {
   const r = await stub(env, row.do_name).vote(b.kind, String(b.target).slice(0, 120), { id: me.id, handle: me.handle, canVote: canVote(me) }, Number(b.value) || 0);
   return json(r);
 }
+// ---------------- API for apps (OpenTalon and others) ----------------
+const cors = { 'access-control-allow-origin': '*' };
+async function apiListRepos(env: Env, url: URL): Promise<Response> {
+  const owner = (url.searchParams.get('owner') || '').toLowerCase();
+  const q = owner ? env.DB.prepare('SELECT name, owner, description, created_at, updated_at FROM repos WHERE owner = ? ORDER BY name').bind(owner)
+    : env.DB.prepare('SELECT name, owner, description, created_at, updated_at FROM repos ORDER BY name LIMIT 5000');
+  const rows = (await q.all<{ name: string; owner: string; description: string; created_at: number; updated_at: number }>()).results;
+  return json({ repos: rows.map((r) => ({ ...r, clone_url: `${SITE}/${r.name}.git`, web_url: `${SITE}/${r.name}` })) }, 200, cors);
+}
+async function apiCompanies(env: Env): Promise<Response> {
+  const rows = (await env.DB.prepare('SELECT handle, name, domain FROM orgs ORDER BY name COLLATE NOCASE').all<{ handle: string; name: string; domain: string }>()).results;
+  return json({ companies: rows.map((o) => ({ ...o, web_url: `${SITE}/${o.handle}` })) }, 200, cors);
+}
+// Desktop apps get a push key without a browser session: the app asks, the person approves on a signed-in
+// device (BioLock), and the app picks up a new push key once. Requests last 10 minutes.
+const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+async function keyRequest(req: Request, env: Env): Promise<Response> {
+  const b = await req.json<{ name?: string }>().catch(() => ({} as { name?: string }));
+  const name = String(b.name || 'App').replace(/[^\w .()-]/g, '').slice(0, 60) || 'App';
+  const ip = await sha256((req.headers.get('cf-connecting-ip') || '') + (env.IP_SALT || ''));
+  const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM key_requests WHERE ip_hash = ? AND created_at > ?').bind(ip, Date.now() - 3600_000).first<number>('n');
+  if ((n || 0) >= 20) return json({ error: 'Too many requests. Try again in an hour.' }, 429);
+  const requestId = randomId(32);
+  const r = crypto.getRandomValues(new Uint8Array(8));
+  const code = Array.from(r, (x) => CODE_CHARS[x % CODE_CHARS.length]).join('').replace(/^(.{4})/, '$1-');
+  await env.DB.prepare('DELETE FROM key_requests WHERE expires_at < ?').bind(Date.now() - 3600_000).run();
+  await env.DB.prepare('INSERT INTO key_requests (id, code, name, status, ip_hash, created_at, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
+    .bind(await sha256(requestId), code, name, 'pending', ip, Date.now(), Date.now() + 600_000).run();
+  return json({ request_id: requestId, code, approve_url: `${SITE}/approve-key?code=${code}`, expires_in: 600, interval: 3 });
+}
+async function keyApprove(req: Request, env: Env): Promise<Response> {
+  if (req.headers.get('origin') !== new URL(req.url).origin) return json({ error: 'Bad origin.' }, 403);
+  const me = await currentAccount(req, env);
+  if (!me) return json({ error: 'Sign in with BioLock first.' }, 401);
+  const b = await req.json<{ code?: string; deny?: boolean }>().catch(() => ({} as { code?: string; deny?: boolean }));
+  const r = await env.DB.prepare("UPDATE key_requests SET status = ?, account_id = ? WHERE code = ? AND status = 'pending' AND expires_at > ?")
+    .bind(b.deny ? 'denied' : 'approved', me.id, String(b.code || '').toUpperCase(), Date.now()).run();
+  if ((r.meta.changes || 0) !== 1) return json({ error: 'That code has expired or was already used.' }, 400);
+  return json({ ok: true });
+}
+async function keyPoll(req: Request, env: Env): Promise<Response> {
+  const b = await req.json<{ request_id?: string }>().catch(() => ({} as { request_id?: string }));
+  const id = await sha256(String(b.request_id || ''));
+  const row = await env.DB.prepare('SELECT name, status, account_id, expires_at FROM key_requests WHERE id = ?').bind(id).first<{ name: string; status: string; account_id: string; expires_at: number }>();
+  if (!row) return json({ status: 'unknown' }, 404);
+  if (row.status === 'denied') return json({ status: 'denied' });
+  if (row.status === 'done') return json({ status: 'done' });
+  if (row.status === 'pending') return json({ status: Date.now() > row.expires_at ? 'expired' : 'pending' });
+  // Approved: make the key now, hand it over once.
+  const claimed = await env.DB.prepare("UPDATE key_requests SET status = 'done' WHERE id = ? AND status = 'approved'").bind(id).run();
+  if ((claimed.meta.changes || 0) !== 1) return json({ status: 'done' });
+  const acct = await env.DB.prepare('SELECT handle FROM accounts WHERE id = ?').bind(row.account_id).first<string>('handle');
+  const key = 'bw_push_' + randomId(24).replace(/[-_]/g, 'x');
+  await env.DB.prepare('INSERT INTO push_keys (id, account_id, name, hash, created_at) VALUES (?, ?, ?, ?, ?)').bind(randomId(9), row.account_id, row.name, await sha256(key), Date.now()).run();
+  return json({ status: 'approved', username: acct, key });
+}
+async function approveKeyPage(env: Env, url: URL, me: Account | null, P: PFn) {
+  const code = (url.searchParams.get('code') || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 9);
+  const back = encodeURIComponent('/approve-key?code=' + code);
+  const row = code ? await env.DB.prepare('SELECT name, status, expires_at FROM key_requests WHERE code = ?').bind(code).first<{ name: string; status: string; expires_at: number }>() : null;
+  const live = row && row.status === 'pending' && row.expires_at > Date.now();
+  const body = !me ? `<p class="lede">Sign in with BioLock to approve this.</p><p><a class="btn" href="/signin?back=${back}">Sign in</a></p>`
+    : !live ? '<p class="lede">That code has expired or was already used. Ask the app for a new one.</p>'
+    : `<p class="lede"><b>${esc(row!.name)}</b> is asking for a push key for your account <b>${esc(me.handle)}</b>, so it can pull and push your projects here.</p>
+<p>Check the app shows the same code: <code style="font-size:22px">${esc(code)}</code></p>
+<p class="btns"><button class="btn" type="button" data-key-approve="${esc(code)}">Approve</button><button class="btn ghost" type="button" data-key-deny="${esc(code)}">Deny</button></p><p id="ka-msg" role="status" aria-live="polite"></p>
+<p class="small muted">You can remove the key any time on your account page.</p>`;
+  return P('Approve an app', `<section class="hero" style="grid-template-columns:1fr"><div class="prose"><span class="eyebrow">Push key</span><h1 class="sm">Approve an app</h1>${body}</div></section>`, { noindex: true });
+}
+
 async function apiCreateRepo(req: Request, env: Env): Promise<Response> {
   if (req.headers.get('origin') !== new URL(req.url).origin) return json({ error: 'Bad origin.' }, 403);
   const me = await currentAccount(req, env);
