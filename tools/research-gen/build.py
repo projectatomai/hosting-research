@@ -22,8 +22,14 @@ e = lambda s: html.escape(s, quote=True)
 
 
 def brand_name(page):
-    m = re.search(r'\s*([^<·]+?)\s*(?:<|·)', page) or re.search(r'\s*([^<·]+?)\s*(?:<|·)', page)
-    return html.unescape(m.group(1).strip()) if m else None
+    """Brand from og:site_name, else the part of <title> after the last | or ·."""
+    m = re.search(r'property="og:site_name"\s+content="([^"]+)"', page) or re.search(r'content="([^"]+)"\s+property="og:site_name"', page)
+    if m:
+        return html.unescape(m.group(1).strip())
+    m = re.search(r'<title>([^<]+)</title>', page)
+    if m:
+        return html.unescape(re.split(r'\s[|·]\s', m.group(1))[-1].strip())
+    return None
 
 
 def add_footer_link(page, prefix=''):
