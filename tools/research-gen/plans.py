@@ -154,7 +154,7 @@ PLANS['platewell.ai'] = dict(
     next=['Finish the menu in a test kitchen.', 'Sign the first partner farms.', 'Choose the first location.', 'Publish the full building and kitchen plans.', 'Test delivery zones and food temperatures.'])
 
 PLANS['freeshift.ai'] = dict(
-    status='Starting in Seattle, Washington. We are setting up and will open shifts as our partner companies open.',
+    status='Starting in Gig Harbor, Washington, near Seattle. We are setting up and will open shifts as our partner companies open.',
     about=['Freeshift is a staffing and consulting company. We hire each person once, and they can then work at any of our partner companies, in any city where we operate, whenever they want.',
            'Every team member is an hourly employee: part-time, up to 39 hours a week across every company combined, paid at least minimum wage, plus a Bitcoin bonus every day. Pay, shifts and ratings run on Paywell. Health care, eye care and the gym come through our holistic clinics.'],
     how=[('Join once', 'Sign up online: tax forms, a live video ID check and E-Verify, approved in minutes.'),
@@ -164,7 +164,7 @@ PLANS['freeshift.ai'] = dict(
          ('Companies pay us', 'Each partner company pays an hourly rate for the hours worked there, covering wages, taxes, insurance and bonuses.'),
          ('Register everywhere', 'We register as the employer in each state and use local partners in other countries.')],
     org=N('Freeshift', N('Team members', N('Explorer'), N('Builder'), N('Guide')), N('Partner companies'), N('Shift board on Paywell'), N('Payroll and taxes'), N('Workers\' compensation'), N('State and country registrations'), N('Consulting')),
-    decided=['One employer for everyone; nobody is a contractor.', 'Part-time only, up to 39 hours a week across all companies.', 'Start and stop anytime, move anywhere, switch companies freely.', 'Hourly pay plus a Bitcoin bonus every day. No tipping.', 'Headquarters in Seattle, Washington.', 'Passkey sign-in only.'],
+    decided=['One employer for everyone; nobody is a contractor.', 'Part-time only, up to 39 hours a week across all companies.', 'Start and stop anytime, move anywhere, switch companies freely.', 'Hourly pay plus a Bitcoin bonus every day. No tipping.', 'Headquarters in Gig Harbor, Washington.', 'Passkey sign-in only.'],
     next=['Form the company in Washington.', 'Choose a multi-state payroll provider and enroll in E-Verify.', 'Buy workers\' compensation coverage.', 'Register in Texas and Florida.', 'Open the shift board on Paywell.'])
 
 PLANS['stridewell.ai'] = dict(

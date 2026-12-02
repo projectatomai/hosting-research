@@ -1326,7 +1326,7 @@
    "site": "freeshift.ai",
    "id": "hero",
    "size": "1536x1024",
-   "prompt": "a diverse group of six part-time team members in different work clothes (light green clinic scrubs, a canvas grocery apron, a navy home-services work shirt, a white kitchen jacket, a casual polo) walking and laughing together along a tree-lined Seattle neighborhood street on a bright morning after rain, brick buildings and evergreen trees, candid"
+   "prompt": "a diverse group of six part-time team members in different work clothes (light green clinic scrubs, a canvas grocery apron, a navy home-services work shirt, a white kitchen jacket, a casual polo) walking and laughing together along a small-town waterfront street in Gig Harbor, Washington on a bright morning, wooden shops, sailboats in the harbor and evergreen hills behind, candid"
   },
   {
    "site": "freeshift.ai",
@@ -1450,9 +1450,9 @@
   },
   {
    "site": "freeshift.ai",
-   "id": "seattle",
+   "id": "gigharbor",
    "size": "1536x1024",
-   "prompt": "the Seattle skyline and Elliott Bay at sunrise with Mount Rainier faint in the distance, a green-and-white ferry on the water, people walking along the waterfront path, no readable signs"
+   "prompt": "the small harbor town of Gig Harbor, Washington at sunrise: sailboats and fishing boats moored in the calm bay, wooden docks, evergreen hillsides and homes, snowy Mount Rainier rising in the distance, a few people walking the waterfront, no readable signs"
   }
  ]
 }

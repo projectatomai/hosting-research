@@ -3,7 +3,7 @@
 `python3 tools/careers-template/apply.py freeshift.ai`, push main.
 Images: domain-sites/freeshift.ai/img/*.webp from tools/sites-gen/gen.py freeshift.ai (prompts.json).
 Shell, CSS, fair pay and careers come from grove.py (the shared multi-page template).
-Freeshift = our shared staffing company (HQ Seattle, WA; Brad moved it from Austin 2026-12-02): hires once, places people at every partner company.
+Freeshift = our shared staffing company (HQ Gig Harbor, WA near Seattle; Brad moved it from Austin 2026-12-02): hires once, places people at every partner company.
 Brad 2026-12-02: it uses Paywell (paywell.company) and our holistic clinics (Clearmeadow: health, eye care, gym),
 so this site names and links both (an exception to the independent-brands rule)."""
 import os, re
@@ -32,11 +32,11 @@ S = dict(domain="freeshift.ai", name="Freeshift", icon=ICON,
     nav=[("/how-it-works/", "How it works"), ("/anywhere/", "Work anywhere"), ("/companies/", "For companies"), ("/health/", "Health")],
     desc="Freeshift is a staffing company that hires you once, then lets you work at any of our partner companies, in any city we serve, whenever you want. Part-time, paid by the hour, with a Bitcoin bonus every day.",
     careers="We're hiring people for every kind of work our partner companies do: clinics, grocery stores, restaurants, home services, workshops, pet care, shipping and offices, plus recruiters, payroll and onboarding specialists and consultants for our own team.",
-    llms="Freeshift is a staffing and consulting company headquartered in Seattle, Washington. It hires each person once as an hourly employee and places them at many partner companies, in any city and country it serves. Team members start and stop work whenever they want, pick their own shifts, move between companies and cities freely, and work part-time up to 39 hours a week across all companies combined. They are paid by the hour at or above minimum wage, plus a Bitcoin bonus every day, paid automatically, with no tipping. Pay, shifts and ratings run on Paywell (paywell.company). Health care, eye care and a gym come through Clearmeadow holistic clinics (clearmeadow.ai). Sign-in uses passkeys only. Freeshift is opening now; shifts open as partner companies open.")
+    llms="Freeshift is a staffing and consulting company headquartered in Gig Harbor, Washington. It hires each person once as an hourly employee and places them at many partner companies, in any city and country it serves. Team members start and stop work whenever they want, pick their own shifts, move between companies and cities freely, and work part-time up to 39 hours a week across all companies combined. They are paid by the hour at or above minimum wage, plus a Bitcoin bonus every day, paid automatically, with no tipping. Pay, shifts and ratings run on Paywell (paywell.company). Health care, eye care and a gym come through Clearmeadow holistic clinics (clearmeadow.ai). Sign-in uses passkeys only. Freeshift is opening now; shifts open as partner companies open.")
 
 PAYWELL = '<a href="https://paywell.company/" rel="noopener">Paywell</a>'
 CLEARMEADOW = '<a href="https://clearmeadow.ai/" rel="noopener">Clearmeadow</a>'
-PRE = '<p class="notice"><b>Opening now.</b> Freeshift is starting in Seattle, Washington. Shifts open as our partner companies open in each city.</p>'
+PRE = '<p class="notice"><b>Opening now.</b> Freeshift is starting in Gig Harbor, Washington, near Seattle. Shifts open as our partner companies open in each city.</p>'
 
 EXTRA_CSS = """<style>
 .dz{border-top:1px solid var(--line);padding:56px 0}.dz:first-of-type{border-top:0}
@@ -78,7 +78,7 @@ def home():
     body = f"""<section class="hero"><div><span class="eyebrow">Freeshift Staffing</span><h1>Work when you want. Where you want.</h1>
 <p class="lede">We hire you once. Then you can work at any of our partner companies, in any city we serve, starting and stopping whenever you like.</p>
 {PRE}<div class="btns"><a class="btn" href="/careers/">Join our team</a><a class="btn ghost" href="/how-it-works/">How it works</a></div></div>
-{img("hero", "A group of team members in different work clothes walking together down a Seattle street", True)}</section>
+{img("hero", "A group of team members in different work clothes walking together along a Gig Harbor waterfront street", True)}</section>
 <section class="sec"><h2>One team, many kinds of work</h2><p class="sub">Our team works across clinics, grocery stores, restaurants, home services, workshops and more. Try one, then another. Stay where you love it.</p>
 <div class="tiles">
 <a class="d" href="/how-it-works/#shifts">{img("grocery", "A team member stocking fresh produce in a neighborhood grocery store")}<div class="t"><h3>Stores and markets</h3><p>Stocking, checkout, local trading and consignment.</p></div></a>
@@ -93,7 +93,7 @@ def home():
 <a class="btn" href="/how-it-works/">See how it works</a></div></section>
 <section class="sec split flip"><div>{img("move", "A woman with a backpack walking through a bright train station to a new city")}</div><div><h2>Take your work with you</h2>
 <p>Moving? Change your home city in the app. If we already work there, you can pick up shifts the same day. Your tier and ratings travel with you.</p>
-<p>We started in Seattle, Washington, and we register in each new state and country as our partner companies open there.</p>
+<p>We started in Gig Harbor, Washington, and we register in each new state and country as our partner companies open there.</p>
 <a class="btn ghost" href="/anywhere/">Where we work</a></div></section>
 <section class="sec split"><div>{img("gym", "People working out in a bright, simple workout space with wooden floors")}</div><div><h2>Health care, eye care and a gym</h2>
 <p>Our team gets health care, eye care and a place to work out through {CLEARMEADOW}, our holistic clinics. One stop, close to where you work.</p>
@@ -102,7 +102,7 @@ def home():
 <p>Partner companies post the shifts they need and our team fills them. We employ, pay, insure and support every person, and we consult on scheduling and hiring so the work runs smoothly.</p>
 <a class="btn ghost" href="/companies/">Work with us</a></div></section>"""
     ld = {"@context": "https://schema.org", "@type": "Organization", "name": "Freeshift", "url": "https://freeshift.ai/", "description": S["desc"],
-          "address": {"@type": "PostalAddress", "addressLocality": "Seattle", "addressRegion": "WA", "addressCountry": "US"}}
+          "address": {"@type": "PostalAddress", "addressLocality": "Gig Harbor", "addressRegion": "WA", "addressCountry": "US"}}
     write(os.path.join(OUT, "index.html"), pg("Freeshift | Work when you want, where you want", S["desc"], body, "/", ld))
 
 
@@ -141,9 +141,9 @@ def how():
 
 
 def anywhere():
-    body = f"""<section class="hero"><div><span class="eyebrow">Work anywhere</span><h1 class="sm">Starting in Seattle. Going everywhere.</h1>
-<p class="lede">Our home base is Seattle, Washington. From there we follow our partner companies to new cities, states and countries, and our team can follow too.</p></div>
-{img("seattle", "The Seattle skyline and Elliott Bay at sunrise")}</section>
+    body = f"""<section class="hero"><div><span class="eyebrow">Work anywhere</span><h1 class="sm">Starting in Gig Harbor. Going everywhere.</h1>
+<p class="lede">Our home base is Gig Harbor, Washington, across the water from Seattle. From there we follow our partner companies to new cities, states and countries, and our team can follow too.</p></div>
+{img("gigharbor", "Gig Harbor, Washington at sunrise with boats in the bay and Mount Rainier behind")}</section>
 <section class="sec"><h2>How we open a new place</h2><div class="steps">
 <div class="step"><h3>A partner company opens</h3><p>A company we serve opens in a new city and posts the shifts it needs.</p></div>
 <div class="step"><h3>We register there</h3><p>We sign up as the employer in that state: unemployment insurance, workers' compensation and any state programs.</p></div>
@@ -154,9 +154,9 @@ def anywhere():
 <section class="sec split flip"><div>{img("world", "Two team members greeting at a small sunny harbor in a coastal Central American town")}</div><div><h2>Outside the United States</h2>
 <p>When a partner company opens in another country, we start with a trusted local employer who hires our team there under that country's laws, while you keep working with us day to day. As a country grows, we open our own team there.</p></div></section>
 <section class="sec"><h2>Where we're starting</h2><div class="stats">
-<div><b>Seattle, WA</b><span>Our home base</span></div><div><b>Texas</b><span>Opening with our Austin partners</span></div><div><b>Florida</b><span>Opening with our Florida partners</span></div><div><b>Worldwide</b><span>Through local partners as companies open</span></div>
+<div><b>Gig Harbor, WA</b><span>Our home base, near Seattle</span></div><div><b>Texas</b><span>Opening with our Austin partners</span></div><div><b>Florida</b><span>Opening with our Florida partners</span></div><div><b>Worldwide</b><span>Through local partners as companies open</span></div>
 </div></section>"""
-    write(os.path.join(OUT, "anywhere", "index.html"), pg("Work anywhere | Freeshift", "Freeshift starts in Seattle, Washington and opens in new states and countries as its partner companies do. Move cities anytime and keep your tier and ratings.", body, "/anywhere/"))
+    write(os.path.join(OUT, "anywhere", "index.html"), pg("Work anywhere | Freeshift", "Freeshift starts in Gig Harbor, Washington and opens in new states and countries as its partner companies do. Move cities anytime and keep your tier and ratings.", body, "/anywhere/"))
 
 
 def companies():
@@ -194,7 +194,7 @@ def health():
 <div class="card"><h3>A gym</h3><p>A simple, open workout space at the clinic, for before or after your shift.</p></div>
 </div></section>
 <section class="sec split"><div>{img("eyes", "A practitioner gently checking a smiling older man's eyes in a bright clinic room")}</div><div><h2>Close to where you work</h2>
-<p>Clinics open as we grow, starting right here in Seattle. Care for our team comes through these clinics. Care outside them is not covered.</p></div></section>
+<p>Clinics open as we grow, starting in the Seattle area. Care for our team comes through these clinics. Care outside them is not covered.</p></div></section>
 <section class="sec split flip"><div>{img("gym", "People working out in a bright, simple workout space")}</div><div><h2>Move, every day</h2>
 <p>Every clinic has a public workout space with simple equipment. Come in before a shift, after one, or on a day off.</p></div></section>"""
     write(os.path.join(OUT, "health", "index.html"), pg("Team health | Freeshift", "Freeshift's team gets holistic health care, eye care and a gym through Clearmeadow clinics.", body, "/health/"))
