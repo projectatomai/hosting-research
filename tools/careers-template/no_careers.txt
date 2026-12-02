@@ -1,0 +1,23 @@
+# Sites that are NOT hiring brands: apps, tools, media, reference and research-summary sites.
+# Careers is only on real companies that will hire people (Brad 2026-12-02).
+# careers-template/apply.py removes the careers page, menu links, footer links and the
+# "Join our team" band from every site listed here.
+brightiris.ai
+brightpatchstories.com
+calendarley.ai
+champagnedamage.com
+chewandrinse.com
+clearwake.ai
+cyclical.systems
+groundroom.ai
+jotkey.ai
+makeaclip.ai
+neverwastv.com
+noctvrne.ai
+otherworldvision.com
+paygrove.ai
+paywell.company
+quillflow.ai
+trendii.ai
+vexley.ai
+watchencyclopedia.org

@@ -180,11 +180,57 @@ def do_careers(path, domain):
     s = re.sub(r'(<meta name="description" content=")[^"]*', r"\g<1>" + f"Join our team at {esc(name)}. Part-time roles, a guaranteed wage, a Bitcoin bonus paid out automatically every day, and holistic health care.", s, count=1)
     return s
 
+NO_CAREERS = {l.strip() for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "no_careers.txt")) if l.strip() and not l.startswith("#")}
+CAREER_LINK = re.compile(r'(\s*<span[^>]*aria-hidden="true"[^>]*>\s*(?:·|&middot;|\|)\s*</span>\s*)?<a\b[^>]*href="(?:https?://[^"/]+)?(?:/|\.\./|\./)?careers/?(?:index\.html)?"[^>]*>.*?</a>(\s*<span[^>]*aria-hidden="true"[^>]*>\s*(?:·|&middot;|\|)\s*</span>)?', re.S)
+
+def strip_careers(root):
+    import shutil
+    n = 0
+    cd = os.path.join(root, "careers")
+    if os.path.isdir(cd): shutil.rmtree(cd); n += 1
+    for dp, dn, fn in os.walk(root):
+        for f in fn:
+            p = os.path.join(dp, f)
+            if f.endswith(".html"):
+                s = open(p, encoding="utf-8").read()
+                t = fix_head(HOME_PAT.sub("", s), os.path.basename(root), "/" + os.path.relpath(p, root))
+                t = re.sub(r'<h[23][^>]*>\s*Careers requests\s*</h[23]>\s*<p[^>]*>.*?</p>', "", t, flags=re.S)
+                t = re.sub(r'<link[^>]*href="[^"]*careers/careers\.css"[^>]*>', "", t)
+                t = re.sub(r'<script[^>]*src="[^"]*careers(/careers)?\.js"[^>]*>\s*</script>', "", t)
+                t = CAREER_LINK.sub(lambda m: (m.group(1) or "") if (m.group(1) and m.group(2)) else "", t)
+            elif f == "sitemap.xml":
+                s = open(p, encoding="utf-8").read()
+                t = re.sub(r"\s*<url>\s*<loc>[^<]*/careers/?</loc>.*?</url>", "", s, flags=re.S)
+            elif f == "llms.txt":
+                s = open(p, encoding="utf-8").read()
+                t = "\n".join(l for l in s.split("\n") if "/careers" not in l)
+            else:
+                continue
+            if t != s: open(p, "w", encoding="utf-8").write(t); n += 1
+    return n
+
+def fix_head(s, domain, rel):
+    """Non-careers pages must not carry the careers page's description or canonical."""
+    if rel.startswith("/careers/"): return s
+    descs = re.findall(r'<meta[^>]*name="description"[^>]*>', s)
+    if len(descs) > 1:
+        for d in descs:
+            if "Careers at" in d or "Join our team at" in d:
+                s = s.replace(d, "", 1)
+    path = "/" if rel == "/index.html" else rel[:-len("index.html")] if rel.endswith("/index.html") else rel
+    s = re.sub(r'(<link[^>]*rel="canonical"[^>]*href=")https://[^"/]+/careers/(")', lambda m: m.group(1) + f"https://{domain}{path}" + m.group(2), s)
+    s = re.sub(r'(<link[^>]*href=")https://[^"/]+/careers/("[^>]*rel="canonical")', lambda m: m.group(1) + f"https://{domain}{path}" + m.group(2), s)
+    return s
+
 def main():
     doms = sys.argv[1:] or sorted(d for d in os.listdir(SITES) if os.path.isdir(os.path.join(SITES, d)) and d not in SKIP_DIRS)
     nc = nn = nh = 0
     for d in doms:
         root = os.path.join(SITES, d)
+        if d in NO_CAREERS:
+            k = strip_careers(root)
+            if k: print(f"  {d}: careers removed ({k} files)")
+            continue
         cp = os.path.join(root, "careers", "index.html")
         has_careers = os.path.isfile(cp)
         if has_careers:
@@ -198,7 +244,7 @@ def main():
                 if not f.endswith(".html"): continue
                 p = os.path.join(dp, f); rel = "/" + os.path.relpath(p, root)
                 if any(x in rel for x in SKIP_PATHS) or f == "404.html": continue
-                s = open(p, encoding="utf-8").read(); t = add_nav(s)
+                s = open(p, encoding="utf-8").read(); t = add_nav(fix_head(s, d, rel))
                 if rel == "/index.html": t = add_home_band(t)
                 if t != s:
                     open(p, "w", encoding="utf-8").write(t); nn += 1
