@@ -1042,6 +1042,26 @@
    "id": "trail",
    "size": "1536x1024",
    "prompt": "a man in his fifties with an above-knee prosthetic leg (carbon socket, compact knee, trail shoe) hiking a forest trail with a small backpack, dappled sunlight, candid"
+  },
+  {
+   "site": "stridewell.ai",
+   "id": "snap-walk",
+   "size": "1536x1024",
+   "prompt": "a below-knee prosthetic leg (matte charcoal carbon socket, slim titanium pylon) with a prosthetic foot wearing an ordinary white sneaker, the foot detached a few centimeters below a round snap connector at the bottom of the pylon, a small green lock band visible, side view on a seamless light gray studio background",
+   "common": "Premium product photography, photorealistic, soft natural light, true-to-life materials, clean modern medical industrial design. No people. No text, no words, no letters, no logos, no brand marks, no watermarks."
+  },
+  {
+   "site": "stridewell.ai",
+   "id": "snap-run",
+   "size": "1536x1024",
+   "prompt": "a below-knee prosthetic leg (matte charcoal carbon socket, slim titanium pylon) with a C-shaped curved black carbon fiber running blade with a thin black rubber sole and no shoe, attached by a round snap connector with a small green lock band, side view on a seamless light gray studio background",
+   "common": "Premium product photography, photorealistic, soft natural light, true-to-life materials, clean modern medical industrial design. No people. No text, no words, no letters, no logos, no brand marks, no watermarks."
+  },
+  {
+   "site": "stridewell.ai",
+   "id": "run-double",
+   "size": "1536x1024",
+   "prompt": "a joyful athletic man with both legs amputated below the knee sprinting on an outdoor running track at golden hour on two C-shaped curved black carbon fiber running blades with no shoes, matte charcoal sockets, mid-stride, motion and energy, candid sports photography"
   }
  ]
 }
