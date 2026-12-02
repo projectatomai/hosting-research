@@ -88,3 +88,5 @@
 .rs-year{flex:none;border:1px solid rgba(128,128,128,.45);border-radius:999px;padding:2px 9px;letter-spacing:0}
 .rs-read{margin-top:auto;color:inherit;font-size:15px;font-weight:600;text-underline-offset:3px}
 .rs-updated{font-size:14px;opacity:.65;margin-top:28px}
+.rs-topics small{opacity:.6;margin-left:4px}
+.rs-topic{margin-top:44px;padding-top:8px;border-top:1px solid rgba(128,128,128,.25)}
