@@ -3,6 +3,7 @@
 // Brand aliases: these domains 301 to their main site.
 import { clearwakeFetch } from './clearwake-fetch.js';
 import { paygroveApi } from './paygrove-api.js';
+import { NO_ORPHANS } from './_no-orphans.js';
 
 // Branch previews (<branch>.atom-domain-sites.pages.dev) for sites whose domain isn't attached yet.
 const PREVIEWS = { paygrove: 'paygrove.ai', sidestreet: 'sidestreetmakers.com' };
@@ -15,7 +16,20 @@ const ALIASES = {
   'protomota.ai': 'protomota.com',
 };
 
-export async function onRequest({ request, env, next }) {
+// Every HTML page gets the no-orphans fix (no single word alone on a last line), whatever generator built it.
+function noOrphans(res) {
+  const type = res.headers.get('content-type') || '';
+  if (!type.includes('text/html') || typeof HTMLRewriter === 'undefined') return res;
+  return new HTMLRewriter()
+    .on('head', { element(el) { el.append(NO_ORPHANS, { html: true }); } })
+    .transform(res);
+}
+
+export async function onRequest(ctx) {
+  return noOrphans(await route(ctx));
+}
+
+async function route({ request, env, next }) {
   const url = new URL(request.url);
   let host = url.hostname.toLowerCase();
   if (host.startsWith('www.')) {
