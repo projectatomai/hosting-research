@@ -1,4 +1,4 @@
-"""Home technology brand site (name pending; default Hearthwell): the home hardware we design and make.
+"""Home technology brand site (name pending; Swapwell): the home hardware we design and make.
 Solar panels, a modular home battery, and an all-in-one electric pool system (pump + heat-pump heater).
 Run: python3 tools/hometech-gen/build.py  (reuses tools/sites-gen/grove.py page shell). Open designs: every spec, diagram and repair note here is public domain.
 Images: tech-*.webp from tools/sites-gen/gen.py (prompts.json)."""
@@ -328,8 +328,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "sites-gen"))
 import grove as G  # noqa: E402  (page shell, CSS, careers/fair-pay/privacy helpers)
 
-NAME = os.environ.get("HT_NAME", "Hearthwell")
-DOMAIN = os.environ.get("HT_DOMAIN", "hearthwell.ai")
+NAME = os.environ.get("HT_NAME", "Swapwell")
+DOMAIN = os.environ.get("HT_DOMAIN", "swapwell.ai")
 IMGS = ["tech-hero", "tech-panel", "tech-panel-back", "tech-roof", "tech-battery", "tech-battery-swap", "tech-pool-core",
         "tech-pool-open", "tech-pool-night", "tech-pump", "tech-heater", "tech-bench", "tech-recycle"]
 ICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#24303a"/>'

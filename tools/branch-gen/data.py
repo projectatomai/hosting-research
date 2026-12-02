@@ -16,7 +16,7 @@ SITES = {
    'Anyone can open their own branch of Home & Road in their own state, without asking us. Use our name or pick a new one. ' + PD, True),
  'clearmeadow.ai': ('Open your own clinic',
    'Anyone can open their own branch of Clearmeadow in their own neighborhood, without asking us, and can give it a different name. ' + PD, True),
- 'hearthwell.ai': ('Build your own',
+ 'swapwell.ai': ('Build your own',
    'Anyone can build, sell or repair our designs, without asking us, and can give them a different name. ' + PD, False),
  'homegrove.ai': ('Open your own branch',
    'Anyone can open their own branch of Homegrove in their own town, without asking us. Keep our name or choose your own. ' + PD, True),
