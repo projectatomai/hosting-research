@@ -30,21 +30,22 @@ def no_widow(s):
     return s if i < 0 else s[:i] + '&nbsp;' + s[i + 1:]
 
 
-def block(heading, body, licensed):
+def block(heading, body, licensed, css_href=None):
+    style = f'<link rel="stylesheet" href="{css_href}">' if css_href else f'<style>{CSS}</style>'
     lic = f'<p class="bn-lic">{no_widow(LICENSE)}</p>' if licensed else ''
-    return (f'{START}<style>{CSS}</style><section class="branch-note" id="branch" aria-labelledby="branch-h"><div class="bn-box">'
+    return (f'{START}{style}<section class="branch-note" id="branch" aria-labelledby="branch-h"><div class="bn-box">'
             f'<p class="bn-eye">We\'re open source</p>'
             f'<h2 id="branch-h">{no_widow(heading)}</h2><p>{no_widow(body)}</p>{lic}</div></section>{END}\n')
 
 
-def inject(page, heading, body, licensed):
+def inject(page, heading, body, licensed, css_href=None):
     page = re.sub(re.escape(START) + r'.*?' + re.escape(END) + r'\n?', '', page, flags=re.S)
     foot = page.find('<!--ct-home-->')  # sit right above the "Join our team" band
     if foot < 0:
         foot = page.rfind('<footer')
     if foot < 0:
         foot = page.rfind('</body>')
-    return page[:foot] + block(heading, body, licensed) + page[foot:]
+    return page[:foot] + block(heading, body, licensed, css_href) + page[foot:]
 
 
 def main(domains):
@@ -61,3 +62,20 @@ def main(domains):
 
 if __name__ == '__main__':
     main(sys.argv[1:])
+
+
+ST = dict(sec='box-sizing:border-box;max-width:1180px;margin:48px auto;padding:0 20px;color:inherit;text-align:left',
+          box='border:2px solid currentColor;border-radius:24px;padding:32px 28px;background:color-mix(in srgb,currentColor 6%,transparent)',
+          eye='margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.8',
+          h2='margin:0 0 12px;font-size:clamp(26px,3.8vw,40px);line-height:1.12',
+          p='margin:0 0 10px;max-width:760px;font-size:18px;line-height:1.55',
+          lic='margin:0;max-width:760px;opacity:.8;font-size:16px;line-height:1.55')
+
+
+def block_inline(heading, body, licensed):
+    """Same band with style attributes only (for pages without a stylesheet hook)."""
+    lic = f'<p style="{ST["lic"]}">{no_widow(LICENSE)}</p>' if licensed else ''
+    last = ST['p'] if licensed else ST['p'].replace('margin:0 0 10px', 'margin:0')
+    return (f'{START}<section class="branch-note" id="branch" aria-labelledby="branch-h" style="{ST["sec"]}"><div style="{ST["box"]}">'
+            f'<p style="{ST["eye"]}">We\'re open source</p><h2 id="branch-h" style="{ST["h2"]}">{no_widow(heading)}</h2>'
+            f'<p style="{last}">{no_widow(body)}</p>{lic}</div></section>{END}\n')
