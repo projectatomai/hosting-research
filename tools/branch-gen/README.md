@@ -1,6 +1,6 @@
 # branch-gen
 
-Adds a short "Open your own branch" note above the footer of every domain site's home page, in each brand's voice:
+Adds a prominent "We're open source / Open your own branch" band above the "Join our team" band (or the footer) of every domain site's home page, in each brand's voice:
 anyone can open their own branch without asking us, and can give it a different name; our designs, research and open specs are public domain.
 Regulated brands also get "Every branch still needs its own local licenses."
 

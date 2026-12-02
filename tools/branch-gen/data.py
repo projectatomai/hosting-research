@@ -3,7 +3,7 @@
 Each entry: domain -> (heading, body, licensed). licensed=True adds the plain local-license line.
 Rules: no prices, no support, no links to our other brands, plain words, "we" voice.
 """
-PD = 'Our designs, research and open specs are public domain and free to use.'
+PD = "We're fully open source: our designs, research and specs are public domain, free for anyone to use, copy and change."
 LICENSE = 'Every branch still needs its own local licenses.'
 
 SITES = {
@@ -31,9 +31,9 @@ SITES = {
 
  # Everyone else
  'brightiris.ai': ('Start your own branch',
-   'Anyone can start their own branch of Bright Iris, anywhere, without asking us, and can give it a different name. ' + PD + ' Copy them, translate them and share them.', False),
+   'Anyone can start their own branch of Bright Iris, anywhere, without asking us, and can give it a different name. ' + PD, False),
  'chewandrinse.com': ('Start your own branch',
-   'Anyone can start their own branch of Chew & Rinse, without asking us, and can call it something else. ' + PD + ' Copy them, translate them and share them.', False),
+   'Anyone can start their own branch of Chew & Rinse, without asking us, and can call it something else. ' + PD, False),
  'brightpatchstories.com': ('Start your own branch',
    'Anyone can start their own branch of Bright Patch Stories without asking us, and can give it a different name. ' + PD, False),
  'calendarley.ai': ('Make your own branch',
@@ -87,5 +87,12 @@ SITES = {
  'vexley.ai': ('Make your own branch',
    'Anyone can make their own branch of Vexley without asking us, and can give it a different name. ' + PD, False),
  'watchencyclopedia.org': ('Start your own branch',
-   'Anyone can start their own branch of Watch Encyclopedia without asking us, and can give it a different name. ' + PD + ' Copy them, translate them and share them.', False),
+   'Anyone can start their own branch of Watch Encyclopedia without asking us, and can give it a different name. ' + PD, False),
+
+ 'platewell.ai': ('Open your own restaurant',
+   'Anyone can open their own Platewell restaurant in their own town, with farms near them, without asking us. Keep our name or give it a new one. ' + PD.replace('designs, research', 'recipes, designs, research'), True),
+ 'stridewell.ai': ('Open your own branch',
+   'Anyone can open their own branch of Stridewell, fitting and building legs where they live, without asking us. Keep our name or choose your own. ' + PD, True),
+ 'swapwell.ai': ('Build your own',
+   'Anyone can build, sell or repair our designs, or open their own branch of Swapwell, without asking us, and can give it a different name. ' + PD, False),
 }

@@ -15,11 +15,13 @@ from data import SITES, LICENSE  # noqa: E402
 
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', 'domain-sites'))
 START, END = '<!-- branch-note -->', '<!-- /branch-note -->'
-CSS = ('.branch-note{box-sizing:border-box;max-width:960px;margin:40px auto;padding:28px 24px;'
-       'border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:18px;color:inherit;text-align:left}'
-       '.branch-note h2{margin:0 0 10px;font-size:1.4em;line-height:1.2}'
-       '.branch-note p{margin:0 0 8px;max-width:680px}.branch-note p:last-child{margin-bottom:0}'
-       '.branch-note .bn-lic{opacity:.78;font-size:.95em}')
+CSS = ('.branch-note{box-sizing:border-box;max-width:1180px;margin:48px auto;padding:0 20px;color:inherit;text-align:left}'
+       '.branch-note .bn-box{border:2px solid currentColor;border-radius:24px;padding:32px 28px;'
+       'background:color-mix(in srgb,currentColor 6%,transparent)}'
+       '.branch-note .bn-eye{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.8}'
+       '.branch-note h2{margin:0 0 12px;font-size:clamp(26px,3.8vw,40px);line-height:1.12}'
+       '.branch-note p{margin:0 0 10px;max-width:760px;font-size:18px;line-height:1.55}.branch-note p:last-child{margin-bottom:0}'
+       '.branch-note .bn-lic{opacity:.8;font-size:16px}')
 
 
 def no_widow(s):
@@ -30,13 +32,16 @@ def no_widow(s):
 
 def block(heading, body, licensed):
     lic = f'<p class="bn-lic">{no_widow(LICENSE)}</p>' if licensed else ''
-    return (f'{START}<style>{CSS}</style><section class="branch-note" id="branch" aria-labelledby="branch-h">'
-            f'<h2 id="branch-h">{no_widow(heading)}</h2><p>{no_widow(body)}</p>{lic}</section>{END}\n')
+    return (f'{START}<style>{CSS}</style><section class="branch-note" id="branch" aria-labelledby="branch-h"><div class="bn-box">'
+            f'<p class="bn-eye">We\'re open source</p>'
+            f'<h2 id="branch-h">{no_widow(heading)}</h2><p>{no_widow(body)}</p>{lic}</div></section>{END}\n')
 
 
 def inject(page, heading, body, licensed):
     page = re.sub(re.escape(START) + r'.*?' + re.escape(END) + r'\n?', '', page, flags=re.S)
-    foot = page.rfind('<footer')
+    foot = page.find('<!--ct-home-->')  # sit right above the "Join our team" band
+    if foot < 0:
+        foot = page.rfind('<footer')
     if foot < 0:
         foot = page.rfind('</body>')
     return page[:foot] + block(heading, body, licensed) + page[foot:]
