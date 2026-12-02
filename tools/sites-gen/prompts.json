@@ -655,48 +655,6 @@
   },
   {
    "site": "swapwell.ai",
-   "id": "tech-hero",
-   "size": "1536x1024",
-   "prompt": "A bright modern single-story Florida home at golden hour, seen from the backyard: sleek all-black solar panels sit flush and neatly aligned on the roof, a turquoise pool glows in the foreground, and beside the house a slim, quiet, warm-white louvered equipment cabinet stands on a small pad with tidy landscaping. No people",
-   "common": "Photorealistic architectural and lifestyle photograph, natural light, warm and calm, true-to-life detail. No text, no words, no letters, no logos, no signage text, no watermarks."
-  },
-  {
-   "site": "swapwell.ai",
-   "id": "tech-panel",
-   "size": "1536x1024",
-   "prompt": "A single modern residential solar panel shown at a three-quarter angle, all-black glass-on-glass with black cells and a slim matte black bolted aluminum frame with visible stainless bolts at the corners, clean and premium",
-   "common": "Photorealistic product photograph, soft studio lighting on a warm light-grey seamless background, true-to-life materials (matte powder-coated aluminum, glass, stainless steel), crisp industrial-design detail, premium and calm. No text, no words, no letters, no numbers, no logos, no labels, no watermarks."
-  },
-  {
-   "site": "swapwell.ai",
-   "id": "tech-panel-back",
-   "size": "1536x1024",
-   "prompt": "The back of a glass-on-glass solar panel lying face down on a clean workbench; a gloved hand slides a small rectangular matte-graphite power module out of a snap-in cradle on the back of the panel; short weatherproof cables with round connectors; replaceable and tool-free",
-   "common": "Photorealistic product photograph, soft studio lighting on a warm light-grey seamless background, true-to-life materials (matte powder-coated aluminum, glass, stainless steel), crisp industrial-design detail, premium and calm. No text, no words, no letters, no numbers, no logos, no labels, no watermarks."
-  },
-  {
-   "site": "swapwell.ai",
-   "id": "tech-roof",
-   "size": "1536x1024",
-   "prompt": "Two solar installers in plain grey work shirts, safety harnesses and helmets, clipping an all-black solar panel onto low-profile mounting rails on a light-colored tile roof under a clear blue Florida sky, palm trees in the distance",
-   "common": "Photorealistic editorial photograph, natural light, true-to-life detail, real people with natural diverse appearances. No text, no words, no letters, no logos, no watermarks."
-  },
-  {
-   "site": "swapwell.ai",
-   "id": "tech-battery",
-   "size": "1536x1024",
-   "prompt": "A clean, bright garage wall with a slim modular home battery: four identical thin rectangular warm-white matte modules stacked vertically on a wall bracket, mounted well above the floor, with a soft green status light strip on one edge, a matching slim control unit on top, neat conduit, an electric car partly visible. No people",
-   "common": "Photorealistic architectural and lifestyle photograph, natural light, warm and calm, true-to-life detail. No text, no words, no letters, no logos, no signage text, no watermarks."
-  },
-  {
-   "site": "swapwell.ai",
-   "id": "tech-battery-swap",
-   "size": "1536x1024",
-   "prompt": "A technician in a plain forest-green work shirt slides one thin warm-white module out of a wall-mounted modular home battery stack in a clean garage, using two side handles, the other modules still in place, calm and careful",
-   "common": "Photorealistic editorial photograph, natural light, true-to-life detail, real people with natural diverse appearances. No text, no words, no letters, no logos, no watermarks."
-  },
-  {
-   "site": "swapwell.ai",
    "id": "tech-pool-core",
    "size": "1536x1024",
    "prompt": "A sleek all-in-one pool equipment cabinet beside a backyard pool in a tropical Florida yard: one waist-high warm-white louvered aluminum cabinet with rounded edges on a small concrete pad, two neat pipes running into the ground, quiet and tidy, replacing a cluttered pile of equipment, lush plants around it. No people",
@@ -729,97 +687,6 @@
    "size": "1536x1024",
    "prompt": "A compact modern heat-pump pool heater module shaped as a slide-in drawer: matte warm-white aluminum housing with a large round fan grille on top, a titanium heat exchanger visible through a cutaway window, two quick-connect water unions and a single power plug on the back",
    "common": "Photorealistic product photograph, soft studio lighting on a warm light-grey seamless background, true-to-life materials (matte powder-coated aluminum, glass, stainless steel), crisp industrial-design detail, premium and calm. No text, no words, no letters, no numbers, no logos, no labels, no watermarks."
-  },
-  {
-   "site": "swapwell.ai",
-   "id": "tech-bench",
-   "size": "1536x1024",
-   "prompt": "A bright repair workshop: a technician at a clean workbench rebuilds a pool pump motor module next to a disassembled battery module and a solar power pod, organized parts bins and hand tools on a pegboard, natural light from tall windows, calm and skilled",
-   "common": "Photorealistic editorial photograph, natural light, true-to-life detail, real people with natural diverse appearances. No text, no words, no letters, no logos, no watermarks."
-  },
-  {
-   "site": "swapwell.ai",
-   "id": "tech-recycle",
-   "size": "1536x1024",
-   "prompt": "A recycling station where a worker in safety glasses holds ONE plain grey cordless drill in her right hand and steadies an old glass-on-glass solar panel's aluminum frame with her left hand on a large table, unbolting a corner; separated stacks of clean aluminum frame pieces, sheets of glass and a bin of small power modules sit neatly nearby. Exactly one tool in the scene, plain unbranded grey tools",
-   "common": "Photorealistic editorial photograph, natural light, true-to-life detail, real people with natural diverse appearances. No text, no words, no letters, no logos, no watermarks."
-  },
-  {
-   "site": "swapwell.ai",
-   "id": "c-panel-exploded",
-   "size": "1536x1024",
-   "prompt": "Exploded technical concept view of a glass-on-glass solar panel floating in layers above a grey background: front glass sheet, a grid of black solar cells, a thin translucent encapsulant sheet, back glass sheet, a bolted black aluminum frame separated into four pieces with stainless bolts, and a small rectangular power module hovering below its cradle",
-   "common": "Photorealistic industrial design concept render, clean, calm and premium, warm-white matte aluminum and graphite with a single burnt-orange accent, soft natural light, true-to-life materials. No text, no words, no letters, no numbers, no logos, no labels, no watermarks."
-  },
-  {
-   "site": "swapwell.ai",
-   "id": "c-power-pod",
-   "size": "1536x1024",
-   "prompt": "A small rectangular graphite power module about the size of a paperback book, with rounded corners, a stainless spring latch, a thin burnt-orange status light line and two short weatherproof cables with round connectors, shown at a three-quarter angle",
-   "common": "Photorealistic product photograph, soft studio lighting on a warm light-grey seamless background, true-to-life materials (matte warm-white powder-coated aluminum, glass, stainless steel, graphite polymer), crisp industrial-design detail, calm premium design language with one burnt-orange accent detail. No text, no words, no letters, no numbers, no logos, no labels, no watermarks."
-  },
-  {
-   "site": "swapwell.ai",
-   "id": "c-junction-box",
-   "size": "1536x1024",
-   "prompt": "Close-up of the back corner of a glass solar panel with a slim graphite junction box held by four stainless screws, its lid removed to show three small replaceable diode cartridges in clips",
-   "common": "Photorealistic product photograph, soft studio lighting on a warm light-grey seamless background, true-to-life materials (matte warm-white powder-coated aluminum, glass, stainless steel, graphite polymer), crisp industrial-design detail, calm premium design language with one burnt-orange accent detail. No text, no words, no letters, no numbers, no logos, no labels, no watermarks."
-  },
-  {
-   "site": "swapwell.ai",
-   "id": "c-frame-corner",
-   "size": "1536x1024",
-   "prompt": "Macro close-up of the corner of a black anodized aluminum solar panel frame joined by a stainless corner bracket with two hex bolts and a black rubber gasket gripping the glass edge",
-   "common": "Photorealistic product photograph, soft studio lighting on a warm light-grey seamless background, true-to-life materials (matte warm-white powder-coated aluminum, glass, stainless steel, graphite polymer), crisp industrial-design detail, calm premium design language with one burnt-orange accent detail. No text, no words, no letters, no numbers, no logos, no labels, no watermarks."
-  },
-  {
-   "site": "swapwell.ai",
-   "id": "c-roof-tile",
-   "size": "1536x1024",
-   "prompt": "A light terracotta tile roof of a Florida home with neat rows of all-black solar panels on low rails, seen from a slight angle under a clear blue sky with palm fronds",
-   "common": "Photorealistic architectural and lifestyle photograph, natural light, warm and calm, true-to-life detail, real people with natural diverse appearances where people appear. No text, no words, no letters, no logos, no signage text, no screens with readable text, no watermarks."
-  },
-  {
-   "site": "swapwell.ai",
-   "id": "c-roof-metal",
-   "size": "1536x1024",
-   "prompt": "A modern farmhouse with a dark standing-seam metal roof covered in neat all-black solar panels clamped directly to the seams, golden hour",
-   "common": "Photorealistic architectural and lifestyle photograph, natural light, warm and calm, true-to-life detail, real people with natural diverse appearances where people appear. No text, no words, no letters, no logos, no signage text, no screens with readable text, no watermarks."
-  },
-  {
-   "site": "swapwell.ai",
-   "id": "c-carport",
-   "size": "1536x1024",
-   "prompt": "A modern carport with a roof made of see-through glass-on-glass solar panels casting a soft checkered light pattern onto an electric car parked beneath",
-   "common": "Photorealistic architectural and lifestyle photograph, natural light, warm and calm, true-to-life detail, real people with natural diverse appearances where people appear. No text, no words, no letters, no logos, no signage text, no screens with readable text, no watermarks."
-  },
-  {
-   "site": "swapwell.ai",
-   "id": "c-battery-exploded",
-   "size": "1536x1024",
-   "prompt": "Exploded concept view of a slim home battery module: a warm-white aluminum shell opened, a bolted metal carrier holding rows of prismatic LFP cells, a small circuit board with a fuse, two side handles, and stainless bolts floating in place",
-   "common": "Photorealistic industrial design concept render, clean, calm and premium, warm-white matte aluminum and graphite with a single burnt-orange accent, soft natural light, true-to-life materials. No text, no words, no letters, no numbers, no logos, no labels, no watermarks."
-  },
-  {
-   "site": "swapwell.ai",
-   "id": "c-battery-module",
-   "size": "1536x1024",
-   "prompt": "A single slim rectangular home battery module in matte warm-white aluminum with two recessed side handles, a thin burnt-orange status line, and a sturdy two-pin connector on the back, shown at a three-quarter angle",
-   "common": "Photorealistic product photograph, soft studio lighting on a warm light-grey seamless background, true-to-life materials (matte warm-white powder-coated aluminum, glass, stainless steel, graphite polymer), crisp industrial-design detail, calm premium design language with one burnt-orange accent detail. No text, no words, no letters, no numbers, no logos, no labels, no watermarks."
-  },
-  {
-   "site": "swapwell.ai",
-   "id": "c-battery-stack",
-   "size": "1536x1024",
-   "prompt": "A full home battery stack: eight thin warm-white modules stacked on a wall bracket with a slightly deeper graphite-and-white inverter unit on top and a slim fan cartridge on the side, front view on a seamless background",
-   "common": "Photorealistic product photograph, soft studio lighting on a warm light-grey seamless background, true-to-life materials (matte warm-white powder-coated aluminum, glass, stainless steel, graphite polymer), crisp industrial-design detail, calm premium design language with one burnt-orange accent detail. No text, no words, no letters, no numbers, no logos, no labels, no watermarks."
-  },
-  {
-   "site": "swapwell.ai",
-   "id": "c-battery-flood",
-   "size": "1536x1024",
-   "prompt": "A tidy Florida garage with a slim white modular home battery mounted high on the wall, well above the floor, next to an electrical panel and storm shutter panels stored neatly, morning light",
-   "common": "Photorealistic architectural and lifestyle photograph, natural light, warm and calm, true-to-life detail, real people with natural diverse appearances where people appear. No text, no words, no letters, no logos, no signage text, no screens with readable text, no watermarks."
   },
   {
    "site": "swapwell.ai",
@@ -893,23 +760,9 @@
   },
   {
    "site": "swapwell.ai",
-   "id": "c-lanai-solar",
-   "size": "1536x1024",
-   "prompt": "A Florida pool screen enclosure whose roof panels are see-through glass solar panels, casting soft dappled shade over a pool deck with lounge chairs, golden afternoon light",
-   "common": "Photorealistic architectural and lifestyle photograph, natural light, warm and calm, true-to-life detail, real people with natural diverse appearances where people appear. No text, no words, no letters, no logos, no signage text, no screens with readable text, no watermarks."
-  },
-  {
-   "site": "swapwell.ai",
    "id": "c-ev-charger",
    "size": "1536x1024",
    "prompt": "Concept render of a slim wall-mounted electric vehicle charger in warm-white aluminum with a graphite cable holster and a thin burnt-orange light ring, on a garage wall next to a parked electric car",
-   "common": "Photorealistic industrial design concept render, clean, calm and premium, warm-white matte aluminum and graphite with a single burnt-orange accent, soft natural light, true-to-life materials. No text, no words, no letters, no numbers, no logos, no labels, no watermarks."
-  },
-  {
-   "site": "swapwell.ai",
-   "id": "c-smart-panel",
-   "size": "1536x1024",
-   "prompt": "Concept render of a modern home electrical panel with its door open, rows of breakers each with a tiny soft status light, a clean graphite and warm-white design",
    "common": "Photorealistic industrial design concept render, clean, calm and premium, warm-white matte aluminum and graphite with a single burnt-orange accent, soft natural light, true-to-life materials. No text, no words, no letters, no numbers, no logos, no labels, no watermarks."
   },
   {
@@ -935,30 +788,9 @@
   },
   {
    "site": "swapwell.ai",
-   "id": "c-lab-test",
-   "size": "1536x1024",
-   "prompt": "A solar panel test lab: a glass-on-glass panel mounted in a hail test rig with an ice ball launcher, engineers in safety glasses watching",
-   "common": "Photorealistic architectural and lifestyle photograph, natural light, warm and calm, true-to-life detail, real people with natural diverse appearances where people appear. No text, no words, no letters, no logos, no signage text, no screens with readable text, no watermarks."
-  },
-  {
-   "site": "swapwell.ai",
    "id": "c-team",
    "size": "1536x1024",
    "prompt": "A small diverse team of engineers and technicians in plain shirts standing around a table with a prototype pool equipment cabinet with its drawers pulled out and a heat-pump water heater prototype, smiling, bright studio-like workshop, no solar panels",
-   "common": "Photorealistic architectural and lifestyle photograph, natural light, warm and calm, true-to-life detail, real people with natural diverse appearances where people appear. No text, no words, no letters, no logos, no signage text, no screens with readable text, no watermarks."
-  },
-  {
-   "site": "swapwell.ai",
-   "id": "c-colorways",
-   "size": "1536x1024",
-   "prompt": "Three identical slim home battery modules side by side in three finishes: matte warm-white, matte graphite and soft sage green, each with a thin burnt-orange status line",
-   "common": "Photorealistic product photograph, soft studio lighting on a warm light-grey seamless background, true-to-life materials (matte warm-white powder-coated aluminum, glass, stainless steel, graphite polymer), crisp industrial-design detail, calm premium design language with one burnt-orange accent detail. No text, no words, no letters, no numbers, no logos, no labels, no watermarks."
-  },
-  {
-   "site": "swapwell.ai",
-   "id": "c-install",
-   "size": "1536x1024",
-   "prompt": "An installer in a plain grey work shirt mounting a slim white battery wall bracket in a clean garage with a level and a cordless drill, calm and careful",
    "common": "Photorealistic architectural and lifestyle photograph, natural light, warm and calm, true-to-life detail, real people with natural diverse appearances where people appear. No text, no words, no letters, no logos, no signage text, no screens with readable text, no watermarks."
   },
   {
