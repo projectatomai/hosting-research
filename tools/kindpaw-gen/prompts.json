@@ -50,13 +50,13 @@
   {
    "id": "dog-sweater",
    "size": "1536x1024",
-   "prompt": "A fluffy long-haired dachshund mix sitting on a sofa by a window in a cozy living room, wearing a soft loose-knit oatmeal-colored wool sweater with a roomy neck, long ribbed body and simple pull-on fit, the fur not crushed.",
+   "prompt": "A fluffy long-haired dachshund mix sitting on a sofa by a window in a cozy living room, wearing a soft loose-knit heather gray wool sweater with a roomy neck, long ribbed body and simple pull-on fit, the fur not crushed.",
    "common": "wear"
   },
   {
    "id": "cat-sweater",
    "size": "1536x1024",
-   "prompt": "A slender older Siamese cat curled on a sunny windowsill cushion, wearing a very light, loose, soft dusty-rose knit cat sweater with a wide stretchy neck and short sleeves, relaxed and content.",
+   "prompt": "A slender older Siamese cat curled on a sunny windowsill cushion, wearing a very light, loose, soft soft white knit cat sweater with a wide stretchy neck and short sleeves, relaxed and content.",
    "common": "wear"
   },
   {
@@ -70,6 +70,12 @@
    "size": "1536x1024",
    "prompt": "A hairless Sphynx cat sitting on a soft blanket in a calm, warm home, wearing a small, soft, quilted cream-colored fleece-lined cat coat that closes with a single soft snap under the chest, roomy and gentle.",
    "common": "wear"
+  },
+  {
+   "id": "colors-trio",
+   "size": "1536x1024",
+   "common": "wear",
+   "prompt": "Three dogs of different sizes and a cat sitting together on a light wood floor in a bright, minimal room: one dog in a matte black dog raincoat, one in a heather gray loose-knit sweater, one in a soft white loose-knit sweater, and the cat in a small white knit sweater. Clean, calm product lineup showing the three colors black, gray and white."
   }
  ],
  "common_wear": "Photorealistic product concept photo, natural soft light, calm warm mood, shallow depth of field, no text, no logos, no watermarks. The animal looks relaxed and comfortable, and the garment fits loosely with room to move."
