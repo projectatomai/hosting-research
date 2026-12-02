@@ -48,10 +48,10 @@ Open-cell memory foam; gel or graphite infusion; pinhole ventilation in L1; air 
 | Ledger cleats | 2 | ¾ × 1½ × 79 in | Screwed to the inside of the side rails; slats rest on them |
 | Slats | 14 | ¾ × 3½ × 60¾ in | Spaced about 2 in apart (never over 3 in) |
 | Legs | 6 | 3½ × 3½ × 4 in | 4 corners + 2 under the center rail |
-| Corner bolts | 8 | M8 × 120 mm hex bolt + barrel nut | Stainless; standard hardware-store size |
-| Center rail brackets | 2 | Steel hook bracket | Center rail drops in, lifts out |
-| Leg bolts | 6 | M8 hanger bolt + threaded insert | Legs screw on by hand |
-| Slat screws | 28 | #8 × 1¼ in wood screw | One per slat end, so no slat can shift |
+| Corner bolts | 8 | M8 × 120 mm hex bolt + barrel nut | 316 stainless steel; standard hardware-store size |
+| Center rail brackets | 2 | 316 stainless steel hook bracket | Center rail drops in, lifts out |
+| Leg bolts | 6 | M8 hanger bolt + threaded insert | 316 stainless steel; legs screw on by hand |
+| Slat screws | 28 | #8 × 1¼ in 316 stainless wood screw | One per slat end, so no slat can shift |
 | Finish | — | Plant-based hardwax oil | Low-odor, repairable by re-oiling |
 
 Other sizes: end rails and slats = mattress width + 1.5 in; side rails = mattress length + 1 in. Slat gaps about 2 in, never over 3 in.

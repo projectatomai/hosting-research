@@ -100,10 +100,10 @@ CUT = [
     ("Ledger cleats", "2", "¾ × 1½ × 79 in", "Screwed to the inside of the side rails; slats rest on them"),
     ("Slats", "14", "¾ × 3½ × 60¾ in", "Spaced about 2 in apart (never over 3 in)"),
     ("Legs", "6", "3½ × 3½ × 4 in", "4 corners + 2 under the center rail"),
-    ("Corner bolts", "8", "M8 × 120 mm hex bolt + barrel nut", "Stainless; standard hardware-store size"),
-    ("Center rail brackets", "2", "Steel hook bracket", "Center rail drops in, lifts out"),
-    ("Leg bolts", "6", "M8 hanger bolt + threaded insert", "Legs screw on by hand"),
-    ("Slat screws", "28", "#8 × 1¼ in wood screw", "One per slat end, so no slat can shift"),
+    ("Corner bolts", "8", "M8 × 120 mm hex bolt + barrel nut", "316 stainless steel; standard hardware-store size"),
+    ("Center rail brackets", "2", "316 stainless steel hook bracket", "Center rail drops in, lifts out"),
+    ("Leg bolts", "6", "M8 hanger bolt + threaded insert", "316 stainless steel; legs screw on by hand"),
+    ("Slat screws", "28", "#8 × 1¼ in 316 stainless wood screw", "One per slat end, so no slat can shift"),
     ("Finish", "—", "Plant-based hardwax oil", "Low-odor, repairable by re-oiling"),
 ]
 
@@ -157,7 +157,7 @@ body = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 <section class="sec" id="frame"><div class="split"><div><p class="k">THE FRAME · LOW PLATFORM</p><h2>Low, solid and easy to fix.</h2>
 <p class="sub">A solid hardwood platform that sits close to the floor. With the 12 in mattress, the top of the bed is about 19 in high, a comfortable height to sit on and get in and out of.</p>
 <ul class="t"><li><b>Solid wood only.</b> White oak or ash, no particle board or MDF to crack or swell.</li>
-<li><b>Bolted, not glued.</b> Standard M8 bolts and barrel nuts. One wrench takes it apart for moving.</li>
+<li><b>Bolted, not glued.</b> 316 stainless steel M8 bolts and barrel nuts, like all our hardware. One wrench takes it apart for moving.</li>
 <li><b>Slats about 2 in apart</b> (never more than 3 in), the spacing foam mattresses need for even support and airflow.</li>
 <li><b>Center rail and center legs</b> on Full, Queen and King so the middle never sags.</li>
 <li><b>Every part replaceable</b>, down to a single slat or leg.</li>

@@ -9,7 +9,7 @@ P = {
  'sidestreetmakers.com': [
   'Two white recycled-plastic Adirondack chairs with deep gray cushions and a matching low table on a screened Florida lanai at golden hour, palm shadows on the floor',
   'A small furniture workshop: stacks of white recycled-plastic lumber boards, a table saw and a half-assembled Adirondack chair frame on a workbench',
-  'Two makers in aprons assembling a white Adirondack chair with stainless bolts and a cordless drill in a bright workshop',
+  'A maker in an apron assembling a white recycled-plastic Adirondack chair on a sturdy workbench in a bright workshop. Correct, believable chair construction: two straight front legs; each wide flat armrest rests on top of a front leg and is held up by a small triangular corbel block bolted to the outside face of that leg; the seat slats run side to side across two long side stringers; the back slats are bolted to a curved back brace. Joints use stainless steel carriage bolts with round domed heads, washers and nuts, two bolts per joint placed exactly where two boards overlap. The maker holds a ratchet wrench on a nut at the joint where a side stringer meets a front leg, while a cordless drill and a small steel tray of stainless bolts sit on the bench',
   'Close-up of stainless steel bolts, a hex key and the grain-textured edge of white recycled-plastic lumber on a wooden bench'],
  'tradenook.ai': [
   'Two neighbors on a front porch handing over a well-kept wooden rocking chair, smiling, leafy street behind',
