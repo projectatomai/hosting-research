@@ -183,6 +183,9 @@ def do_careers(path, domain):
 NO_CAREERS = {l.strip() for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "no_careers.txt")) if l.strip() and not l.startswith("#")}
 CAREER_LINK = re.compile(r'(\s*<span[^>]*aria-hidden="true"[^>]*>\s*(?:·|&middot;|\|)\s*</span>\s*)?<a\b[^>]*href="(?:https?://[^"/]+)?(?:/|\.\./|\./)?careers/?(?:index\.html)?"[^>]*>.*?</a>(\s*<span[^>]*aria-hidden="true"[^>]*>\s*(?:·|&middot;|\|)\s*</span>)?', re.S)
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "footer-seps"))
+from fix import tidy as tidy_seps
+
 def strip_careers(root):
     import shutil
     n = 0
@@ -198,6 +201,7 @@ def strip_careers(root):
                 t = re.sub(r'<link[^>]*href="[^"]*careers/careers\.css"[^>]*>', "", t)
                 t = re.sub(r'<script[^>]*src="[^"]*careers(/careers)?\.js"[^>]*>\s*</script>', "", t)
                 t = CAREER_LINK.sub(lambda m: (m.group(1) or "") if (m.group(1) and m.group(2)) else "", t)
+                t = tidy_seps(t)  # no doubled or dangling footer dots where the link was
             elif f == "sitemap.xml":
                 s = open(p, encoding="utf-8").read()
                 t = re.sub(r"\s*<url>\s*<loc>[^<]*/careers/?</loc>.*?</url>", "", s, flags=re.S)

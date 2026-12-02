@@ -69,7 +69,7 @@ def page(path, title, desc, body, full_title=None, schema=None, scripts="", imag
 <link rel="icon" href="{W.FAV}"><link rel="stylesheet" href="/assets/site.css?v={VER}">{ld}</head><body><div class="wrap">
 <header><a class="brand" href="/">{W.LOGO}{NAME}</a><button class="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav">{navh}</nav></header>
 {body}
-<footer><span>{NAME}</span><span><a href="/about/">About</a> &middot; <a href="/careers/">Careers</a> &middot; <a href="/privacy/">Privacy</a></span></footer>
+<footer><span>{NAME}</span><span><a href="/about/">About</a> &middot; <a href="/privacy/">Privacy</a></span></footer>
 </div><script>(function(){{var b=document.querySelector('.menu'),n=document.getElementById('nav');b.addEventListener('click',function(){{var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}})}})();</script>{scripts}</body></html>"""
 
 W.page = page  # the wristwatch pages use the new shell
@@ -191,10 +191,9 @@ def main():
     write("care/index.html", watch_article("water-resistance", W.article_page("/care/", "Keep it running", "Caring for a watch", "A little care keeps a watch accurate, sealed and good-looking for decades. Start by taking one underwater.", W.CARE, "How to care for a watch: water resistance, winding, servicing, magnetism, cleaning and checking accuracy.")))
     write("glossary/index.html", page("/glossary/", "Glossary", "A plain-language glossary of watch terms, from amplitude to winding stem.", W.glossary_page()))
     write("about/index.html", about_page())
-    write("careers/index.html", W.careers_page().replace("people who love watches and clear writing: writers, editors, illustrators, photographers, watchmakers, historians and developers", "people who love explaining how things work: writers, editors, illustrators, animators, teachers, historians and developers"))
     write("privacy/index.html", W.privacy_page())
     write("404.html", nf_page())
-    paths = ["/"] + [f'/{x["slug"]}/' for x in ENTRIES] + ["/watches/", "/glossary/", "/about/", "/careers/", "/privacy/"]
+    paths = ["/"] + [f'/{x["slug"]}/' for x in ENTRIES] + ["/watches/", "/glossary/", "/about/", "/privacy/"]
     paths = list(dict.fromkeys(paths))
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{URL}{p}</loc></url>" for p in paths) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /x/\nSitemap: {URL}/sitemap.xml\n")

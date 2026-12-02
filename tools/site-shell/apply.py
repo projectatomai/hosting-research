@@ -241,6 +241,16 @@ def main(argv):
                 if needs(site, rel, sig, p): print(f'{site}/{rel}'); bad += 1
                 continue
             if rebuild(site, rel, home, p): print('shelled', f'{site}/{rel}')
+    # footers: no doubled or dangling separator dots (tools/footer-seps)
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'footer-seps'))
+    import fix as footer_seps
+    roots = [os.path.join(ROOT, s) for s in sites]
+    if check:
+        nb = footer_seps.run(roots, check=True)
+        if nb: print(f'{nb} page(s) with broken footer dots'); bad += nb
+    else:
+        nf = footer_seps.run(roots)
+        if nf: print(f'footer dots tidied: {nf} file(s)')
     if check and bad: sys.exit(1)
 
 if __name__ == '__main__':
