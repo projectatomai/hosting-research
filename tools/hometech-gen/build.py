@@ -282,7 +282,8 @@ def build(s, out, page, img, esc, write, os):
 <div class="step"><h3>Door shut and lined up</h3><p>A tiny sensor in the tip of the deadbolt reads a small magnet in the strike plate. It knows the door is fully closed and the bolt is lined up with the strike hole. If it isn't, the bolt never throws, so it can't jam or lock against the frame.</p></div>
 <div class="step"><h3>You walk away</h3><p>Once the door is closed and no one is in front of it, a short timer starts. You choose the time on the hub page, 30 seconds by default.</p></div>
 <div class="step"><h3>It locks</h3><p>The bolt turns and the sensor confirms it went all the way into the strike. If the door has sagged or anything blocks the bolt, it pulls back, stays unlocked and sends an alert to the hub so you can fix the door.</p></div></div>
-<p class="sub" style="margin-top:14px">You can't be locked out by it: Face Unlock and your passkey still open the door, the inside thumb turn always works, and you can pause auto-lock while you carry groceries in.</p></section>
+<p class="sub" style="margin-top:14px">You can't be locked out by it: Face Unlock and your passkey still open the door, the inside thumb turn always works, and an easy switch on the inside of the door turns auto-lock on or off.</p></section>
+<section class="sec split"><div><h2>One switch for auto-lock</h2><p>Right beside the thumb turn on the inside of the door is a simple slide switch. Up means auto-lock is on. Down means it's off, for a party, moving day or carrying groceries in. A small light shows which way it's set, and the hub page shows it too.</p><p>The switch is a real switch, not a menu. Anyone in the house can use it without a phone.</p></div>{img("c-lock-switch", "The inside of the lock with a thumb turn and an auto-lock slide switch")}</section>
 <section class="sec"><h2>The sensor in the deadbolt</h2><p class="sub">Most smart locks guess the door is shut from a separate sensor stuck to the frame. Ours checks at the one spot that matters: where the bolt meets the strike.</p>{BOLT_SVG}</section>
 <section class="sec split"><div><h2>How it decides to lock</h2><p>A tiny sealed sensor in the tip of the deadbolt reads a small magnet set into the strike plate. When the door is closed, the magnet sits right in front of the bolt and the signal is strong and centered. When the door is open, there is no signal. When the door has sagged or swollen, the signal is there but off-center.</p>
 <p>The lock only throws the bolt on a strong, centered signal. After throwing, it checks again that the bolt reached all the way into the strike. If not, it pulls the bolt back, stays unlocked and tells you, so it never strains the motor or leaves you thinking you are locked when you are not.</p></div>{img("c-lock-bolt-sensor", "Close-up of a deadbolt tip with a tiny sensor lined up with a magnet in the strike plate")}</section>
@@ -326,13 +327,20 @@ def build(s, out, page, img, esc, write, os):
  ("Home network", "Matter over Thread to the hub. Works with other Matter controllers too"),
  ("Offline", "The lock checks passkeys itself, so it opens even if the hub, Wi-Fi or internet is down"),
  ("Relay protection", "Distance and timing checks on every unlock, plus owner confirmation on the phone"),
- ("Power", "Rechargeable battery pack in a slide-out tray, with a backup set of standard AA batteries, plus an optional low-voltage wire from a doorbell transformer so the camera never runs down"),
+ ("Power", "Rechargeable battery pack that slides into the inside of the lock. Comes with two packs: one in the lock, one charging on the USB-C dock"),
+ ("Battery life", "Designed for about 3 months per pack with Face Unlock on, longer with it off; the hub warns you about a week ahead"),
+ ("Swapping", "Pull the low pack, push in the charged one. The lock keeps its settings and keeps locked while you swap"),
+ ("Charging dock", "Small USB-C dock for the spare pack, with a light that turns green when full"),
+ ("Wired option", "Optional low-voltage wire from a doorbell transformer, so the pack only serves as backup"),
+ ("Auto-lock switch", "Slide switch on the inside, with an on/off light; the hub shows its position"),
  ("Dead battery", "A USB-C point outside wakes the lock, plus a standard key cylinder that any locksmith can rekey"),
  ("Hardware", "Grade 1 deadbolt, stainless bolt, fits standard U.S. door holes, rated for storms, heat and salt air"),
  ("Log", "Who came in and when, kept on the hub at home, never in our cloud"),
 ])}</section>
 <section class="sec"><h2>Modular, like everything we make</h2>{table([
- ("Battery tray", "Slides out from the inside. Rechargeable pack or standard AA batteries."),
+ ("Battery pack", "Two come with the lock. Swap in seconds, no tools. Standard cells inside, so packs can be rebuilt."),
+ ("Charging dock", "Plugs into any USB-C charger. Replaceable on its own."),
+ ("Auto-lock switch", "Part of the inside cover. Unclips and swaps in minutes."),
  ("Reader front", "The outside face with the camera, tag, screen and antenna unclips and swaps in minutes."),
  ("Motor and gear pack", "One module, replaced without taking the deadbolt out of the door."),
  ("Bolt sensor and strike magnet", "The sensor tip and the magnet in the strike plate are standard parts that swap with a screwdriver."),
@@ -344,7 +352,10 @@ def build(s, out, page, img, esc, write, os):
  ("c-lock-tap", "Tap to open", "Hold a phone near the lock and confirm with your face."),
  ("c-lock-share", "Add a person", "A simple page on the home hub makes a one-time invite link."),
  ("c-lock-exploded", "Every part, apart", "Reader front, secure chip board, motor pack, battery tray and key cylinder."),
- ("c-lock-inside", "Inside the door", "A thumb turn and a slide-out battery tray."),
+ ("c-lock-inside", "Inside the door", "A thumb turn, the auto-lock switch and the battery pack."),
+ ("c-lock-switch", "Auto-lock switch", "Slide up for on, down for off, with a small light."),
+ ("c-lock-packs", "Two battery packs", "One in the lock, one charging on the USB-C dock."),
+ ("c-lock-swap", "Swap in seconds", "Pull out the low pack, push in the charged one."),
  ("c-lock-guest", "A guest arrives", "A visitor opens the door with their own phone, during the hours you set."),
 ])}</section>
 <section class="sec"><h2>Our build plan</h2><div class="steps">

@@ -1468,6 +1468,27 @@
    "size": "1536x1024",
    "prompt": "Close-up of a front door edge and frame where the door has sagged slightly so the stainless deadbolt sits a little below the strike plate hole, a small amber light glowing on the lock edge, soft daylight, no text",
    "common": "Photorealistic architectural and lifestyle photograph, natural light, warm and calm, true-to-life detail. No text, no words, no letters, no logos, no signage text, no watermarks."
+  },
+  {
+   "site": "swapwell.ai",
+   "id": "c-lock-switch",
+   "size": "1536x1024",
+   "prompt": "Close-up of the interior side of a slim matte graphite smart deadbolt on a white painted door: a round thumb turn and right beside it a simple small vertical slide switch with a tiny green indicator light, soft home daylight, no text or symbols",
+   "common": "Photorealistic architectural and lifestyle photograph, natural light, warm and calm, true-to-life detail. No text, no words, no letters, no logos, no signage text, no watermarks."
+  },
+  {
+   "site": "swapwell.ai",
+   "id": "c-lock-packs",
+   "size": "1536x1024",
+   "prompt": "Product photo of two identical slim matte graphite rechargeable battery packs for a smart lock, one standing alone and one sitting in a small matching USB-C charging dock with a soft green light, on a light wood shelf, cable plugged in, no text",
+   "common": "Photorealistic architectural and lifestyle photograph, natural light, warm and calm, true-to-life detail. No text, no words, no letters, no logos, no signage text, no watermarks."
+  },
+  {
+   "site": "swapwell.ai",
+   "id": "c-lock-swap",
+   "size": "1536x1024",
+   "prompt": "A hand sliding a slim rechargeable battery pack out of the bottom of the interior side of a smart deadbolt on a front door, while holding a second charged pack, soft daylight, no text",
+   "common": "Photorealistic architectural and lifestyle photograph, natural light, warm and calm, true-to-life detail. No text, no words, no letters, no logos, no signage text, no watermarks."
   }
  ]
 }
