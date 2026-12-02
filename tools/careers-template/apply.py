@@ -38,6 +38,9 @@ main.ct-main{max-width:1180px!important;width:100%;margin:0 auto!important;paddi
 .ct-join{border:2px solid currentColor;border-radius:24px;padding:28px;max-width:760px}
 .ct-join label{display:block;font-weight:700;font-size:19px;margin:0 0 10px}
 .ct-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}.ct-join input{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px 16px;border-radius:14px;border:1.5px solid rgba(127,127,127,.5);background:transparent;color:inherit}
+.ct-join select{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px 16px;border-radius:14px;border:1.5px solid rgba(127,127,127,.5);background:transparent;color:inherit;margin-bottom:14px}
+.ct-join select option{color:#000}
+.ct-tech{margin:0 0 6px}.ct-tech[hidden]{display:none!important}.ct-tech .ct-small{margin:0 0 12px}
 .ct-join textarea{width:100%;min-height:150px;box-sizing:border-box;font:inherit;font-size:17px;padding:14px 16px;border-radius:16px;border:1.5px solid rgba(127,127,127,.5);background:transparent;color:inherit}
 .ct-join button{margin-top:14px;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:17px;padding:14px 28px;border-radius:999px;background:currentColor}
 .ct-join button span{color:#fff;mix-blend-mode:difference}
@@ -82,6 +85,12 @@ def careers_main(name, roles, has_fair_pay):
 <section><form id="cr-form" class="ct-join" novalidate>
 <div class="ct-row"><div><label for="cr-name">Name</label><input id="cr-name" name="name" required maxlength="120" autocomplete="name"></div>
 <div><label for="cr-email">Email</label><input id="cr-email" name="email" type="email" required maxlength="200" autocomplete="email"></div></div>
+<label for="cr-kind">What kind of work?</label>
+<select id="cr-kind" name="kind" required><option value="">Choose one</option><option value="tech">Tech: software, engineering, IT or data</option><option value="other">Everything else</option></select>
+<div id="cr-tech" class="ct-tech" hidden>
+<p class="ct-small">Tech roles need both: a GitHub or Branchwell profile, and your own website. We don't hire for tech roles without them.</p>
+<div class="ct-row"><div><label for="cr-github">GitHub or Branchwell profile</label><input id="cr-github" name="github" type="url" maxlength="300" placeholder="https://github.com/yourname" autocomplete="url"></div>
+<div><label for="cr-homepage">Your website</label><input id="cr-homepage" name="homepage" type="url" maxlength="300" placeholder="https://yourwebsite.com"></div></div></div>
 <label for="cr-request">Message</label>
 <textarea id="cr-request" name="request" required maxlength="4000" rows="6" placeholder="What work would you like to do with us?"></textarea>
 <div class="ct-hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -146,14 +155,23 @@ def add_home_band(s):
     return s
 
 CAREERS_JS = """(function(){var f=document.getElementById('cr-form');if(!f)return;var m=document.getElementById('cr-msg');
+var E=f.elements,k=E['kind'],box=document.getElementById('cr-tech');
+function sync(){var on=k&&k.value==='tech';if(box)box.hidden=!on;if(E['github'])E['github'].required=on;if(E['homepage'])E['homepage'].required=on;}
+if(k){k.addEventListener('change',sync);sync();}
+function url(v){v=(v||'').trim();if(v&&!/^https?:\\/\\//i.test(v))v='https://'+v;return v;}
 f.addEventListener('submit',function(e){e.preventDefault();
-var E=f.elements,n=(E['name'].value||'').trim(),em=(E['email'].value||'').trim(),t=E['request'].value.trim();
+var n=(E['name'].value||'').trim(),em=(E['email'].value||'').trim(),t=E['request'].value.trim(),kind=k?k.value:'',gh='',hp='';
 if(!n){m.textContent='Please add your name.';return;}
 if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(em)){m.textContent='Please add a valid email.';return;}
+if(k&&!kind){m.textContent='Please choose what kind of work.';return;}
+if(kind==='tech'){gh=url(E['github'].value);hp=url(E['homepage'].value);
+if(!/^https:\\/\\/(www\\.)?(github\\.com|branchwell\\.ai)\\/[A-Za-z0-9_.-]+/i.test(gh.replace(/^http:/i,'https:'))){m.textContent='Tech roles need your GitHub or Branchwell profile link.';return;}
+if(!/^https?:\\/\\/[^\\s\\/]+\\.[^\\s\\/]{2,}/i.test(hp)||/^https?:\\/\\/(www\\.)?(github\\.com|branchwell\\.ai)(\\/|$)/i.test(hp)){m.textContent='Tech roles need a link to your own website too.';return;}}
 if(!t){m.textContent='Please write a short message.';return;}
+var head='Name: '+n+'\\nEmail: '+em+(kind?'\\nKind of work: '+(kind==='tech'?'Tech':'Everything else'):'')+(gh?'\\nGitHub/Branchwell: '+gh:'')+(hp?'\\nWebsite: '+hp:'');
 var b=f.querySelector('button');b.disabled=true;m.textContent='Sending…';
-fetch('/api/request',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({request:'Name: '+n+'\\nEmail: '+em+'\\n\\n'+t,name:n,email:em,message:t,site:location.hostname,website:E['website'].value})})
-.then(function(r){if(!r.ok)throw 0;f.reset();m.textContent='Thanks. We got your note and will be in touch about joining our team.';})
+fetch('/api/request',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({request:head+'\\n\\n'+t,name:n,email:em,message:t,kind:kind,github:gh,homepage:hp,site:location.hostname,website:E['website'].value})})
+.then(function(r){if(!r.ok)throw 0;f.reset();sync();m.textContent='Thanks. We got your note and will be in touch about joining our team.';})
 .catch(function(){m.textContent='That didn’t go through. Please try again in a minute.';})
 .then(function(){b.disabled=false;});});})();
 """
