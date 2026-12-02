@@ -29,7 +29,7 @@ def page(path, title, desc, body):
            f'<title>{html.escape(t)}</title><meta name="description" content="{html.escape(desc)}"><link rel="canonical" href="{url}">\n'
            f'<meta property="og:type" content="website"><meta property="og:site_name" content="Clothworks"><meta property="og:title" content="{html.escape(t)}">'
            f'<meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{D}/img/og.jpg"><meta name="twitter:card" content="summary_large_image">\n'
-           f'{HEAD_STYLE}</head><body><div class="wrap">\n{NAV}\n{body}\n{FOOT}\n</div><script src="/counter.js" defer></script></body></html>\n')
+           f'{HEAD_STYLE}</head><body><div class="wrap">\n{NAV}\n{body}\n{FOOT}\n</div></body></html>\n')
     os.makedirs(os.path.join(SITE, path), exist_ok=True)
     open(os.path.join(SITE, path, 'index.html'), 'w').write(doc)
 
@@ -140,7 +140,6 @@ for root, _, files in os.walk(SITE):
         p = os.path.join(root, f); s = open(p).read(); o = s
         s = re.sub(r'<header><a class="brand" href="/">Clothworks</a><nav>.*?</nav></header>', NAV, s)
         s = s.replace('<footer>&copy; Clothworks <span aria-hidden="true">·</span> <a href="/careers/">Careers</a></footer>', FOOT)
-        if '/counter.js' not in s: s = s.replace('</body>', '<script src="/counter.js" defer></script></body>')
         s = s.replace("Fabric, sewing thread, waistband, drawcord and tag are all one fiber.", "Fabric, sewing thread, waistband, drawcord and the print inside are all one fiber.")
         s = s.replace("Each piece has a small tag that knows what it's made of. Scan it,", "Each piece has a small code printed inside, where a tag would be. Scan it,")
         if f == 'index.html' and root.rstrip('/').endswith('clothworks.ai') and 'id="everyday"' not in s:
@@ -160,7 +159,6 @@ for root, _, files in os.walk(SITE):
             s = s.replace('<p class="note">', add + '<p class="note">', 1)
         if s != o: open(p, 'w').write(s)
 
-open(os.path.join(SITE, 'counter.js'), 'w').write("(function(){fetch('/api/count',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({path:location.pathname})}).catch(function(){})})();\n")
 pages = ['', 'everyday/', 'tagless/', 'custom/', 'fabric/', 'fair-pay/', 'careers/', 'privacy/']
 open(os.path.join(SITE, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{D}/{p}</loc></url>' for p in pages) + '</urlset>\n')
 llms = open(os.path.join(SITE, 'llms.txt')).read()
@@ -168,3 +166,7 @@ if 'Everyday stretch' not in llms:
     llms += '- [Everyday stretch](https://clothworks.ai/everyday/): tagless unisex underwear shorts, shorts, stretch tees, graphic tees\n- [Tagless standard](https://clothworks.ai/tagless/)\n- [Custom printing](https://clothworks.ai/custom/)\n- [Fair pay](https://clothworks.ai/fair-pay/)\n- [Careers](https://clothworks.ai/careers/)\n'
     open(os.path.join(SITE, 'llms.txt'), 'w').write(llms)
 print('done')
+
+# Keep the shared visitor welcome on the homepage after every rebuild.
+import subprocess as _sp, sys as _sys, pathlib as _pl
+_sp.run([_sys.executable, str(_pl.Path(__file__).resolve().parents[2] / "tools/visitor-welcome/apply.py")], check=True)

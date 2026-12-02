@@ -42,8 +42,7 @@ def page(path, title, desc, og, body, solid=False, extra=""):
 <main id="main">
 {body}
 </main>
-<footer><div class="wrap">&copy; Petgrove <span aria-hidden="true">·</span> <a href="/careers/">Careers</a> <span aria-hidden="true">·</span> <a href="/fair-pay/">Fair pay</a> <span aria-hidden="true">·</span> <a href="/privacy/">Privacy</a><span class="views" data-count hidden></span></div></footer>
-<script src="/site.js" defer></script>
+<footer><div class="wrap">&copy; Petgrove <span aria-hidden="true">·</span> <a href="/careers/">Careers</a> <span aria-hidden="true">·</span> <a href="/fair-pay/">Fair pay</a> <span aria-hidden="true">·</span> <a href="/privacy/">Privacy</a></div></footer>
 </body></html>
 '''
 
@@ -216,5 +215,9 @@ PAGES = ["/","/services/","/facility/","/live/","/fair-pay/","/careers/","/priva
 (D/"llms.txt").write_text("# Petgrove\n\n> Play. Pamper. Stay. Full-service dog and cat care: dog daycare and supervised socialization, overnight dog and cat boarding, professional grooming, extended vacation stays, private cat suites and secure outdoor catios. Free 24/7 public live cameras at /live. In planning; no location is open yet.\n\n- [Services](https://petgrove.ai/services/)\n- [Facility](https://petgrove.ai/facility/)\n- [Petgrove Live](https://petgrove.ai/live/)\n- [Fair pay](https://petgrove.ai/fair-pay/)\n- [Careers](https://petgrove.ai/careers/)\n")
 shutil.copy(HERE/"style.css", D/"style.css")
 (D/"careers").mkdir(exist_ok=True); shutil.copy(HERE/"careers.js", D/"careers"/"careers.js")
-shutil.copy(HERE/"site.js", D/"site.js"); shutil.copy(HERE/"live.js", D/"live.js")
+shutil.copy(HERE/"live.js", D/"live.js")
 print("built")
+
+# Keep the shared visitor welcome on the homepage after every rebuild.
+import subprocess as _sp, sys as _sys, pathlib as _pl
+_sp.run([_sys.executable, str(_pl.Path(__file__).resolve().parents[2] / "tools/visitor-welcome/apply.py")], check=True)

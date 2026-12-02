@@ -81,3 +81,7 @@ for dom,d in SITES.items():
     (out/"404.html").write_text(page(d,dom,'<section class="hero"><h1>Page not found</h1><p class="lede">That page isn\'t here. <a href="/">Go home</a>.</p></section>',f'{d["name"]} | Not found','Page not found'))
     (out/"robots.txt").write_text(f"User-agent: *\nAllow: /\n")
 print("ok")
+
+# Keep the shared visitor welcome on the homepage after every rebuild.
+import subprocess as _sp, sys as _sys, pathlib as _pl
+_sp.run([_sys.executable, str(_pl.Path(__file__).resolve().parents[1] / "tools/visitor-welcome/apply.py")], check=True)

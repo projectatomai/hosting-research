@@ -1,5 +1,5 @@
 """Builds homegrove.ai and pureloo.ai (multi-page). Run `python3 tools/sites-gen/grove.py`, push main.
-Images: domain-sites/<domain>/img/*.webp from tools/sites-gen/gen.py (prompts.json). Page counter: /api/count in functions/_middleware.js."""
+Images: domain-sites/<domain>/img/*.webp from tools/sites-gen/gen.py (prompts.json)."""
 import os, html, json
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "domain-sites")
@@ -45,7 +45,6 @@ section.priv{padding:20px 0 56px;max-width:720px}section.priv h2{font-size:24px;
 @media (max-width:820px){.hero,.split,.band{grid-template-columns:1fr}.split.flip>div:first-child{order:0}.hero{padding:12px 0 44px}.band{padding:30px 24px}footer .count{margin-left:0}}
 @media (max-width:520px){.tiles{grid-template-columns:1fr}nav a{padding:10px 10px}}"""
 
-COUNT_JS = """(function(){var el=document.getElementById('pc');if(!el)return;fetch('/api/count',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({path:location.pathname})}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.count){el.textContent=d.count.toLocaleString('en-US')+(d.count==1?' visit':' visits')+' to this page';el.hidden=false}}).catch(function(){})})();"""
 
 def img(name, alt, prio=False):
     return f'<div class="ph"><img src="/img/{name}.webp" width="840" height="560" alt="{esc(alt)}"{" fetchpriority=\"high\"" if prio else " loading=\"lazy\""}></div>'
@@ -64,8 +63,8 @@ def page(s, title, desc, body, path="/", ld=None):
 <main id="main">
 {body}
 </main>
-<footer><span>&copy; {esc(s['name'])}</span><a href="/fair-pay/">Fair pay</a><a href="/careers/">Careers</a><a href="/privacy/">Privacy</a><span class="count" id="pc" hidden></span></footer>
-</div><script src="/count.js" defer></script></body></html>"""
+<footer><span>&copy; {esc(s['name'])}</span><a href="/fair-pay/">Fair pay</a><a href="/careers/">Careers</a><a href="/privacy/">Privacy</a></footer>
+</div></body></html>"""
     return rel(out, path)
 
 def rel(text, path):
@@ -129,7 +128,6 @@ def careers(s):
 CAREERS_JS = open(os.path.join(ROOT, "commongrocer.ai", "careers", "careers.js")).read()
 
 def common(s, out, pages_list):
-    write(os.path.join(out, "count.js"), COUNT_JS)
     write(os.path.join(out, "fair-pay", "index.html"), page(s, f"Fair pay and Bitcoin bonuses | {s['name']}", f"How {s['name']} pays its team: a guaranteed livable wage, weekly Bitcoin bonuses, no tipping, free customer ratings, and plain-language Bitcoin education.", fair_pay(s), "/fair-pay/"))
     write(os.path.join(out, "careers", "index.html"), page(s, f"Careers | {s['name']}", f"Careers at {s['name']}. Send us a short request to work with us.", careers(s), "/careers/"))
     write(os.path.join(out, "careers", "careers.js"), CAREERS_JS)
@@ -378,3 +376,7 @@ def pureloo():
 
 homegrove(); pureloo()
 print("built homegrove.ai, pureloo.ai")
+
+# Keep the shared visitor welcome on the homepage after every rebuild.
+import subprocess as _sp, sys as _sys, pathlib as _pl
+_sp.run([_sys.executable, str(_pl.Path(__file__).resolve().parents[2] / "tools/visitor-welcome/apply.py")], check=True)

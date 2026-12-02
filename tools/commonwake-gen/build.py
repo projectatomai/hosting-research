@@ -105,3 +105,7 @@ for path, title, desc, og, body in [
 (D/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>https://commonwakemarine.org{p}</loc></url>" for p in ["/","/cruise-ship/","/electric-boats/","/underwater-robots/"]) + "</urlset>\n")
 (D/"robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://commonwakemarine.org/sitemap.xml\n")
 print("built")
+
+# Keep the shared visitor welcome on the homepage after every rebuild.
+import subprocess as _sp, sys as _sys, pathlib as _pl
+_sp.run([_sys.executable, str(_pl.Path(__file__).resolve().parents[2] / "tools/visitor-welcome/apply.py")], check=True)
