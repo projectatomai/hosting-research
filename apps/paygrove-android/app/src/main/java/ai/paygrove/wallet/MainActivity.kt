@@ -47,10 +47,12 @@ private val Mint = Color(0xFF7FD1A3)
 private val Gold = Color(0xFFE0A526)
 private val Cream = Color(0xFFF6F8F5)
 
-enum class Screen { Lock, Welcome, Backup, Restore, Home, Receive, Pay, Confirm, Done }
+enum class Screen { Lock, Welcome, Restore, Home, Receive, Pay, Confirm, Done }
 
 class MainActivity : AppCompatActivity() {
     private lateinit var wm: WalletManager
+    private lateinit var vault: PasskeyVault
+    private var backedUp by mutableStateOf(false)
     private var screen by mutableStateOf(Screen.Lock)
     private var incoming by mutableStateOf<PayRequest?>(null)
     private var nfcStatus by mutableStateOf("")
@@ -61,6 +63,8 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         wm = WalletManager(applicationContext)
+        vault = PasskeyVault(applicationContext)
+        backedUp = vault.backedUp
         handleIntent(intent)
         setContent { MaterialTheme(colorScheme = lightColorScheme(primary = Green, secondary = Mint, background = Cream, surface = Color.White)) { App() } }
         unlock()
@@ -140,7 +144,6 @@ class MainActivity : AppCompatActivity() {
                 when (screen) {
                     Screen.Lock -> Center { Logo(); Spacer(Modifier.height(24.dp)); Pill("Unlock") { unlock() } }
                     Screen.Welcome -> Welcome()
-                    Screen.Backup -> Backup()
                     Screen.Restore -> Restore()
                     Screen.Home -> Home()
                     Screen.Receive -> Receive()
@@ -174,31 +177,42 @@ class MainActivity : AppCompatActivity() {
 
     @Composable fun Back(to: Screen = Screen.Home) = TextButton({ stopReading(); NdefHceService.setUrl(null); screen = to }) { Text("‹ Back", color = Green, fontSize = 16.sp) }
 
-    @Composable
-    fun Welcome() {
-        val scope = rememberCoroutineScope()
-        var busy by remember { mutableStateOf(false) }
-        Center {
-            Logo(); Spacer(Modifier.height(8.dp))
-            Text("Your own Bitcoin wallet. Pay anyone by tapping phones. Always shown in dollars.", textAlign = TextAlign.Center, color = Color(0xFF566A60))
-            Spacer(Modifier.height(24.dp))
-            Pill(if (busy) "Creating…" else "Create my wallet", enabled = !busy) {
-                busy = true
-                scope.launch { withContext(Dispatchers.IO) { wm.create() }; busy = false; screen = Screen.Backup }
-            }
-            Spacer(Modifier.height(10.dp))
-            Pill("I already have recovery words", outlined = true) { screen = Screen.Restore }
-        }
+    /** Locks the wallet backup with the passkey and stores it with us. Returns an error message, or null. */
+    private suspend fun backUpNow(): String? {
+        val words = withContext(Dispatchers.IO) { wm.words() } ?: return "No wallet yet."
+        return runCatching { vault.backUp(this, words) }.fold({ backedUp = true; null }, { it.message ?: "Backup didn’t finish." })
     }
 
     @Composable
-    fun Backup() {
-        val words = remember { wm.words()?.split(" ") ?: emptyList() }
-        Page {
-            Text("Write down your recovery words", fontSize = 24.sp, fontWeight = FontWeight.Bold)
-            Text("These 12 words are the only way to get your wallet back if you lose this phone. Write them on paper, in order. Never share them or take a screenshot. We will never ask for them.", color = Color(0xFF566A60))
-            Card { words.forEachIndexed { i, w -> Text("${i + 1}.  $w", fontSize = 18.sp, fontWeight = FontWeight.Medium) } }
-            Pill("I wrote them down") { screen = Screen.Home }
+    fun Welcome() {
+        val scope = rememberCoroutineScope()
+        var busy by remember { mutableStateOf("") }
+        var err by remember { mutableStateOf("") }
+        Center {
+            Logo(); Spacer(Modifier.height(8.dp))
+            Text("Your own Bitcoin wallet. Pay anyone by tapping phones. Always shown in dollars.", textAlign = TextAlign.Center, color = Color(0xFF566A60))
+            Spacer(Modifier.height(10.dp))
+            Text("Your passkey (face or fingerprint) locks your wallet backup. No words to write down.", textAlign = TextAlign.Center, color = Color(0xFF566A60), fontSize = 14.sp)
+            Spacer(Modifier.height(24.dp))
+            if (err.isNotEmpty()) { Text(err, color = Color(0xFFB3261E), textAlign = TextAlign.Center); Spacer(Modifier.height(10.dp)) }
+            Pill(if (busy == "create") "Creating…" else "Create my wallet", enabled = busy.isEmpty()) {
+                busy = "create"; err = ""
+                scope.launch {
+                    withContext(Dispatchers.IO) { wm.create() }
+                    backUpNow() // if the passkey step fails, the wallet still works and Home offers to try again
+                    busy = ""; screen = Screen.Home
+                }
+            }
+            Spacer(Modifier.height(10.dp))
+            Pill(if (busy == "restore") "Getting your wallet…" else "I already have a wallet", outlined = true, enabled = busy.isEmpty()) {
+                busy = "restore"; err = ""
+                scope.launch {
+                    val r = runCatching { val w = vault.restore(this@MainActivity); withContext(Dispatchers.IO) { wm.restore(w) } }
+                    busy = ""
+                    r.onSuccess { backedUp = true; screen = Screen.Home }.onFailure { err = it.message ?: "Couldn’t get your wallet back." }
+                }
+            }
+            TextButton({ screen = Screen.Restore }) { Text("Moving from another wallet app?", color = Green, fontSize = 14.sp) }
         }
     }
 
@@ -209,13 +223,14 @@ class MainActivity : AppCompatActivity() {
         val scope = rememberCoroutineScope()
         Page {
             Back(Screen.Welcome)
-            Text("Enter your recovery words", fontSize = 24.sp, fontWeight = FontWeight.Bold)
+            Text("Bring a wallet from another app", fontSize = 24.sp, fontWeight = FontWeight.Bold)
+            Text("Enter the 12 recovery words from your other wallet app. After this, your passkey keeps the backup, so you won’t need them again.", color = Color(0xFF566A60))
             OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth().heightIn(min = 140.dp), placeholder = { Text("word word word …") })
             if (err.isNotEmpty()) Text(err, color = Color(0xFFB3261E))
             Pill("Restore wallet") {
                 scope.launch {
                     val r = withContext(Dispatchers.IO) { runCatching { wm.restore(text) } }
-                    if (r.isSuccess) screen = Screen.Home else err = "Those words don’t look right. Check the spelling and order."
+                    if (r.isSuccess) { backUpNow(); screen = Screen.Home } else err = "Those words don’t look right. Check the spelling and order."
                 }
             }
         }
@@ -227,6 +242,8 @@ class MainActivity : AppCompatActivity() {
         var txs by remember { mutableStateOf(listOf<TxItem>()) }
         var status by remember { mutableStateOf("Updating…") }
         var showBtc by remember { mutableStateOf(false) }
+        var backingUp by remember { mutableStateOf(false) }
+        var backupErr by remember { mutableStateOf("") }
         val scope = rememberCoroutineScope()
         fun refresh() = scope.launch {
             status = "Updating…"
@@ -243,6 +260,15 @@ class MainActivity : AppCompatActivity() {
                 TextButton({ showBtc = !showBtc }, contentPadding = PaddingValues(0.dp)) { Text(if (showBtc) "Hide Bitcoin amounts" else "Show Bitcoin amounts", color = Green) }
                 if (status.isNotEmpty()) Text(status, color = Color(0xFF566A60), fontSize = 14.sp)
             }
+            if (!backedUp) Card {
+                Text("Backup is off", fontWeight = FontWeight.Bold, color = Color(0xFF6B4A00))
+                Text("Turn on backup so you can get this wallet back on a new phone. Your passkey locks it; we can’t open it.", color = Color(0xFF566A60), fontSize = 14.sp)
+                if (backupErr.isNotEmpty()) Text(backupErr, color = Color(0xFFB3261E), fontSize = 13.sp)
+                Pill(if (backingUp) "Turning on…" else "Turn on backup with passkey", enabled = !backingUp) {
+                    backingUp = true
+                    scope.launch { backupErr = backUpNow() ?: ""; backingUp = false }
+                }
+            } else Text("✓ Backed up, locked by your passkey", color = Green, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Box(Modifier.weight(1f)) { Pill("Get paid") { screen = Screen.Receive } }
                 Box(Modifier.weight(1f)) { Pill("Pay", outlined = true) { incoming = null; screen = Screen.Pay } }
@@ -259,7 +285,6 @@ class MainActivity : AppCompatActivity() {
                 }
             }
             Pill("Get free test coins", outlined = true) { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://signetfaucet.com/"))) }
-            Pill("Show my recovery words", outlined = true) { authenticate("Show recovery words") { screen = Screen.Backup } }
         }
     }
 

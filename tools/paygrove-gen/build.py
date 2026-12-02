@@ -255,7 +255,7 @@ write("fair-pay/index.html", head("/fair-pay/", "Fair pay. No tipping. | Paygrov
 # ---------------- Learn ----------------
 lessons = [
 ("hold", "Hold Bitcoin without a bank", "Bitcoin lives in a wallet, not a bank account. Your Paygrove wallet works on your phone. You don’t need a bank account to receive your bonus or to keep it.",
- "<p>A wallet holds the keys that prove the Bitcoin is yours. Think of it like the key to a safe: whoever has the key can open it. That’s why the recovery phrase below matters so much.</p>"),
+ "<p>A wallet holds the keys that prove the Bitcoin is yours. Think of it like the key to a safe: whoever has the key can open it. That’s why your Paygrove wallet keeps a locked backup, opened only by your passkey.</p>"),
 ("send", "Send it to another wallet", "You can move your Bitcoin to any other wallet you control, like a hardware wallet or another app.",
  "<p>Every wallet has an address, a long string of letters and numbers or a QR code. Always copy and paste or scan it, never type it by hand, and send a small test amount first. Bitcoin sent to the wrong address can’t be pulled back.</p><p>Sending uses a network fee. The app shows the fee in dollars before you confirm.</p>"),
 ("spend", "Spend it where it’s accepted", "Some shops, websites and services take Bitcoin directly. You scan their code and confirm the amount in dollars.",
@@ -265,7 +265,7 @@ lessons = [
 ]
 L = "".join(f'<div class="card" id="{i}"><h3>{t}</h3><p>{p}</p></div>' for i, t, p, _ in lessons)
 LD = "".join(f'<h3>{t}</h3>{d}' for i, t, p, d in lessons)
-write("learn/index.html", head("/learn/", "Bitcoin basics | Paygrove", "Plain-English Bitcoin basics for team members: holding, sending, spending and converting Bitcoin, plus fees, price swings, taxes, wallet security and recovery phrases.") + f'''<div class="wrap">
+write("learn/index.html", head("/learn/", "Bitcoin basics | Paygrove", "Plain-English Bitcoin basics for team members: holding, sending, spending and converting Bitcoin, plus fees, price swings, taxes, wallet security and passkey-locked backups.") + f'''<div class="wrap">
 <section class="hero" style="padding-bottom:40px">
 <div>
 <p class="eyebrow">Bitcoin basics</p>
@@ -299,20 +299,21 @@ write("learn/index.html", head("/learn/", "Bitcoin basics | Paygrove", "Plain-En
 <ul>
 <li>Lock the app with your phone’s face, fingerprint or passcode.</li>
 <li>Sign in with your passkey (your face or fingerprint). There’s no password to steal.</li>
-<li>Never share your recovery phrase or a passkey setup link with anyone, including anyone who says they work for us. We will never ask.</li>
+<li>Never share a passkey setup link or any recovery words with anyone, including anyone who says they work for us. We will never ask.</li>
 <li>Watch out for messages that rush you or promise to double your money. Those are scams.</li>
 <li>Check addresses carefully, and send a small test first.</li>
 </ul>
 <div class="photo"><img src="/img/secure.webp" width="1536" height="1024" alt="A small fireproof box on a shelf holding a folded paper card and a steel plate" loading="lazy"></div>
 </div>
-<h2 id="recovery">Your recovery phrase</h2>
-<p>When you set up a wallet you control yourself, you get a recovery phrase: 12 or 24 ordinary words in a set order. Those words can rebuild your wallet on a new phone. Anyone who has them can take your Bitcoin.</p>
+<h2 id="recovery">Your backup, locked by your passkey</h2>
+<p>Every wallet has secret keys. Most apps make you write down 12 or 24 recovery words and keep them safe forever. With Paygrove you don’t have to.</p>
 <ul>
-<li>Write the words on paper or stamp them in metal. Don’t screenshot them, email them or store them in the cloud.</li>
-<li>Keep them somewhere safe from fire and water, and away from other people.</li>
-<li>If you lose your phone and your phrase, nobody, including us, can get that Bitcoin back.</li>
+<li>When you create your wallet, your phone locks a backup of its keys with your passkey (your face or fingerprint) and stores the locked backup with us.</li>
+<li>Only your passkey can open it. We keep a locked box we can’t open, so nobody here can see or move your Bitcoin.</li>
+<li>Your passkey syncs through your phone’s password manager. On a new phone, sign in with it and your wallet comes back.</li>
+<li>Keep your phone’s password manager account safe, and add a second device you trust, so you never lose your passkey.</li>
 </ul>
-<p>Your Paygrove wallet also offers a guided backup so you don’t lose access if you change phones.</p>
+<p>Moving from another wallet app? Enter its recovery words once, and from then on your passkey keeps the backup.</p>
 <h2>Questions?</h2>
 <p>The team app has short lessons on each of these, and you can ask your own AI assistant to explain anything here in more detail.</p>
 </div></section>
@@ -328,7 +329,7 @@ write("privacy/index.html", head("/privacy/", "Privacy | Paygrove", "How Paygrov
 <p>When you rate a visit we keep the rating, any note you write, the visit it belongs to, and the time. We use basic signals such as how many ratings come from one network to stop fraud, and we don’t sell or share them. Team members see your rating and note, never your contact details.</p>
 <h2>Team app</h2>
 <p>Team chat messages are visible to your company’s team and kept until they’re deleted. Sign-in uses passkeys, so we never hold a password; your face or fingerprint never leaves your device.</p>
-<p>For team members we keep what’s needed to pay you correctly and follow the law: pay records, bonus records, ratings, disputes, wallet activity and tax records. Payroll and money conversion are handled by licensed partners who follow their own privacy rules. Your wallet’s recovery phrase is never sent to us.</p>
+<p>For team members we keep what’s needed to pay you correctly and follow the law: pay records, bonus records, ratings, disputes, wallet activity and tax records. Payroll and money conversion are handled by licensed partners who follow their own privacy rules. Your wallet backup is locked on your phone with your passkey before it reaches us. We store it but can’t open it, and only you can get it back.</p>
 <h2>Careers requests</h2>
 <p>If you send a request on our Careers page, we keep your message so we can reply.</p>
 <h2>Your choices</h2>
@@ -454,7 +455,7 @@ write("llms.txt", """# Paygrove
 
 - [How it works](https://paygrove.ai/how-it-works/): pay parts, rating points, safeguards, disputes, fraud checks
 - [Fair pay. No tipping.](https://paygrove.ai/fair-pay/): the employment policy every Paygrove company follows
-- [Bitcoin basics](https://paygrove.ai/learn/): holding, sending, spending, converting, fees, price swings, taxes, security, recovery phrases
+- [Bitcoin basics](https://paygrove.ai/learn/): holding, sending, spending, converting, fees, price swings, taxes, security, passkey-locked wallet backup
 - [Rate a visit](https://paygrove.ai/rate/): customer rating page
 - [Team app](https://paygrove.ai/app/): employee dashboard preview
 

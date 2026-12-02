@@ -116,7 +116,7 @@ activity: function(){
   '<div class="tile">'+activity.map(function(a){return '<div class="row"><div class="l"><b>'+a.t+'</b><span>'+a.d+' · worth '+usd(a.then)+' that day</span>'+(showBtc?'<span> · '+btcTxt(a.btc)+'</span>':'')+'</div><div class="r"><b>'+(a.dir>0?'+':'')+usd(a.btc*BTC)+'</b><div class="small">today</div></div></div>'}).join('')+'</div></div>';
 },
 learn: function(){
-  var L=[['hold','Hold Bitcoin without a bank'],['send','Send it to another wallet'],['spend','Spend it where it’s accepted'],['convert','Turn it into dollars'],['fees','What fees cost'],['volatility','Why the price swings'],['taxes','Bitcoin and taxes'],['security','Keeping your wallet safe'],['recovery','Your recovery phrase']];
+  var L=[['hold','Hold Bitcoin without a bank'],['send','Send it to another wallet'],['spend','Spend it where it’s accepted'],['convert','Turn it into dollars'],['fees','What fees cost'],['volatility','Why the price swings'],['taxes','Bitcoin and taxes'],['security','Keeping your wallet safe'],['recovery','Your passkey-locked backup']];
   return '<div class="pg"><div><h2>Learn</h2><p class="small">Short, plain lessons. No hype, no trading tips.</p></div><div class="tile">'+
   L.map(function(l,i){return '<div class="row"><div class="l"><b>'+(i+1)+'. '+l[1]+'</b></div><div class="r"><a class="btn o" style="min-height:44px;padding:8px 18px" href="/learn/#'+l[0]+'">Read</a></div></div>'}).join('')+'</div></div>';
 },
@@ -125,12 +125,12 @@ security: function(){
   return '<div class="pg"><div><h2>Account security</h2><p class="small">Protect your pay and your wallet.</p></div><div class="tile">'+
   c(true,'Passkey sign-in','You sign in with your face or fingerprint. No username, no password, nothing to steal or forget. No Apple or Google account needed.')+
   c(true,'Confirm before money moves','Sending or converting always shows a review screen and asks for your face or fingerprint again.')+
-  c(false,'Back up your wallet','Write down your recovery phrase so you never lose access. <a href="/learn/#recovery">How it works</a>')+
+  c(true,'Wallet backup','Locked by your passkey and stored with us. Nothing to write down. <a href="/learn/#recovery">How it works</a>')+
   c(true,'New wallet addresses wait 24 hours','Sending to a new address for the first time has a 24-hour safety delay.')+
   '</div><div class="tile"><h3>Signed-in devices</h3><div class="row"><div class="l"><b>This phone</b><span>Active now</span></div></div><div class="row"><div class="l"><b>Web browser</b><span>Last used Nov 29</span></div><div class="r"><button class="btn o" style="min-height:44px;padding:8px 18px" data-x>Sign out</button></div></div></div>'+
   '<div class="tile"><h3>Your passkeys</h3><div class="row"><div class="l"><b>This phone</b><span>Added Nov 12</span></div></div><div class="row"><div class="l"><b>Add another device</b><span>Your company sends a one-time setup link.</span></div></div></div>'+
   '<p><button class="btn o" type="button" data-out>Sign out</button></p>'+
-  '<div class="note">We will never ask for your recovery phrase or a setup link, by phone, text, email or in person. Anyone who asks is trying to steal from you.</div></div>';
+  '<div class="note">We will never ask for recovery words or a setup link, by phone, text, email or in person. Anyone who asks is trying to steal from you.</div></div>';
 }
 };
 function rRow(r){
