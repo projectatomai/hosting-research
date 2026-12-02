@@ -1,0 +1,21 @@
+{
+  "name": "tradenook-market",
+  "private": true,
+  "license": "Unlicense",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/client/main.ts --bundle --minify --format=esm --target=es2020 --outfile=../../domain-sites/tradenook.ai/market/app.js",
+    "check": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@noble/hashes": "*",
+    "@scure/btc-signer": "^2.0.1",
+    "qrcode-generator": "^2.0.4"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20251201.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3",
+    "wrangler": "^4"
+  }
+}

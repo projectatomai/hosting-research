@@ -13,3 +13,20 @@
 - [Materials](https://watchencyclopedia.org/materials/): Scratch-test every crystal and case material against keys, sand and diamond.
 - [History of the Watch](https://watchencyclopedia.org/history/): Slide through seven centuries, from tower clocks to wrist computers.
 - [Caring for a Watch](https://watchencyclopedia.org/care/): Take a watch underwater and see what each depth rating really means.
+- [Phases of the Moon](https://watchencyclopedia.org/moon-phases/): Drag the Moon around the Earth and watch its shape change in the sky.
+- [Why We Have Seasons](https://watchencyclopedia.org/seasons/): Tilt, not distance. Move through the year and watch the daylight change where you live.
+- [How Orbits Work](https://watchencyclopedia.org/orbits/): Fire a cannonball sideways from a tall mountain. Go fast enough and it never lands.
+- [The Scale of Everything](https://watchencyclopedia.org/scale/): Zoom from a proton to the whole visible universe, ten times wider at every step.
+- [Inside the Earth](https://watchencyclopedia.org/earth-layers/): Sink from your feet to the center of the planet through rock, liquid iron and a solid core.
+- [Tides](https://watchencyclopedia.org/tides/): Watch the Moon and Sun pull the oceans into two bulges as the Earth turns beneath them.
+- [The Pendulum](https://watchencyclopedia.org/pendulum/): Swing a weight on a string and find out what sets its rhythm.
+- [Waves and Interference](https://watchencyclopedia.org/waves/): Two ripples cross and build a pattern of bright bands and calm lines.
+- [The Doppler Effect](https://watchencyclopedia.org/doppler/): See why a siren drops in pitch as it passes, and what happens faster than sound.
+- [Throwing Things](https://watchencyclopedia.org/projectile/): Launch a ball at any angle and speed, with or without air, on three worlds.
+- [Gas in a Box](https://watchencyclopedia.org/gas/): Heat, squeeze and fill a box of bouncing particles and watch the pressure answer.
+- [The Spectrum of Light](https://watchencyclopedia.org/spectrum/): Slide from gamma rays to radio and see the tiny slice our eyes can use.
+- [Bending Light](https://watchencyclopedia.org/refraction/): Aim a beam at water, glass or diamond and watch it bend, split and get trapped.
+- [Mixing Color](https://watchencyclopedia.org/color-mixing/): Slide red, green and blue light together, then switch to ink and get the opposite.
+- [A Simple Circuit](https://watchencyclopedia.org/circuit/): Turn up the battery or the resistance and watch the current and the bulb respond.
+- [Strings and Harmonics](https://watchencyclopedia.org/strings/): Switch on the hidden notes inside one plucked string, and hear them add up.
+- [The Double Pendulum](https://watchencyclopedia.org/double-pendulum/): Two swinging arms, simple rules, wild motion. Start two almost alike and watch them part.

@@ -156,11 +156,41 @@ P = {
   'Shelves of neatly organized vinyl records and movie cases in a home media room',
   'Friends sharing headphones and listening to music on a porch',
   'Close-up of a record turntable needle on a spinning vinyl record'],
+ 'moontrace.ai': [
+  'A thick, square, matte puck-shaped device with a small dark round screen and a single button resting on a wooden desk beside a plant, soft morning light, no readable screen',
+  'A person pressing the single button on a small square puck device while walking outdoors, relaxed',
+  'A small hardware team examining prototype puck devices and circuit boards on a bright workbench',
+  'The full moon rising over a quiet desert observatory at dusk'],
  'watchencyclopedia.org': [
   'An elegant mechanical wristwatch on a wrist in warm window light',
   'A watchmaker repairing a mechanical movement with tweezers under a loupe',
   'Two collectors comparing vintage watches on a felt tray',
   'Close-up of an open mechanical watch movement with gears and jewels'],
+ 'bucksley.ai': [
+  'A calm kitchen table with a laptop, a cup of coffee and a small notebook of handwritten budget notes, morning light, screen not readable',
+  'A couple reviewing household bills together on a couch, relaxed and smiling',
+  'A small software team sketching app screens on paper at a sunny table',
+  'Close-up of a coin jar, a paper receipt and a pencil on a wooden table'],
+ 'textley.ai': [
+  'A tidy Mac desk with a laptop showing colorful blurred code, a plant and a mug, warm light, no readable text',
+  'A developer typing on a mechanical keyboard, focused and relaxed',
+  'Two developers pair programming at one desk, pointing at a blurred screen',
+  'Close-up of hands on a laptop keyboard with soft backlight'],
+ 'jobley.ai': [
+  'Volunteers of many ages planting trees together in a city park on a sunny morning',
+  'Volunteers sorting food donations into boxes at a community pantry',
+  'A volunteer tutoring a child at a library table',
+  'Close-up of hands passing a crate of fresh vegetables between volunteers'],
+ 'voxley.si': [
+  'A person speaking naturally toward a laptop on a desk by a window, relaxed, screen not readable',
+  'A writer pacing in a sunny room while dictating ideas, smiling',
+  'A small team testing microphones and speech on laptops in a quiet room',
+  'Close-up of a small desk microphone beside a laptop'],
+ 'pulsecanvas.ai': [
+  'A dark room filled with colorful abstract light visuals projected on a wall, moving with music, a silhouetted listener',
+  'A musician at a laptop and keyboard with glowing abstract visuals on a monitor, no readable text',
+  'Friends watching a vivid music visualizer at a small party',
+  'Close-up of a speaker cone vibrating with colorful light reflections'],
 }
 SIZES = {'hero': '1536x1024', 'how': '1024x1024', 'team': '1536x1024', 'detail': '1024x1024'}
 IDS = list(SIZES)

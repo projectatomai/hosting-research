@@ -27,6 +27,7 @@ CSS = W.CSS + """
 .c-sl{display:flex;flex-direction:column;gap:2px;min-width:150px;flex:1 1 150px;max-width:260px;font-size:13px;color:#9a927f}
 .c-lab{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#9a927f}.c-lab b{color:#f1ece2;font-weight:600;font-variant-numeric:tabular-nums}
 .c-sl input{width:100%;accent-color:#d5a35a;height:26px;margin:0}
+.c-in input{height:38px;border-radius:999px;border:1px solid #363c47;background:#171b22;color:#f1ece2;padding:0 14px;font:inherit;font-size:15px}
 .c-tg,.c-bt,.c-row button{font:inherit;font-size:14px;padding:8px 15px;border-radius:999px;border:1px solid #363c47;background:#171b22;color:#f1ece2;cursor:pointer;min-height:38px}
 .c-bt{background:#d5a35a;border-color:#d5a35a;color:#17130c;font-weight:650}
 .c-tg[aria-pressed=true],.c-row button[aria-pressed=true]{background:#f1ece2;border-color:#f1ece2;color:#14161a}
@@ -204,3 +205,5 @@ if __name__ == "__main__":
     main()
     # Keep the shared visitor welcome on the homepage after every rebuild.
     subprocess.run([sys.executable, str(pathlib.Path(__file__).resolve().parents[2] / "tools/visitor-welcome/apply.py")], check=True)
+    # Bring back the Research page, its footer links and the branch note (research-gen also runs branch-gen).
+    subprocess.run([sys.executable, str(pathlib.Path(__file__).resolve().parents[2] / "tools/research-gen/build.py"), "watchencyclopedia.org"], check=True)
