@@ -13,6 +13,18 @@ ICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width
         '<circle cx="20" cy="22" r="3.6" fill="#ffc861"/>'
         '<path d="M29 39c3-6 7-9 11-10" fill="none" stroke="#b8b6ff" stroke-width="3" stroke-linecap="round"/></svg>')
 
+_img = img
+def img(name, alt, prio=False):
+    """Real photo when it exists; until then a clean drawn panel (never a broken image)."""
+    if os.path.exists(os.path.join(ROOT, "stridewell.ai", "img", name + ".webp")):
+        return _img(name, alt, prio)
+    return ('<div class="ph" role="img" aria-label="' + esc(alt) + '"><svg viewBox="0 0 840 560" style="display:block;width:100%;height:auto">'
+            '<defs><linearGradient id="g' + name + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--soft)"/><stop offset="1" stop-color="var(--line)"/></linearGradient></defs>'
+            '<rect width="840" height="560" fill="url(#g' + name + ')"/>'
+            '<g fill="none" stroke="var(--a)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity=".85">'
+            '<path d="M400 110v150l-34 170h96"/><path d="M520 450c34-70 80-104 126-116" opacity=".5"/></g>'
+            '<circle cx="400" cy="260" r="30" fill="var(--a)"/></svg></div>')
+
 S = dict(domain="stridewell.ai", name="Stridewell", icon=ICON,
     c=dict(bg="#f7f7fb", fg="#14142b", mut="#5a5a75", card="#ffffff", line="#e2e2ee", a="#3b3aa8", aT="#ffffff", soft="#ebebf8",
            dbg="#0e0e1a", dfg="#ececf7", dmut="#a6a6c0", dcard="#16162a", dline="#262640", da="#aeacff", daT="#0e0e1a", dsoft="#1e1e36"),
