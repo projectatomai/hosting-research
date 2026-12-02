@@ -12,27 +12,45 @@ def _tree(node):
     return f'<li><span>{e(name)}</span>' + (f'<ul>{inner}</ul>' if kids else '') + '</li>'
 
 
-def plan_html(domain, name):
+def _fig(imgs, key, cls='rs-fig'):
+    if not imgs or key not in imgs:
+        return ''
+    src, alt = imgs[key]
+    return f'<figure class="{cls}"><img src="{e(src)}" alt="{e(alt)}" loading="lazy" decoding="async"></figure>'
+
+
+def _split(inner, fig, flip=False):
+    if not fig:
+        return inner
+    return f'<div class="rs-split{" rs-flip" if flip else ""}"><div>{inner}</div>{fig}</div>'
+
+
+def plan_html(domain, name, imgs=None):
+    """imgs: optional {'how'|'team'|'detail': (src, alt)} shown beside the sections."""
     p = PLANS.get(domain)
     if not p:
         return ''
     out = ['<section class="rs-plan" aria-labelledby="plan">',
            f'<h2 id="plan" class="rs-h2">How {e(name)} works</h2>',
            f'<p class="rs-status"><strong>Where we are:</strong> {e(p["status"])}</p>']
-    out += [f'<p>{e(t)}</p>' for t in p['about']]
+    out.append(_split(''.join(f'<p>{e(t)}</p>' for t in p['about']), _fig(imgs, 'detail')))
     out.append('<h3 class="rs-h3" id="how">How it works</h3><ol class="rs-flow">')
     out += [f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a, b in p['how']]
     out.append('</ol>')
-    out.append(f'<h3 class="rs-h3" id="earn">How it keeps going</h3><p>{e(EARN.get(domain, DEFAULT_EARN))}</p>')
+    out.append(_split(f'<h3 class="rs-h3" id="earn">How it keeps going</h3><p>{e(EARN.get(domain, DEFAULT_EARN))}</p>', _fig(imgs, 'how'), flip=True))
     if p.get('org'):
         out.append('<h3 class="rs-h3" id="team">How we\'re organized</h3>')
         out.append(f'<div class="rs-tree" role="img" aria-label="Team chart for {e(name)}"><ul>{_tree(p["org"])}</ul></div>')
         out.append(f'<p class="rs-small">{e(LEVELS)}</p>')
+        out.append(_fig(imgs, 'team', 'rs-fig rs-wide-fig'))
+    cols = []
     if p.get('decided'):
-        out.append('<h3 class="rs-h3">What we\'ve decided</h3><ul class="rs-bullets">' + ''.join(f'<li>{e(x)}</li>' for x in p['decided']) + '</ul>')
+        cols.append('<div class="rs-card"><h3 class="rs-h3">What we\'ve decided</h3><ul class="rs-bullets rs-checks">' + ''.join(f'<li>{e(x)}</li>' for x in p['decided']) + '</ul></div>')
     if p.get('next'):
-        out.append('<h3 class="rs-h3">What comes next</h3><ul class="rs-bullets">' + ''.join(f'<li>{e(x)}</li>' for x in p['next']) + '</ul>')
-    out.append(f'<h3 class="rs-h3" id="copy">Start your own</h3><p>Nothing here is secret. Anyone can copy how {e(name)} works and open their own version.</p><ol class="rs-flow rs-flow-copy">')
+        cols.append('<div class="rs-card"><h3 class="rs-h3">What comes next</h3><ul class="rs-bullets rs-arrows">' + ''.join(f'<li>{e(x)}</li>' for x in p['next']) + '</ul></div>')
+    if cols:
+        out.append('<div class="rs-cols">' + ''.join(cols) + '</div>')
+    out.append(f'<h3 class="rs-h3" id="copy">Start your own</h3><p>Nothing here is secret. Anyone can copy how {e(name)} works and open their own version.</p><ol class="rs-steps">')
     out += [f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a, b in copy_steps(name, p)]
     out.append('</ol></section>')
     out.append('<h2 class="rs-h2" id="sources">The research</h2>')
