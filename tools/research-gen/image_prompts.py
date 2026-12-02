@@ -156,6 +156,11 @@ P = {
   'Shelves of neatly organized vinyl records and movie cases in a home media room',
   'Friends sharing headphones and listening to music on a porch',
   'Close-up of a record turntable needle on a spinning vinyl record'],
+ 'moontrace.ai': [
+  'A thick, square, matte puck-shaped device with a small dark round screen and a single button resting on a wooden desk beside a plant, soft morning light, no readable screen',
+  'A person pressing the single button on a small square puck device while walking outdoors, relaxed',
+  'A small hardware team examining prototype puck devices and circuit boards on a bright workbench',
+  'The full moon rising over a quiet desert observatory at dusk'],
  'watchencyclopedia.org': [
   'An elegant mechanical wristwatch on a wrist in warm window light',
   'A watchmaker repairing a mechanical movement with tweezers under a loupe',
