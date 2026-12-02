@@ -15,7 +15,7 @@ export default {
     }
     switch (url.pathname) {
       case "/":
-        return html(PAGE);
+        return html(withSource(PAGE, url.pathname));
       case "/api/search":
         return search(request, env, ctx, url);
       case "/favicon.svg":
@@ -29,10 +29,16 @@ export default {
       case "/opensearch.xml":
         return new Response(OPENSEARCH, { headers: { "content-type": "application/opensearchdescription+xml" } });
       default:
-        return html(PAGE.replace("<!--status-->", "404"), 404);
+        return html(withSource(PAGE.replace("<!--status-->", "404"), url.pathname), 404);
     }
   },
 };
+
+// The footer Source link points at this page's code on Branchwell.
+function withSource(page, pathname) {
+  const path = pathname.replace(/[&"<>]/g, (ch) => ({ "&": "&amp;", '"': "&quot;", "<": "&lt;", ">": "&gt;" })[ch]);
+  return page.replace("<!--source-path-->", path);
+}
 
 function html(body, status = 200) {
   return new Response(body, {
@@ -461,7 +467,7 @@ else window.addEventListener('load', function () { setTimeout(start, 0); });
   <div class="meta" id="meta" aria-live="polite"></div>
   <ol id="results"></ol>
 </main>
-<footer>© PlainSearch</footer>
+<footer>© PlainSearch · <a href="https://branchwell.ai/plainsearch/website/for<!--source-path-->" rel="noopener">Source</a></footer>
 <script>
 (function(){
   var body=document.body, list=document.getElementById('results'), meta=document.getElementById('meta');
