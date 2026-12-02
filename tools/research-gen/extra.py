@@ -1,0 +1,147 @@
+"""Research lists for sites in other repos (Next/Vite/worker pages hand-wired there). Keep in sync with those pages."""
+EXTRA = {
+ "jotley.ai": {
+  "intro": "Public research on memory, note taking and speaking your ideas.",
+  "items": [
+   [
+    "Replication and analysis of Ebbinghaus’ forgetting curve",
+    "Murre and Dros, PLOS ONE",
+    "2015",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4492928",
+    "Researchers repeated the classic 1880s memory test and got almost the same curve: we forget much of what we learn within a day, and then forgetting slows. Writing an idea down soon after you hear it, and coming back to it, beats trusting memory."
+   ],
+   [
+    "Note taking on trial",
+    "Kenneth Kiewra, University of Nebraska–Lincoln",
+    "",
+    "https://kiewra.unl.edu/sites/unl.edu.cehs.kiewra/files/media/file/Note%20Taking%20on%20Trial.pdf",
+    "A review of decades of research on taking notes. Taking notes helps, and reviewing them helps even more. Complete notes are better than sparse ones, which is why a full transcript plus a short summary is a strong pair."
+   ],
+   [
+    "The pen is mightier than the keyboard",
+    "Mueller and Oppenheimer, Psychological Science",
+    "2014",
+    "https://pubmed.ncbi.nlm.nih.gov/24760141/",
+    "Students who typed notes word for word understood ideas less well than students who wrote shorter notes in their own words. A transcript keeps every word, and a summary or your own short note is where the understanding happens."
+   ],
+   [
+    "Speech is 3x faster than typing on mobile devices",
+    "Ruan et al., Stanford University",
+    "2016",
+    "https://news.stanford.edu/stories/2016/08/stanford-study-speech-recognition-faster-texting",
+    "People entered text about three times faster by speaking than by typing on a phone keyboard. Speaking an idea is often the quickest way to get it down before it slips away."
+   ]
+  ]
+ },
+ "inkspring.ai": {
+  "intro": "Public research on sharing and social media.",
+  "items": [
+   [
+    "What makes online content viral?",
+    "Berger and Milkman, Journal of Marketing Research",
+    "2012",
+    "https://faculty.wharton.upenn.edu/wp-content/uploads/2011/11/Virality.pdf",
+    "Studying thousands of news articles, the authors found that content stirring strong feelings, like awe or useful surprise, gets shared more than content that leaves people flat. Posts that help or move people travel further than posts that just fill a slot."
+   ],
+   [
+    "Americans’ social media use",
+    "Pew Research Center",
+    "2024",
+    "https://www.pewresearch.org/internet/2024/01/31/americans-social-media-use/",
+    "Pew’s survey shows which platforms U.S. adults use and how often. YouTube and Facebook reach most adults, while use of other apps varies a lot by age. Knowing where your readers are helps you pick where to post."
+   ],
+   [
+    "Social media fact sheet",
+    "Pew Research Center",
+    "",
+    "https://www.pewresearch.org/internet/fact-sheet/social-media/",
+    "A running fact sheet with the share of Americans using social media over time, broken down by age, income and other groups. A good public baseline before planning any posting schedule."
+   ]
+  ]
+ },
+ "skillfarm.ai": {
+  "intro": "Public research on AI agents, skills and safety.",
+  "items": [
+   [
+    "OWASP Top 10 for Large Language Model Applications",
+    "OWASP Gen AI Security Project",
+    "2025",
+    "https://genai.owasp.org/llm-top-10/",
+    "A public list of the biggest security risks in AI apps, led by prompt injection: hidden instructions in text an agent reads. It is the reason we ask everyone to read a skill before installing it."
+   ],
+   [
+    "Equipping agents for the real world with Agent Skills",
+    "Anthropic Engineering",
+    "2025",
+    "https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills",
+    "Explains skills as folders of instructions, scripts and files an agent loads only when needed, and warns to install skills only from trusted sources and to audit them first."
+   ],
+   [
+    "The Impact of AI on Developer Productivity: Evidence from GitHub Copilot",
+    "Peng et al., arXiv",
+    "2023",
+    "https://arxiv.org/abs/2302.06590",
+    "In a controlled test, programmers with an AI pair helper finished a well-defined task about half again as fast. Clear, reusable instructions are where AI help shines."
+   ],
+   [
+    "Measuring the impact of early-2025 AI on experienced open-source developer productivity",
+    "METR",
+    "2025",
+    "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/",
+    "Experienced developers in their own large projects were slower with AI tools than without, even though they felt faster. Good skills should be measured, not assumed."
+   ]
+  ]
+ },
+ "airesourcepro.com": {
+  "intro": "Public research on how AI tools change real work.",
+  "items": [
+   [
+    "The 2025 AI Index Report",
+    "Stanford HAI",
+    "2025",
+    "https://hai.stanford.edu/ai-index/2025-ai-index-report",
+    "The best yearly snapshot of AI progress, adoption, costs and policy, built from public data."
+   ],
+   [
+    "Generative AI at Work",
+    "Brynjolfsson, Li and Raymond, NBER",
+    "2023",
+    "https://www.nber.org/papers/w31161",
+    "Customer support agents with an AI assistant resolved about 14 percent more issues per hour, and newer workers gained the most."
+   ],
+   [
+    "Experimental evidence on the productivity effects of generative AI",
+    "Noy and Zhang, Science (MIT summary)",
+    "2023",
+    "https://economics.mit.edu/news/study-finds-chatgpt-boosts-worker-productivity-some-writing-tasks",
+    "Professionals using a chatbot finished writing tasks faster and with better quality, and the gap between weaker and stronger writers narrowed."
+   ],
+   [
+    "Navigating the jagged technological frontier",
+    "Dell’Acqua et al., Harvard Business School working paper",
+    "2023",
+    "https://papers.ssrn.com/abstract=4573321",
+    "Consultants using AI did much better on tasks inside the AI’s abilities but worse on a task just outside them. Knowing where AI helps, and where it does not, is the real skill."
+   ]
+  ]
+ },
+ "lumengesso.com": {
+  "intro": "Public research on making art and how it helps people.",
+  "items": [
+   [
+    "What is the evidence on the role of the arts in improving health and well-being?",
+    "Fancourt and Finn, World Health Organization",
+    "2019",
+    "https://iris.who.int/handle/10665/329834",
+    "A review of more than 900 studies found that taking part in the arts, from painting to music, is linked with better mental and physical health across life. Making art is good for people, not just nice to have."
+   ],
+   [
+    "Reduction of cortisol levels and participants’ responses following art making",
+    "Kaimal, Ray and Muniz, Art Therapy",
+    "2016",
+    "https://doi.org/10.1080/07421656.2016.1166832",
+    "After 45 minutes of making art, most adults in the study had lower levels of the stress hormone cortisol, whatever their skill level. You do not need to be an expert to benefit."
+   ]
+  ]
+ }
+}
