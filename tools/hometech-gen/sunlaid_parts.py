@@ -581,14 +581,14 @@ IMGS = ["tech-shingle-hero", "tech-shingle", "tech-shingle-swap", "c-shingle-exp
         "c-shingle-match", "c-shingle-lab", "c-shingle-eave", "c-shingle-recycle", "c-carport",
         "tech-battery", "tech-battery-swap", "tech-bench", "c-battery-exploded", "c-battery-module", "c-battery-stack", "c-colorways", "c-battery-flood", "c-install"]
 
-COMMON = "Photorealistic architectural and product photograph, natural light, warm and calm, true-to-life detail, real people with natural diverse appearances where people appear. No solar panels, no racks or rails. No text, no words, no letters, no logos, no watermarks."
+COMMON = "Photorealistic architectural and product photograph, natural light, warm and calm, true-to-life detail, real people with natural diverse appearances where people appear. The solar shingles look like smooth dark slate-black glass roof tiles: frameless, with the solar cells nearly invisible under the glass and no visible cell grid, so the roof reads as a sleek tile roof. No solar panels, no aluminum frames, no racks, no rails, no mounting hardware visible. No text, no words, no letters, no logos, no watermarks."
 PROMPTS = {
  "tech-shingle-hero": "A modern single-story Florida home at golden hour whose entire roof is made of sleek black glass solar roof shingles laid in neat overlapping rows like a tile roof, integrated flush into the roof, palms and a green lawn",
- "tech-shingle": "Close-up product shot of one black tempered-glass solar roof shingle, about the size of a large roof tile, cells faintly visible through the glass, a small stainless clip and a short weatherproof connector lead at its top edge, on a light studio surface",
- "tech-shingle-swap": "A roofer in gloves kneeling on a black glass solar shingle roof, lifting out a single shingle after releasing its stainless clip, the neighboring shingles in place, bright sky",
+ "tech-shingle": "Close-up product shot of one frameless dark tempered-glass solar roof tile shaped like a large slate roof tile, looking like a sleek glass roof tile rather than a panel, cells hidden under the glass, a small stainless clip and a short weatherproof connector lead at its top edge, on a light studio surface",
+ "tech-shingle-swap": "A roofer in gloves kneeling on a black glass solar shingle roof, lifting out a single slate-sized glass roof tile after releasing its stainless clip, the neighboring glass tiles in place in overlapping rows like a tile roof, bright sky",
  "c-shingle-exploded": "Exploded product view of a glass solar roof shingle floating apart in layers: tempered front glass, black solar cells, clear sealing layer, back glass and a stainless steel clip, studio light",
  "c-shingle-connector": "Macro photo of two black glass solar roof shingles overlapping, with a small keyed weatherproof connector plugged between them under the overlap",
- "c-shingle-batten": "Cutaway of a roof edge showing overlapping black glass solar shingles resting on aluminum battens with an open air gap underneath above a waterproof underlayment, daylight",
+ "c-shingle-batten": "Cutaway of a roof edge showing overlapping black glass solar shingles resting on low flat roof battens with an open air gap underneath above a waterproof underlayment, daylight",
  "c-shingle-match": "A roof where black glass solar shingles and identical-looking plain glass shingles cover the whole roof seamlessly, including around a vent and the edges, seen from a low angle",
  "c-shingle-lab": "A testing lab where a section of black glass solar roof shingles is mounted in a wind and hail test rig, an engineer watching, bright clean lab",
  "c-shingle-eave": "A slim matte gray power unit box mounted on a clean garage wall beside a wall-mounted home battery, a technician opening its front cover with a screwdriver",
@@ -614,7 +614,7 @@ def gen_images(out):
 
 def bodies(N, img):
     solar = f"""{TECH_CSS}<section class="hero"><div><span class="eyebrow">{N} solar shingle</span><h1 class="sm">A solar roof you can fix one shingle at a time</h1>
-<p class="lede">Our own open design for a glass solar shingle. The roof itself makes the power: rows of tough glass shingles that look like a sleek tile roof, with no panels and no racks. If one shingle is ever damaged, it unclips and a new one clips in, and the electronics live safely off the roof.</p>
+<p class="lede">Our own open design for a glass solar shingle. The roof itself makes the power: rows of tough glass shingles that look like a sleek tile roof, with no racks and no rails. If one shingle is ever damaged, it unclips and a new one clips in, and the electronics live safely off the roof.</p>
 {STATUS}<div class="btns"><a class="btn ghost" href="/">Back to home</a></div></div>{img("tech-shingle-hero", f"A Florida home with a sleek black {N} glass solar shingle roof", True)}</section>
 <section class="sec"><h2>How the roof works</h2><p class="sub">Glass shingles overlap like tiles and clip onto battens. Air flows under every row to keep the cells cool. Each shingle plugs into the one beside it, and the power runs down to one unit you can reach from the ground.</p>{SHINGLE_SVG}</section>
 <section class="sec split"><div><h2>One shingle, one clip, one plug</h2><p>Each solar shingle is a piece of tempered glass with solar cells sealed inside, about the size of a large roof tile. It hooks over the batten, locks with a stainless clip, and plugs into its neighbor with a keyed, weatherproof connector.</p>
