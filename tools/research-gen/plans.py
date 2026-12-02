@@ -267,7 +267,7 @@ PLANS['evenharbor.ai'] = dict(
     status='Being organized. Evenharbor is not a bank yet and takes no deposits.',
     about=['Evenharbor is a planned online-first community bank based in Seattle, Washington, with one neighborhood office. Our first neighborhood is Columbia City in the Rainier Valley: a busy main street of small shops, many families and newcomers, light rail at the door, and few local bank offices.',
            'We plan a Washington state charter with federal deposit insurance. Regulators approve people first and plans second, so the first step is a strong founding group, an experienced community-bank leader and a board with real banking experience.'],
-    how=[('Build the team', 'Organizers, a board and an experienced chief executive come first.'),
+    how=[('Organize', 'Organizers, a board and an experienced chief executive come first, as banking law requires.'),
          ('Write the plan', 'A three-year plan and a study of the neighborhoods we serve.'),
          ('Apply', 'A Washington state charter and federal deposit insurance, after meetings with both regulators.'),
          ('Get ready', 'Systems, office, staff and testing, then a pre-opening exam.'),
