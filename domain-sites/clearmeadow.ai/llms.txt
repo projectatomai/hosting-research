@@ -1,6 +1,6 @@
 # Clearmeadow
 
-> Clearmeadow is a non-emergency clinic open to all, opening first in Seattle, Washington, built around whole-person preventive care. Each clinic visit has a small fee that pays the team (fees not set yet); emergencies go to 911. Each clinic also has an on-site workout space open to the public for a small per-visit fee, paid in cash, Bitcoin or gold. Free public-domain preventive care guides at /prevention/. Longer visits, the same small team of licensed doctors and nurses each time, checkups, family care, ongoing conditions, mental health awareness, women's health and on-site labs. Mental health AWARENESS pages at /mental-health/ (depression, anxiety, bipolar disorder, schizophrenia, PTSD, OCD, eating disorders, substance use, suicide warning signs, myths and stigma); the clinic shares awareness and helps people find licensed care but does not diagnose or treat mental illness. Crisis: call or text 988; emergencies 911. The first Seattle clinic is not open yet.
+> Clearmeadow is a non-emergency clinic open to all, opening first in Seattle, Washington, built around whole-person preventive care. Each clinic visit has a small fee that pays the team (fees not set yet); emergencies go to 911. Each clinic also has an on-site workout space open to the public for a small per-visit fee, paid in cash, Bitcoin or gold. Free public-domain preventive care guides at /prevention/. Longer visits, the same small team of licensed doctors and nurses each time, checkups, family care, ongoing conditions, mental health awareness, women's health and on-site labs. One-stop: checkups, mental health awareness, holistic eye care (vision checks, eye habits, referral to an eye doctor for glasses or treatment; guide at /eye-care/) and an on-site gym, all in the same building. Mental health AWARENESS pages at /mental-health/ (depression, anxiety, bipolar disorder, schizophrenia, PTSD, OCD, eating disorders, substance use, suicide warning signs, myths and stigma); the clinic shares awareness and helps people find licensed care but does not diagnose or treat mental illness. Crisis: call or text 988; emergencies 911. The first Seattle clinic is not open yet.
 
 - [Home](https://clearmeadow.ai/)
 - [Prevention](https://clearmeadow.ai/prevention/)
@@ -24,6 +24,7 @@
 - [Suicide prevention](https://clearmeadow.ai/mental-health/suicide-prevention/)
 - [Myths and stigma](https://clearmeadow.ai/mental-health/myths-and-stigma/)
 - [Privacy](https://clearmeadow.ai/privacy/)
+- [Holistic eye care](https://clearmeadow.ai/eye-care/)
 - [Using cannabis more safely](https://clearmeadow.ai/cannabis/)
 
 ## Screenings by age

@@ -111,6 +111,20 @@ def clearmeadow_body(s):
 <div class="cards">{''.join(f'<a class="card" href="/mental-health/{t["slug"]}/" style="text-decoration:none"><h3>{t["title"]}</h3><p>{t["card"]}</p></a>' for t in clearmeadow_mind.TOPICS)}</div>
 <div class="btns" style="margin-top:22px"><a class="btn" href="/mental-health/">Mental health awareness</a><a class="btn ghost" href="/mental-health/suicide-prevention/">Warning signs and 988</a></div></section>
 
+<section class="sec" id="one-roof"><h2>Everything under one roof</h2><p class="sub">One visit, one place, one team. Checkups, your mind, your eyes and your workouts all happen in the same building, so nothing falls through the cracks.</p>
+<div class="cards">
+<a class="card" href="#care" style="text-decoration:none"><h3>Checkups and everyday care &rarr;</h3><p>Prevention, screenings, family care and ongoing conditions.</p></a>
+<a class="card" href="/mental-health/" style="text-decoration:none"><h3>Mental health awareness &rarr;</h3><p>Talk openly, learn the signs, and get help finding licensed care.</p></a>
+<a class="card" href="/eye-care/" style="text-decoration:none"><h3>Eye care &rarr;</h3><p>Vision checks and the daily habits research links to healthier eyes.</p></a>
+<a class="card" href="#workout" style="text-decoration:none"><h3>The gym &rarr;</h3><p>A workout space right down the hall, open to patients and the public.</p></a>
+</div></section>
+
+<section class="sec" id="eyes"><div class="split"><div><h2>Holistic eye care</h2>
+<p>Your eyes are part of your whole health. At Clearmeadow, vision checks are part of a regular visit, and we talk through the everyday habits research links to healthier, more comfortable eyes: time outdoors, screen breaks, food, sleep, sun protection and not smoking.</p>
+<p>Many eye diseases, like glaucoma, cause no symptoms early. We make sure you keep up with regular eye exams and connect you with an eye doctor whenever you need glasses, a prescription or treatment.</p>
+<div class="btns" style="margin-top:18px"><a class="btn" href="/eye-care/">Eye care guide</a></div></div>
+{img(s,'eyes-outdoors','A sunny park path lined with trees, with a child’s bike resting on the grass')}</div></section>
+
 <section class="sec" id="visit"><h2>How a visit works</h2><p class="sub">We're designing every visit around a simple idea: you should feel heard, and you should leave with a plan you understand.</p>
 <div class="steps"><div class="step"><h3>Walk in or book ahead</h3><p>A friendly front desk, short waits and a clinic close to where you live and work.</p></div>
 <div class="step"><h3>Talk it through</h3><p>A real conversation with your nurse and doctor about how you're doing, at home, at work and in between.</p></div>
@@ -130,6 +144,7 @@ def clearmeadow_body(s):
 <div class="d">{img(s,'family','A pediatric nurse listening to a young child’s heartbeat while the parent holds the child')}<div class="t"><h3>Kids and families</h3><p>Well-child visits, school and sports physicals, and a calm place for little ones.</p></div></div>
 <div class="d">{img(s,'ongoing','A doctor and a middle-aged woman reviewing a simple food and activity plan on paper at a table')}<div class="t"><h3>Ongoing conditions</h3><p>Steady help with diabetes, high blood pressure, asthma and other long-term conditions.</p></div></div>
 <div class="d">{img(s,'talk','Two people talking quietly in comfortable chairs in a softly lit counseling room')}<div class="t"><h3>Mind and mood</h3><p>Someone to talk to about stress, sleep, worry and low mood, and help finding licensed mental health care when you need it. We share awareness; we don't diagnose or treat mental illness. <a href="/mental-health/">Mental health awareness &rarr;</a></p></div></div>
+<div class="d">{img(s,'eyes-desk','A tidy desk by a window with a monitor at eye level, a separate keyboard and a plant')}<div class="t"><h3>Eye care</h3><p>Vision checks, screen and outdoor habits, and a link to an eye doctor when you need glasses or treatment.</p></div></div>
 <div class="d">{img(s,'women','A woman doctor talking warmly with a young woman patient in a clinic room')}<div class="t"><h3>Women's health</h3><p>Routine women's care, prenatal check-ins and honest answers to the questions people often save up.</p></div></div>
 <div class="d">{img(s,'lab','A clean small clinic lab counter with a microscope, sample rack and daylight')}<div class="t"><h3>Labs on site</h3><p>Simple tests done during your visit, so results come back fast and you aren't sent somewhere else.</p></div></div>
 </div>
@@ -183,6 +198,60 @@ GUIDE_SOURCES = [
     ("The importance of sending consumers' used lithium-ion batteries to electronic recyclers or hazardous waste collectors", "U.S. Environmental Protection Agency", "https://www.epa.gov/recycle/importance-sending-consumers-used-lithium-ion-batteries-electronic-recyclers-or-hazardous"),
     ("Pediatric edible cannabis exposures and acute toxicity: 2017 to 2021", "Tweet et al., Pediatrics, 2023", "https://doi.org/10.1542/peds.2022-057761"),
 ]
+
+# ---------------------------------------------------------------- Clearmeadow guide: holistic eye care
+EYE_SOURCES = [
+    ("Effect of time spent outdoors at school on the development of myopia among children in China: a randomized clinical trial", "He et al., JAMA, 2015", "https://jamanetwork.com/journals/jama/article-abstract/2441261"),
+    ("Myopia prevention and outdoor light intensity in a school-based cluster randomized trial", "Wu et al., Ophthalmology, 2018", "https://pubmed.ncbi.nlm.nih.gov/29371008/"),
+    ("Computers, digital devices and eye strain", "American Academy of Ophthalmology", "https://www.aao.org/eye-health/diseases/computer-usage"),
+    ("Lutein + zeaxanthin and omega-3 fatty acids for age-related macular degeneration: the AREDS2 randomized clinical trial", "AREDS2 Research Group, JAMA, 2013", "https://pubmed.ncbi.nlm.nih.gov/23644932/"),
+    ("Why eye exams are important", "Centers for Disease Control and Prevention", "https://cdc.gov/vision-health/about-eye-disorders/why-eye-exams-are-important.html"),
+    ("Will eye exercises cure myopia?", "American Academy of Ophthalmology", "https://www.aao.org/eye-health/ask-ophthalmologist-q/will-eye-exercises-cure-myopia"),
+    ("Vision training not proven to make vision sharper", "American Academy of Ophthalmology", "https://www.aao.org/eye-health/tips-prevention/vision-training-not-proven-to-make-vision-sharper"),
+    ("Randomized clinical trial of treatments for symptomatic convergence insufficiency in children", "Convergence Insufficiency Treatment Trial Study Group, Archives of Ophthalmology, 2008", "https://pubmed.ncbi.nlm.nih.gov/18852411/"),
+    ("Reduced daily eye patching effectively treats childhood's most common eye disorder", "National Eye Institute", "https://www.nei.nih.gov/about/news-and-events/news/reduced-daily-eye-patching-effectively-treats-childhoods-most-common-eye-disorder"),
+    ("World report on vision", "World Health Organization, 2019", "https://www.who.int/publications/i/item/9789241516570"),
+    ("Low-dose atropine eyedrops no better than placebo for slowing myopia progression", "National Institutes of Health, 2023", "https://www.nih.gov/news-events/news-releases/low-dose-atropine-eyedrops-no-better-placebo-slowing-myopia-progression"),
+]
+
+
+def eye_guide(s):
+    def r(*n): return "<sup>" + ",".join(f'<a href="#s{i}">{i}</a>' for i in n) + "</sup>"
+    src = "".join(f'<li id="s{i}"><a href="{esc(u)}" rel="noopener" target="_blank">{esc(t)}</a>. {esc(w)}.</li>' for i, (t, w, u) in enumerate(EYE_SOURCES, 1))
+    return GUIDE_CSS + f"""<article class="g"><a class="back" href="/">&larr; Clearmeadow</a>
+<p class="eyebrow">Health guide</p><h1>Holistic eye care</h1>
+<p class="lede">Your eyes are part of your whole health. Here is what the research says about keeping them healthy and comfortable, in plain words, with every source linked.</p>
+<div class="ph" style="border-radius:22px;overflow:hidden;margin:0 0 22px"><img src="/img/eyes-desk.webp" width="1200" height="800" alt="A tidy desk by a window with a monitor at eye level, a separate keyboard and a plant" fetchpriority="high"></div>
+
+<div class="rec"><h2>Eye care at Clearmeadow</h2><ol>
+<li><strong>Vision checks</strong> are part of a regular visit, in the same building as your checkup and the gym.</li>
+<li><strong>Daily habits</strong> that protect your eyes are part of your health plan.</li>
+<li><strong>An eye doctor when you need one.</strong> We don't make glasses or do eye surgery. For a prescription, glasses, contacts or any eye disease, we connect you with a licensed eye doctor.</li></ol></div>
+
+<h2>Habits the research supports</h2>
+<ul><li><strong>Get outside in daylight.</strong> In a school trial in China, adding about 40 minutes of outdoor time a day lowered new cases of nearsightedness over three years.{r(1)} A Taiwan trial tied the benefit to bright outdoor light.{r(2)}</li>
+<li><strong>Look far, blink often.</strong> We blink less when we stare at screens. Every 20 minutes, look about 20 feet away for 20 seconds. It eases strain and dryness.{r(3)}</li>
+<li><strong>Set up your screen well.</strong> Keep the screen about an arm's length away, slightly below eye level, with less glare. A separate monitor beats a laptop for long desk work.{r(3)}</li>
+<li><strong>Eat greens, color and fish.</strong> Leafy greens, eggs and fish carry nutrients found in the eye. A specific vitamin formula (AREDS2) helps only people already at risk of late macular degeneration, so ask before taking it.{r(4)}</li>
+<li><strong>Sleep and rest.</strong> Tired eyes feel drier and focus less easily.</li>
+<li><strong>Shade and protect.</strong> Wear a hat or sunglasses in strong sun, eye protection for power tools and sports, and never look at the sun.</li>
+<li><strong>Don't smoke.</strong> Smoking is linked to higher risk of cataract and macular degeneration.{r(10)}</li></ul>
+
+<h2>Regular eye exams</h2>
+<p>Many eye diseases, like glaucoma and diabetic eye disease, cause no symptoms early. A regular exam is the only way to catch them in time. People with diabetes should have a dilated eye exam every year.{r(5)}</p>
+<div class="heads"><p><strong>Get care right away</strong> for sudden vision loss, a curtain or shadow over your sight, a sudden shower of floaters or flashes, eye pain with redness, or a chemical in the eye. Go to an emergency room or call 911.</p></div>
+
+<h2>The honest truth about going without glasses</h2>
+<p>Many people hope their eyes will heal if they stop wearing glasses or train their eye muscles. The research says:</p>
+<ul><li><strong>Not supported:</strong> eye exercises or going without glasses do not reverse nearsightedness, farsightedness, astigmatism or age-related reading blur. These come from the shape of the eye and the lens, not weak muscles.{r(6,7)}</li>
+<li><strong>Supported:</strong> exercises do help some eye-teaming problems, like convergence insufficiency in children,{r(8)} and patching treats lazy eye when started young.{r(9)}</li>
+<li><strong>Still being studied:</strong> eye drops to slow nearsightedness in children. A large US trial found low-dose atropine was no better than placebo.{r(11)}</li></ul>
+<p>If you need glasses to drive safely, wear them.</p>
+
+<h2 id="sources">Sources</h2><ol class="src">{src}</ol>
+<p class="fine">This guide is public domain (<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener" target="_blank">CC0</a>): copy and share it freely. Each original source belongs to its authors. This guide is general health information, not medical advice. See an eye doctor for any vision problem.</p>
+</article>"""
+
 
 def cannabis_guide(s):
     def r(*n): return "<sup>" + ",".join(f'<a href="#s{i}">{i}</a>' for i in n) + "</sup>"
@@ -246,14 +315,14 @@ def cannabis_guide(s):
 CLEAR = dict(domain="clearmeadow.ai", name="Clearmeadow",
     title="Clearmeadow | Non-emergency clinic, open to all",
     desc="Clearmeadow is a non-emergency clinic open to all, with a small fee per visit, opening first in Seattle. Whole-person care built around prevention, with free public guides to screenings, food, movement, sleep and more.",
-    llms="Clearmeadow is a non-emergency clinic open to all, opening first in Seattle, Washington, built around whole-person preventive care. Each clinic visit has a small fee that pays the team (fees not set yet); emergencies go to 911. Each clinic also has an on-site workout space open to the public for a small per-visit fee, paid in cash, Bitcoin or gold. Free public-domain preventive care guides at /prevention/. Longer visits, the same small team of licensed doctors and nurses each time, checkups, family care, ongoing conditions, mental health awareness, women's health and on-site labs. Mental health AWARENESS pages at /mental-health/ (depression, anxiety, bipolar disorder, schizophrenia, PTSD, OCD, eating disorders, substance use, suicide warning signs, myths and stigma); the clinic shares awareness and helps people find licensed care but does not diagnose or treat mental illness. Crisis: call or text 988; emergencies 911. The first Seattle clinic is not open yet.",
-    nav=[("why", "Why"), ("prevention", "Prevention"), ("mental-health", "Mental health"), ("visit", "A visit"), ("care", "Care"), ("workout", "Workout"), ("team", "Team"), ("guides", "Guides")],
-    pages=lambda s, page, write, join: clearmeadow_prevention.build_prevention(s, page, write, join) + clearmeadow_mind.build_mind(s, page, write, join), foot='<a href="/prevention/">Prevention</a> <span aria-hidden="true">·</span> <a href="/mental-health/">Mental health</a> <span aria-hidden="true">·</span> <a href="/research/">Research</a> <span aria-hidden="true">·</span> ', llms_full=lambda: clearmeadow_prevention.glimmer_text() + '\n\n# Mental health awareness (awareness only, not diagnosis or treatment; crisis: call or text 988)\n\n' + clearmeadow_mind.text(),
+    llms="Clearmeadow is a non-emergency clinic open to all, opening first in Seattle, Washington, built around whole-person preventive care. Each clinic visit has a small fee that pays the team (fees not set yet); emergencies go to 911. Each clinic also has an on-site workout space open to the public for a small per-visit fee, paid in cash, Bitcoin or gold. Free public-domain preventive care guides at /prevention/. Longer visits, the same small team of licensed doctors and nurses each time, checkups, family care, ongoing conditions, mental health awareness, women's health and on-site labs. One-stop: checkups, mental health awareness, holistic eye care (vision checks, eye habits, referral to an eye doctor for glasses or treatment; guide at /eye-care/) and an on-site gym, all in the same building. Mental health AWARENESS pages at /mental-health/ (depression, anxiety, bipolar disorder, schizophrenia, PTSD, OCD, eating disorders, substance use, suicide warning signs, myths and stigma); the clinic shares awareness and helps people find licensed care but does not diagnose or treat mental illness. Crisis: call or text 988; emergencies 911. The first Seattle clinic is not open yet.",
+    nav=[("why", "Why"), ("prevention", "Prevention"), ("mental-health", "Mental health"), ("eyes", "Eye care"), ("visit", "A visit"), ("care", "Care"), ("workout", "Workout"), ("team", "Team"), ("guides", "Guides")],
+    pages=lambda s, page, write, join: clearmeadow_prevention.build_prevention(s, page, write, join) + clearmeadow_mind.build_mind(s, page, write, join), foot='<a href="/prevention/">Prevention</a> <span aria-hidden="true">·</span> <a href="/mental-health/">Mental health</a> <span aria-hidden="true">·</span> <a href="/eye-care/">Eye care</a> <span aria-hidden="true">·</span> <a href="/research/">Research</a> <span aria-hidden="true">·</span> ', llms_full=lambda: clearmeadow_prevention.glimmer_text() + '\n\n# Mental health awareness (awareness only, not diagnosis or treatment; crisis: call or text 988)\n\n' + clearmeadow_mind.text(),
     icon="<svg viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='#2e6b5e'/><path d='M4 24c4-3 8-3 12 0s8 3 12 0' stroke='#cfe8d8' stroke-width='2' fill='none' stroke-linecap='round'/><rect x='14' y='7' width='4' height='12' rx='1' fill='#fff'/><rect x='10' y='11' width='12' height='4' rx='1' fill='#fff'/></svg>",
     c=dict(bg="#f5f8f4", fg="#17261f", mut="#566660", card="#ffffff", line="#dde6df", a="#2e6b5e", aT="#f5f8f4", soft="#e3eee7",
            dbg="#101614", dfg="#eaf2ed", dmut="#9fb1a8", dcard="#17201c", dline="#26322d", da="#8fd0b9", daT="#101614", dsoft="#1b2722"),
     body=clearmeadow_body,
-    extra=[("cannabis", "Using cannabis more safely | Clearmeadow", "A sourced guide to lower-risk cannabis use: skip smoking, choose live rosin vapes or edibles, use reusable batteries, buy tested products and keep it away from kids.", cannabis_guide)])
+    extra=[("eye-care", "Holistic eye care | Clearmeadow", "Everyday eye care backed by research: outdoor time, screen breaks, food, sleep, sun protection, regular eye exams, and the honest truth about going without glasses.", eye_guide), ("cannabis", "Using cannabis more safely | Clearmeadow", "A sourced guide to lower-risk cannabis use: skip smoking, choose live rosin vapes or edibles, use reusable batteries, buy tested products and keep it away from kids.", cannabis_guide)])
 
 # ---------------------------------------------------------------- Evenharbor
 def evenharbor_body(s):
