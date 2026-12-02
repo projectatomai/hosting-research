@@ -28,6 +28,10 @@ Where things live
 - Diagram: paygrove.ai home + /how-it-works; shared snippet tools/paygrove-gen/bonus_diagram.html on every brand fair-pay page
   (Petgrove, Homegrove, Pureloo, Clothworks).
 
+## Signup: where the Bitcoin goes (Brad 2026-12-02)
+- After the passkey is made, step 2 asks: "Create a wallet for me" (default; non-custodial wallet made with the account, backup locked by the passkey via /api/vault) or "Use my own wallet" (paste an address; checked for bech32/bech32m checksum or base58 format; bonuses sent there each payday).
+- Changeable any time in Wallet > Where your bonus goes. Live: changing the payout address needs passkey re-confirm + 24-hour hold + notice (anti-hijack).
+
 ## Team chat (Brad 2026-12-02)
 - Part of the team app (web first): channels per company, messages, emoji reactions, GIFs, shout-outs. Warm and fun, not corporate.
 - Preview: sample channels; posts stay in the viewer's browser only. Live: Durable Object per company channel (WebSocket) + D1 history, R2 for images.

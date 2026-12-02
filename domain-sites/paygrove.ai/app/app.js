@@ -112,7 +112,8 @@ ratings: function(){
   '<div class="tile"><h3>Fair rules</h3><p>Teammate reviews are private, one per teammate per week, and you can’t review yourself. Low ratings are checked before they count. Ratings about prices, scheduling or company policy don’t count. You can dispute any rating within 14 days, and a disputed rating has no effect until it’s reviewed. <a href="/how-it-works/#disputes">How disputes work</a></p></div></div>';
 },
 wallet: function(){
-  return '<div class="pg"><div class="tile"><h3>Wallet balance</h3><div class="usd big">'+usd(walletBtc*BTC)+'</div>'+sub(walletBtc)+'<p>Held in Bitcoin, shown in dollars.</p></div>'+toggle()+
+  var dest = payout.mode==='own' ? '<b>Your own wallet</b><span>'+esc(short(payout.addr))+'. Bonuses are sent there each Friday.</span>' : '<b>Your Paygrove wallet</b><span>Made with your account. Your passkey locks its backup.</span>';
+  return '<div class="pg"><div class="tile"><h3>Where your bonus goes</h3><div class="row"><div class="l">'+dest+'</div><div class="r"><button class="btn o" style="min-height:44px;padding:8px 18px" data-payout>Change</button></div></div></div><div class="tile"><h3>Wallet balance</h3><div class="usd big">'+usd(walletBtc*BTC)+'</div>'+sub(walletBtc)+'<p>Held in Bitcoin, shown in dollars.</p></div>'+toggle()+
   '<div class="acts"><button class="btn" data-w="convert">Trade</button><button class="btn o" data-w="send">Send</button><button class="btn o" data-w="receive">Receive</button></div>'+
   '<div id="wbox"></div>'+
   '<div class="note">Preview: sending, receiving and trading are turned off until Paygrove opens. Nothing here moves real money.</div></div>';
@@ -181,13 +182,38 @@ function wallet(k){
   if(k==='send') b.innerHTML='<form class="tile fm" id="wform"><h3>Send Bitcoin</h3><label for="samt">Amount in dollars</label><input id="samt" inputmode="decimal" placeholder="$50.00"><label for="sto">To wallet address</label><input id="sto" autocomplete="off" placeholder="Paste or scan an address"><p class="small" id="sout"></p><button class="btn" type="submit">Review</button><p class="small res" role="status"></p><p class="small">Bitcoin sent to the wrong address can’t be pulled back. Send a small test first.</p></form>';
   if(k==='receive') b.innerHTML='<div class="tile"><h3>Receive Bitcoin</h3><p>Your wallet address appears here with a QR code. Sample shown, don’t send to it:</p><p style="word-break:break-all;font-family:ui-monospace,monospace;color:var(--fg)">bc1q-sample-address-not-real-0000000000</p></div>';
 }
+// Where bonuses go: a Paygrove wallet we create (backed up with the passkey) or the person's own wallet address.
+var payout={mode:'paygrove'};try{payout=JSON.parse(localStorage.getItem('pg-payout')||'null')||payout}catch(e){}
+function savePayout(){try{localStorage.setItem('pg-payout',JSON.stringify(payout))}catch(e){}}
+var B32='qpzry9x8gf2tvdw0s3jn54khce6mua7l';
+function b32ok(a){a=a.toLowerCase();var i=a.lastIndexOf('1');if(i<1||a.length>90)return false;var hrp=a.slice(0,i);if(hrp!=='bc'&&hrp!=='tb')return false;
+  var d=[];for(var j=i+1;j<a.length;j++){var v=B32.indexOf(a[j]);if(v<0)return false;d.push(v)}if(d.length<7)return false;
+  var G=[0x3b6a57b2,0x26508e6d,0x1ea119fa,0x3d4233dd,0x2a1462b3],c=1,vals=[];for(j=0;j<hrp.length;j++)vals.push(hrp.charCodeAt(j)>>5);vals.push(0);for(j=0;j<hrp.length;j++)vals.push(hrp.charCodeAt(j)&31);vals=vals.concat(d);
+  vals.forEach(function(v){var t=c>>>25;c=((c&0x1ffffff)<<5)^v;for(var k=0;k<5;k++)if((t>>>k)&1)c^=G[k]});c=c>>>0;
+  return d[0]===0?c===1:c===0x2bc830a3}
+function addrOk(a){a=(a||'').trim();if(/^(bc1|tb1)/i.test(a))return b32ok(a);return /^[13][a-km-zA-HJ-NP-Z1-9]{25,34}$/.test(a)}
+function short(a){return a.slice(0,8)+'…'+a.slice(-6)}
+function payoutForm(title,intro){return '<form class="fm" id="payout"><h2>'+title+'</h2><p class="small">'+intro+'</p>'+
+  '<label class="choice"><input type="radio" name="pm" value="paygrove" '+(payout.mode!=='own'?'checked':'')+'><span><b>Create a wallet for me</b><span class="small">Easiest. We set it up with your account, and your passkey locks its backup. Nothing to write down.</span></span></label>'+
+  '<label class="choice"><input type="radio" name="pm" value="own" '+(payout.mode==='own'?'checked':'')+'><span><b>Use my own wallet</b><span class="small">Paste the Bitcoin address of a wallet you already have. Bonuses go straight there.</span></span></label>'+
+  '<div id="ownbox"'+(payout.mode==='own'?'':' hidden')+'><label for="oaddr">Your Bitcoin wallet address</label><input id="oaddr" autocomplete="off" spellcheck="false" placeholder="bc1…" value="'+esc(payout.addr||'')+'"><p class="small" id="oerr" role="status"></p></div>'+
+  '<button class="btn" type="submit">Continue</button><p class="small">You can change this any time in Wallet.</p></form>'}
 var signedIn=true;try{signedIn=localStorage.getItem('pg-in')!=='0'}catch(e){}
 function gate(){
   var a=document.getElementById('app');
   if(signedIn){a.classList.remove('out');render(cur);return;}
   a.classList.add('out');
-  $('#panel').innerHTML='<form class="signin fm" id="signin"><h2>Welcome back</h2><p class="small">Sign in with your face or fingerprint. No username or password.</p><button class="btn" type="submit">Sign in with passkey</button><p class="small">New here, or got a new phone? Your company sends you a one-time setup link, and your phone saves a passkey.</p><p class="small">Preview: the button opens the sample account without a real passkey.</p></form>';
+  $('#panel').innerHTML='<form class="signin fm" id="signin"><h2>Welcome back</h2><p class="small">Sign in with your face or fingerprint. No username or password.</p><button class="btn" type="submit">Sign in with passkey</button><button class="btn o" type="button" data-new>I’m new: set up my account</button><p class="small">Got a new phone? Your company sends you a one-time setup link, and your phone saves a passkey.</p><p class="small">Preview: the button opens the sample account without a real passkey.</p></form>';
 }
-$('#panel').addEventListener('submit',function(e){if(e.target.id==='signin'){e.preventDefault();signedIn=true;try{localStorage.setItem('pg-in','1')}catch(x){}gate();}});
+$('#panel').addEventListener('submit',function(e){if(e.target.id==='signin'){e.preventDefault();signedIn=true;try{localStorage.setItem('pg-in','1')}catch(x){}gate();}
+  if(e.target.id==='newpk'){e.preventDefault();$('#panel').innerHTML=payoutForm('Where should your Bitcoin go?','Step 2 of 2. Your weekly Bitcoin bonus needs a wallet.');}
+  if(e.target.id==='payout'){e.preventDefault();var m=e.target.querySelector('input[name=pm]:checked').value;
+    if(m==='own'){var a=$('#oaddr').value.trim();if(!addrOk(a)){$('#oerr').textContent='That doesn’t look like a Bitcoin address. Copy it again from your wallet app.';$('#oaddr').focus();return;}payout={mode:'own',addr:a};}
+    else payout={mode:'paygrove'};
+    savePayout();signedIn=true;try{localStorage.setItem('pg-in','1')}catch(x){}var a2=document.getElementById('app');a2.classList.remove('out');cur='wallet';render('wallet');}
+});
+$('#panel').addEventListener('click',function(e){if(e.target.closest('[data-new]')){$('#panel').innerHTML='<form class="signin fm" id="newpk"><h2>Set up your account</h2><p class="small">Step 1 of 2. Open the setup link your company sent you, then save a passkey. Your face or fingerprint becomes your sign-in. No username or password.</p><button class="btn" type="submit">Create my passkey</button><p class="small">Preview: no real passkey is made.</p></form>';}
+  if(e.target.closest('[data-payout]')){$('#wbox').innerHTML='<div class="tile">'+payoutForm('Where your Bitcoin goes','Pick where your weekly Bitcoin bonus is paid.')+'</div>';}});
+$('#panel').addEventListener('change',function(e){if(e.target.name==='pm'){var b=$('#ownbox');if(b)b.hidden=e.target.value!=='own';}});
 render('home');gate();
 })();

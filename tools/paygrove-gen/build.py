@@ -241,7 +241,8 @@ write("how-it-works/index.html", head("/how-it-works/", "How Paygrove works | Wa
 </ul>
 
 <h2 id="wallet">7. Your wallet, your choice</h2>
-<p>Your bonuses land in a Bitcoin wallet in the app. You can keep them there, send them to another wallet you control, spend them where Bitcoin is accepted, or turn them into dollars through a supported provider. <a href="/learn/">Learn the basics</a> before you move anything.</p>
+<p>When you sign up, you choose where your Bitcoin goes: <b>we create a wallet for you</b> with your account (your passkey locks its backup, nothing to write down), or <b>you paste the address of a wallet you already have</b> and bonuses go straight there. You can switch any time.</p>
+<p>Bonuses paid to your Paygrove wallet land in the app. You can keep them there, send them to another wallet you control, spend them where Bitcoin is accepted, or turn them into dollars through a supported provider. <a href="/learn/">Learn the basics</a> before you move anything.</p>
 </div></section>
 ''' + FOOT)
 
