@@ -99,3 +99,4 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .skip{position:absolute;left:-9999px;top:8px;z-index:10;background:#fff;color:#000;padding:10px 16px;border-radius:999px}.skip:focus{left:12px}
 .coming{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:#e0a526;color:#1b1406;margin-left:6px;vertical-align:middle;letter-spacing:.04em}
 .dark .kick{color:var(--foam)!important}
+.hero .kick{font-size:13px;color:var(--foam);margin:0 0 14px;text-shadow:0 1px 10px rgba(0,0,0,.45)}

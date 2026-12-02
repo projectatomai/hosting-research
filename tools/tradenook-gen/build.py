@@ -2,7 +2,7 @@
 import pathlib, html, shutil
 D = pathlib.Path("tradenook.ai")
 HERE = pathlib.Path(__file__).parent
-LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1f2d1a"/><path d="M7 15 16 8l9 7v10H7z" fill="#9bc36b"/><path d="M11 20h4M13 18l2 2-2 2M21 22h-4M19 20l-2 2 2 2" stroke="#1f2d1a" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#f5f1e6"/><path d="M7 15 16 8l9 7v10H7z" fill="#4f6d2f"/><path d="M11 20h4M13 18l2 2-2 2M21 22h-4M19 20l-2 2 2 2" stroke="#f5f1e6" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 FAV = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231f2d1a'/%3E%3Cpath d='M7 15 16 8l9 7v10H7z' fill='%239bc36b'/%3E%3C/svg%3E"
 NAV = [("/how-it-works/", "How it works"), ("/nooks/", "Local nooks"), ("/good-trades/", "Good trades")]
 I = {
@@ -46,7 +46,7 @@ def page(path, title, desc, og, body, solid=False):
 HOW = steps([("Snap it","Take a photo of something you no longer need. We write the description for you."),("Match it","We show it to neighbors nearby and suggest fair trades both ways."),("Meet at the nook","Drop it off and pick up your trade at your local nook, any time it's open."),("Pass it on","Good things stay in use, and they stay close to home.")])
 
 # ---------- Home ----------
-home = hero("hero","A small green neighborhood trading shop on a city corner at golden hour, with neighbors trading plants and books out front","Tradenook",
+home = hero("hero","A small green neighborhood trading shop on a city corner at golden hour, with neighbors trading plants and books out front","Local trading, close to home",
   "Trade with your neighbors. Right around the corner.",
   "Tradenook is a friendly local marketplace for swapping and passing along good things, with a real neighborhood shop near you where trades happen face to face.",
   [("/how-it-works/","How it works"),("/nooks/","Find out about nooks")])
