@@ -1321,6 +1321,90 @@
    "size": "1536x1024",
    "prompt": "A small, flush, wall-mounted home control screen in a smooth soft-white composite wall near a front door, the screen showing only simple soft abstract colored tiles and circles with no text, a slim smart lock on the door nearby, a warm hallway with daylight",
    "common": "Photorealistic architectural photograph, natural light, true-to-life materials, calm and welcoming, clean modern design. A concept of a home made from matte composite panels in warm stone-gray and soft white with slim charcoal trim, no wood, no brick. No text, no words, no letters, no numbers, no logos, no signage, no watermarks."
+  },
+  {
+   "site": "freeshift.ai",
+   "id": "hero",
+   "size": "1536x1024",
+   "prompt": "a diverse group of six part-time team members in different work clothes (light green clinic scrubs, a canvas grocery apron, a navy home-services work shirt, a white kitchen jacket, a casual polo) walking and laughing together along a sunny tree-lined street in Austin, Texas in the morning, low-rise buildings and live oaks, candid"
+  },
+  {
+   "site": "freeshift.ai",
+   "id": "shift",
+   "size": "1536x1024",
+   "prompt": "a young man sitting on a front porch step tapping his phone to pick up a work shift for later that day, morning coffee beside him, relaxed smile, phone screen not readable"
+  },
+  {
+   "site": "freeshift.ai",
+   "id": "move",
+   "size": "1536x1024",
+   "prompt": "a woman in her twenties with a backpack and a small rolling suitcase walking through a bright modern train station, excited for a new city, candid"
+  },
+  {
+   "site": "freeshift.ai",
+   "id": "grocery",
+   "size": "1536x1024",
+   "prompt": "a smiling part-time team member in a canvas apron stocking fresh local produce in a bright neighborhood grocery store"
+  },
+  {
+   "site": "freeshift.ai",
+   "id": "clinic",
+   "size": "1536x1024",
+   "prompt": "a warm front-desk team member greeting a visitor at a calm, bright holistic health clinic with wood and plants"
+  },
+  {
+   "site": "freeshift.ai",
+   "id": "home",
+   "size": "1536x1024",
+   "prompt": "two home-services team members in navy work shirts installing storm shutters on a single-story Florida home on a sunny day"
+  },
+  {
+   "site": "freeshift.ai",
+   "id": "kitchen",
+   "size": "1536x1024",
+   "prompt": "cooks in white jackets working side by side at a clean, bright restaurant kitchen line, focused and friendly"
+  },
+  {
+   "site": "freeshift.ai",
+   "id": "austin",
+   "size": "1536x1024",
+   "prompt": "the Austin, Texas skyline across Lady Bird Lake at sunrise, people walking and jogging on the lakeside trail, kayaks on the water, no readable signs"
+  },
+  {
+   "site": "freeshift.ai",
+   "id": "gym",
+   "size": "1536x1024",
+   "prompt": "people of different ages working out in a bright, simple public workout space with wooden floors, kettlebells and a rowing machine, morning light"
+  },
+  {
+   "site": "freeshift.ai",
+   "id": "eyes",
+   "size": "1536x1024",
+   "prompt": "a calm eye-health visit: a holistic practitioner gently checking a smiling older man's eyes with a small handheld light in a bright clinic room with plants, no eye charts, no glasses"
+  },
+  {
+   "site": "freeshift.ai",
+   "id": "signup",
+   "size": "1536x1024",
+   "prompt": "a woman at her kitchen table signing up for work on a laptop in the morning, a mug and a plant nearby, relaxed, screen not readable"
+  },
+  {
+   "site": "freeshift.ai",
+   "id": "world",
+   "size": "1536x1024",
+   "prompt": "two team members greeting each other at a small sunny harbor in a coastal Central American town, cargo boxes on the dock, colorful buildings behind, candid"
+  },
+  {
+   "site": "freeshift.ai",
+   "id": "team",
+   "size": "1536x1024",
+   "prompt": "a mixed team of part-time workers having a short morning huddle outside a neighborhood grocery store, coffee cups, laughing"
+  },
+  {
+   "site": "freeshift.ai",
+   "id": "rating",
+   "size": "1536x1024",
+   "prompt": "a happy customer handing back a phone to a home-services worker at a front door after rating the visit, both smiling, screen not readable"
   }
  ]
 }
