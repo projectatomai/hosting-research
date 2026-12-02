@@ -34,6 +34,14 @@ Where things live
 - Money moves (send, convert) always show a review screen and ask for the passkey again (user verification required).
 - Risk: whoever gets a setup link can enroll a passkey. Links go only to the person's own phone/email, expire in 24 hours, and every new device shows in Security with a notice.
 
+## Tap to pay (Brad 2026-12-02)
+- No kiosks. Team members' phones running the Paygrove app take payment: the customer taps their phone (with the Paygrove app) to the team member's phone and approves in their own app, priced in USD, paid in Bitcoin.
+- Right after paying, the customer's app asks them to rate the visit. A great rating raises the team member's rating bonus, paid by the company (not a tip; no tip screens).
+- Android: phone-to-phone NFC works (Host Card Emulation on the payer, reader mode on the team phone). Web NFC works only in Chrome on Android.
+- iPhone: apps can't freely do phone-to-phone NFC. Card emulation needs Apple's NFC & SE entitlement and agreement (offered in some countries incl. the US since iOS 18.1); reading NDEF tags is allowed. Until that's approved: fallback is a one-time QR payment request (Bitcoin/Lightning invoice) on the team phone that the customer scans; Bluetooth/ultrasonic proximity is a later option.
+- Compliance: taking customer payments in Bitcoin = merchant payment processing. Use a licensed processor/custodian to receive and settle (and to convert to USD if the company wants), with sales tax and receipts as usual. Paygrove itself must not hold customer funds.
+- Preview: "Take payment" tab simulates the tap, shows the QR fallback and the customer's rating prompt. Nothing moves.
+
 ## Customer rating links
 - Token = base64url(JSON {v visit id, b brand, s service, p first name, d date, x expiry}) + "." + HMAC-SHA256 (12 bytes).
 - One rating per visit (D1 primary key), 14-day expiry, honeypot, IP hashed with the secret for fraud review.

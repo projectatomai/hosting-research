@@ -40,6 +40,7 @@ var chat={
 };
 try{var saved=JSON.parse(localStorage.getItem('pg-chat')||'null');if(saved)Object.keys(saved).forEach(function(k){chat[k]=(chat[k]||[]).concat(saved[k])});}catch(e){}
 var curCh='general';
+function qrArt(){var h='';for(var i=0;i<21*21;i++){var x=i%21,y=(i/21)|0;var f=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);var on=f?((x%14===0||x%14===6||y%14===0||y%14===6)||((x%14>1&&x%14<5)&&(y%14>1&&y%14<5))):((x*7+y*13+x*y)%3===0);h+='<i'+(on?' class="on"':'')+'></i>'}return h}
 var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 function msgHtml(m,i){
   var g=m.g&&GIFS.filter(function(x){return x.id===m.g})[0];
@@ -60,6 +61,12 @@ var toggle = function(){return '<label class="toggle"><input type="checkbox" id=
 var tax = function(gross){return gross*0.22 + gross*0.0765}; // sample: federal supplemental + FICA
 
 var views = {
+take: function(){
+  return '<div class="pg"><div><h2>Take a payment</h2><p class="small">Customers tap their phone to yours to pay with Bitcoin. Shown in dollars. No tip screen, ever.</p></div>'+
+  '<form class="tile fm" id="tform"><label for="tamt">Amount due (dollars)</label><input id="tamt" inputmode="decimal" value="64.00"><label for="tfor">For</label><input id="tfor" value="Dog grooming"><button class="btn" type="submit">Ready to tap</button></form>'+
+  '<div id="tbox"></div>'+
+  '<div class="tile"><h3>How it works</h3><p>1. Enter the amount and tap Ready. 2. The customer holds their phone near yours and approves in their Paygrove app. 3. Their app thanks them and asks them to rate the visit. A great rating raises your weekly bonus, paid by the company.</p><p>No tap? Show the QR code instead and they scan it.</p></div></div>';
+},
 team: function(){
   var ch = chans.map(function(c){return '<button class="ch" data-ch="'+c.id+'"'+(c.id===curCh?' aria-current="true"':'')+'><span>#</span>'+c.id+(c.unread&&c.id!==curCh?'<i>'+c.unread+'</i>':'')+'</button>'}).join('');
   var msgs = (chat[curCh]||[]).map(msgHtml).join('');
@@ -138,6 +145,8 @@ function render(tab){
 document.querySelector('.tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b){render(b.dataset.tab);$('#panel').focus({preventScroll:true});}});
 $('#panel').addEventListener('change',function(e){if(e.target.id==='tbtc'){showBtc=e.target.checked;try{localStorage.setItem('pg-btc',showBtc?'1':'0')}catch(x){}render(cur);}});
 $('#panel').addEventListener('click',function(e){
+  if(e.target.closest('[data-tap]')){document.getElementById('tbox').innerHTML='<div class="tile tap ok"><div class="big-ok">✓</div><h3>Paid</h3><p>Sample only, nothing moved. On the customer’s phone right now:</p><div class="cust"><b>Thanks for your visit!</b><span>How was your visit with '+me.name+'?</span><div class="custstars">★★★★★</div><span class="small">No tip. A great rating raises their bonus, and the company pays it.</span></div><p><a class="btn o" href="/rate/">Try the customer rating screen</a></p></div>';return;}
+  if(e.target.closest('[data-qr]')){document.getElementById('tqr').innerHTML='<div class="qr" aria-label="Sample payment QR code">'+qrArt()+'</div><p class="small">Sample QR. The real one is a one-time Bitcoin payment request for this amount.</p>';return;}
   var ch=e.target.closest('[data-ch]'); if(ch){curCh=ch.dataset.ch;chans.forEach(function(c){if(c.id===curCh)c.unread=0});render('team');scrollMsgs();return;}
   if(e.target.closest('[data-gifs]')){var gp=document.getElementById('gifs');gp.hidden=!gp.hidden;return;}
   var gf=e.target.closest('[data-gif]'); if(gf){post('',gf.dataset.gif);return;}
@@ -150,6 +159,8 @@ $('#panel').addEventListener('click',function(e){
 });
 $('#panel').addEventListener('submit',function(e){
   e.preventDefault();
+  if(e.target.id==='tform'){var a=parseFloat(document.getElementById('tamt').value)||0,f=esc(document.getElementById('tfor').value);
+    document.getElementById('tbox').innerHTML='<div class="tile tap"><div class="nfc" aria-hidden="true"><span></span><span></span><span></span></div><div class="usd">'+usd(a)+'</div>'+(showBtc?'<div class="btc">'+btcTxt(a/BTC)+'</div>':'')+'<p>'+f+'. Hold the customer’s phone near the top of yours.</p><div class="acts"><button class="btn" type="button" data-tap>Simulate a tap</button><button class="btn o" type="button" data-qr>Show QR code</button></div><div id="tqr"></div></div>';return;}
   if(e.target.id==='compose'){var v=document.getElementById('say').value.trim();if(v)post(v);return;}
   if(e.target.id==='dform'){e.target.innerHTML='<h3>Dispute sent</h3><p>Sample only. In the real app, the rating would be paused now and you’d get the reviewer’s decision in writing.</p>';return;}
   if(e.target.id==='wform'){var m=e.target.querySelector('.res');m.innerHTML='<b>Confirm with your face or fingerprint</b><br>Preview only: in the real app you’d check the amount and fee in dollars, confirm with your passkey, and then it goes through. Nothing was moved.';}

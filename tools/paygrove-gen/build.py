@@ -122,6 +122,7 @@ write("index.html", head("/", "Paygrove | Fair pay you can see", "Paygrove pays 
 <div class="card"><h3>Your ratings</h3><p>See each rating and dispute any you think is wrong.</p></div>
 <div class="card"><h3>Learn as you go</h3><p>Short lessons on fees, price swings, taxes and keeping it safe.</p></div>
 <div class="card"><h3>Team chat</h3><p>Channels for your crew, shout-outs, GIFs and shift swaps. Friendly, not corporate.</p></div>
+<div class="card"><h3>Tap to pay</h3><p>Customers tap their phone to a team member’s phone to pay, then rate the visit. No kiosks, no tip screens.</p></div>
 <div class="card"><h3>Passkey sign-in</h3><p>Your face or fingerprint is your login. No usernames, no passwords.</p></div>
 </div>
 <p style="margin-top:22px"><a class="btn" href="/app/">See the team app</a></p>
@@ -419,7 +420,7 @@ write("app/index.html", head("/app/", "Team app | Paygrove", "The Paygrove team 
 </div>
 <div class="app" id="app">
 <nav class="tabs" aria-label="Team app">
-<button data-tab="home" aria-current="page">Home</button><button data-tab="team">Team chat</button><button data-tab="pay">Pay</button><button data-tab="ratings">Ratings</button><button data-tab="wallet">Wallet</button><button data-tab="activity">Activity</button><button data-tab="learn">Learn</button><button data-tab="security">Security</button>
+<button data-tab="home" aria-current="page">Home</button><button data-tab="team">Team chat</button><button data-tab="take">Take payment</button><button data-tab="pay">Pay</button><button data-tab="ratings">Ratings</button><button data-tab="wallet">Wallet</button><button data-tab="activity">Activity</button><button data-tab="learn">Learn</button><button data-tab="security">Security</button>
 </nav>
 <div class="panel" id="panel" tabindex="-1" aria-live="polite"></div>
 </div>

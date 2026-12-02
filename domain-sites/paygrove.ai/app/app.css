@@ -73,3 +73,15 @@
 .signin{margin:30px auto;max-width:420px;text-align:center;justify-items:center}
 .signin .btn{width:100%;min-height:56px;font-size:18px}
 @media (max-width:700px){.chat{grid-template-columns:1fr;min-height:0}.chs{flex-direction:row;overflow-x:auto;scrollbar-width:none}.ch{flex:0 0 auto}.msgs{max-height:60vh}}
+/* Take payment */
+.tap{text-align:center;display:grid;justify-items:center;gap:6px}
+.nfc{position:relative;width:110px;height:110px;margin:6px auto 8px}
+.nfc span{position:absolute;inset:0;border:3px solid var(--ac);border-radius:999px;opacity:0;animation:ring 2.2s infinite}
+.nfc span:nth-child(2){animation-delay:.7s}.nfc span:nth-child(3){animation-delay:1.4s}
+@keyframes ring{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.nfc span{animation:none;opacity:.5}}
+.big-ok{width:72px;height:72px;border-radius:999px;background:var(--a);color:var(--on-a);display:grid;place-items:center;font-size:38px;font-weight:800}
+.cust{display:grid;gap:4px;max-width:320px;margin:8px auto;padding:18px;border-radius:24px;border:1px solid var(--line);background:var(--card)}
+.custstars{color:var(--gold);font-size:34px;letter-spacing:4px}
+.qr{display:grid;grid-template-columns:repeat(21,1fr);width:210px;height:210px;padding:12px;background:#fff;border-radius:16px;margin:10px auto}
+.qr i{display:block}.qr i.on{background:#0f3d2e}
