@@ -1,0 +1,15 @@
+{
+  // Simple page counter shared by our brand sites. No cookies, no IPs stored, no tracking:
+  // just one number per site + path. POST /api/count {path} adds one and returns the total;
+  // GET /api/count?path=/x returns the total. Add a route per domain as sites adopt it.
+  "name": "page-counter",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "petgrove.ai/api/count*", "zone_name": "petgrove.ai" }
+  ],
+  "d1_databases": [
+    { "binding": "DB", "database_name": "page-counts", "database_id": "6ff1ebae-6411-4a1a-a983-d1e15aa004f2" }
+  ]
+}
