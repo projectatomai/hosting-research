@@ -80,7 +80,7 @@ SITES['carryspan.ai'] = dict(
   ])
 
 SITES['clearmeadow.ai'] = dict(
-  intro="We are planning neighborhood clinics at no cost to patients, with a steady team who knows you. This is the public research behind that plan.",
+  intro="We are planning holistic neighborhood clinics at no cost to patients, built around prevention, with a steady team who knows you. This is the public research behind that plan. Our plain-language guides are at clearmeadow.ai/prevention.",
   items=[
     ("Continuity of care with doctors: a matter of life and death?", "Pereira Gray et al., BMJ Open", "2018", "https://pubmed.ncbi.nlm.nih.gov/29959146/",
      "A systematic review found that in most studies, seeing the same doctor over time was linked with fewer deaths. Knowing a patient well appears to be good medicine, not just good manners."),
@@ -90,6 +90,38 @@ SITES['clearmeadow.ai'] = dict(
      "A plain-language summary of the study above, and of the finding that the number of primary care doctors per person in the US has been falling."),
     ("Free and charitable clinics served 5.8 million people in 2022", "National Association of Free and Charitable Clinics", "2023", "https://www.globenewswire.com/news-release/2023/04/26/2655159/0/en/Free-and-Charitable-Clinics-Served-5-8-million-People-in-2022.html",
      "Free and charitable clinics across the US cared for millions of people in one year, many of them working adults who could not otherwise get regular care."),
+    ("Reduction in the incidence of type 2 diabetes with lifestyle intervention or metformin", "Diabetes Prevention Program Research Group, New England Journal of Medicine", "2002", "https://pubmed.ncbi.nlm.nih.gov/11832527/",
+     "In more than 3,000 adults with prediabetes, a program of modest weight loss and about 150 minutes of weekly activity cut new cases of type 2 diabetes by 58%, almost twice the effect of the medicine metformin (31%)."),
+    ("Daily steps and all-cause mortality: a meta-analysis of 15 international cohorts", "Paluch et al., Lancet Public Health", "2022", "https://pubmed.ncbi.nlm.nih.gov/35247352/",
+     "Pooling data from about 47,000 adults, people in the highest step group had roughly half the risk of dying during follow-up compared with the lowest. The benefit leveled off around 6,000 to 8,000 steps a day for older adults and 8,000 to 10,000 for younger adults."),
+    ("Exercise for preventing falls in older people living in the community", "Sherrington et al., Cochrane Database of Systematic Reviews", "2019", "https://pubmed.ncbi.nlm.nih.gov/30703272/",
+     "A review of more than 100 trials found that exercise programs, especially balance and strength training, reduced the rate of falls in older adults by about 23%."),
+    ("Reducing mortality from colorectal cancer by screening for fecal occult blood", "Mandel et al., New England Journal of Medicine", "1993", "https://pubmed.ncbi.nlm.nih.gov/8474513/",
+     "In the Minnesota trial of about 46,000 adults, yearly stool testing for hidden blood lowered deaths from colorectal cancer by about a third over 13 years. It helped show that simple screening saves lives."),
+    ("Reduced lung-cancer mortality with low-dose computed tomographic screening", "National Lung Screening Trial Research Team, New England Journal of Medicine", "2011", "https://doi.org/10.1056/NEJMoa1102873",
+     "Among more than 53,000 people with a heavy smoking history, yearly low-dose CT scans lowered lung cancer deaths by 20% compared with chest X-rays. This trial is the basis for today's lung screening recommendation."),
+    ("21st-century hazards of smoking and benefits of cessation in the United States", "Jha et al., New England Journal of Medicine", "2013", "https://pubmed.ncbi.nlm.nih.gov/23343063/",
+     "Smokers lost more than 10 years of life on average. People who quit before age 40 avoided about 90% of the extra risk of death from continued smoking."),
+    ("A randomized trial of intensive versus standard blood-pressure control", "SPRINT Research Group, New England Journal of Medicine", "2015", "https://doi.org/10.1056/NEJMoa1511939",
+     "In adults at high heart risk, aiming for a top blood pressure number below 120 instead of below 140 lowered major heart events and deaths. Keeping blood pressure in check is among the most effective prevention there is."),
+    ("Primary prevention of cardiovascular disease with a Mediterranean diet supplemented with extra-virgin olive oil or nuts", "Estruch et al. (PREDIMED), New England Journal of Medicine", "2018", "https://doi.org/10.1056/NEJMoa1800389",
+     "In about 7,400 adults at high heart risk in Spain, a Mediterranean-style diet with extra olive oil or nuts lowered heart attacks, strokes and heart deaths by about 30% compared with a reduced-fat diet."),
+    ("HPV vaccination and the risk of invasive cervical cancer", "Lei et al., New England Journal of Medicine", "2020", "https://pubmed.ncbi.nlm.nih.gov/32997908/",
+     "Following 1.7 million girls and women in Sweden, those vaccinated against HPV before age 17 had an 88% lower rate of invasive cervical cancer than those who were not vaccinated."),
+    ("Efficacy of an adjuvanted herpes zoster subunit vaccine in older adults", "Lal et al. (ZOE-50), New England Journal of Medicine", "2015", "https://doi.org/10.1056/NEJMoa1501184",
+     "In more than 15,000 adults 50 and older, the recombinant shingles vaccine prevented about 97% of shingles cases over about three years."),
+    ("Social relationships and mortality risk: a meta-analytic review", "Holt-Lunstad, Smith and Layton, PLoS Medicine", "2010", "https://doi.org/10.1371/journal.pmed.1000316",
+     "Across 148 studies and more than 300,000 people, those with stronger social relationships had about 50% better odds of survival over the study periods, an effect comparable to quitting smoking."),
+    ("Our epidemic of loneliness and isolation", "US Surgeon General's Advisory", "2023", "https://www.hhs.gov/sites/default/files/surgeon-general-social-connection-advisory.pdf",
+     "The Surgeon General described social disconnection as a public health concern linked with heart disease, stroke, dementia, depression and early death, and set out ways communities can rebuild connection."),
+    ("Sleep duration and all-cause mortality: a systematic review and meta-analysis of prospective studies", "Cappuccio et al., Sleep", "2010", "https://doi.org/10.1093/sleep/33.5.585",
+     "Pooling studies of more than a million people, regularly sleeping too little was linked with a higher risk of death. Regularly sleeping much longer than average was also linked with higher risk, and may signal other health problems."),
+    ("Alcohol use and burden for 195 countries and territories, 1990 to 2016", "GBD 2016 Alcohol Collaborators, The Lancet", "2018", "https://doi.org/10.1016/S0140-6736(18)31310-2",
+     "This global analysis found that the level of drinking that minimized overall health loss was zero, because risks such as cancer rise with any amount."),
+    ("Physical Activity Guidelines for Americans, 2nd edition", "US Department of Health and Human Services", "2018", "https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines",
+     "The federal guidelines summarize strong evidence that regular activity lowers the risk of heart disease, stroke, type 2 diabetes, several cancers, depression and dementia, and that some activity is better than none."),
+    ("USPSTF A and B recommendations", "US Preventive Services Task Force", "", "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation-topics/uspstf-a-and-b-recommendations",
+     "The independent national panel's current list of screenings, counseling and preventive medicines with good evidence of benefit. Most US health plans must cover them with no out-of-pocket charge."),
   ])
 
 SITES['clearwake.ai'] = dict(

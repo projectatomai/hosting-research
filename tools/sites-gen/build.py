@@ -1,7 +1,9 @@
 """Builds full sites for clearmeadow.ai, evenharbor.ai and carryspan.ai.
 Edit SITES below, run `python3 tools/sites-gen/build.py`, push main (Pages atom-domain-sites deploys).
 Images live in domain-sites/<domain>/img/*.webp (made by tools/sites-gen/gen.py, gpt-image-2.6)."""
-import os, json, html
+import os, json, html, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import clearmeadow_prevention  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "domain-sites")
 
@@ -54,7 +56,7 @@ def page(s, title, desc, body, path="/"):
 <style>{CSS % s['c']}</style></head><body><div class="wrap">
 <header><a class="brand" href="/">{s['icon'].replace('<svg ', '<svg aria-hidden="true" ', 1)}{esc(s['name'])}</a><nav>{''.join(f'<a href="/#{a}">{esc(t)}</a>' for a, t in s['nav'])}</nav></header>
 {body}
-<footer>&copy; {esc(s['name'])} <span aria-hidden="true">·</span> <a href="/careers/">Careers</a></footer>
+<footer>&copy; {esc(s['name'])} <span aria-hidden="true">·</span> {s.get('foot', '')}<a href="/careers/">Careers</a></footer>
 </div></body></html>"""
 
 def write(path, text):
@@ -69,28 +71,40 @@ def build(s):
     write(os.path.join(out, "privacy", "index.html"), page(s, f"Privacy | {s['name']}", f"How {s['name']} handles privacy.", priv, "/privacy/"))
     nf = '<section class="priv"><h1>Page not found</h1><p class="lede">That page isn\'t here. <a href="/">Go home</a>.</p></section>'
     write(os.path.join(out, "404.html"), page(s, f"Not found | {s['name']}", s["desc"], nf, "/404"))
+    extra = []
+    if s.get("pages"):
+        s["_out"] = out
+        extra = s["pages"](s, page, write, os.path.join)
     write(os.path.join(out, "robots.txt"), f"User-agent: *\nAllow: /\nSitemap: https://{s['domain']}/sitemap.xml\n")
-    write(os.path.join(out, "sitemap.xml"), f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://{s["domain"]}/</loc></url><url><loc>https://{s["domain"]}/privacy/</loc></url></urlset>\n')
-    write(os.path.join(out, "llms.txt"), f"# {s['name']}\n\n> {s['llms']}\n\n- [Home](https://{s['domain']}/)\n- [Privacy](https://{s['domain']}/privacy/)\n")
+    urls = ["/"] + extra + ["/privacy/"]
+    write(os.path.join(out, "sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>https://{s["domain"]}{u}</loc></url>' for u in urls) + '</urlset>\n')
+    llms = f"# {s['name']}\n\n> {s['llms']}\n\n- [Home](https://{s['domain']}/)\n" + ''.join(f"- [{u.strip('/').split('/')[-1].replace('-', ' ').capitalize()}](https://{s['domain']}{u})\n" for u in extra) + f"- [Privacy](https://{s['domain']}/privacy/)\n"
+    write(os.path.join(out, "llms.txt"), llms)
     for slug, t, dsc, fn in s.get("extra", []):
         write(os.path.join(out, slug, "index.html"), page(s, t, dsc, fn(s), f"/{slug}/"))
         sm = os.path.join(out, "sitemap.xml"); x = open(sm).read()
         write(sm, x.replace("</urlset>", f"<url><loc>https://{s['domain']}/{slug}/</loc></url></urlset>"))
         lt = os.path.join(out, "llms.txt"); open(lt, "a").write(f"- [{t.split(' | ')[0]}](https://{s['domain']}/{slug}/)\n")
+    if s.get("llms_full"):
+        open(os.path.join(out, "llms.txt"), "a").write("\n" + s["llms_full"]() + "\n")
     print("built", s["domain"])
 
 # ---------------------------------------------------------------- Clearmeadow
 def clearmeadow_body(s):
-    return f"""<section class="hero"><div><p class="eyebrow">Community clinics, now in planning</p><h1>Care that takes its time with you.</h1>
-<p class="lede">Clearmeadow is planning neighborhood clinics at no cost to patients, where a small, steady team of doctors and nurses gets to know you and looks after your whole health, not just today's symptom.</p>
-<div class="btns"><a class="btn" href="#visit">How a visit works</a><a class="btn ghost" href="#care">The care we're planning</a></div></div>
+    return f"""<section class="hero"><div><p class="eyebrow">Holistic community clinics, now in planning</p><h1>Care that keeps you well.</h1>
+<p class="lede">Clearmeadow is planning holistic neighborhood clinics at no cost to patients. A small, steady team looks after your whole self, body, mind, sleep, food and movement, and puts prevention first, so small problems never get the chance to grow.</p>
+<div class="btns"><a class="btn" href="/prevention/">Free preventive care guides</a><a class="btn ghost" href="#care">The care we're planning</a></div></div>
 {img(s,'hero','A doctor sitting at eye level with an older patient in a calm, sunlit clinic room, both smiling', prio=True)}</section>
 
 <section class="sec" id="why"><div class="split"><div><h2>Why we're building it</h2>
 <p>Too many people put off seeing a doctor. Maybe the wait is long, the visit is rushed, or the bill is a worry. Small problems grow into big ones that way.</p>
 <p>We want a clinic you'd actually go to: close to home, easy to walk into, and with enough time in every visit that you leave understanding your own health.</p>
-<div class="pills"><span class="pill">Longer visits</span><span class="pill">The same team each time</span><span class="pill">No cost to patients</span><span class="pill">Plain answers</span></div></div>
+<div class="pills"><span class="pill">Whole-person care</span><span class="pill">Prevention first</span><span class="pill">Longer visits</span><span class="pill">The same team each time</span><span class="pill">No cost to patients</span><span class="pill">Plain answers</span></div></div>
 {img(s,'waiting','A bright, quiet clinic waiting room with wood benches, plants and soft daylight')}</div></section>
+
+<section class="sec" id="prevention"><h2>Prevention comes first</h2><p class="sub">Most heart disease, type 2 diabetes and many cancers can be prevented or caught early. We've gathered the best public guidance into free, plain-language guides that anyone can read, print and share.</p>
+<div class="cards">{''.join(f'<a class="card" href="/prevention/{t[0]}/" style="text-decoration:none"><h3>{t[1]}</h3><p>{t[2]}</p></a>' for t in clearmeadow_prevention.TOPICS)}</div>
+<div class="btns" style="margin-top:22px"><a class="btn" href="/prevention/">See every guide</a><a class="btn ghost" href="/research/">The research</a></div></section>
 
 <section class="sec" id="visit"><h2>How a visit works</h2><p class="sub">We're designing every visit around a simple idea: you should feel heard, and you should leave with a plan you understand.</p>
 <div class="steps"><div class="step"><h3>Walk in or book ahead</h3><p>A friendly front desk, short waits and a clinic close to where you live and work.</p></div>
@@ -215,10 +229,11 @@ def cannabis_guide(s):
 </article>"""
 
 CLEAR = dict(domain="clearmeadow.ai", name="Clearmeadow",
-    title="Clearmeadow | Community clinics that take their time",
-    desc="Clearmeadow is planning neighborhood clinics at no cost to patients, with a steady team of doctors and nurses who look after your whole health.",
-    llms="Clearmeadow is planning neighborhood community clinics at no cost to patients: longer visits, the same small team of licensed doctors and nurses each time, checkups, family care, ongoing conditions, mental health support, women's health and on-site labs. In planning; no clinic is open yet.",
-    nav=[("why", "Why"), ("visit", "A visit"), ("care", "Care"), ("team", "Team"), ("guides", "Guides")],
+    title="Clearmeadow | Holistic community clinics, prevention first",
+    desc="Clearmeadow is planning holistic neighborhood clinics at no cost to patients, built around prevention, with free public guides to screenings, food, movement, sleep and more.",
+    llms="Clearmeadow is planning holistic neighborhood community clinics at no cost to patients, built around preventive care. Free public-domain preventive care guides at /prevention/. Longer visits, the same small team of licensed doctors and nurses each time, checkups, family care, ongoing conditions, mental health support, women's health and on-site labs. In planning; no clinic is open yet.",
+    nav=[("why", "Why"), ("prevention", "Prevention"), ("visit", "A visit"), ("care", "Care"), ("team", "Team"), ("guides", "Guides")],
+    pages=clearmeadow_prevention.build_prevention, foot='<a href="/prevention/">Prevention</a> <span aria-hidden="true">·</span> <a href="/research/">Research</a> <span aria-hidden="true">·</span> ', llms_full=clearmeadow_prevention.glimmer_text,
     icon="<svg viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='#2e6b5e'/><path d='M4 24c4-3 8-3 12 0s8 3 12 0' stroke='#cfe8d8' stroke-width='2' fill='none' stroke-linecap='round'/><rect x='14' y='7' width='4' height='12' rx='1' fill='#fff'/><rect x='10' y='11' width='12' height='4' rx='1' fill='#fff'/></svg>",
     c=dict(bg="#f5f8f4", fg="#17261f", mut="#566660", card="#ffffff", line="#dde6df", a="#2e6b5e", aT="#f5f8f4", soft="#e3eee7",
            dbg="#101614", dfg="#eaf2ed", dmut="#9fb1a8", dcard="#17201c", dline="#26322d", da="#8fd0b9", daT="#101614", dsoft="#1b2722"),
