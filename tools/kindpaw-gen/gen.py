@@ -10,7 +10,7 @@ only = set(sys.argv[2:])
 def run(it):
     dst = os.path.join(out, it["id"] + ".webp")
     if os.path.exists(dst): return "skip " + it["id"]
-    body = json.dumps({"model": model, "prompt": it["prompt"] + " " + cfg["common_" + it["common"] if "common" in it else "common"], "n": 1, "size": it["size"], "quality": "high"}).encode()
+    body = json.dumps({"model": model, "prompt": it["prompt"] + " " + (cfg["common_" + it["common"]] if "common" in it else cfg["common"]), "n": 1, "size": it["size"], "quality": "high"}).encode()
     req = urllib.request.Request("https://api.openai.com/v1/images/generations", data=body, headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
     try:
         r = json.load(urllib.request.urlopen(req, timeout=900))
