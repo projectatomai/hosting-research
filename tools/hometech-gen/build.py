@@ -329,6 +329,14 @@ def build(s, out, page, img, esc, write, os):
 <div class="fact"><b>Locked to the owner</b><p>A passkey needs the phone owner's face, fingerprint or phone code, so a lost phone does not open your door.</p></div>
 <div class="fact"><b>No cloud to break into</b><p>Researchers keep finding smart locks opened through weak apps and cloud accounts. Ours has neither. It talks only to your hub at home.</p></div></div></section>
 <section class="sec"><h2>Where things stand today, honestly</h2><p class="sub">Phones can already open some locks. In 2026 the industry released Aliro 1.0, a shared standard that lets a key in your phone's wallet open locks from many brands, and the first Aliro locks and keypads are on sale. Some locks on sale already unlock by face, usually tied to the maker's app and account. What no lock does yet is accept the ordinary passkeys people already use to sign in, keep Face Unlock fully local with no account at all, or let an owner share access with a simple invite link. That is the part we are building. Our lock will also support Aliro wallet keys, so it works with what phones already do.</p></section>
+<section class="sec"><h2>Built only on open standards</h2><p class="sub">Nothing in this lock depends on any one phone company. It does not use Apple Home Key, Apple Wallet or HomeKit, or any other company's private system. Every part runs on public standards anyone can use:</p>{table([
+ ("Passkeys", "FIDO2 and WebAuthn, open standards from the FIDO Alliance and the W3C, built into every major phone and browser"),
+ ("Face Unlock", "Our own on-lock face matching, with open-source models we publish"),
+ ("NFC cards and fobs", "ISO 14443 NFC, the open contactless standard"),
+ ("Home network", "Matter over Thread, open standards from the Connectivity Standards Alliance"),
+ ("Wallet keys (optional)", "Aliro, the alliance's open lock standard, so phones of any brand can use their built-in wallet"),
+ ("Our code", "Lock firmware and the hub page are public and free to copy"),
+], ("Part", "Open standard"))}</section>
 <section class="sec"><h2>How it is built</h2>{table([
  ("Face Unlock", "Unlocks automatically for a known face as you walk up. Depth camera with infrared light and liveness checks, matched on a secure chip inside the lock in under a second, works in the dark"),
  ("Bolt sensor", "Hall-effect sensor in the deadbolt tip and a magnet in the strike plate: confirms the door is closed and the bolt lines up with the strike hole before throwing, and that the bolt fully seated after"),
@@ -339,7 +347,7 @@ def build(s, out, page, img, esc, write, os):
  ("NFC cards and fobs", "Secure MIFARE DESFire EV3 cards and fobs with AES challenge on every tap, plus FIDO2 NFC security keys; 125 kHz cards refused"),
  ("Card sharing", "Add a card by tapping it once from the hub page; remove it from anywhere and it stops at once"),
  ("Passkey path", "Tap the lock's NFC tag or scan its small screen; the phone's normal passkey prompt (WebAuthn) signs a fresh challenge from the lock"),
- ("Wallet keys", "Aliro over NFC, Bluetooth and ultra-wideband, so phone and watch wallet keys work too"),
+ ("Wallet keys", "Optional: Aliro, the open multi-brand standard, over NFC, Bluetooth and ultra-wideband. No Apple Home Key or HomeKit dependency"),
  ("Who can enter", "Stored as public keys in a secure chip inside the lock, with schedules for each person"),
  ("Sharing", "Invite links from the home hub's local web page. No app, no account with us"),
  ("Home network", "Matter over Thread to the hub. Works with other Matter controllers too"),
