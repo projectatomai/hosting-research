@@ -55,7 +55,7 @@ def page(s, title, desc, body, path="/", ld=None):
     icon_uri = "data:image/svg+xml," + s["icon"].replace("<", "%3C").replace(">", "%3E").replace("#", "%23").replace('"', "'")
     nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if path.startswith(h) and h != "/" else ""}>{esc(t)}</a>' for h, t in s["nav"])
     ldj = f'<script type="application/ld+json">{json.dumps(ld)}</script>' if ld else ""
-    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    out = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="https://{d}{path}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{esc(s['name'])}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="https://{d}{path}"><meta property="og:image" content="https://{d}/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://{d}/img/og.jpg">
 <meta name="theme-color" content="{s['c']['bg']}"><link rel="icon" href="{icon_uri}">{ldj}
@@ -66,6 +66,12 @@ def page(s, title, desc, body, path="/", ld=None):
 </main>
 <footer><span>&copy; {esc(s['name'])}</span><a href="/fair-pay/">Fair pay</a><a href="/careers/">Careers</a><a href="/privacy/">Privacy</a><span class="count" id="pc" hidden></span></footer>
 </div><script src="/count.js" defer></script></body></html>"""
+    return rel(out, path)
+
+def rel(text, path):
+    depth = 0 if path in ("/", "/404") else path.strip("/").count("/") + 1
+    pre = "../" * depth or "./"
+    return text.replace('href="/', 'href="' + pre).replace('src="/', 'src="' + pre).replace('href="' + pre + '#', 'href="#')
 
 def write(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -125,7 +131,7 @@ def common(s, out, pages_list):
     write(os.path.join(out, "fair-pay", "index.html"), page(s, f"Fair pay and Bitcoin bonuses | {s['name']}", f"How {s['name']} pays its team: a guaranteed livable wage, weekly Bitcoin bonuses, no tipping, free customer ratings, and plain-language Bitcoin education.", fair_pay(s), "/fair-pay/"))
     write(os.path.join(out, "careers", "index.html"), page(s, f"Careers | {s['name']}", f"Careers at {s['name']}. Send us a short request to work with us.", careers(s), "/careers/"))
     write(os.path.join(out, "careers", "careers.js"), CAREERS_JS)
-    open(os.path.join(out, "careers", "index.html"), "a").write('<script src="/careers/careers.js" defer></script>\n')
+    open(os.path.join(out, "careers", "index.html"), "a").write('<script src="careers.js" defer></script>\n')
     priv = f"""<section class="priv"><h1 class="sm">Privacy</h1><p>{esc(s['name'])} keeps this site simple. We use no cookies, no ads and no tracking scripts, and we never sell information.</p>
 <h2>Page counts</h2><p>Each page keeps a simple visit count. We store only the page address and a running total, nothing about you.</p>
 <h2>What you send us</h2><p>If you send a careers request or a rating, we keep only what you write, and use it only to reply or to handle that rating.</p>
