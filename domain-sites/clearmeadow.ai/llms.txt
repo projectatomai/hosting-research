@@ -1,6 +1,6 @@
 # Clearmeadow
 
-> Clearmeadow is a free, non-emergency clinic open to all, opening first in Seattle, Washington, built around whole-person preventive care. Every clinic visit is free; emergencies go to 911. Each clinic also has an on-site workout space open to the public for a small per-visit fee, paid in cash, Bitcoin or gold. Free public-domain preventive care guides at /prevention/. Longer visits, the same small team of licensed doctors and nurses each time, checkups, family care, ongoing conditions, mental health support, women's health and on-site labs. The first Seattle clinic is not open yet.
+> Clearmeadow is a non-emergency clinic open to all, opening first in Seattle, Washington, built around whole-person preventive care. Each clinic visit has a small fee that pays the team (fees not set yet); emergencies go to 911. Each clinic also has an on-site workout space open to the public for a small per-visit fee, paid in cash, Bitcoin or gold. Free public-domain preventive care guides at /prevention/. Longer visits, the same small team of licensed doctors and nurses each time, checkups, family care, ongoing conditions, mental health support, women's health and on-site labs. The first Seattle clinic is not open yet.
 
 - [Home](https://clearmeadow.ai/)
 - [Prevention](https://clearmeadow.ai/prevention/)

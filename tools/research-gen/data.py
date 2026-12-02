@@ -145,7 +145,7 @@ SITES['chewandrinse.com'] = dict(
   ])
 
 SITES['clearmeadow.ai'] = dict(
-  intro="We are a free, non-emergency clinic open to all, opening first in Seattle, built around prevention, with a steady team who knows you. This is the public research behind that plan. Our plain-language guides are at clearmeadow.ai/prevention.",
+  intro="We are a non-emergency clinic open to all, with a small fee per visit, opening first in Seattle, built around prevention, with a steady team who knows you. This is the public research behind that plan. Our plain-language guides are at clearmeadow.ai/prevention.",
   items=[
     ("Continuity of care with doctors: a matter of life and death?", "Pereira Gray et al., BMJ Open", "2018", "https://pubmed.ncbi.nlm.nih.gov/29959146/",
      "A systematic review found that in most studies, seeing the same doctor over time was linked with fewer deaths. Knowing a patient well appears to be good medicine, not just good manners."),

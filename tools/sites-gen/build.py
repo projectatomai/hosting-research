@@ -91,22 +91,22 @@ def build(s):
 
 # ---------------------------------------------------------------- Clearmeadow
 def clearmeadow_body(s):
-    return f"""<section class="hero"><div><p class="eyebrow">Free non-emergency clinic · Opening first in Seattle</p><h1>A free clinic, open to everyone.</h1>
-<p class="lede">Clearmeadow is a free, non-emergency clinic open to all, opening first in Seattle, Washington. Everyone is welcome, and every visit is free. A small, steady team looks after your whole self, body, mind, sleep, food and movement, and puts prevention first, so small problems never get the chance to grow.</p>
+    return f"""<section class="hero"><div><p class="eyebrow">Non-emergency clinic · Opening first in Seattle</p><h1>A clinic open to everyone.</h1>
+<p class="lede">Clearmeadow is a non-emergency clinic open to all, opening first in Seattle, Washington. Everyone is welcome. Each visit has a small fee, which pays our team. A small, steady team looks after your whole self, body, mind, sleep, food and movement, and puts prevention first, so small problems never get the chance to grow.</p>
 <div class="btns"><a class="btn" href="/prevention/">Free preventive care guides</a><a class="btn ghost" href="#care">The care we'll offer</a></div></div>
 {img(s,'hero','A doctor sitting at eye level with an older patient in a calm, sunlit clinic room, both smiling', prio=True)}</section>
 
 <section class="sec" id="why"><div class="split"><div><h2>Why we're building it</h2>
 <p>Too many people put off seeing a doctor. Maybe the wait is long, the visit is rushed, or the bill is a worry. Small problems grow into big ones that way.</p>
-<p>We want a clinic you'd actually go to: close to home, easy to walk into, and with enough time in every visit that you leave understanding your own health.</p>
-<div class="pills"><span class="pill">Whole-person care</span><span class="pill">Prevention first</span><span class="pill">Longer visits</span><span class="pill">The same team each time</span><span class="pill">Free for everyone</span><span class="pill">Non-emergency care</span><span class="pill">Plain answers</span></div></div>
+<p>We want a clinic you'd actually go to: close to home, easy to walk into, with a small, simple fee per visit and enough time that you leave understanding your own health.</p>
+<div class="pills"><span class="pill">Whole-person care</span><span class="pill">Prevention first</span><span class="pill">Longer visits</span><span class="pill">The same team each time</span><span class="pill">Open to everyone</span><span class="pill">A small fee per visit</span><span class="pill">Non-emergency care</span><span class="pill">Plain answers</span></div></div>
 {img(s,'waiting','A bright, quiet clinic waiting room with wood benches, plants and soft daylight')}</div></section>
 
 <section class="sec" id="prevention"><h2>Prevention comes first</h2><p class="sub">Most heart disease, type 2 diabetes and many cancers can be prevented or caught early. We've gathered the best public guidance into free, plain-language guides that anyone can read, print and share.</p>
 <div class="cards">{''.join(f'<a class="card" href="/prevention/{t[0]}/" style="text-decoration:none"><h3>{t[1]}</h3><p>{t[2]}</p></a>' for t in clearmeadow_prevention.TOPICS)}</div>
 <div class="btns" style="margin-top:22px"><a class="btn" href="/prevention/">See every guide</a><a class="btn ghost" href="/research/">The research</a></div></section>
 
-<section class="sec" id="workout"><h2>A workout space, open to the public</h2><p class="sub">Movement is one of the best kinds of prevention, so every Clearmeadow clinic will have its own workout space on site. It's open to everyone, not just patients, for a small fee per visit, paid in cash, Bitcoin or gold. Clinic visits stay free.</p>
+<section class="sec" id="workout"><h2>A workout space, open to the public</h2><p class="sub">Movement is one of the best kinds of prevention, so every Clearmeadow clinic will have its own workout space on site. It's open to everyone, not just patients, for a small fee per visit, paid in cash, Bitcoin or gold. We'll share fees once they're set.</p>
 <div class="cards"><div class="card"><h3>Open to everyone</h3><p>Walk in, whether or not you're a patient. No membership and no contract.</p></div>
 <div class="card"><h3>Pay per visit</h3><p>A small fee each time you come, in cash, Bitcoin or gold. Nothing else.</p></div>
 <div class="card"><h3>Part of your care</h3><p>Your care team can build movement into your plan, right down the hall.</p></div></div></section>
@@ -144,7 +144,7 @@ def clearmeadow_body(s):
 <div class="card"><h3>Respect for everyone</h3><p>Everyone is welcome, whoever they are and wherever they come from.</p></div>
 <div class="card"><h3>Your information stays yours</h3><p>Health records kept private and shared only with your say-so.</p></div>
 <div class="card"><h3>Plain words</h3><p>No jargon. If something is unclear, we explain it again.</p></div></div></section>
-<p class="note">Clearmeadow is a free non-emergency clinic, open to all. Our first clinic will open in Seattle, Washington, and isn't open yet. For a medical emergency, call 911 or go to the nearest emergency room. This site isn't medical advice.</p>"""
+<p class="note">Clearmeadow is a non-emergency clinic, open to all, with a small fee per visit. Fees are still being set. Our first clinic will open in Seattle, Washington, and isn't open yet. For a medical emergency, call 911 or go to the nearest emergency room. This site isn't medical advice.</p>"""
 
 
 # ---------------------------------------------------------------- Clearmeadow guide: cannabis harm reduction
@@ -235,9 +235,9 @@ def cannabis_guide(s):
 </article>"""
 
 CLEAR = dict(domain="clearmeadow.ai", name="Clearmeadow",
-    title="Clearmeadow | Free non-emergency clinic, open to all",
-    desc="Clearmeadow is a free, non-emergency clinic open to all, opening first in Seattle. Whole-person care built around prevention, with free public guides to screenings, food, movement, sleep and more.",
-    llms="Clearmeadow is a free, non-emergency clinic open to all, opening first in Seattle, Washington, built around whole-person preventive care. Every clinic visit is free; emergencies go to 911. Each clinic also has an on-site workout space open to the public for a small per-visit fee, paid in cash, Bitcoin or gold. Free public-domain preventive care guides at /prevention/. Longer visits, the same small team of licensed doctors and nurses each time, checkups, family care, ongoing conditions, mental health support, women's health and on-site labs. The first Seattle clinic is not open yet.",
+    title="Clearmeadow | Non-emergency clinic, open to all",
+    desc="Clearmeadow is a non-emergency clinic open to all, with a small fee per visit, opening first in Seattle. Whole-person care built around prevention, with free public guides to screenings, food, movement, sleep and more.",
+    llms="Clearmeadow is a non-emergency clinic open to all, opening first in Seattle, Washington, built around whole-person preventive care. Each clinic visit has a small fee that pays the team (fees not set yet); emergencies go to 911. Each clinic also has an on-site workout space open to the public for a small per-visit fee, paid in cash, Bitcoin or gold. Free public-domain preventive care guides at /prevention/. Longer visits, the same small team of licensed doctors and nurses each time, checkups, family care, ongoing conditions, mental health support, women's health and on-site labs. The first Seattle clinic is not open yet.",
     nav=[("why", "Why"), ("prevention", "Prevention"), ("visit", "A visit"), ("care", "Care"), ("workout", "Workout"), ("team", "Team"), ("guides", "Guides")],
     pages=clearmeadow_prevention.build_prevention, foot='<a href="/prevention/">Prevention</a> <span aria-hidden="true">·</span> <a href="/research/">Research</a> <span aria-hidden="true">·</span> ', llms_full=clearmeadow_prevention.glimmer_text,
     icon="<svg viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='#2e6b5e'/><path d='M4 24c4-3 8-3 12 0s8 3 12 0' stroke='#cfe8d8' stroke-width='2' fill='none' stroke-linecap='round'/><rect x='14' y='7' width='4' height='12' rx='1' fill='#fff'/><rect x='10' y='11' width='12' height='4' rx='1' fill='#fff'/></svg>",
