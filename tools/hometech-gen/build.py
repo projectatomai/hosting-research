@@ -114,13 +114,13 @@ def build(s, out, page, img, esc, write, os):
     N = s["name"]
     paths = []
     tiles = f"""<div class="tiles">
-<a class="d" href="/lock/">{img("c-lock-hero", f"The {N} Passkey Lock on a front door")}<div class="t"><h3>Passkey Lock</h3><p>One of our first products. Unlocks when it recognizes your face, or with the passkey on your phone. Share access without handing out codes.</p></div></a>
+<a class="d" href="/lock/">{img("c-lock-hero", f"The {N} Passkey Lock on a front door")}<div class="t"><h3>Passkey Lock</h3><p>One of our first products. Face Unlock opens it as you walk up, and it locks itself when you leave. Share access without handing out codes.</p></div></a>
 <a class="d" href="/pool/">{img("tech-pool-core", f"The {N} all-in-one pool system beside a pool")}<div class="t"><h3>Pool system</h3><p>Pump, electric heater, filter and sanitizer in one quiet cabinet.</p></div></a>
 <a class="d" href="/hub/">{img("c-hub", f"The {N} home hub on a wall")}<div class="t"><h3>Home hub</h3><p>One small, open controller that runs your equipment at home, with no cloud.</p></div></a>
 <a class="d" href="/concepts/">{img("c-waterheater", "A heat-pump water heater concept")}<div class="t"><h3>What comes next</h3><p>A heat-pump water heater, an EV charger and a pool robot dock, built the same way.</p></div></a></div>"""
 
     hub = f"""{TECH_CSS}<section class="hero"><div><span class="eyebrow">Taylor, Texas</span><h1>Home equipment built to be repaired, not replaced</h1>
-<p class="lede">Based in Taylor, Texas, we design and make the equipment that keeps a home running. Our first products are the Passkey Lock, a front door lock that opens by face recognition or with the passkey on your phone, and an all-in-one electric pool system. Every product is modular. When a part wears out, you swap that part, not the whole thing.</p>
+<p class="lede">Based in Taylor, Texas, we design and make the equipment that keeps a home running. Our first products are the Passkey Lock, a front door lock that unlocks with Face Unlock as you walk up, locks itself when you walk away, and also opens with the passkey on your phone, and an all-in-one electric pool system. Every product is modular. When a part wears out, you swap that part, not the whole thing.</p>
 {STATUS}<div class="btns"><a class="btn" href="#lines">See the products</a><a class="btn ghost" href="/open-specs/">Open specs</a></div></div>
 {img("tech-pool-night", "A warm pool at blue hour beside a home", True)}</section>
 <section class="sec" id="lines"><h2>One idea, room by room</h2><p class="sub">Most home equipment is sealed shut and thrown out when one part fails. Ours is built from modules with standard connectors, so a technician, or you, can replace just the part that broke.</p>{tiles}</section>
@@ -235,12 +235,17 @@ def build(s, out, page, img, esc, write, os):
     write(os.path.join(out, "open-specs", "index.html"), page(s, f"Open specs | {N}", f"Open specs for {N} home technology: shared module rules, the energy hub protocol, repair guides, manufacturing plan and research. Public domain.", specs, "/open-specs/"))
     paths.append("/open-specs/")
     lock = f"""{TECH_CSS}<section class="hero"><div><span class="eyebrow">The {N} Passkey Lock</span><h1 class="sm">A front door that knows your face</h1>
-<p class="lede">Walk up and the door unlocks. A small camera on the lock recognizes your face, right on the lock, with nothing sent to the internet. Your phone's passkey works too. To let someone in, you send an invite and they add their own face or passkey. No codes to share, no app to download.</p>
+<p class="lede">Walk up and the door unlocks with Face Unlock. Walk away and it locks itself. A small camera on the lock recognizes your face, right on the lock, with nothing sent to the internet. Your phone's passkey works too. To let someone in, you send an invite and they add their own face or passkey. No codes to share, no app to download.</p>
 {STATUS}<div class="btns"><a class="btn" href="#share">How sharing works</a><a class="btn ghost" href="/open-specs/">Open specs</a></div></div>{img("c-lock-hero", f"The {N} Passkey Lock on a front door", True)}</section>
-<section class="sec"><h2>Face recognition, done at home</h2><div class="steps">
+<section class="sec"><h2>Face Unlock: walk up, walk in</h2><div class="steps">
 <div class="step"><h3>Walk up</h3><p>A motion sensor wakes the lock as you reach the door. No phone needed, even with full hands.</p></div>
 <div class="step"><h3>It checks it's really you</h3><p>A camera with a depth sensor and infrared light checks the shape of a real face, so a photo, a screen or a mask does not fool it, day or night.</p></div>
 <div class="step"><h3>The bolt turns</h3><p>Matching happens on a chip inside the lock in under a second. Your face is stored only as a protected math pattern on that chip, never as a photo and never in any cloud.</p></div></div></section>
+<section class="sec"><h2>Locks itself when you leave</h2><div class="steps">
+<div class="step"><h3>Door shut</h3><p>A sensor in the strike plate knows when the door is fully closed. The bolt never throws while the door is open, so it can't jam or lock against the frame.</p></div>
+<div class="step"><h3>You walk away</h3><p>Once the door is closed and no one is in front of it, a short timer starts. You choose the time on the hub page, 30 seconds by default.</p></div>
+<div class="step"><h3>It locks</h3><p>The bolt turns and the lock confirms it is secure. If anything blocks the bolt, it stops and alerts the hub.</p></div></div>
+<p class="sub" style="margin-top:14px">You can't be locked out by it: Face Unlock and your passkey still open the door, the inside thumb turn always works, and you can pause auto-lock while you carry groceries in.</p></section>
 <section class="sec"><h2>Or open it with your phone</h2><div class="steps">
 <div class="step"><h3>Tap</h3><p>Hold your phone near the lock, or just walk up if your phone supports hands-free.</p></div>
 <div class="step"><h3>Confirm</h3><p>Your phone asks for your face, fingerprint or phone code, like any passkey sign-in.</p></div>
@@ -248,14 +253,15 @@ def build(s, out, page, img, esc, write, os):
 <section class="sec split" id="share"><div><h2>Give someone access with a link</h2><p>Open your home hub's page in any browser and choose "Add a person." The hub makes a one-time invite link. You send it however you like. Your guest can add their face, their passkey, or both.</p>
 <p>Your guest opens the link and their phone makes a new passkey for your door, with their face or fingerprint. Only the public half of that passkey is sent to your lock. To add a face, the guest stands at the door once while the invite is open, and the lock learns it on the spot. Their face never leaves the lock. You pick when it works: always, weekdays from 9 to 5, or just this Saturday. Remove it any time and it stops working at once.</p></div>{img("c-lock-share", "A homeowner adding a guest's passkey from a simple web page")}</section>
 <section class="sec"><h2>Why passkeys are safer than codes</h2><div class="facts">
-<div class="fact"><b>Your face stays on the door</b><p>Face patterns are kept in a secure chip in the lock, encrypted, and can be wiped from the hub page in one tap. You can turn face recognition off at any time.</p></div>
+<div class="fact"><b>Your face stays on the door</b><p>Face patterns are kept in a secure chip in the lock, encrypted, and can be wiped from the hub page in one tap. You can turn Face Unlock off at any time.</p></div>
 <div class="fact"><b>Nothing to steal</b><p>A door code can be watched, guessed or passed on. A passkey's secret never leaves the phone, and the lock only stores the public half.</p></div>
 <div class="fact"><b>Every person is separate</b><p>Each guest has their own passkey, so you can see who came in and remove one person without changing anyone else's access.</p></div>
 <div class="fact"><b>Locked to the owner</b><p>A passkey needs the phone owner's face, fingerprint or phone code, so a lost phone does not open your door.</p></div>
 <div class="fact"><b>No cloud to break into</b><p>Researchers keep finding smart locks opened through weak apps and cloud accounts. Ours has neither. It talks only to your hub at home.</p></div></div></section>
-<section class="sec"><h2>Where things stand today, honestly</h2><p class="sub">Phones can already open some locks. In 2026 the industry released Aliro 1.0, a shared standard that lets a key in your phone's wallet open locks from many brands, and the first Aliro locks and keypads are on sale. Some locks on sale already unlock by face, usually tied to the maker's app and account. What no lock does yet is accept the ordinary passkeys people already use to sign in, keep face recognition fully local with no account at all, or let an owner share access with a simple invite link. That is the part we are building. Our lock will also support Aliro wallet keys, so it works with what phones already do.</p></section>
+<section class="sec"><h2>Where things stand today, honestly</h2><p class="sub">Phones can already open some locks. In 2026 the industry released Aliro 1.0, a shared standard that lets a key in your phone's wallet open locks from many brands, and the first Aliro locks and keypads are on sale. Some locks on sale already unlock by face, usually tied to the maker's app and account. What no lock does yet is accept the ordinary passkeys people already use to sign in, keep Face Unlock fully local with no account at all, or let an owner share access with a simple invite link. That is the part we are building. Our lock will also support Aliro wallet keys, so it works with what phones already do.</p></section>
 <section class="sec"><h2>How it is built</h2>{table([
- ("Face recognition", "Depth camera with infrared light and liveness checks, matched on a secure chip inside the lock in under a second, works in the dark"),
+ ("Face Unlock", "Unlocks automatically for a known face as you walk up. Depth camera with infrared light and liveness checks, matched on a secure chip inside the lock in under a second, works in the dark"),
+ ("Auto-lock", "Door-closed sensor in the strike plate plus a timer (30 seconds by default) after you walk away; never throws the bolt while the door is open"),
  ("Face privacy", "Stored only as an encrypted pattern on the lock, never a photo, never in a cloud; wipe or turn off any time"),
  ("Face sharing", "Guests enroll their own face at the door with a one-time invite from the hub"),
  ("Passkey path", "Tap the lock's NFC tag or scan its small screen; the phone's normal passkey prompt (WebAuthn) signs a fresh challenge from the lock"),
@@ -293,7 +299,7 @@ def build(s, out, page, img, esc, write, os):
 <div class="step"><h3>Certify and test in homes</h3><p>Lock safety and durability testing, then a small run on real doors in Taylor, Texas homes.</p></div></div></section>
 <section class="sec"><h2>Research behind this design</h2>{sources(SRC_LOCK)}</section>
 <section class="sec">{OPEN_NOTE}</section>"""
-    write(os.path.join(out, "lock", "index.html"), page(s, f"Passkey Lock | {N}", f"The {N} Passkey Lock: your door unlocks by face recognition or the passkey on your phone, matched locally, shared by invite link. No codes, no app, no cloud. Open design.", lock, "/lock/"))
+    write(os.path.join(out, "lock", "index.html"), page(s, f"Passkey Lock | {N}", f"The {N} Passkey Lock: your door unlocks with Face Unlock or the passkey on your phone, matched locally, shared by invite link. No codes, no app, no cloud. Open design.", lock, "/lock/"))
     paths.append("/lock/")
 
     hub_pg = f"""{TECH_CSS}<section class="hero"><div><span class="eyebrow">{N} home hub</span><h1 class="sm">One small box that runs it all, at home</h1>
@@ -380,7 +386,7 @@ def main():
              nav=[("/lock/", "Passkey Lock"), ("/pool/", "Pool"), ("/hub/", "Hub"), ("/how-swapping-works/", "Swapping"), ("/recycling/", "Recycling"), ("/concepts/", "Concepts"), ("/open-specs/", "Open specs")],
              desc=f"{NAME}, based in Taylor, Texas, designs modular home equipment built to be repaired, starting with the Passkey Lock and an all-in-one electric pool system.",
              careers="We're looking for people to join our team in Taylor, Texas: electrical, mechanical and firmware engineers, security engineers, pool and HVAC technicians, repair techs and builders. Tell us what you do and how we can reach you.",
-             llms=f"{NAME} (Taylor, Texas) designs and will make modular home equipment built to be repaired: an all-in-one electric pool system (variable-speed pump, R-290 heat-pump heater, filter, salt and UV sanitizer, controller) in slide-out drawers, the Passkey Lock (unlocks by local face recognition with depth/IR liveness checks, or a phone passkey via WebAuthn; owners share access by enrolling a guest's passkey from the hub; also Aliro wallet keys; Matter over Thread; no app, no cloud), and an open, local home hub; next a heat-pump water heater, EV charger and pool robot dock. All designs are open (CC0). In design; not for sale yet.")
+             llms=f"{NAME} (Taylor, Texas) designs and will make modular home equipment built to be repaired: an all-in-one electric pool system (variable-speed pump, R-290 heat-pump heater, filter, salt and UV sanitizer, controller) in slide-out drawers, the Passkey Lock (unlocks with local Face Unlock with depth/IR liveness checks, or a phone passkey via WebAuthn; owners share access by enrolling a guest's passkey from the hub; also Aliro wallet keys; Matter over Thread; no app, no cloud), and an open, local home hub; next a heat-pump water heater, EV charger and pool robot dock. All designs are open (CC0). In design; not for sale yet.")
     out = os.path.join(G.ROOT, DOMAIN)
     os.makedirs(os.path.join(out, "img"), exist_ok=True)
     src = os.path.join(G.ROOT, "homegrove.ai", "img")

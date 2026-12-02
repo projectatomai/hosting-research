@@ -1,6 +1,6 @@
 # Swapwell
 
-> Swapwell (Taylor, Texas) designs and will make modular home equipment built to be repaired: an all-in-one electric pool system (variable-speed pump, R-290 heat-pump heater, filter, salt and UV sanitizer, controller) in slide-out drawers, the Passkey Lock (unlocks by local face recognition with depth/IR liveness checks, or a phone passkey via WebAuthn; owners share access by enrolling a guest's passkey from the hub; also Aliro wallet keys; Matter over Thread; no app, no cloud), and an open, local home hub; next a heat-pump water heater, EV charger and pool robot dock. All designs are open (CC0). In design; not for sale yet.
+> Swapwell (Taylor, Texas) designs and will make modular home equipment built to be repaired: an all-in-one electric pool system (variable-speed pump, R-290 heat-pump heater, filter, salt and UV sanitizer, controller) in slide-out drawers, the Passkey Lock (unlocks with local Face Unlock with depth/IR liveness checks, or a phone passkey via WebAuthn; owners share access by enrolling a guest's passkey from the hub; also Aliro wallet keys; Matter over Thread; no app, no cloud), and an open, local home hub; next a heat-pump water heater, EV charger and pool robot dock. All designs are open (CC0). In design; not for sale yet.
 
 - https://swapwell.ai/
 - https://swapwell.ai/pool/
