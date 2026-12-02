@@ -493,7 +493,7 @@ SITES['sidestreetmakers.com'] = dict(
   ])
 
 SITES['tradenook.ai'] = dict(
-  intro="Tradenook helps neighbors swap, consign and pass along good things through local nooks and a simple app with a built-in Bitcoin wallet. Here is the public research on reuse, fair matching, Bitcoin and passkeys that shapes how we work.",
+  intro="Tradenook helps neighbors swap, consign and pass along good things through local nooks and a simple website with a built-in Bitcoin wallet. Here is the public research on reuse, fair matching, Bitcoin and passkeys that shapes how we work.",
   items=[
     ("Reducing and reusing basics", "U.S. Environmental Protection Agency", "", "https://www.epa.gov/recycle/reducing-and-reusing-basics",
      "Reusing things keeps them out of landfills and avoids the energy and materials needed to make new ones. The EPA ranks reuse above recycling for that reason."),
