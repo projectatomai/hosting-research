@@ -284,14 +284,15 @@ PLANS['commonwakemarine.org'] = dict(
 
 PLANS['tradenook.ai'] = dict(
     status='The app is in development, first neighborhoods are being chosen, and no nook is open yet.',
-    about=['Tradenook is a friendly local way to swap, trade and pass along good things. In the app you snap a photo, it writes the listing, and it finds fair trades nearby.',
-           'Tradenook also plans real neighborhood spaces, called nooks, with swap shelves, pickup lockers, a tool wall, a repair bench, a plant table and a community table.'],
+    about=['Tradenook helps neighbors swap, consign and pass along good things. In the app you snap a photo, it writes the listing, and it finds fair trades nearby. There is no haggling: the first offer that fits takes the item.',
+           'Tradenook also plans real neighborhood spaces, called nooks, with swap shelves, pickup lockers, a tool wall, a repair bench, a plant table, a community table, and a packing station for shipping small items.'],
     how=[('Snap', 'Take a photo and the app writes the listing.'),
-         ('Match', 'The app suggests fair trades with neighbors.'),
-         ('Meet at a nook', 'Swap in person or use a pickup locker.'),
+         ('Match', 'The app suggests fair trades with neighbors; the first offer that fits takes it.'),
+         ('Meet at a nook', 'Swap in person, use a pickup locker, or ship small items from the packing station.'),
+         ('Consign', 'Leave items at a nook and they are passed along for you.'),
          ('Repair and reuse', 'Fix things at the repair bench instead of throwing them out.')],
-    org=N('Tradenook', N('App team'), N('Nook leads', N('Swap shelves and lockers'), N('Repair bench'), N('Tool wall'), N('Plant and community tables'))),
-    decided=['Trade and swap only.', 'An app plus real neighborhood nooks.'],
+    org=N('Tradenook', N('App team'), N('Nook leads', N('Swap shelves and lockers'), N('Consignment'), N('Packing and shipping'), N('Repair bench'), N('Tool wall'), N('Plant and community tables'))),
+    decided=['No haggling: the first offer that fits takes the item.', 'An app plus real neighborhood nooks.', 'Consignment split 50-50.'],
     next=['Choose the first neighborhoods.', 'Open the first nook.'])
 
 PLANS['fieldofwhy.ai'] = dict(
