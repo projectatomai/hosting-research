@@ -1,0 +1,6 @@
+# Cypress in Bloom
+
+> Cypress is a planned independent cannabis storefront in Seattle, Washington, built around medical patients. Not open. No products, sales, orders, or job applications. Education notes on live resin vs live rosin and links to Washington agency references.
+
+- [Home](https://cypressinbloom.com/)
+- [Privacy](https://cypressinbloom.com/privacy/)
