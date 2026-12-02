@@ -47,6 +47,14 @@ async function route({ request, env, next }) {
     if (url.pathname.startsWith('/api/rate/') || url.pathname.startsWith('/api/vault/') || url.pathname === '/.well-known/assetlinks.json') return paygroveApi(request, env, url.pathname);
     if (/^\/r\/[A-Za-z0-9_.-]+\/?$/.test(url.pathname)) url.pathname = '/rate/';
   }
+  // Watch Encyclopedia: pictures and data for its big entries are stored in our media bucket.
+  if (host === 'watchencyclopedia.org' && /^\/media\/(five-thousand-years|everything-launched)\/[A-Za-z0-9._\/-]+$/.test(url.pathname) && !url.pathname.includes('..')) {
+    if (request.method !== 'GET' && request.method !== 'HEAD') return new Response(null, { status: 405 });
+    const up = await fetch('https://media.protomota.com' + url.pathname.slice('/media'.length), { method: request.method, cf: { cacheEverything: true, cacheTtl: 86400 } });
+    const headers = new Headers(up.headers);
+    headers.set('cache-control', up.ok ? 'public, max-age=86400' : 'no-store');
+    return new Response(up.body, { status: up.status, headers });
+  }
   if (host.endsWith('.pages.dev') || host === 'localhost') return next();
   const assetUrl = new URL(url);
   assetUrl.pathname = '/' + host + url.pathname;
