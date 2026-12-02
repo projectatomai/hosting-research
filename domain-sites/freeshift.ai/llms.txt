@@ -1,0 +1,13 @@
+# Freeshift
+
+> Freeshift is a staffing and consulting company headquartered in Austin, Texas. It hires each person once as an hourly employee and places them at many partner companies, in any city and country it serves. Team members start and stop work whenever they want, pick their own shifts, move between companies and cities freely, and work part-time up to 39 hours a week across all companies combined. They are paid by the hour at or above minimum wage, plus a Bitcoin bonus every day, paid automatically, with no tipping. Pay, shifts and ratings run on Paywell (paywell.company). Health care, eye care and a gym come through Clearmeadow holistic clinics (clearmeadow.ai). Sign-in uses passkeys only. Freeshift is opening now; shifts open as partner companies open.
+
+- https://freeshift.ai/
+- https://freeshift.ai/how-it-works/
+- https://freeshift.ai/anywhere/
+- https://freeshift.ai/companies/
+- https://freeshift.ai/health/
+- https://freeshift.ai/fair-pay/
+- https://freeshift.ai/careers/
+- https://freeshift.ai/privacy/
+- https://freeshift.ai/research/

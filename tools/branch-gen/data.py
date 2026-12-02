@@ -95,4 +95,6 @@ SITES = {
    'Anyone can open their own branch of Stridewell, fitting and building legs where they live, without asking us. Keep our name or choose your own. ' + PD, True),
  'swapwell.ai': ('Build your own',
    'Anyone can build, sell or repair our designs, or open their own branch of Swapwell, without asking us, and can give it a different name. ' + PD, False),
+ 'freeshift.ai': ('Open your own branch',
+   'Anyone can open their own branch of Freeshift in their own city, hiring and placing people the same way, without asking us. Keep our name or choose your own. ' + PD, True),
 }

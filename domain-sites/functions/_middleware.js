@@ -7,7 +7,7 @@ import { tradenookApi } from './tradenook-api.ts';
 import { NO_ORPHANS } from './_no-orphans.js';
 
 // Branch previews (<branch>.atom-domain-sites.pages.dev) for sites whose domain isn't attached yet.
-const PREVIEWS = { sidestreet: 'sidestreetmakers.com' };
+const PREVIEWS = { sidestreet: 'sidestreetmakers.com', freeshift: 'freeshift.ai' };
 
 const ALIASES = {
   'inkspring.si': 'inkspring.ai',

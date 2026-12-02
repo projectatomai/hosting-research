@@ -153,6 +153,20 @@ PLANS['platewell.ai'] = dict(
     decided=['Every worker, including every driver, is a Platewell employee. Nothing outsourced.', 'No third-party delivery apps.', 'All food sourced locally from partner farms.', 'Cooked from scratch on electric kitchens; no deep fryers.', 'No tipping.', 'Staff work only inside the restaurant. Nobody takes orders outside.', 'Guests order and pay ahead on our website. No cash and no cards at the restaurant.', 'The drive-through is pickup only.', 'All plans and recipes public domain.'],
     next=['Finish the menu in a test kitchen.', 'Sign the first partner farms.', 'Choose the first location.', 'Publish the full building and kitchen plans.', 'Test delivery zones and food temperatures.'])
 
+PLANS['freeshift.ai'] = dict(
+    status='Starting in Austin, Texas. We are setting up and will open shifts as our partner companies open.',
+    about=['Freeshift is a staffing and consulting company. We hire each person once, and they can then work at any of our partner companies, in any city where we operate, whenever they want.',
+           'Every team member is an hourly employee: part-time, up to 39 hours a week across every company combined, paid at least minimum wage, plus a Bitcoin bonus every day. Pay, shifts and ratings run on Paywell. Health care, eye care and the gym come through our holistic clinics.'],
+    how=[('Join once', 'Sign up online: tax forms, a live video ID check and E-Verify, approved in minutes.'),
+         ('Pick shifts', 'Every open shift at every partner company shows up; tap to take one.'),
+         ('Work anywhere', 'Move cities or switch companies from your phone; your ratings and tier come with you.'),
+         ('Get paid', 'Hourly wage every week, Bitcoin bonus every day, all through Paywell.'),
+         ('Companies pay us', 'Each partner company pays an hourly rate for the hours worked there, covering wages, taxes, insurance and bonuses.'),
+         ('Register everywhere', 'We register as the employer in each state and use local partners in other countries.')],
+    org=N('Freeshift', N('Team members', N('Explorer'), N('Builder'), N('Guide')), N('Partner companies'), N('Shift board on Paywell'), N('Payroll and taxes'), N('Workers\' compensation'), N('State and country registrations'), N('Consulting')),
+    decided=['One employer for everyone; nobody is a contractor.', 'Part-time only, up to 39 hours a week across all companies.', 'Start and stop anytime, move anywhere, switch companies freely.', 'Hourly pay plus a Bitcoin bonus every day. No tipping.', 'Headquarters in Austin, Texas.', 'Passkey sign-in only.'],
+    next=['Form the company in Texas.', 'Choose a multi-state payroll provider and enroll in E-Verify.', 'Buy workers\' compensation coverage.', 'Register in Washington and Florida.', 'Open the shift board on Paywell.'])
+
 PLANS['stridewell.ai'] = dict(
     status='In design. No Stridewell leg is available or cleared by a regulator yet.',
     about=['Stridewell designs legs: prosthetic legs for people with below-knee and above-knee amputations, and robotic legs (powered exoskeletons) that help people who cannot walk stand up and walk. We do not make wheelchairs.',
@@ -554,6 +568,7 @@ EARN = {
     'pureloo.ai': 'Pureloo plans to earn from each bidet it sells, and from replacement parts and battery packs over the life of the product. Every part is sold on its own, and worn packs come back to be rebuilt or recycled.',
     'everbuilt.ai': 'Families buy an Everbuilt home the way they would any house. Because we make every part ourselves in one factory, with no middle layers and almost no waste, more of what they pay goes into the house. Parts and modules can be swapped or remade later, so a home keeps its value for a very long time.',
     'platewell.ai': 'Guests pay on our website, from their own phone, for meals in the dining room, drive-through pickups and delivery. No cash or cards change hands at the restaurant. Because one kitchen cooks for all three, and we buy directly from partner farms instead of through layers of distributors and apps, more of what guests pay goes to the food and to the people who make it.',
+    'freeshift.ai': 'Each partner company pays Freeshift an hourly rate for the hours our team works there. That rate covers wages, payroll taxes, workers\' compensation, the daily bonuses and health care, with a small margin to run the company. Team members never pay anything to join.',
     'stridewell.ai': 'Stridewell plans to earn from each leg it builds and fits, and from service and parts over the life of the leg. Public and private health plans usually pay for prosthetic legs when a clinician shows they are needed.',
     'clothworks.ai': 'Clothworks sells its own clothes directly. Take-back returns become yarn for new clothes, which lowers what new material costs over time.',
     'laceless.ai': 'Laceless sells its own shoes directly. Returned shoes are ground into material for new soles and foam.',

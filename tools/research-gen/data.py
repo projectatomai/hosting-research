@@ -633,6 +633,32 @@ _ht = {}; exec(_ht_src, _ht)
 SITES['swapwell.ai'] = dict(
   intro="We design home equipment built to be repaired, starting with an all-in-one electric pool system. Here is the public research behind every design choice.",
   items=[(t, who, "", u, why) for t, who, u, why in _ht["SRC_POOL"]])
+SITES['freeshift.ai'] = dict(
+  intro="We are a staffing company that hires people once and lets them work at many companies, in many places, on their own schedule. Here is the public research behind how we hire, pay and place our team: flexible work, remote hiring checks, pay in Bitcoin, workers' compensation and the rules for shared employers. This is not legal or tax advice.",
+  items=[
+    ("Valuing alternative work arrangements", "Mas and Pallais, American Economic Review", "2017", "https://www.aeaweb.org/articles?id=10.1257/aer.20161500",
+     "In a hiring experiment for call-center jobs, most applicants would not pay much to set their own schedule, but a large minority valued flexibility highly, and nearly everyone strongly disliked schedules set at the employer's whim on short notice. It is why our shifts are picked by the person, never pushed on them."),
+    ("The value of flexible work: evidence from Uber drivers", "Chen, Chevalier, Rossi and Oehlsen, Journal of Political Economy", "2019", "https://www.journals.uchicago.edu/doi/10.1086/702171",
+     "Drivers who could start and stop work at any minute earned far more value from that flexibility than they would under fixed schedules. The study shows that letting people choose their hours is worth a lot to them, which is the core of how Freeshift works."),
+    ("Employment services: industry at a glance", "U.S. Bureau of Labor Statistics", "", "https://www.bls.gov/iag/tgs/iag5613.htm",
+     "Official data on the U.S. employment services industry, which includes staffing and temporary help companies: how many people it employs and what they earn. It is the industry we are joining, with a different model."),
+    ("Remote examination of documents for Form I-9", "U.S. Citizenship and Immigration Services", "", "https://www.uscis.gov/i-9-central/remote-examination-of-documents",
+     "Employers enrolled in E-Verify may check a new hire's identity and work documents over a live video call instead of in person. This is what lets us bring someone onto the team in one sitting, from anywhere."),
+    ("E-Verify", "U.S. Department of Homeland Security", "", "https://www.e-verify.gov/",
+     "The free federal service that confirms a new hire can legally work in the United States, usually within seconds. We enroll in it so every hire is checked the same way."),
+    ("IRS Notice 2014-21: virtual currency", "Internal Revenue Service", "2014", "https://www.irs.gov/pub/irs-drop/n-14-21.pdf",
+     "Wages paid in virtual currency such as Bitcoin are taxable to the worker and subject to withholding and payroll taxes, valued in dollars on the day they are paid. Our daily Bitcoin bonuses are treated as pay for exactly this reason."),
+    ("Publication 15 (Circular E), Employer's Tax Guide", "Internal Revenue Service", "", "https://www.irs.gov/publications/p15",
+     "The IRS guide to withholding, depositing and reporting employment taxes, including how extra pay like bonuses is taxed. Our payroll follows it for every state we work in."),
+    ("Fact Sheet 13: employment relationship under the FLSA", "U.S. Department of Labor, Wage and Hour Division", "", "https://www.dol.gov/agencies/whd/fact-sheets/13-flsa-employment-relationship",
+     "Explains who counts as an employee under federal wage law. Everyone on our team is an hourly employee, never a contractor, so minimum wage and every other wage protection applies."),
+    ("Employer shared responsibility provisions", "Internal Revenue Service", "", "https://www.irs.gov/affordable-care-act/employers/employer-shared-responsibility-provisions",
+     "Employers with 50 or more full-time-equivalent employees must offer health coverage to people averaging 30 or more hours a week, or may owe a payment. We track this rule as we grow."),
+    ("Workers' compensation for employers", "Texas Department of Insurance", "", "https://www.tdi.texas.gov/wc/employer/index.html",
+     "Texas is the only state where most private employers may choose not to carry workers' compensation. We carry it anyway, so anyone hurt at work is covered."),
+    ("Workers' compensation insurance", "Washington State Department of Labor & Industries", "", "https://lni.wa.gov/insurance/",
+     "In Washington, workers' compensation comes only from the state fund, not private insurers, with rates set by the kind of work. Every state we work in has its own rules like this, and we register in each one before the first shift."),
+  ])
 SITES['stridewell.ai'] = dict(
   intro="We design prosthetic legs and robotic legs. Here is the public research on limb loss, prosthetic and powered legs, exoskeletons and the new science of restoring walking. This is not medical advice.",
   items=[
