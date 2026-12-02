@@ -109,6 +109,43 @@ SRC_LOCK = [
   "Shows how tap-to-open systems can be attacked by relaying the radio signal. Our lock checks distance and timing and asks the phone owner to confirm with their face or fingerprint."),
 ]
 
+SRC_BOLT = [
+ ("ANSI/BHMA A156.40 Residential Deadbolts", "Builders Hardware Manufacturers Association", "https://buildershardware.com/ANSI-BHMA-Standards/Hardware-Highlights/A15640-2025-Residential-Deadbolts",
+  "The U.S. standard that grades home deadbolts for strength, wear and security, including how far the bolt must reach into the frame. Our bolt and its sensor tip are designed to meet the top grade."),
+ ("Door lock grades explained", "IPVM", "https://ipvm.com/reports/door-lock-quality-ratings-explained",
+  "A plain guide to what Grade 1, 2 and 3 mean for locks and why bolt throw and strength matter. It is why we start from a Grade 1 deadbolt body."),
+ ("Using Intelligent Auto-Lock with DoorSense", "August Home", "https://support.august.com/en_us/intelligent-auto-lock-with-doorsensetm-S1mg1DI1A_f.md",
+  "How one of the first smart locks uses a magnet and sensor to know the door is shut before auto-locking. It proves the idea works; we move the sensor into the bolt tip so it also checks alignment."),
+ ("How you'll benefit from the new Nuki door sensor", "Nuki", "https://nuki.io/nl/blog-nl/how-youll-benefit-from-the-new-nuki-door-sensor/",
+  "Explains door-open, door-closed and left-open alerts in a shipping smart lock. Most such sensors sit on the frame as a separate piece; ours is built into the bolt and strike."),
+ ("Tedee door sensor", "Tedee", "https://tedee.com/product-info/door-sensor/",
+  "Another frame-mounted door sensor that tells a smart lock when the door is shut. Useful for comparing size, battery life and how owners install them."),
+ ("Hall-effect sensors for position sensing (application note)", "Texas Instruments", "https://ti.com/lit/SBOA196",
+  "How a tiny Hall-effect sensor and a magnet measure position without touching, using very little power. This is the sensor type in our bolt tip."),
+ ("Low-power magnetic sensing for door and window position", "Texas Instruments", "https://ti.com/lit/SLYA057",
+  "Design guidance for battery-powered door and window sensors using magnets. It shaped our sensor's power budget so it can check the door many times a day on batteries."),
+ ("Matter Door Lock cluster: door state", "Matter specification (Google Home developer reference)", "https://developers.home.google.com/reference/kotlin/com/google/home/matter/standard/DoorLockTrait.DoorStateEnum",
+  "The shared smart home standard already has states for door open, door closed, door jammed and door ajar. Our lock reports exactly these, so any Matter app understands it."),
+]
+
+BOLT_SVG = """<div class="diagram"><svg viewBox="0 0 960 400" role="img" aria-labelledby="bsT"><title id="bsT">Top view of the deadbolt tip sensor lining up with the magnet in the strike plate</title>
+<g fill="none" stroke="currentColor" stroke-width="2">
+<rect x="40" y="120" width="320" height="160" rx="14"/>
+<rect x="360" y="170" width="200" height="60" rx="8" fill="var(--soft)"/>
+<rect x="520" y="180" width="30" height="40" rx="4" fill="var(--a)" stroke="none"/>
+<rect x="600" y="90" width="40" height="220" rx="4"/>
+<rect x="640" y="160" width="120" height="80" rx="6" stroke-dasharray="6 5"/>
+<rect x="645" y="185" width="18" height="30" rx="3" fill="currentColor" stroke="none"/>
+<path d="M560 200h40" stroke="var(--a)" stroke-width="3" stroke-dasharray="4 4"/></g>
+<g stroke="currentColor" stroke-width="1.2"><path d="M535 180v-60h-90"/><path d="M654 185v-95h120"/><path d="M460 230v70"/><path d="M700 240v60"/></g>
+<text x="60" y="150">Lock body</text><text class="m" x="60" y="170">motor, gears, secure chip</text>
+<text x="300" y="112">Bolt-tip sensor</text><text class="m" x="300" y="130">Hall-effect, sealed in the tip</text>
+<text x="780" y="86">Strike magnet</text><text class="m" x="780" y="104">tiny magnet in the strike plate</text>
+<text x="400" y="318">Stainless deadbolt</text><text class="m" x="400" y="336">1 inch throw</text>
+<text x="660" y="318">Strike hole</text><text class="m" x="660" y="336">the bolt must line up with it</text>
+<text x="40" y="380" class="m">Strong, centered signal = door shut and lined up, so the bolt throws. Weak or off-center = door open or shifted, so it stays put and alerts you.</text>
+</svg></div>"""
+
 # ---------- pages ----------
 def build(s, out, page, img, esc, write, os):
     N = s["name"]
@@ -246,6 +283,22 @@ def build(s, out, page, img, esc, write, os):
 <div class="step"><h3>You walk away</h3><p>Once the door is closed and no one is in front of it, a short timer starts. You choose the time on the hub page, 30 seconds by default.</p></div>
 <div class="step"><h3>It locks</h3><p>The bolt turns and the sensor confirms it went all the way into the strike. If the door has sagged or anything blocks the bolt, it pulls back, stays unlocked and sends an alert to the hub so you can fix the door.</p></div></div>
 <p class="sub" style="margin-top:14px">You can't be locked out by it: Face Unlock and your passkey still open the door, the inside thumb turn always works, and you can pause auto-lock while you carry groceries in.</p></section>
+<section class="sec"><h2>The sensor in the deadbolt</h2><p class="sub">Most smart locks guess the door is shut from a separate sensor stuck to the frame. Ours checks at the one spot that matters: where the bolt meets the strike.</p>{BOLT_SVG}</section>
+<section class="sec split"><div><h2>How it decides to lock</h2><p>A tiny sealed sensor in the tip of the deadbolt reads a small magnet set into the strike plate. When the door is closed, the magnet sits right in front of the bolt and the signal is strong and centered. When the door is open, there is no signal. When the door has sagged or swollen, the signal is there but off-center.</p>
+<p>The lock only throws the bolt on a strong, centered signal. After throwing, it checks again that the bolt reached all the way into the strike. If not, it pulls the bolt back, stays unlocked and tells you, so it never strains the motor or leaves you thinking you are locked when you are not.</p></div>{img("c-lock-bolt-sensor", "Close-up of a deadbolt tip with a tiny sensor lined up with a magnet in the strike plate")}</section>
+<section class="sec"><h2>What the lock tells you</h2>{table([
+ ("Door closed, lined up", "Auto-lock runs after you walk away."),
+ ("Door open", "Never locks. If left open longer than you choose, the hub lets you know."),
+ ("Door closed, out of line", "Stays unlocked and alerts you, showing which way the door has shifted, so it can be adjusted."),
+ ("Bolt blocked", "Pulls back at once, stays unlocked and reports the door as jammed."),
+ ("Bolt fully seated", "Confirms locked. This is the only time the hub shows the door as secure."),
+], ("What the sensor sees", "What the lock does"))}</section>
+<section class="sec">{gal(img, [
+ ("c-lock-bolt-sensor", "Bolt-tip sensor", "A sealed sensor in the end of the deadbolt."),
+ ("c-lock-strike", "Strike plate magnet", "A small magnet set into a standard strike plate."),
+ ("c-lock-misalign", "Caught out of line", "A sagging door: the bolt and strike don't match, so it won't lock."),
+])}</section>
+<section class="sec"><h2>Research behind the bolt sensor</h2>{sources(SRC_BOLT)}</section>
 <section class="sec"><h2>Or open it with your phone</h2><div class="steps">
 <div class="step"><h3>Tap</h3><p>Hold your phone near the lock, or just walk up if your phone supports hands-free.</p></div>
 <div class="step"><h3>Confirm</h3><p>Your phone asks for your face, fingerprint or phone code, like any passkey sign-in.</p></div>
