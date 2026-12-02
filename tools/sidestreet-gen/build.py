@@ -69,7 +69,7 @@ ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0
 MARK = ('<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2c5446"/>'
         '<path d="M9 8h3v15H9zM14 8h3v15h-3zM19 8h3v15h-3zM7 17h18v3H7z" fill="#f3efe6"/></svg>')
 
-NAV = '<nav><a href="/#chair">Adirondack</a><a href="/#lanai">Lanai collection</a><a href="/#bradenton">Bradenton</a><a href="/#factory">Factory</a></nav>'
+NAV = '<nav><a href="/#chair">The Lowline chair</a><a href="/#lanai">Lanai collection</a><a href="/#bradenton">Bradenton</a><a href="/#factory">Factory</a></nav>'
 FOOT = f'<footer>&copy; {NAME} <span aria-hidden="true">·</span> <a href="/privacy/">Privacy</a> <span aria-hidden="true">·</span> <a href="/careers/">Careers</a></footer>'
 DESC = "Low outdoor lounge furniture built around solid recycled-plastic lumber, replaceable boards, and removable cushions. Designed for Florida lanais."
 
@@ -119,53 +119,15 @@ index = head(f"{NAME} | Recycled-plastic furniture for the lanai", DESC, "/", '<
 <p class="status">Concept illustrations. Dimensions, testing and production are still ahead. Ordering is not open.</p>
 </section>
 
-<section class="sec" id="chair"><div class="split"><div><h2>The Side Street Adirondack</h2>
-<p class="sub">The wide, low, slat-back chair everyone knows, made from boards that look and feel like painted wood but are solid recycled plastic all the way through.</p>
-<ul class="ticks">
-<li><b>Solid synthetic lumber.</b> Thick boards of recycled HDPE plastic, blended with fine mineral particles for stiffness. No hollow shells and no particle board that swells when it gets wet.</li>
-<li><b>Color all the way through.</b> The color is mixed into the material, not painted on, so scratches don't show bare wood and there's nothing to peel.</li>
-<li><b>Weather proof.</b> Rain, snow, salt air and sprinklers don't hurt it. No rot, no splinters, no sanding, no staining, no sealing.</li>
-<li><b>Easy to clean.</b> Soap, water and a soft brush. That's the whole care routine.</li>
-<li><b>Heavy and steady.</b> Wide feet and real weight keep it planted on decks, docks and windy lawns.</li>
-</ul></div>
-<div class="shot"><img src="/img/chair.webp" width="1536" height="1024" alt="A single Cedar colored synthetic-wood Adirondack chair on a lawn" loading="lazy"></div></div></section>
-
-<section class="sec" id="lifetime"><h2>Built to last a lifetime</h2>
-<p class="sub">Most outdoor chairs end up at the curb because one part fails. We designed ours so that never has to happen.</p>
-<div class="grid">
-<div class="card"><h3>Materials that don't wear out</h3><p>Plastic lumber doesn't rot, crack or get eaten by insects, and it holds its color in years of sun.</p></div>
-<div class="card"><h3>Stainless steel throughout</h3><p>Every bolt, nut and washer is marine-grade stainless steel, so nothing rusts or stains the boards.</p></div>
-<div class="card"><h3>Bolted, never glued</h3><p>The whole chair comes apart with two wrenches. Nothing is glued, stapled or riveted in place.</p></div>
-<div class="card"><h3>Recycled again</h3><p>When a board finally does wear out, it can be ground up and made into new boards.</p></div>
-</div></section>
-
-<section class="sec" id="parts"><div class="split rev"><div class="shot"><img src="/img/parts.webp" width="1536" height="1024" alt="The boards and stainless steel bolts of a disassembled Adirondack chair laid out neatly on a workshop table" loading="lazy"></div>
-<div><h2>Every part replaceable</h2>
-<p class="sub">If a board gets cracked by a falling branch or a bolt goes missing, you replace that one piece, not the whole chair.</p>
-<ul class="ticks">
-<li><b>Numbered boards.</b> Each board carries a small part number on its underside, so a replacement fits exactly.</li>
-<li><b>Standard bolts.</b> We use common stainless carriage bolts, nuts and washers in everyday sizes, the kind any hardware store carries.</li>
-<li><b>Two wrenches, no special tools.</b> Swap a slat, an arm or a leg in a few minutes.</li>
-<li><b>Same parts for years.</b> We keep the design and part numbers the same, so a board made years from now still fits your chair.</li>
-<li><b>Tighten, don't toss.</b> If the chair ever feels loose, a quarter turn on the bolts makes it solid again.</li>
-</ul></div></div></section>
-
-<section class="sec" id="colors"><h2>Colors</h2>
-<p class="sub">Eight colors, each mixed all the way through the board. Mix and match chairs, leg rests and cushions however you like.</p>
-<div class="shot" style="margin-bottom:28px"><img src="/img/colors.webp" width="1536" height="1024" alt="A row of Adirondack chairs in white, gray, cedar, teak, green, blue, yellow and black on a wooden deck" loading="lazy"></div>
-<h3 class="swh">Chair and leg rest colors</h3>
-<ul class="sw">{''.join(sw(n, c, d) for n, c, d in CHAIR_COLORS)}</ul>
-<h3 class="swh">Cushion colors</h3>
-<ul class="sw">{''.join(sw(n, c) for n, c in CUSHION_COLORS)}</ul>
-</section>
-
-<section class="sec" id="comfort"><h2>Cushions and leg rests</h2>
-<p class="sub">Made to fit our chair exactly, so they sit right, stay put and look like they belong.</p>
+<section class="sec new-projects" id="chair" aria-labelledby="chair-title">
+<div class="section-intro"><div><p class="k">NEW CONCEPT / THE LOWLINE</p><h2 id="chair-title">The Lowline chair.</h2></div><p class="sub">An Adirondack in how it sits, not how it looks. We kept the low seat, gentle recline and easy arms. The fan back and bulky paddles are gone.</p></div>
+<figure class="feature"><img src="/img/lowline-chair.webp" width="1440" height="960" alt="Modern low lounge chair with a rectangular white horizontal-slat back, splayed legs, slim arms, and dark gray seat and lumbar cushions" loading="lazy"><figcaption><span>LOWLINE / 01</span><span>New chair concept</span></figcaption></figure>
 <div class="items">
-<article class="item"><div class="shot"><img src="/img/cushion.webp" width="1536" height="1024" alt="A fitted Sea Glass seat and back cushion on a white Adirondack chair" loading="lazy"></div><div class="t"><p class="k">Fitted cushions</p><h3>Seat and back cushion</h3><p>Shaped to the chair's curved back and sloped seat, with soft straps that loop around the slats so it doesn't slide or blow away. Quick-dry foam and fade-resistant outdoor fabric, with covers that zip off for washing.</p></div></article>
-<article class="item"><div class="shot"><img src="/img/legrest.webp" width="1536" height="1024" alt="A matching Lake Blue leg rest in front of a Lake Blue Adirondack chair" loading="lazy"></div><div class="t"><p class="k">Matching leg rest</p><h3>Adirondack leg rest</h3><p>A low, slatted leg rest built from the same boards and the same stainless bolts as the chair, in every chair color. It slides up to the chair to stretch out, or stands on its own as a footstool.</p></div></article>
-<article class="item"><div class="shot"><img src="/img/legcushion.webp" width="1536" height="1024" alt="A fitted Canvas colored cushion on an Adirondack leg rest" loading="lazy"></div><div class="t"><p class="k">Leg rest cushion</p><h3>Leg rest cushion</h3><p>A fitted pad for the leg rest in the same fabrics and colors as the chair cushions, so the whole set matches.</p></div></article>
-</div></section>
+<article class="item" id="parts"><div class="t"><p class="k">01 / FRAME</p><h3>Cut from flat stock</h3><p>Solid recycled-HDPE boards, a straight horizontal back, and visible stainless fasteners. A broken board should come off without tearing apart the whole frame.</p></div></article>
+<article class="item" id="comfort"><div class="t"><p class="k">02 / SEAT</p><h3>Low, not hard to get out of</h3><p>A cushioned seat and separate lumbar pad. The first prototype will test the recline, seat height and arm position with real people.</p></div></article>
+<article class="item" id="colors"><div class="t"><p class="k">03 / FINISH</p><h3>Chalk white and charcoal</h3><p>One finish for the first build: satin white recycled-plastic lumber and removable charcoal covers. The cleaner palette lets the shape do the work.</p></div></article>
+</div><p class="status">Design concept. Geometry, fasteners and safety have not yet been validated on a physical chair.</p></section>
+
 <section class="sec new-projects" id="bradenton" aria-labelledby="bradenton-title">
 <div class="split rev"><figure><div class="shot"><img src="/img/showroom-original.webp" width="1340" height="686" alt="Concept exterior for a small Florida furniture showroom with a covered display porch" loading="lazy"></div><figcaption>Original showroom concept. No location or opening date has been confirmed.</figcaption></figure>
 <div><p class="k">First storefront · Planned</p><h2 id="bradenton-title">Bradenton, Florida</h2>
@@ -175,7 +137,7 @@ index = head(f"{NAME} | Recycled-plastic furniture for the lanai", DESC, "/", '<
 <section class="sec new-projects" id="factory" aria-labelledby="factory-title">
 <p class="k">Local manufacturing · Planned</p><h2 id="factory-title">Built by us, near Bradenton</h2>
 <p class="sub">We plan to build our own furniture at a Side Street Makers factory near Bradenton, Florida. The factory will be separate from the showroom and will make the furniture and its replaceable parts.</p>
-<p class="status">The factory site and opening date have not been announced.</p></section>
+<p><a class="btn" href="/research/manufacturing/">Explore our manufacturing research <span aria-hidden="true">↗</span></a></p><p class="status">The factory site and opening date have not been announced.</p></section>
 </main><script type="application/ld+json">{{"@context":"https://schema.org","@type":"Organization","name":"{NAME}","url":"https://{D}/","logo":"https://{D}/img/og.jpg"}}</script>
 {FOOT}</div></body></html>"""
 
