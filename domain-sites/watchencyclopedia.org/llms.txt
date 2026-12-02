@@ -1,0 +1,13 @@
+# Watch Encyclopedia
+
+> A free, open, plain-language encyclopedia of watches.
+
+- [How they work](https://watchencyclopedia.org/how-watches-work/)
+- [Movements](https://watchencyclopedia.org/movements/)
+- [Complications](https://watchencyclopedia.org/complications/)
+- [Styles](https://watchencyclopedia.org/styles/)
+- [Materials](https://watchencyclopedia.org/materials/)
+- [History](https://watchencyclopedia.org/history/)
+- [Care](https://watchencyclopedia.org/care/)
+- [Glossary](https://watchencyclopedia.org/glossary/)
+- [About](https://watchencyclopedia.org/about/)

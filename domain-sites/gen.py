@@ -68,7 +68,9 @@ def page(d,dom,body,title,desc):
 {body}
 <footer><span>&copy; {e(d["name"])}</span></footer>
 </div></body></html>"""
+HAND_BUILT={"watchencyclopedia.org"}  # built by tools/watchencyclopedia-gen/build.py
 for dom,d in SITES.items():
+    if dom in HAND_BUILT: continue
     out=pathlib.Path(dom); out.mkdir(exist_ok=True); (out/"privacy").mkdir(exist_ok=True)
     cards="".join(f'<div class="card"><h2>{e(h)}</h2><p>{e(p)}</p></div>' for h,p in d["points"])
     cta=""
