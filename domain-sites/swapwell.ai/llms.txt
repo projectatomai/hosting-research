@@ -1,10 +1,11 @@
 # Swapwell
 
-> Swapwell designs and will make modular home equipment built to be repaired: an all-in-one electric pool system (variable-speed pump, R-290 heat-pump heater, filter, salt and UV sanitizer, controller) in slide-out drawers, and an open, local home hub; next a heat-pump water heater, EV charger and pool robot dock. All designs are open (CC0). In design; not for sale yet.
+> Swapwell (Austin, Texas) designs and will make modular home equipment built to be repaired: an all-in-one electric pool system (variable-speed pump, R-290 heat-pump heater, filter, salt and UV sanitizer, controller) in slide-out drawers, the Passkey Lock (opens with a phone passkey via WebAuthn; owners share access by enrolling a guest's passkey from the hub; also Aliro wallet keys; Matter over Thread; no app, no cloud), and an open, local home hub; next a heat-pump water heater, EV charger and pool robot dock. All designs are open (CC0). In design; not for sale yet.
 
 - https://swapwell.ai/
 - https://swapwell.ai/pool/
 - https://swapwell.ai/open-specs/
+- https://swapwell.ai/lock/
 - https://swapwell.ai/hub/
 - https://swapwell.ai/how-swapping-works/
 - https://swapwell.ai/recycling/

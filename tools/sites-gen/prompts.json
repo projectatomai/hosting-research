@@ -1405,6 +1405,48 @@
    "id": "rating",
    "size": "1536x1024",
    "prompt": "a happy customer handing back a phone to a home-services worker at a front door after rating the visit, both smiling, screen not readable"
+  },
+  {
+   "site": "swapwell.ai",
+   "id": "c-lock-hero",
+   "size": "1536x1024",
+   "prompt": "A slim modern matte graphite smart deadbolt on a warm wooden front door of a Florida home, small round dark glass reader with a soft amber ring of light, no keypad, a standard key slot below, porch plants, daylight",
+   "common": "Photorealistic architectural and lifestyle photograph, natural light, warm and calm, true-to-life detail. No text, no words, no letters, no logos, no signage text, no watermarks."
+  },
+  {
+   "site": "swapwell.ai",
+   "id": "c-lock-tap",
+   "size": "1536x1024",
+   "prompt": "Close-up of a hand holding a smartphone near a slim matte graphite smart deadbolt on a front door, the lock's amber light ring glowing, the phone screen showing only a soft abstract glow, evening porch light",
+   "common": "Photorealistic architectural and lifestyle photograph, natural light, warm and calm, true-to-life detail. No text, no words, no letters, no logos, no signage text, no watermarks."
+  },
+  {
+   "site": "swapwell.ai",
+   "id": "c-lock-share",
+   "size": "1536x1024",
+   "prompt": "A homeowner at a kitchen counter looking at a simple clean web page on a laptop with abstract shapes and toggles, a small home hub box on the wall behind, warm morning light, screen shows no readable text",
+   "common": "Photorealistic architectural and lifestyle photograph, natural light, warm and calm, true-to-life detail. No text, no words, no letters, no logos, no signage text, no watermarks."
+  },
+  {
+   "site": "swapwell.ai",
+   "id": "c-lock-exploded",
+   "size": "1536x1024",
+   "prompt": "Exploded product view of a smart deadbolt lock floating apart: outer reader face with round glass, a small green circuit board with a chip, a compact motor and gear pack, a slide-out tray of four AA batteries, a brass key cylinder and a stainless bolt, studio light on pale background",
+   "common": "Photorealistic architectural and lifestyle photograph, natural light, warm and calm, true-to-life detail. No text, no words, no letters, no logos, no signage text, no watermarks."
+  },
+  {
+   "site": "swapwell.ai",
+   "id": "c-lock-inside",
+   "size": "1536x1024",
+   "prompt": "The inside of a front door showing the interior half of a slim smart deadbolt with a thumb turn and a battery tray slid halfway out holding four AA batteries, soft daylight",
+   "common": "Photorealistic architectural and lifestyle photograph, natural light, warm and calm, true-to-life detail. No text, no words, no letters, no logos, no signage text, no watermarks."
+  },
+  {
+   "site": "swapwell.ai",
+   "id": "c-lock-guest",
+   "size": "1536x1024",
+   "prompt": "A smiling dog walker with a leashed dog at a Florida front door holding a phone near a slim smart deadbolt, the door just opening, afternoon light",
+   "common": "Photorealistic architectural and lifestyle photograph, natural light, warm and calm, true-to-life detail. No text, no words, no letters, no logos, no signage text, no watermarks."
   }
  ]
 }

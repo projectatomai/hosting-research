@@ -86,19 +86,43 @@ SRC_POOL = [
   "A review of natural refrigerants such as propane (R-290), which have very low climate impact. Our heater module is designed around a small, sealed R-290 circuit."),
 ]
 
+SRC_LOCK = [
+ ("Introducing Aliro 1.0: a unified standard for the access control ecosystem", "Connectivity Standards Alliance", "https://csa-iot.org/newsroom/introducing-aliro-1-0-a-unified-standard-to-transform-the-access-control-ecosystem/",
+  "The new shared standard, released in 2026, that lets a phone or watch wallet key open locks from many makers over NFC, Bluetooth and ultra-wideband. Our lock is designed to support it from day one."),
+ ("CSA Aliro 1.0: standardized access control between mobile device and door lock", "Samsung Research", "https://research.samsung.com/blog/CSA-Aliro-1-0-Standardized-Access-Control-between-Mobile-Device-and-Door-Lock",
+  "An engineer's walk-through of how Aliro works inside: how the phone and lock prove who they are to each other, and how keys are shared."),
+ ("Aliro 1.0 is out: here's everything integrators need to know", "CE Pro", "https://www.cepro.com/news/what-is-aliro-everything-you-need-to-know/625600/",
+  "A plain summary of what Aliro does and does not cover yet, and which phone makers and lock makers back it."),
+ ("Aliro is tackling one of the smart home's dumbest problems", "PCWorld", "https://www.pcworld.com/article/3048547/aliro-is-tackling-one-of-the-smartest-homes-dumbest-problems.html",
+  "Why every lock brand needing its own app has held smart locks back, and how a shared standard fixes it. It is the same reason our lock needs no app at all."),
+ ("Nuki Smart Lock and Keypad 2 NFC review", "MacRumors", "https://www.macrumors.com/review/nuki-keypad-2-nfc/",
+  "A hands-on review of one of the first Aliro-ready products. It shows phone-tap unlocking already works today with wallet keys."),
+ ("Aqara U400 review: HomeKit's futuristic smart lock has arrived", "9to5Mac", "https://9to5mac.com/2026/04/20/aqara-u400-review-homekits-futuristic-smart-lock-has-arrived/",
+  "A review of a lock that unlocks hands-free as you walk up, using ultra-wideband. It shows what good, fast phone unlocking feels like."),
+ ("Physical badge access meets passkeys: a technical guide", "Corbado", "https://corbado.com/blog/physical-badge-access-passkeys",
+  "Explains how passkeys (the FIDO2 sign-in standard) can be used to open doors, and the real limits today. Phones do not yet act as tap-to-open passkey cards on their own, so our design uses the phone's normal passkey prompt instead."),
+ ("Device-bound vs. synced credentials", "SciTePress (academic paper)", "https://scitepress.org/publishedPapers/2025/133806/pdf/index.html",
+  "Compares passkeys that stay on one device with passkeys that sync across a person's devices, and the security trade-offs of each. It shaped how our hub decides which passkeys to trust for a door."),
+ ("No key, no problem: vulnerabilities in Master Lock smart locks", "USENIX WOOT 2025", "https://www.usenix.org/conference/woot25/presentation/diao",
+  "Researchers found ways into popular smart locks through weak app and cloud design. It is why our lock has no cloud account and no lock-maker app."),
+ ("NFCGate: opening the door for NFC security research with a smartphone", "TU Darmstadt (arXiv)", "https://arxiv.org/pdf/2008.03913",
+  "Shows how tap-to-open systems can be attacked by relaying the radio signal. Our lock checks distance and timing and asks the phone owner to confirm with their face or fingerprint."),
+]
+
 # ---------- pages ----------
 def build(s, out, page, img, esc, write, os):
     N = s["name"]
     paths = []
     tiles = f"""<div class="tiles">
+<a class="d" href="/lock/">{img("c-lock-hero", f"The {N} Passkey Lock on a front door")}<div class="t"><h3>Passkey Lock</h3><p>One of our first products. Opens with the passkey already on your phone. Share access without handing out codes.</p></div></a>
 <a class="d" href="/pool/">{img("tech-pool-core", f"The {N} all-in-one pool system beside a pool")}<div class="t"><h3>Pool system</h3><p>Pump, electric heater, filter and sanitizer in one quiet cabinet.</p></div></a>
 <a class="d" href="/hub/">{img("c-hub", f"The {N} home hub on a wall")}<div class="t"><h3>Home hub</h3><p>One small, open controller that runs your equipment at home, with no cloud.</p></div></a>
 <a class="d" href="/concepts/">{img("c-waterheater", "A heat-pump water heater concept")}<div class="t"><h3>What comes next</h3><p>A heat-pump water heater, an EV charger and a pool robot dock, built the same way.</p></div></a></div>"""
 
-    hub = f"""{TECH_CSS}<section class="hero"><div><span class="eyebrow">Pool. Water. Home.</span><h1>Home equipment built to be repaired, not replaced</h1>
-<p class="lede">We design and make the equipment that keeps a home running, starting with an all-in-one electric pool system. Every product is modular. When a part wears out, you swap that part, not the whole thing.</p>
+    hub = f"""{TECH_CSS}<section class="hero"><div><span class="eyebrow">Austin, Texas</span><h1>Home equipment built to be repaired, not replaced</h1>
+<p class="lede">Based in Austin, Texas, we design and make the equipment that keeps a home running. Our first products are the Passkey Lock, a front door lock that opens with the passkey on your phone, and an all-in-one electric pool system. Every product is modular. When a part wears out, you swap that part, not the whole thing.</p>
 {STATUS}<div class="btns"><a class="btn" href="#lines">See the products</a><a class="btn ghost" href="/open-specs/">Open specs</a></div></div>
-{img("tech-pool-night", "A warm pool at blue hour beside a Florida home", True)}</section>
+{img("tech-pool-night", "A warm pool at blue hour beside a home", True)}</section>
 <section class="sec" id="lines"><h2>One idea, room by room</h2><p class="sub">Most home equipment is sealed shut and thrown out when one part fails. Ours is built from modules with standard connectors, so a technician, or you, can replace just the part that broke.</p>{tiles}</section>
 <section class="sec"><h2>How it fits together</h2><p class="sub">Each product works on its own and with other brands. Together, they share one open home hub that runs each machine at the best time: when power is cheapest, when your own solar has extra, or before a storm.</p>{SYSTEM_SVG}</section>
 <section class="sec"><h2>Our design rules</h2><div class="cards">
@@ -117,9 +141,9 @@ def build(s, out, page, img, esc, write, os):
 <div class="card"><h3>Heat-pump water heater</h3><p>A water heater with the same slide-out modules, heating water when power is cheapest.</p></div>
 <div class="card"><h3>EV charger module</h3><p>A charger with a swappable power unit that charges the car on your schedule.</p></div>
 <div class="card"><h3>Pool robot dock</h3><p>A cleaning robot that charges from the pool system and parks out of sight.</p></div>
-<div class="card"><h3>Storm mode</h3><p>When a storm is forecast, the hub heats water, cools the house and pauses the pool.</p></div></div></section>
+<div class="card"><h3>Storm mode</h3><p>When a storm is forecast, the hub heats water, cools the house, pauses the pool and checks every door is locked.</p></div></div></section>
 <section class="sec">{OPEN_NOTE}</section>"""
-    write(os.path.join(out, "index.html"), page(s, f"{N} | Home technology built to be repaired", f"{N} designs modular home equipment built to be repaired, starting with an all-in-one electric pool system and an open home hub. Open designs.", hub, "/"))
+    write(os.path.join(out, "index.html"), page(s, f"{N} | Home technology built to be repaired", f"{N}, based in Austin, Texas, designs modular home equipment built to be repaired, starting with the Passkey Lock and an all-in-one electric pool system. Open designs.", hub, "/"))
     paths.append("/")
 
     pool = f"""{TECH_CSS}<section class="hero"><div><span class="eyebrow">{N} pool system</span><h1 class="sm">Your whole pool pad in one quiet cabinet</h1>
@@ -202,7 +226,7 @@ def build(s, out, page, img, esc, write, os):
 <a class="d" href="/hub/">{img("c-hub", "The home hub")}<div class="t"><h3>Home hub</h3><p>Plug-in boards, sensors and a local web page.</p></div></a></div></section>
 <section class="sec"><h2>How we plan to make them</h2><div class="steps">
 <div class="step"><h3>Design in the open</h3><p>Drawings, specs and test results go public as they are made.</p></div>
-<div class="step"><h3>Prototype and test</h3><p>Small batches built and tested in real homes and real Florida weather.</p></div>
+<div class="step"><h3>Prototype and test</h3><p>Small batches built and tested in real homes, in Texas heat and Florida storms.</p></div>
 <div class="step"><h3>Certify</h3><p>Independent safety testing for every product before any sale.</p></div>
 <div class="step"><h3>Build in the U.S.</h3><p>Final assembly and module rebuilds in our own U.S. workshop, using the best cells and parts we can source.</p></div>
 <div class="step"><h3>Install and care</h3><p>Licensed installers fit our products, and our own technicians maintain and rebuild them.</p></div></div></section>
@@ -210,6 +234,60 @@ def build(s, out, page, img, esc, write, os):
 <section class="sec">{OPEN_NOTE}</section>"""
     write(os.path.join(out, "open-specs", "index.html"), page(s, f"Open specs | {N}", f"Open specs for {N} home technology: shared module rules, the energy hub protocol, repair guides, manufacturing plan and research. Public domain.", specs, "/open-specs/"))
     paths.append("/open-specs/")
+    lock = f"""{TECH_CSS}<section class="hero"><div><span class="eyebrow">The {N} Passkey Lock</span><h1 class="sm">A front door that opens with your passkey</h1>
+<p class="lede">Your phone already holds passkeys, the secure sign-in that replaces passwords. Our lock uses one to open your door. To let someone in, you add their passkey from your home hub. No codes to share, no fingerprints to enroll, no app to download.</p>
+{STATUS}<div class="btns"><a class="btn" href="#share">How sharing works</a><a class="btn ghost" href="/open-specs/">Open specs</a></div></div>{img("c-lock-hero", f"The {N} Passkey Lock on a front door", True)}</section>
+<section class="sec"><h2>Open the door in two seconds</h2><div class="steps">
+<div class="step"><h3>Tap</h3><p>Hold your phone near the lock, or just walk up if your phone supports hands-free.</p></div>
+<div class="step"><h3>Confirm</h3><p>Your phone asks for your face, fingerprint or phone code, like any passkey sign-in.</p></div>
+<div class="step"><h3>Open</h3><p>The lock checks the signature and turns the bolt. Nothing secret ever leaves your phone.</p></div></div></section>
+<section class="sec split" id="share"><div><h2>Give someone access with a link</h2><p>Open your home hub's page in any browser and choose "Add a person." The hub makes a one-time invite link. You send it however you like.</p>
+<p>Your guest opens the link and their phone makes a new passkey for your door, with their face or fingerprint. Only the public half of that passkey is sent to your lock. You pick when it works: always, weekdays from 9 to 5, or just this Saturday. Remove it any time and it stops working at once.</p></div>{img("c-lock-share", "A homeowner adding a guest's passkey from a simple web page")}</section>
+<section class="sec"><h2>Why passkeys are safer than codes</h2><div class="facts">
+<div class="fact"><b>Nothing to steal</b><p>A door code can be watched, guessed or passed on. A passkey's secret never leaves the phone, and the lock only stores the public half.</p></div>
+<div class="fact"><b>Every person is separate</b><p>Each guest has their own passkey, so you can see who came in and remove one person without changing anyone else's access.</p></div>
+<div class="fact"><b>Locked to the owner</b><p>A passkey needs the phone owner's face, fingerprint or phone code, so a lost phone does not open your door.</p></div>
+<div class="fact"><b>No cloud to break into</b><p>Researchers keep finding smart locks opened through weak apps and cloud accounts. Ours has neither. It talks only to your hub at home.</p></div></div></section>
+<section class="sec"><h2>Where things stand today, honestly</h2><p class="sub">Phones can already open some locks. In 2026 the industry released Aliro 1.0, a shared standard that lets a key in your phone's wallet open locks from many brands, and the first Aliro locks and keypads are on sale. What no lock does yet is accept the ordinary passkeys people already use to sign in, or let an owner share access simply by adding a guest's passkey. That is the part we are building. Our lock will also support Aliro wallet keys, so it works with what phones already do.</p></section>
+<section class="sec"><h2>How it is built</h2>{table([
+ ("Passkey path", "Tap the lock's NFC tag or scan its small screen; the phone's normal passkey prompt (WebAuthn) signs a fresh challenge from the lock"),
+ ("Wallet keys", "Aliro over NFC, Bluetooth and ultra-wideband, so phone and watch wallet keys work too"),
+ ("Who can enter", "Stored as public keys in a secure chip inside the lock, with schedules for each person"),
+ ("Sharing", "Invite links from the home hub's local web page. No app, no account with us"),
+ ("Home network", "Matter over Thread to the hub. Works with other Matter controllers too"),
+ ("Offline", "The lock checks passkeys itself, so it opens even if the hub, Wi-Fi or internet is down"),
+ ("Relay protection", "Distance and timing checks on every unlock, plus owner confirmation on the phone"),
+ ("Power", "Four standard AA batteries in a slide-out tray inside, about a year of use, with a low-battery warning"),
+ ("Dead battery", "A USB-C point outside wakes the lock, plus a standard key cylinder that any locksmith can rekey"),
+ ("Hardware", "Grade 1 deadbolt, stainless bolt, fits standard U.S. door holes, rated for storms, heat and salt air"),
+ ("Log", "Who came in and when, kept on the hub at home, never in our cloud"),
+])}</section>
+<section class="sec"><h2>Modular, like everything we make</h2>{table([
+ ("Battery tray", "Slides out from the inside. Standard AA batteries."),
+ ("Reader front", "The outside face with the tag, screen and antenna unclips and swaps in minutes."),
+ ("Motor and gear pack", "One module, replaced without taking the deadbolt out of the door."),
+ ("Key cylinder", "Standard size. Any locksmith can rekey or replace it."),
+ ("Secure chip board", "Plug-in board. Your passkeys move to a new one only with your approval."),
+], ("Part", "How it is replaced"))}</section>
+<section class="sec"><h2>Concept drawings</h2><p class="sub">Concept images of the lock we are designing. Final parts will change as we test them.</p>{gal(img, [
+ ("c-lock-hero", "On the door", "A slim deadbolt with a small screen and a tap spot."),
+ ("c-lock-tap", "Tap to open", "Hold a phone near the lock and confirm with your face."),
+ ("c-lock-share", "Add a person", "A simple page on the home hub makes a one-time invite link."),
+ ("c-lock-exploded", "Every part, apart", "Reader front, secure chip board, motor pack, battery tray and key cylinder."),
+ ("c-lock-inside", "Inside the door", "A thumb turn and a slide-out battery tray."),
+ ("c-lock-guest", "A guest arrives", "A visitor opens the door with their own phone, during the hours you set."),
+])}</section>
+<section class="sec"><h2>Our build plan</h2><div class="steps">
+<div class="step"><h3>Prove the passkey path</h3><p>A bench prototype where a phone's passkey prompt opens a bolt, checked by a secure chip, with no internet.</p></div>
+<div class="step"><h3>Add Aliro and Matter</h3><p>Join the standards groups, add wallet keys and Thread, and pass interop testing.</p></div>
+<div class="step"><h3>Build the lock body</h3><p>Start from a proven Grade 1 deadbolt and design our reader front, motor pack and battery tray around it.</p></div>
+<div class="step"><h3>Break it on purpose</h3><p>Independent security researchers attack it, including relay and radio attacks, and we publish what they find.</p></div>
+<div class="step"><h3>Certify and test in homes</h3><p>Lock safety and durability testing, then a small run on real doors in Austin homes.</p></div></div></section>
+<section class="sec"><h2>Research behind this design</h2>{sources(SRC_LOCK)}</section>
+<section class="sec">{OPEN_NOTE}</section>"""
+    write(os.path.join(out, "lock", "index.html"), page(s, f"Passkey Lock | {N}", f"The {N} Passkey Lock: open your door with the passkey on your phone and share access by adding a guest's passkey. No codes, no app, no cloud. Open design.", lock, "/lock/"))
+    paths.append("/lock/")
+
     hub_pg = f"""{TECH_CSS}<section class="hero"><div><span class="eyebrow">{N} home hub</span><h1 class="sm">One small box that runs it all, at home</h1>
 <p class="lede">The hub is the brain that runs our pool system and the equipment that comes after it. It picks the best time for each machine to run, gets the home ready for storms, and does it all on your own network, with no account and no cloud.</p>
 {STATUS}<div class="btns"><a class="btn ghost" href="/">All products</a></div></div>{img("c-hub", "The home hub on a wall", True)}</section>
@@ -262,7 +340,7 @@ def build(s, out, page, img, esc, write, os):
     conc = f"""{TECH_CSS}<section class="hero" style="grid-template-columns:1fr"><div class="prose"><span class="eyebrow">Concepts</span><h1 class="sm">Every concept we are working on</h1>
 <p class="lede">These are concept images, made to show ideas while we design and test. They are not photos of finished products. Like everything here, they are public domain.</p></div></section>
 <section class="sec"><h2>Pool</h2>{gal(img, [("tech-pool-core","The cabinet","One quiet box."),("c-pool-exploded","Drawers out","Six modules."),("tech-pump","Pump","Variable speed."),("tech-heater","Heater","Heat pump, heats and cools."),("c-pool-drawer","Filter","Reusable cartridge."),("c-pool-sanitizer","Sanitizer","Salt and UV."),("c-pool-old-new","Before and after","From clutter to one cabinet."),("tech-pool-night","Warm nights","Heated by the air.")])}</section>
-<section class="sec"><h2>What we are designing next</h2>{gal(img, [("c-hub","Home hub","The local brain."),("c-waterheater","Heat-pump water heater","Same hub, same modules."),("c-ev-charger","EV charger","Charges on your schedule."),("c-robot-dock","Pool robot dock","Charges from the pool system.")])}</section>
+<section class="sec"><h2>What we are designing next</h2>{gal(img, [("c-lock-hero","Passkey Lock","Opens with your phone."),("c-lock-exploded","Lock parts","Every module, apart."),("c-hub","Home hub","The local brain."),("c-waterheater","Heat-pump water heater","Same hub, same modules."),("c-ev-charger","EV charger","Charges on your schedule."),("c-robot-dock","Pool robot dock","Charges from the pool system.")])}</section>
 <section class="sec"><h2>The people and the place</h2>{gal(img, [("c-team","Our team","Engineers and technicians."),("c-workshop","Workshop","Rebuilds in the U.S."),("c-return-box","Return crate","Everything comes back.")])}</section>
 <section class="sec">{OPEN_NOTE}</section>"""
     write(os.path.join(out, "concepts", "index.html"), page(s, f"Concepts | {N}", f"Concept images of every {N} product and idea: the pool system, the home hub and what comes next.", conc, "/concepts/"))
@@ -291,10 +369,10 @@ def main():
     s = dict(domain=DOMAIN, name=NAME, icon=ICON,
              c=dict(bg="#f6f3ec", fg="#1d252c", mut="#5b6268", card="#fffdf8", line="#e3ded3", a="#b5562a", aT="#fffaf3", soft="#ece6da",
                     dbg="#11161a", dfg="#eef0f1", dmut="#a6adb3", dcard="#182027", dline="#28323a", da="#eba06a", daT="#11161a", dsoft="#1c252c"),
-             nav=[("/pool/", "Pool"), ("/hub/", "Hub"), ("/how-swapping-works/", "Swapping"), ("/recycling/", "Recycling"), ("/concepts/", "Concepts"), ("/open-specs/", "Open specs")],
-             desc=f"{NAME} designs modular home equipment built to be repaired, starting with an all-in-one electric pool system.",
-             careers="We're building a team of electrical, mechanical and firmware engineers, pool and HVAC technicians, repair techs and builders. Tell us what you do and how we can reach you.",
-             llms=f"{NAME} designs and will make modular home equipment built to be repaired: an all-in-one electric pool system (variable-speed pump, R-290 heat-pump heater, filter, salt and UV sanitizer, controller) in slide-out drawers, and an open, local home hub; next a heat-pump water heater, EV charger and pool robot dock. All designs are open (CC0). In design; not for sale yet.")
+             nav=[("/lock/", "Passkey Lock"), ("/pool/", "Pool"), ("/hub/", "Hub"), ("/how-swapping-works/", "Swapping"), ("/recycling/", "Recycling"), ("/concepts/", "Concepts"), ("/open-specs/", "Open specs")],
+             desc=f"{NAME}, based in Austin, Texas, designs modular home equipment built to be repaired, starting with the Passkey Lock and an all-in-one electric pool system.",
+             careers="We're looking for people to join our team in Austin, Texas: electrical, mechanical and firmware engineers, security engineers, pool and HVAC technicians, repair techs and builders. Tell us what you do and how we can reach you.",
+             llms=f"{NAME} (Austin, Texas) designs and will make modular home equipment built to be repaired: an all-in-one electric pool system (variable-speed pump, R-290 heat-pump heater, filter, salt and UV sanitizer, controller) in slide-out drawers, the Passkey Lock (opens with a phone passkey via WebAuthn; owners share access by enrolling a guest's passkey from the hub; also Aliro wallet keys; Matter over Thread; no app, no cloud), and an open, local home hub; next a heat-pump water heater, EV charger and pool robot dock. All designs are open (CC0). In design; not for sale yet.")
     out = os.path.join(G.ROOT, DOMAIN)
     os.makedirs(os.path.join(out, "img"), exist_ok=True)
     src = os.path.join(G.ROOT, "homegrove.ai", "img")
