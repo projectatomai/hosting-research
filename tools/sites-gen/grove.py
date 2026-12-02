@@ -157,6 +157,9 @@ HG_DIV = [
  ("hvac","Heating and cooling","hvac","Heat pumps, AC, furnaces, ductwork and clean indoor air.",
   "We keep your home comfortable all year, with honest advice on when to repair, when to replace and how to cut your energy use.",
   ["Heat pump installation and service","Central air conditioning","Furnaces and boilers","Ductless mini-splits","Duct repair, sealing and cleaning","Thermostats and zoning","Air filtration and purification","Humidity control","Seasonal tune-ups","Emergency no-heat and no-cool calls"]),
+ ("lanais","Lanais and screen enclosures","lanai","Florida lanais and pool cages, built and kept like new.",
+  "In Florida, the lanai is where life happens. Our construction team builds new lanais and screen enclosures, and our maintenance team keeps them clean, tight and storm-ready.",
+  ["New lanais and screened porches","Pool cages and screen enclosures","Covered and insulated lanai roofs","Rescreening with pool, no-see-um and privacy screen","Aluminum frame repair and repainting","Screen doors, kick plates and hardware","Lanai floors, pavers and coatings","Ceiling fans and lighting","Hurricane-rated enclosure upgrades","Pressure washing and yearly check-ups"]),
  ("garage-doors","Garage doors","garage-doors","New doors, openers, springs, tracks and repairs.",
   "From a snapped spring to a brand-new insulated door, our technicians get your garage opening smoothly and safely again.",
   ["New garage door installation","Insulated and wind-rated doors","Openers and smart openers","Spring replacement","Cable, roller and track repair","Safety sensor alignment","Weather seals","Keypads and remotes","Noise reduction tune-ups","Storm bracing"]),
@@ -211,15 +214,15 @@ def homegrove():
       nav=[("/services/", "Services"), ("/how-we-work/", "How we work"), ("/products/", "Products we install"), ("/fair-pay/", "Fair pay")],
       desc="Homegrove: one company for everything your home needs. Electrical, plumbing, HVAC, remodeling, landscaping, cleaning and more, from our own team.",
       careers="We're building a team of skilled electricians, plumbers, HVAC technicians, carpenters, painters, cleaners, project leads and more. Tell us what you do and how we can reach you.",
-      llms="Homegrove is a home services company getting ready to open: one company for electrical, plumbing, HVAC, garage doors, handyman work, construction, kitchen and bath remodeling, carpentry, flooring, painting, windows and doors, appliances, landscaping and irrigation, pool and spa, water filtration, smart home and networking, pest control and cleaning. No roofing. Own employed tradespeople, central scheduling, upfront written quotes, emergency service, maintenance plans and workmanship warranties. Installs and services Pureloo integrated bidet toilets. Not yet booking jobs.")
+      llms="Homegrove is a home services company getting ready to open: one company for electrical, plumbing, HVAC, lanais and screen enclosures in Florida, garage doors, handyman work, construction, kitchen and bath remodeling, carpentry, flooring, painting, windows and doors, appliances, landscaping and irrigation, pool and spa, water filtration, smart home and networking, pest control and cleaning. No roofing. Own employed tradespeople, central scheduling, upfront written quotes, emergency service, maintenance plans and workmanship warranties. Installs and services Pureloo integrated bidet toilets. Not yet booking jobs.")
     out = os.path.join(ROOT, s["domain"])
     prelaunch = '<p class="notice"><b>Opening soon.</b> We’re hiring our team and getting licensed and insured in every trade. We aren’t booking jobs yet.</p>'
     tiles = "".join(f'<a class="d" href="/services/{sl}/">{img(im, n)}<div class="t"><h3>{esc(n)}</h3><p>{esc(sh)}</p></div></a>' for sl, n, im, sh, _, _ in HG_DIV)
     home = f"""<section class="hero"><div><span class="eyebrow">Homegrove</span><h1>One company. Everything your home needs.</h1>
 <p class="lede">Electricians, plumbers, HVAC technicians, carpenters, painters, landscapers, cleaners and more, all on one team. One call, one schedule and one project lead, instead of a dozen different contractors.</p>
-{prelaunch}<div class="btns"><a class="btn" href="/services/">See all 18 services</a><a class="btn ghost" href="/how-we-work/">How we work</a></div></div>
+{prelaunch}<div class="btns"><a class="btn" href="/services/">See all 19 services</a><a class="btn ghost" href="/how-we-work/">How we work</a></div></div>
 {img("hero", "A Homegrove team of tradespeople in front of a home", True)}</section>
-<section class="sec" id="services"><h2>18 trades. One team.</h2><p class="sub">Every service below is done by our own trained, employed tradespeople, never handed off to strangers. Roofing is the one thing we don't do.</p>
+<section class="sec" id="services"><h2>19 trades. One team.</h2><p class="sub">Every service below is done by our own trained, employed tradespeople, never handed off to strangers. Roofing is the one thing we don't do.</p>
 <div class="tiles">{tiles}</div></section>
 <section class="sec split"><div>{img("planning", "A Homegrove project lead reviewing a remodel plan with homeowners")}</div><div><h2>You call once. We coordinate the rest.</h2>
 <p>A kitchen remodel can need a plumber, an electrician, a carpenter, a tile setter and a painter. Usually that means five companies and five schedules. With us, one project lead plans every trade in the right order, and you get one plan, one written quote and one point of contact.</p>
@@ -239,13 +242,13 @@ def homegrove():
     write(os.path.join(out, "index.html"), page(s, "Homegrove | One company. Everything your home needs.", s["desc"], home, "/", ld))
     # services index
     sidx = f"""<section class="hero" style="grid-template-columns:1fr"><div><span class="eyebrow">Services</span><h1 class="sm">Everything around the home, from one team</h1>
-<p class="lede">Eighteen trades, one company. Pick a service to see what we do. Need several at once? That's what we're built for.</p>{prelaunch}</div></section>
+<p class="lede">Nineteen trades, one company. Pick a service to see what we do. Need several at once? That's what we're built for.</p>{prelaunch}</div></section>
 <section class="sec"><div class="tiles">{tiles}</div></section>"""
-    write(os.path.join(out, "services", "index.html"), page(s, "Services | Homegrove", "All 18 Homegrove home services: electrical, plumbing, HVAC, garage doors, handyman, construction, remodeling, carpentry, flooring, painting, windows, appliances, landscaping, pools, water, smart home, pest control and cleaning.", sidx, "/services/"))
+    write(os.path.join(out, "services", "index.html"), page(s, "Services | Homegrove", "All 19 Homegrove home services: electrical, plumbing, HVAC, lanais and screen enclosures, garage doors, handyman, construction, remodeling, carpentry, flooring, painting, windows, appliances, landscaping, pools, water, smart home, pest control and cleaning.", sidx, "/services/"))
     paths = ["/", "/services/", "/how-we-work/", "/products/"]
     for i, (sl, n, im, sh, lede, items) in enumerate(HG_DIV):
         others = [HG_DIV[(i + k) % len(HG_DIV)] for k in (1, 2, 3)]
-        extra = img("bathroom", "A finished remodeled bathroom") if sl == "remodeling" else img("maintenance" if i % 2 else "planning", "A Homegrove technician at work")
+        extra = img("bathroom", "A finished remodeled bathroom") if sl == "remodeling" else img("lanai-work", "Homegrove crew rescreening a pool enclosure") if sl == "lanais" else img("maintenance" if i % 2 else "planning", "A Homegrove technician at work")
         prod = '<p>Our plumbers also install and service <a href="/products/">Pureloo integrated bidet toilets</a>.</p>' if sl == "plumbing" else ""
         body = f"""<section class="hero"><div><span class="eyebrow">Homegrove {esc(n.lower())}</span><h1 class="sm">{esc(n)}</h1><p class="lede">{esc(lede)}</p>{prelaunch}
 <div class="btns"><a class="btn ghost" href="/services/">All services</a></div></div>{img(im, n + " by Homegrove", True)}</section>

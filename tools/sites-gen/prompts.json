@@ -387,6 +387,18 @@
    "size": "1536x1024",
    "prompt": "A plumber kneeling to connect the water supply line to a sleek new white one-piece integrated bidet toilet in a freshly tiled bathroom, toolbag nearby. The plumber wears a plain forest-green work shirt with no printing",
    "common": "Photorealistic editorial photograph, natural light, true-to-life detail. No text, no words, no letters, no logos, no watermarks."
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "lanai",
+   "size": "1536x1024",
+   "prompt": "A beautiful screened Florida lanai and pool enclosure with a bronze aluminum frame behind a stucco home, sparkling pool, outdoor furniture, palm trees, warm late-afternoon light"
+  },
+  {
+   "site": "homegrove.ai",
+   "id": "lanai-work",
+   "size": "1536x1024",
+   "prompt": "Two workers rescreening a tall aluminum Florida pool enclosure with a spline roller on a ladder, sunny day, palm trees. Homegrove tradespeople wear plain forest-green work shirts with no printing"
   }
  ]
 }
