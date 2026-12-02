@@ -53,7 +53,7 @@ HOME = {
 FURN = {
   'site': 'sidestreetmakers.com', 'slug': 'designs', 'label': 'More designs',
   'title': 'More designs', 'brand': 'Side Street Makers',
-  'lede': 'The same idea as our Adirondack chair, carried indoors: furniture that comes apart, moves easily and gets repaired one part at a time.',
+  'lede': 'The same idea as our outdoor chairs, carried indoors: furniture that comes apart, moves easily and gets repaired one part at a time.',
   'status': 'In design. Not for sale yet.',
   'items': [
    ('repairable-furniture', 'Flat-pack side table', 'Top, legs and hardware all replaceable with ordinary tools.', [
@@ -148,12 +148,12 @@ BANK = {
 
 PAGES = [HOME, FURN, CLOTH, CARRY, MARINE, BANK]
 
-CSS = '''<style>.dz{max-width:1100px;margin:0 auto;padding:24px 20px 64px}.dz h1{margin:.2em 0 .3em}.dz .dz-lede{font-size:1.2rem;opacity:.85;max-width:720px}
+CSS = '''<style>.dz{max-width:1240px;margin:0 auto;padding:40px 24px 80px;box-sizing:border-box}.dz h1{margin:.2em 0 .3em}.dz .dz-lede{font-size:1.25rem;opacity:.85;max-width:780px}.dz-item:nth-of-type(even)>div:first-child{order:2}.dz-item img{aspect-ratio:3/2;object-fit:cover}
 .dz .dz-status{display:inline-block;margin:10px 0 28px;padding:10px 18px;border-radius:14px;border:1px solid currentColor;font-size:.95rem;opacity:.85}
-.dz-item{display:grid;grid-template-columns:1fr 1.2fr;gap:36px;align-items:start;padding:40px 0;border-top:1px solid rgba(127,127,127,.25)}
+.dz-item{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:start;padding:56px 0;border-top:1px solid rgba(127,127,127,.25)}
 .dz-item.noimg{grid-template-columns:1fr}.dz-item img{width:100%;height:auto;border-radius:20px;display:block}
 .dz-item figure{margin:0}.dz-item figcaption{font-size:.85rem;opacity:.7;margin-top:8px}.dz-item h2{margin:0 0 6px}.dz-item .dz-sum{font-size:1.1rem;opacity:.8;margin:0 0 16px}
-.dz-item p{line-height:1.6}.dz-item a{text-decoration:underline}@media(max-width:800px){.dz-item{grid-template-columns:1fr}}</style>'''
+.dz-item p{line-height:1.6}.dz-item a{text-decoration:underline}@media(max-width:860px){.dz{padding:28px 20px 56px}.dz-item{grid-template-columns:1fr;gap:20px;padding:36px 0}.dz-item:nth-of-type(even)>div:first-child{order:0}}</style>'''
 
 def main_html(p):
     out = [CSS, '<div class="dz">', f'<h1>{html.escape(p["title"])}</h1>',
@@ -173,8 +173,18 @@ def main_html(p):
 
 def build(p):
     site, slug = p['site'], p['slug']
-    tpl = open(f'{site}/careers/index.html', encoding='utf-8').read()
-    page = re.sub(r'(<main[^>]*>).*?(</main>)', lambda m: m.group(1) + main_html(p) + m.group(2), tpl, count=1, flags=re.S)
+    home = open(f'{site}/index.html', encoding='utf-8').read()
+    if re.search(r'<header.*?class="brand" href="/"', home, re.S) and '<footer' in home:
+        # Home page as template (full-width layout + site header); its links are root-absolute.
+        a = home.index('</header>') + len('</header>')
+        b = home.index('<footer')
+        page = home[:a] + '<main class="dzm">' + main_html(p) + '</main>' + home[b:]
+        page = page.replace('<header class="top">', '<header class="top solid">', 1)  # overlay headers need a solid bar without a hero
+        page = re.sub(r'<link rel="canonical" href="[^"]*"', f'<link rel="canonical" href="https://{site}/{slug}/"', page)
+        page = re.sub(r'(<meta property="og:url" content=")[^"]*', lambda m: m.group(1) + f'https://{site}/{slug}/', page)
+    else:
+        tpl = open(f'{site}/careers/index.html', encoding='utf-8').read()
+        page = re.sub(r'(<main[^>]*>).*?(</main>)', lambda m: m.group(1) + main_html(p) + m.group(2), tpl, count=1, flags=re.S)
     t = f'{p["title"]} · {p["brand"]}'
     page = re.sub(r'<title>[^<]*</title>', f'<title>{html.escape(t)}</title>', page, count=1)
     page = re.sub(r'(<meta (?:name|property)="(?:og:|twitter:)?description" content=")[^"]*', lambda m: m.group(1) + html.escape(p['lede']), page)
