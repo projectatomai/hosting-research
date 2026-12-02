@@ -493,7 +493,7 @@ SITES['sidestreetmakers.com'] = dict(
   ])
 
 SITES['tradenook.ai'] = dict(
-  intro="Tradenook helps neighbors swap, consign and pass along good things through local nooks and a simple app. Here is the public research on reuse and on fair matching that shapes how we work.",
+  intro="Tradenook helps neighbors swap, consign and pass along good things through local nooks and a simple app with a built-in Bitcoin wallet. Here is the public research on reuse, fair matching, Bitcoin and passkeys that shapes how we work.",
   items=[
     ("Reducing and reusing basics", "U.S. Environmental Protection Agency", "", "https://www.epa.gov/recycle/reducing-and-reusing-basics",
      "Reusing things keeps them out of landfills and avoids the energy and materials needed to make new ones. The EPA ranks reuse above recycling for that reason."),
@@ -502,7 +502,11 @@ SITES['tradenook.ai'] = dict(
     ("Resale grew 15 times faster than retail in 2023", "ThredUp Resale Report", "2024", "https://newsroom.thredup.com/news/thredup-12th-annual-resale-report",
      "An industry report found secondhand clothing sales grew much faster than new clothing sales in 2023, as more people choose used goods."),
     ("The Prize in Economic Sciences 2012: stable matching and market design", "The Royal Swedish Academy of Sciences (Nobel Prize)", "2012", "https://www.nobelprize.org/prizes/economic-sciences/2012/popular-information/",
-     "Lloyd Shapley and Alvin Roth showed how to match people fairly when there are no prices, including trading cycles where each person gives one thing and gets another. Our trade chains build on this idea, with one simple rule: no haggling, and the first offer that fits takes the item."),
+     "Lloyd Shapley and Alvin Roth showed how to match people fairly when there are no prices, including trading cycles where each person gives one thing and gets another. Our trade chains build on this idea, with one simple rule: no haggling, and the first offer takes the item."),
+    ("Bitcoin: A Peer-to-Peer Electronic Cash System", "Satoshi Nakamoto", "2008", "https://bitcoin.org/bitcoin.pdf",
+     "The original Bitcoin paper describes money that moves directly between two people without a bank in the middle. Tradenook offers settle this way, wallet to wallet."),
+    ("Passkeys", "FIDO Alliance", "", "https://fidoalliance.org/passkeys/",
+     "Passkeys replace passwords with a key that stays on your own devices and can't be phished. Tradenook uses a passkey to lock each person's wallet backup."),
   ])
 
 SITES['watchencyclopedia.org'] = dict(
