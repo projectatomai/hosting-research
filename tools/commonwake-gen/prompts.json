@@ -1,0 +1,115 @@
+{
+ "common": "Photorealistic, shot on a full-frame camera, natural light, true-to-life color, fine detail, editorial travel photography. No text, no words, no logos, no watermarks, no flags, no symbols on the vessel.",
+ "items": [
+  {
+   "id": "ship-hero",
+   "size": "1536x1024",
+   "prompt": "A large, graceful modern ocean cruise ship of a new design sailing across calm deep-blue open ocean at golden hour, seen from a low three-quarter angle. Clean white hull with a slim deep-teal stripe along the waterline, sleek swept-back superstructure, terraced open decks with greenery, and NO smokestacks or funnels at all, no exhaust, perfectly clear sky above the ship. Soft wake trailing behind. Feels quiet, clean and calm."
+  },
+  {
+   "id": "ship-aerial",
+   "size": "1536x1024",
+   "prompt": "Aerial drone photograph looking down at a large modern cruise ship with no funnels or smokestacks crossing turquoise water. The long open top deck holds a tree-lined garden walk, lawns, a lap pool and shaded seating; small people strolling. Clean white hull with teal accents, gentle wake."
+  },
+  {
+   "id": "ship-promenade",
+   "size": "1536x1024",
+   "prompt": "Wide open-air promenade deck on a modern cruise ship at late afternoon, lined with small trees and planters, teak decking, glass railings and the open ocean beyond. A few relaxed passengers of different ages walking and reading on loungers. Warm, peaceful light."
+  },
+  {
+   "id": "ship-atrium",
+   "size": "1536x1024",
+   "prompt": "Bright interior atrium of a modern cruise ship: three levels of warm light oak, cream stone, living plant walls and a tall window wall looking out to the sea. Soft daylight, a few passengers on curved stairs, calm and elegant, not flashy."
+  },
+  {
+   "id": "ship-cabin",
+   "size": "1536x1024",
+   "prompt": "Calm, light-filled balcony stateroom on a modern cruise ship. Neatly made bed with white linen, light oak, soft blue textiles, sliding glass door open to a private balcony with two chairs and the open ocean at morning. Quiet and welcoming."
+  },
+  {
+   "id": "ship-dining",
+   "size": "1536x1024",
+   "prompt": "Dining room on a modern cruise ship at sunset: long wall of floor-to-ceiling windows over the sea, round tables with white cloth, warm pendant lights, light wood, a few guests sharing a meal. Inviting and relaxed."
+  },
+  {
+   "id": "ship-night",
+   "size": "1536x1024",
+   "prompt": "A large modern cruise ship with no funnels or smokestacks gliding over a calm dark ocean at night under a clear sky full of stars and the Milky Way. Warm windows glowing along the white hull, soft reflections on the water, deep quiet atmosphere."
+  },
+  {
+   "id": "ship-harbor",
+   "size": "1536x1024",
+   "prompt": "A large modern cruise ship with a clean white hull, teal waterline stripe and no funnels or smokestacks, docked at a small tropical island harbor in the morning. Clear turquoise water, palm trees and colorful low buildings on shore, a few people on the pier."
+  },
+  {
+   "id": "boat-hero",
+   "size": "1536x1024",
+   "prompt": "A low-profile electric day cruiser boat gliding across a glassy Florida bay at sunrise. About 26 feet long with a white hull, a flat sand-colored fabric canopy over open shaded bench seating, warm teak trim, and a clean uninterrupted stern with NO outboard motor. Barely any wake. Mangroves and soft pink sky in the distance."
+  },
+  {
+   "id": "boat-family",
+   "size": "1536x1024",
+   "prompt": "A happy multigenerational family relaxing aboard a low-profile electric canopy day cruiser boat on calm green-blue water on a sunny afternoon. Shade from a sand-colored fabric canopy, cushioned open bench seating, teak trim, one person gently steering at a simple wheel console. Natural, candid moment."
+  },
+  {
+   "id": "boat-mangroves",
+   "size": "1536x1024",
+   "prompt": "A low-profile electric canopy day cruiser boat moving slowly and silently through a narrow mangrove channel in Florida, sand-colored canopy, white hull, no outboard motor, a great white heron standing on the roots nearby, dappled morning light and mirror-still water."
+  },
+  {
+   "id": "boat-dock",
+   "size": "1536x1024",
+   "prompt": "A row of identical low-profile electric canopy day cruiser boats tied up at a clean wooden floating dock in a small Florida marina in the early evening. Each boat has a white hull, sand-colored fabric canopy and no outboard motor; tidy white charging pedestals on the dock with cables plugged into the boats. Calm water and warm light."
+  },
+  {
+   "id": "boat-stern",
+   "size": "1536x1024",
+   "prompt": "Close view of the stern of a low-profile electric canopy day cruiser boat floating on clear turquoise water: a wide flat teak swim platform, a folding swim ladder, and a clean uninterrupted transom with no outboard motor. Two friends sitting on the platform with feet in the water. Sunny day."
+  },
+  {
+   "id": "boat-sunset",
+   "size": "1536x1024",
+   "prompt": "Three low-profile electric canopy day cruiser boats with sand-colored canopies cruising quietly together across a calm Gulf of Mexico bay at sunset, people aboard silhouetted and relaxed, golden sky reflected on the smooth water, a sandy barrier island with sea oats in the distance."
+  },
+  {
+   "id": "boat-helm",
+   "size": "1536x1024",
+   "prompt": "Detail photograph of the simple helm of a small electric day cruiser boat: a wood-rimmed steering wheel, a single smooth throttle lever, and a clean dark glass screen showing a simple battery bar with no readable text. Shade from a canvas canopy, the calm bay visible beyond. Crisp detail, shallow depth of field."
+  },
+  {
+   "id": "boat-build",
+   "size": "1536x1024",
+   "prompt": "Inside a bright, tidy boat workshop: the white hull of a low-profile electric day cruiser boat on a cradle, two boat builders in work clothes fitting teak trim, large open doors showing water outside. Natural light, honest craftsmanship."
+  },
+  {
+   "id": "rov-hero",
+   "size": "1536x1024",
+   "prompt": "A compact remotely operated underwater robot vehicle, white and safety-orange frame with buoyancy foam on top, two bright LED light bars and a camera dome on the front, hovering just above a colorful coral reef in deep clear blue water. A thin yellow tether cable trails up toward the surface. Small reef fish swimming nearby, sun rays from above. No people underwater."
+  },
+  {
+   "id": "rov-launch",
+   "size": "1536x1024",
+   "prompt": "On the open stern deck of a small white research boat on a calm blue sea, two crew members in hard hats and life vests guide a compact white and orange remotely operated underwater robot as a small deck crane lowers it toward the water. Coils of yellow tether cable on a reel. Bright morning light."
+  },
+  {
+   "id": "rov-control",
+   "size": "1536x1024",
+   "prompt": "Inside the dim control cabin of a small research boat, two operators sit at a console watching large screens that show crisp live underwater video of a glowing jellyfish and a deep reef, one holding a simple joystick controller. Window shows the sea outside. No readable text on screens."
+  },
+  {
+   "id": "rov-deep",
+   "size": "1536x1024",
+   "prompt": "Deep ocean darkness lit only by the bright lights of a compact white and orange remotely operated underwater robot, illuminating tall glass sponges, a deep-sea octopus and drifting marine snow on the sea floor. Thin tether cable rising into the dark. Sense of quiet discovery."
+  },
+  {
+   "id": "rov-shallow",
+   "size": "1536x1024",
+   "prompt": "A compact white and orange remotely operated underwater robot being tested in clear shallow turquoise water next to a wooden dock, seen half above and half below the waterline in a split-level photo; an engineer on the dock holds a tablet controller. Sunny day."
+  },
+  {
+   "id": "rov-workshop",
+   "size": "1536x1024",
+   "prompt": "A bright, tidy engineering workshop where two engineers adjust the lights and camera dome of a compact white and orange remotely operated underwater robot sitting on a stand. Tools on a pegboard, a large window toward a harbor. Natural light, honest craftsmanship."
+  }
+ ]
+}
