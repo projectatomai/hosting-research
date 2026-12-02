@@ -205,3 +205,5 @@ if __name__ == '__main__':
     # keep the "open your own branch" note on every home page (tools/branch-gen)
     import subprocess
     subprocess.run([sys.executable, os.path.join(HERE, '..', 'branch-gen', 'build.py'), *sorted(only)], check=False)
+    # every subpage keeps its site's own header, nav, theme and footer (tools/site-shell): always last
+    subprocess.run([sys.executable, os.path.join(HERE, '..', 'site-shell', 'apply.py'), *sorted(only)], check=False)
