@@ -24,6 +24,8 @@ SITES = {
    'Anyone can open their own branch of Carryspan, on any route, without asking us. Keep our name or give it a new one. ' + PD, True),
  'commongrocer.ai': ('Open your own store',
    'Anyone can open their own branch of Common Grocer with farmers near them, without asking us, and can call it something else. ' + PD, True),
+ 'platewell.ai': ('Open your own restaurant',
+   'Anyone can open their own Platewell restaurant in their own town, with farms near them, without asking us. Keep our name or give it a new one. Our recipes, plans, research and open specs are public domain and free to use.', True),
  'petgrove.ai': ('Open your own branch',
    'Anyone can open their own branch of Petgrove in their own town, without asking us. Keep our name or pick one of your own. ' + PD, True),
 

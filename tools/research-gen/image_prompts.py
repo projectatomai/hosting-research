@@ -56,6 +56,11 @@ P = {
   'An installer kneeling to connect the water line of a bidet toilet in a bright bathroom',
   'Two installers carrying a boxed toilet up the front walk of a home',
   'Close-up of a bidet toilet side control knob and a clean white ceramic edge'],
+ 'platewell.ai': [
+  'A family of four eating dinner together at a wooden table in a warm, bright neighborhood restaurant, candid',
+  'A chef and a farmer planning a seasonal menu at a farm table covered with fresh vegetables and a notebook',
+  'A restaurant crew of cooks, servers and delivery drivers having a short team meeting at the kitchen pass before service',
+  'Close-up of hands sealing a kraft paper takeout bag with a paper tab next to an insulated delivery box'],
  'stridewell.ai': [
   'A young man with a below-knee prosthetic leg jogging along a waterfront path at sunrise, candid',
   'A small prosthetics lab: a prosthetic knee on a bench test rig with sensors and cables, a carbon foot and tools on the table',

@@ -1068,6 +1068,192 @@
    "id": "walk-double",
    "size": "1536x1024",
    "prompt": "the same joyful athletic man with both legs amputated below the knee, now walking down a sunny city sidewalk in casual clothes and shorts on two below-knee prosthetic legs (matte charcoal carbon sockets, slim titanium pylons) each ending in a sleek matching warm gray laceless knit sneaker with a smooth rounded ankle collar, the legs flow cleanly into the shoes, relaxed natural stride, candid street photography"
+  },
+  {
+   "site": "platewell.ai",
+   "id": "hero",
+   "size": "1536x1024",
+   "prompt": "A warm, bright modern restaurant dining room at golden hour with light wood tables, green plants, pendant lights and an open kitchen counter in the back, a few diners eating, inviting and calm"
+  },
+  {
+   "site": "platewell.ai",
+   "id": "dining",
+   "size": "1536x1024",
+   "prompt": "Friends of different ages sharing plates of roasted vegetables, roast chicken and salads at a long wooden table in a bright, plant-filled restaurant, laughing"
+  },
+  {
+   "site": "platewell.ai",
+   "id": "drive",
+   "size": "1536x1024",
+   "prompt": "A modern single-story restaurant with a covered two-lane drive-through under a warm wood-slat canopy with planters, a car at the pickup window, late afternoon light, no signage"
+  },
+  {
+   "site": "platewell.ai",
+   "id": "delivery",
+   "size": "1536x1024",
+   "prompt": "A friendly delivery driver in a plain green work shirt handing a sealed, insulated food bag to a smiling neighbor at a front door of a house, evening light"
+  },
+  {
+   "site": "platewell.ai",
+   "id": "bowl",
+   "size": "1536x1024",
+   "prompt": "A harvest bowl with roasted seasonal vegetables, farro, fresh greens, a soft-boiled egg halved and a bright green herb sauce, viewed from above",
+   "common": "Photorealistic editorial food photograph, natural window light, appetizing, true-to-life detail, shallow depth of field, served on simple handmade ceramic plates on a warm wooden table. No people. No text, no words, no letters, no logos, no watermarks."
+  },
+  {
+   "site": "platewell.ai",
+   "id": "breakfast",
+   "size": "1536x1024",
+   "prompt": "A breakfast plate with soft scrambled eggs, crispy roasted potatoes, sautéed greens and a slice of toasted sourdough, with a cup of coffee",
+   "common": "Photorealistic editorial food photograph, natural window light, appetizing, true-to-life detail, shallow depth of field, served on simple handmade ceramic plates on a warm wooden table. No people. No text, no words, no letters, no logos, no watermarks."
+  },
+  {
+   "site": "platewell.ai",
+   "id": "plate",
+   "size": "1536x1024",
+   "prompt": "A roast half chicken with golden skin beside roasted carrots, green beans and mashed potatoes with pan juices",
+   "common": "Photorealistic editorial food photograph, natural window light, appetizing, true-to-life detail, shallow depth of field, served on simple handmade ceramic plates on a warm wooden table. No people. No text, no words, no letters, no logos, no watermarks."
+  },
+  {
+   "site": "platewell.ai",
+   "id": "sandwich",
+   "size": "1536x1024",
+   "prompt": "A crispy oven-baked chicken sandwich with slaw and pickles on a soft whole-wheat bun next to a wrap cut in half, on parchment paper",
+   "common": "Photorealistic editorial food photograph, natural window light, appetizing, true-to-life detail, shallow depth of field, served on simple handmade ceramic plates on a warm wooden table. No people. No text, no words, no letters, no logos, no watermarks."
+  },
+  {
+   "site": "platewell.ai",
+   "id": "soup",
+   "size": "1536x1024",
+   "prompt": "A bowl of roasted tomato soup and a grilled cheese sandwich on sourdough cut in half, beside a big green salad",
+   "common": "Photorealistic editorial food photograph, natural window light, appetizing, true-to-life detail, shallow depth of field, served on simple handmade ceramic plates on a warm wooden table. No people. No text, no words, no letters, no logos, no watermarks."
+  },
+  {
+   "site": "platewell.ai",
+   "id": "kids",
+   "size": "1536x1024",
+   "prompt": "A small kids' plate with oven-baked chicken strips, carrot sticks, apple slices and a little cup of yogurt dip",
+   "common": "Photorealistic editorial food photograph, natural window light, appetizing, true-to-life detail, shallow depth of field, served on simple handmade ceramic plates on a warm wooden table. No people. No text, no words, no letters, no logos, no watermarks."
+  },
+  {
+   "site": "platewell.ai",
+   "id": "sides",
+   "size": "1536x1024",
+   "prompt": "Several small side dishes: rosemary roasted potatoes, roasted seasonal vegetables, coleslaw, a fruit cup and sourdough with butter",
+   "common": "Photorealistic editorial food photograph, natural window light, appetizing, true-to-life detail, shallow depth of field, served on simple handmade ceramic plates on a warm wooden table. No people. No text, no words, no letters, no logos, no watermarks."
+  },
+  {
+   "site": "platewell.ai",
+   "id": "sweets",
+   "size": "1536x1024",
+   "prompt": "A warm fruit crisp with oat crumble in a small skillet, a small cup of dark chocolate pudding and an oat cookie",
+   "common": "Photorealistic editorial food photograph, natural window light, appetizing, true-to-life detail, shallow depth of field, served on simple handmade ceramic plates on a warm wooden table. No people. No text, no words, no letters, no logos, no watermarks."
+  },
+  {
+   "site": "platewell.ai",
+   "id": "drinks",
+   "size": "1536x1024",
+   "prompt": "Glasses of fresh lemonade, iced tea and sparkling water with lemon on a sunny restaurant table",
+   "common": "Photorealistic editorial food photograph, natural window light, appetizing, true-to-life detail, shallow depth of field, served on simple handmade ceramic plates on a warm wooden table. No people. No text, no words, no letters, no logos, no watermarks."
+  },
+  {
+   "site": "platewell.ai",
+   "id": "table",
+   "size": "1536x1024",
+   "prompt": "A generous spread of dishes on a wooden table seen from above: a grain bowl, a roast chicken plate, a green salad, tomato soup, bread and lemonade",
+   "common": "Photorealistic editorial food photograph, natural window light, appetizing, true-to-life detail, shallow depth of field, served on simple handmade ceramic plates on a warm wooden table. No people. No text, no words, no letters, no logos, no watermarks."
+  },
+  {
+   "site": "platewell.ai",
+   "id": "kitchen",
+   "size": "1536x1024",
+   "prompt": "Cooks in aprons working a clean, bright open restaurant kitchen line with induction cooktops and steel counters, plating colorful food"
+  },
+  {
+   "site": "platewell.ai",
+   "id": "team",
+   "size": "1536x1024",
+   "prompt": "A diverse restaurant team of cooks, servers and delivery drivers in plain aprons and green shirts standing together and smiling in a bright restaurant before opening"
+  },
+  {
+   "site": "platewell.ai",
+   "id": "farm",
+   "size": "1536x1024",
+   "prompt": "A farmer and a chef in a white apron walking together between rows of leafy greens on a small farm in early morning light, talking"
+  },
+  {
+   "site": "platewell.ai",
+   "id": "market",
+   "size": "1536x1024",
+   "prompt": "Wooden crates of fresh carrots, greens, tomatoes and apples being unloaded from a small farm truck at a restaurant's back door"
+  },
+  {
+   "site": "platewell.ai",
+   "id": "bread",
+   "size": "1536x1024",
+   "prompt": "Loaves of sourdough and whole-wheat buns cooling on wire racks in a small restaurant bakery corner, flour on the counter"
+  },
+  {
+   "site": "platewell.ai",
+   "id": "compost",
+   "size": "1536x1024",
+   "prompt": "A farmer turning a compost pile mixed with vegetable scraps on a small farm, with vegetable rows and a barn behind"
+  },
+  {
+   "site": "platewell.ai",
+   "id": "ebike",
+   "size": "1536x1024",
+   "prompt": "A delivery rider in a plain green jacket riding an electric cargo bike with a large insulated food box down a quiet tree-lined residential street"
+  },
+  {
+   "site": "platewell.ai",
+   "id": "deliverybox",
+   "size": "1536x1024",
+   "prompt": "An open insulated delivery box with two compartments, a warm compartment holding sealed paper food bags and a cool compartment holding salads and drinks, on a counter",
+   "common": "Photorealistic editorial food photograph, natural window light, appetizing, true-to-life detail, shallow depth of field, served on simple handmade ceramic plates on a warm wooden table. No people. No text, no words, no letters, no logos, no watermarks."
+  },
+  {
+   "site": "platewell.ai",
+   "id": "bag",
+   "size": "1536x1024",
+   "prompt": "Plain kraft paper takeout bags and molded fiber bowls with snap lids on the passenger seat of a car, one bowl open showing a colorful grain bowl, no printing"
+  },
+  {
+   "site": "platewell.ai",
+   "id": "window",
+   "size": "1536x1024",
+   "prompt": "A smiling restaurant crew member in a green shirt handing a paper bag and a lemonade through a drive-through window to a driver, warm light"
+  },
+  {
+   "site": "platewell.ai",
+   "id": "counter",
+   "size": "1536x1024",
+   "prompt": "A server carrying two plates of food from an open kitchen pass counter toward diners in a bright restaurant"
+  },
+  {
+   "site": "platewell.ai",
+   "id": "patio",
+   "size": "1536x1024",
+   "prompt": "A shaded restaurant patio with wood tables, green plants and string lights in the early evening, a few people dining"
+  },
+  {
+   "site": "platewell.ai",
+   "id": "night",
+   "size": "1536x1024",
+   "prompt": "A modern single-story restaurant on a corner lot at dusk with large warm-lit windows, a wood canopy over a drive-through lane, solar panels on the roof and landscaping, no signage"
+  },
+  {
+   "site": "platewell.ai",
+   "id": "prep",
+   "size": "1536x1024",
+   "prompt": "A cook checking the temperature of roasted chicken with a digital probe thermometer in a clean commercial kitchen, color-coded cutting boards in the background"
+  },
+  {
+   "site": "platewell.ai",
+   "id": "sauces",
+   "size": "1536x1024",
+   "prompt": "Small jars and bowls of house-made sauces: green herb sauce, lemon tahini, chimichurri and smoky red pepper sauce, with herbs and lemons around them",
+   "common": "Photorealistic editorial food photograph, natural window light, appetizing, true-to-life detail, shallow depth of field, served on simple handmade ceramic plates on a warm wooden table. No people. No text, no words, no letters, no logos, no watermarks."
   }
  ]
 }

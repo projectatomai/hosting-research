@@ -1,0 +1,15 @@
+# Platewell
+
+> Platewell is a restaurant chain in planning, with three ways to eat: a sit-down dining room, a drive-through and its own delivery. Every cook, server, drive-through crew member and delivery driver is a Platewell employee; nothing is outsourced and we do not use third-party delivery apps. All food is made by Platewell or our partners and grown by our partner farms, sourced locally. Cooked from scratch on electric induction kitchens, with no tipping. The first restaurant is not open yet. Designs, recipes, plans and research are public domain (CC0).
+
+- https://platewell.ai/
+- https://platewell.ai/menu/
+- https://platewell.ai/restaurant/
+- https://platewell.ai/drive-through/
+- https://platewell.ai/delivery/
+- https://platewell.ai/farms/
+- https://platewell.ai/designs/
+- https://platewell.ai/fair-pay/
+- https://platewell.ai/careers/
+- https://platewell.ai/privacy/
+- https://platewell.ai/research/
