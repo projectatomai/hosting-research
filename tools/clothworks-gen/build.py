@@ -38,7 +38,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mut);fon
 section.priv{padding:40px 0 56px;max-width:720px}section.priv h2{font-size:24px;margin-top:28px}
 @media (max-width:860px){.item.tall{grid-row:auto}.item.tall .pic{aspect-ratio:2/3}.hero,.split{grid-template-columns:1fr;padding-top:20px}.grid,.lab{grid-template-columns:1fr}nav{gap:14px}}
 """
-NAV = '<header><a class="brand" href="/">Clothworks</a><nav><a href="/#clothes">Clothes</a><a href="/#shoes">Shoes</a><a href="/#day-and-night">Day and night</a><a href="/fabric/">Fabric</a></nav></header>'
+NAV = '<header><a class="brand" href="/">Clothworks</a><nav><a href="/#clothes">Clothes</a><a href="/#shoes">Shoes</a><a href="/#day-and-night">Day and night</a><a href="/#remade">Remade</a><a href="/fabric/">Fabric</a></nav></header>'
 FOOT = '<footer>&copy; Clothworks</footer>'
 
 def page(path, title, desc, body, extra=''):
@@ -99,10 +99,19 @@ home = f'''<section class="hero"><div><h1>Wear it all day. Sleep in it all night
 <section class="sec" id="fabric"><h2>We're making our own thread and fabric</h2>
 <p class="sub">Clothes you can live in need fabric that doesn't exist yet. So we're developing our own, starting from the thread.</p>
 <div class="lab">
-<article class="item"><div class="pic"><img src="/img/thread.webp" width="1200" height="800" alt="Macro view of gray and black fibers being twisted into a single smooth thread" loading="lazy"></div><div class="t"><p class="k">Thread</p><h3>Spun for softness</h3><p>Blending fibers for a thread that stays smooth against skin and strong enough for everyday wear.</p></div></article>
+<article class="item"><div class="pic"><img src="/img/thread.webp" width="1200" height="800" alt="Macro view of gray and black fibers being twisted into a single smooth thread" loading="lazy"></div><div class="t"><p class="k">Thread</p><h3>Spun for softness</h3><p>One fiber, spun for a thread that stays smooth against skin and strong enough for everyday wear.</p></div></article>
 <article class="item"><div class="pic"><img src="/img/weave.webp" width="1200" height="800" alt="A gray fabric swatch stretching between two hands in a textile lab" loading="lazy"></div><div class="t"><p class="k">Fabric</p><h3>Stretch that springs back</h3><p>A knit-woven structure that moves with you, then returns to shape so nothing bags or sags.</p></div></article>
 <article class="item"><div class="pic"><img src="/img/fabric-tests.webp" width="1200" height="800" alt="Fabric swatches being brushed clean during testing" loading="lazy"></div><div class="t"><p class="k">Testing</p><h3>Wear, wash, repeat</h3><p>We test how swatches shed lint and hair, hold their color and feel after many washes.</p></div></article>
 </div><p style="margin-top:26px"><a class="btn ghost" href="/fabric/">More on our fabric</a></p></section>
+
+<section class="sec" id="remade"><h2>Made to be remade</h2>
+<p class="sub">When something wears out, it shouldn't end up in a landfill. So every piece is made from one material, top to bottom, and can be turned into new thread.</p>
+<div class="cards">
+<div class="card"><h3>One fiber, top to bottom</h3><p>Fabric, sewing thread, waistband, drawcord and tag are all one fiber. No blends, no spandex, and no buttons, zips or rivets.</p></div>
+<div class="card"><h3>Color built in</h3><p>Color goes into the fiber before it's spun, so there's no dye bath, the gray and black don't fade, and it recycles cleanly.</p></div>
+<div class="card"><h3>Shoes, one material too</h3><p>The slip-on's knit, cushion and sole are one flexible material, joined by heat with no glue, so the whole shoe can be remelted into new ones.</p></div>
+<div class="card"><h3>Send it back</h3><p>Each piece has a small tag that knows what it's made of. Scan it, mail it back, and it goes to be made into new thread.</p></div>
+</div></section>
 
 <p class="note">Clothworks clothes and shoes are concepts in development. They aren't available yet; check back soon to see them come to life.</p>
 <script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"Organization","name":NAME,"url":D+"/","logo":D+"/img/og.jpg","description":DESC})}</script>'''
@@ -112,7 +121,7 @@ fabric = '''<section class="hero" style="grid-template-columns:1.2fr 1fr"><div><
 <p class="lede">The clothes we want to make need a fabric that looks tailored, feels like bedding and lasts for years of daily wear. We're building it ourselves.</p></div>
 <div class="pic"><img src="/img/thread.webp" width="1200" height="800" alt="Macro view of fibers being twisted into thread" fetchpriority="high"></div></section>
 <section class="sec"><h2>What we're working on</h2><div class="cards">
-<div class="card"><h3>Our own thread</h3><p>Fiber blends and twists chosen for softness against skin, low pilling and strength at the seams.</p></div>
+<div class="card"><h3>Our own thread</h3><p>A single fiber and twist chosen for softness against skin, low pilling and strength at the seams, with no blends so it can be remade.</p></div>
 <div class="card"><h3>Day-to-night fabric</h3><p>A knit-woven cloth with a smooth face that drapes like trousers and a soft back that sleeps like a sheet.</p></div>
 <div class="card"><h3>Recovery</h3><p>Stretch that springs back, so knees don't bag and waistbands don't sag after a long day and a full night.</p></div>
 <div class="card"><h3>Breathability</h3><p>Fabric that stays comfortable from a warm afternoon to a cool bedroom without feeling clammy.</p></div>
