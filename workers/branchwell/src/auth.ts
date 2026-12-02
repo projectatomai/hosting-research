@@ -1,4 +1,4 @@
-// Passkey sign-in (WebAuthn) and push keys. No passwords, no email, no third-party sign-in.
+// BioLock sign-in (fingerprint or face on this device only, WebAuthn platform authenticators) and push keys. No passwords, no email, no third-party sign-in.
 import {
   generateRegistrationOptions, verifyRegistrationResponse, generateAuthenticationOptions, verifyAuthenticationResponse,
 } from '@simplewebauthn/server';
@@ -59,10 +59,15 @@ export async function handleAuth(req: Request, env: Env, path: string): Promise<
   const me = await currentAccount(req, env);
 
   if (path === 'register/options') {
-    // New account (pick a name) or, when signed in, add another passkey to your account.
+    // New account (pick a name), adding this device while signed in, or adding it through a one-time link.
     let handle = me?.handle || String(body.handle || '').trim().toLowerCase();
     let userId = me?.id;
-    if (!me) {
+    let link: string | null = null;
+    if (!me && body.link) {
+      const l = await linkAccount(env, String(body.link));
+      if (!l) return json({ error: 'That link has expired or was already used. Make a new one on a signed-in device.' }, 400);
+      handle = l.handle; userId = l.id; link = String(body.link);
+    } else if (!me) {
       if (!HANDLE_RE.test(handle)) return json({ error: 'Pick a name of 3 to 30 letters, numbers or dashes.' }, 400);
       if (RESERVED.has(handle)) return json({ error: 'That name is taken. Try another.' }, 400);
       if (await env.DB.prepare('SELECT 1 FROM accounts WHERE handle = ?').bind(handle).first()) return json({ error: 'That name is taken. Try another.' }, 400);
@@ -74,37 +79,54 @@ export async function handleAuth(req: Request, env: Env, path: string): Promise<
     }
     const opts = await generateRegistrationOptions({
       rpName: RP_NAME, rpID, userName: handle!, userDisplayName: handle!, userID: new TextEncoder().encode(userId!) as Uint8Array<ArrayBuffer>,
-      attestationType: 'none', authenticatorSelection: { residentKey: 'required', userVerification: 'preferred' },
+      attestationType: 'none', authenticatorSelection: { authenticatorAttachment: 'platform', residentKey: 'required', userVerification: 'required' },
     });
-    const cid = await saveChallenge(env, 'reg', opts.challenge, { handle, userId, existing: !!me });
-    return json({ cid, options: opts });
+    const cid = await saveChallenge(env, 'reg', opts.challenge, { handle, userId, existing: !!me || !!link, link });
+    return json({ cid, options: { ...opts, hints: ['client-device'] } });
   }
 
   if (path === 'register/verify') {
     const ch = await takeChallenge(env, String(body.cid || ''), 'reg');
     if (!ch) return json({ error: 'That took too long. Try again.' }, 400);
     let v;
-    try { v = await verifyRegistrationResponse({ response: body.response as never, expectedChallenge: ch.challenge, expectedOrigin: origin, expectedRPID: rpID, requireUserVerification: false }); }
-    catch (e) { return json({ error: 'Passkey not accepted: ' + (e as Error).message }, 400); }
-    if (!v.verified || !v.registrationInfo) return json({ error: 'Passkey not accepted.' }, 400);
-    const { handle, userId, existing } = ch.data as { handle: string; userId: string; existing: boolean };
+    const why = deviceOnly(body.response, true);
+    if (why) return json({ error: why }, 400);
+    try { v = await verifyRegistrationResponse({ response: body.response as never, expectedChallenge: ch.challenge, expectedOrigin: origin, expectedRPID: rpID, requireUserVerification: true }); }
+    catch (e) { return json({ error: 'BioLock could not use this device: ' + (e as Error).message }, 400); }
+    if (!v.verified || !v.registrationInfo) return json({ error: 'BioLock could not use this device.' }, 400);
+    const { handle, userId, existing, link } = ch.data as { handle: string; userId: string; existing: boolean; link: string | null };
+    let viaLink = false;
+    if (link) { if (!(await useLink(env, link, userId))) return json({ error: 'That link has expired or was already used.' }, 400); viaLink = true; }
     const now = Date.now();
     if (!existing) {
       const ipHash = await sha256((req.headers.get('cf-connecting-ip') || '') + (env.IP_SALT || ''));
       try { await env.DB.prepare('INSERT INTO accounts (id, handle, created_at, ip_hash) VALUES (?, ?, ?, ?)').bind(userId, handle, now, ipHash).run(); }
       catch { return json({ error: 'That name was just taken. Try another.' }, 400); }
-    } else if (!me || me.id !== userId) return json({ error: 'Sign in again.' }, 401);
+    } else if (!viaLink && (!me || me.id !== userId)) return json({ error: 'Sign in again.' }, 401);
     const cred = v.registrationInfo.credential;
     await env.DB.prepare('INSERT INTO passkeys (id, account_id, public_key, counter, transports, created_at) VALUES (?, ?, ?, ?, ?, ?)')
       .bind(cred.id, userId, b64u(cred.publicKey), cred.counter, JSON.stringify(cred.transports || []), now).run();
-    const headers: Record<string, string> = existing ? {} : { 'set-cookie': await startSession(env, userId) };
-    return json({ ok: true, handle }, 200, headers);
+    const headers: Record<string, string> = existing && !viaLink ? {} : { 'set-cookie': await startSession(env, userId) };
+    return json({ ok: true, handle, id: cred.id }, 200, headers);
   }
 
   if (path === 'login/options') {
-    const opts = await generateAuthenticationOptions({ rpID, userVerification: 'preferred', allowCredentials: [] });
-    const cid = await saveChallenge(env, 'auth', opts.challenge, null);
-    return json({ cid, options: opts });
+    // Never an empty list: that is what makes browsers offer a QR code for another device.
+    // The browser sends the ids it enrolled on this device; no ids means "add this device with a one-time link".
+    const ids = (Array.isArray(body.ids) ? body.ids : []).map(String).filter((x) => /^[A-Za-z0-9_-]{16,512}$/.test(x)).slice(0, 20);
+    if (!ids.length) return json({ error: 'This device has no BioLock for Branchwell yet. On a device where you are signed in, open your account and make a one-time link to add this one.', code: 'no-device' }, 400);
+    const opts = await generateAuthenticationOptions({ rpID, userVerification: 'required', allowCredentials: ids.map((id) => ({ id, transports: ['internal'] })) });
+    const cid = await saveChallenge(env, 'auth', opts.challenge, ids);
+    return json({ cid, options: { ...opts, hints: ['client-device'] } });
+  }
+
+  if (path === 'device-link/create') {
+    // A 10-minute, single-use link to add another device to your account. Never a QR code.
+    if (!me) return json({ error: 'Sign in first.' }, 401);
+    const token = randomId(24);
+    await env.DB.prepare('DELETE FROM device_links WHERE expires_at < ?').bind(Date.now()).run();
+    await env.DB.prepare('INSERT INTO device_links (id, account_id, created_at, expires_at) VALUES (?, ?, ?, ?)').bind(await sha256(token), me.id, Date.now(), Date.now() + 600_000).run();
+    return json({ ok: true, url: `${origin}/add-device#${token}`, minutes: 10 });
   }
 
   if (path === 'login/verify') {
@@ -112,13 +134,15 @@ export async function handleAuth(req: Request, env: Env, path: string): Promise<
     if (!ch) return json({ error: 'That took too long. Try again.' }, 400);
     const resp = body.response as { id: string };
     const pk = await env.DB.prepare('SELECT id, account_id, public_key, counter, transports FROM passkeys WHERE id = ?').bind(resp?.id || '').first<{ id: string; account_id: string; public_key: string; counter: number; transports: string }>();
-    if (!pk) return json({ error: 'We don\'t know that passkey. Make an account first.' }, 400);
+    if (!pk || !(ch.data as string[]).includes(pk.id)) return json({ error: 'We don\'t know this BioLock. Add this device with a one-time link first.', code: 'no-device' }, 400);
+    const why = deviceOnly(body.response, false);
+    if (why) return json({ error: why }, 400);
     let v;
     try {
-      v = await verifyAuthenticationResponse({ response: body.response as never, expectedChallenge: ch.challenge, expectedOrigin: origin, expectedRPID: rpID, requireUserVerification: false,
+      v = await verifyAuthenticationResponse({ response: body.response as never, expectedChallenge: ch.challenge, expectedOrigin: origin, expectedRPID: rpID, requireUserVerification: true,
         credential: { id: pk.id, publicKey: unb64u(pk.public_key), counter: pk.counter, transports: JSON.parse(pk.transports || '[]') } });
-    } catch (e) { return json({ error: 'Passkey not accepted: ' + (e as Error).message }, 400); }
-    if (!v.verified) return json({ error: 'Passkey not accepted.' }, 400);
+    } catch (e) { return json({ error: 'BioLock did not match: ' + (e as Error).message }, 400); }
+    if (!v.verified) return json({ error: 'BioLock did not match.' }, 400);
     await env.DB.prepare('UPDATE passkeys SET counter = ?, last_used = ? WHERE id = ?').bind(v.authenticationInfo.newCounter, Date.now(), pk.id).run();
     const acct = await env.DB.prepare('SELECT handle FROM accounts WHERE id = ?').bind(pk.account_id).first<string>('handle');
     return json({ ok: true, handle: acct }, 200, { 'set-cookie': await startSession(env, pk.account_id) });
@@ -163,6 +187,27 @@ export async function pusherFromBasic(req: Request, env: Env): Promise<Account |
   return { id: row.id, handle: row.handle, created_at: row.created_at };
 }
 
+// BioLock: only the fingerprint or face reader built into this device. No security keys, no phone-by-QR.
+const BLOCKED_TRANSPORTS = ['usb', 'nfc', 'ble', 'smart-card'];
+function deviceOnly(resp: unknown, registering: boolean): string | null {
+  const r = resp as { authenticatorAttachment?: string; response?: { transports?: string[] } } | null;
+  if (!r || r.authenticatorAttachment !== 'platform') return 'BioLock only works with the fingerprint or face reader built into this device.';
+  if (registering) {
+    const t = r.response?.transports || [];
+    if (!t.includes('internal') || t.some((x) => BLOCKED_TRANSPORTS.includes(x))) return 'BioLock only works with the fingerprint or face reader built into this device, not a security key or another phone.';
+  }
+  return null;
+}
+async function linkAccount(env: Env, token: string) {
+  return env.DB.prepare('SELECT a.id, a.handle FROM device_links l JOIN accounts a ON a.id = l.account_id WHERE l.id = ? AND l.expires_at > ? AND l.used_at IS NULL')
+    .bind(await sha256(token), Date.now()).first<{ id: string; handle: string }>();
+}
+async function useLink(env: Env, token: string, accountId: string) {
+  const r = await env.DB.prepare('UPDATE device_links SET used_at = ? WHERE id = ? AND account_id = ? AND expires_at > ? AND used_at IS NULL')
+    .bind(Date.now(), await sha256(token), accountId, Date.now()).run();
+  return (r.meta.changes || 0) === 1;
+}
+
 export const RESERVED = new Set(['api', 'assets', 'widget', 'signin', 'signout', 'account', 'new', 'repos', 'how-to-pull', 'how-to-contribute', 'rules',
   'features', 'feature-vote', 'careers', 'privacy', 'source', 'robots.txt', 'sitemap.xml', 'llms.txt', 'favicon.svg', 'admin', 'branchwell-votes',
-  'about', 'help', 'login', 'logout', 'settings', 'u', 'static', 'www', 'git', 'root', 'system', 'votes', 'search', 'explore', 'companies', 'research', 'projects', 'orgs']);
+  'about', 'help', 'login', 'logout', 'settings', 'u', 'static', 'www', 'git', 'root', 'system', 'votes', 'search', 'explore', 'add-device', 'companies', 'research', 'projects', 'orgs']);

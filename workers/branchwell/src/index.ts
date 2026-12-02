@@ -1,4 +1,4 @@
-// Branchwell: open Git hosting. Clone, pull and push over HTTPS; passkey sign-in; commits and branches
+// Branchwell: open Git hosting. Clone, pull and push over HTTPS; BioLock sign-in; commits and branches
 // are kept or removed by votes. One Worker, one D1 database, one Durable Object per repository.
 import type { Env } from './env';
 import { page, esc, ago, sizeText, markdown, diffHtml, SITE, SECURITY } from './html';
@@ -100,7 +100,7 @@ export default {
             description: 'Branchwell hosts open Git repositories. Anyone can pull, anyone signed in can push straight to a branch, and 3 votes keep or remove each commit.' });
         }
         case '/how-to-pull': return P('How to pull', C.howToPull, { current: '/how-to-pull', description: 'Clone and pull any Branchwell repository with plain Git. No account needed.' });
-        case '/how-to-contribute': return P('How to contribute', C.howToContribute, { current: '/how-to-contribute', description: 'Sign in with a passkey, make a push key and push straight to a branch. No pull requests.' });
+        case '/how-to-contribute': return P('How to contribute', C.howToContribute, { current: '/how-to-contribute', description: 'Sign in with BioLock, make a push key and push straight to a branch. No pull requests.' });
         case '/rules': return P('How votes work', C.rules, { current: '/rules', description: '3 votes down removes a commit or branch. 3 votes up keeps it for good. Everything else stays.' });
         case '/features': return P('New features, voted in', C.features, { current: '/features', description: 'Add a New badge with thumbs up and down to any app. 3 up keeps a feature, 3 down switches it off.' });
         case '/careers': return P('Careers', C.careers, { current: '/careers', description: 'Careers at Branchwell. Send us a short request to work with us.' });
@@ -110,6 +110,10 @@ export default {
         case '/companies': return companiesPage(env, P);
         case '/research': return researchPage(env, P);
         case '/signin': return P('Sign in', signinBody(me), { noindex: true });
+        case '/add-device': return P('Add this device', `<section class="hero" style="grid-template-columns:1fr"><div class="prose"><span class="eyebrow">BioLock</span><h1 class="sm">Add this device</h1>
+<p class="lede">Use this device's fingerprint or face reader to sign in to your Branchwell account from now on.</p>
+<p><button class="btn" id="add-device" type="button">Add this device</button></p><p id="add-msg" role="status" aria-live="polite"></p>
+<p class="small muted">The link works once and only for 10 minutes. If it has expired, make a new one on a device where you are signed in.</p></div></section>`, { noindex: true });
         case '/account': return me ? accountPage(env, me, P) : Response.redirect(SITE + '/signin?back=/account', 302);
         case '/new': return P('New project', newRepoBody(me, me ? await myOrgs(env, me) : []), { noindex: true });
         case '/feature-vote': return featureVotePage(env, url, me, P);
@@ -176,7 +180,7 @@ async function git(req: Request, env: Env, ctx: ExecutionContext, name: string, 
 async function vote(req: Request, env: Env): Promise<Response> {
   if (req.headers.get('origin') !== new URL(req.url).origin) return json({ error: 'Bad origin.' }, 403);
   const me = await currentAccount(req, env);
-  if (!me) return json({ error: 'Sign in with your passkey to vote.' }, 401);
+  if (!me) return json({ error: 'Sign in with BioLock to vote.' }, 401);
   const b = await req.json<{ repo: string; kind: string; target: string; value: number }>().catch(() => null);
   if (!b || !FULL_RE.test(b.repo || '') || (b.kind !== 'commit' && b.kind !== 'branch') || !b.target) return json({ error: 'Bad vote.' }, 400);
   const row = await repoRow(env, b.repo);
@@ -210,14 +214,14 @@ async function reposPage(env: Env, P: PFn) {
 function signinBody(me: Account | null) {
   if (me) return `<section class="hero" style="grid-template-columns:1fr"><div class="prose"><h1 class="sm">You're signed in as ${esc(me.handle)}</h1><p class="btns"><a class="btn" href="/account">Your account</a></p></div></section>`;
   return `<section class="hero" style="grid-template-columns:1fr"><div class="grid2">
-<div class="prose"><span class="eyebrow">Sign in</span><h1 class="sm">Passkeys only</h1>
-<p class="lede">Sign in with your face, fingerprint or device PIN. No passwords and no email.</p>
-<p><button class="btn" id="signin" type="button">Sign in with a passkey</button></p><p id="signin-msg" role="status" aria-live="polite"></p></div>
-<div class="card"><h2 style="font-size:26px">New here?</h2><p>Pick a public name. Your device makes a passkey for it.</p>
+<div class="prose"><span class="eyebrow">Sign in</span><h1 class="sm">BioLock only</h1>
+<p class="lede">Sign in with BioLock: the fingerprint or face reader on this device. No passwords, no email, no codes.</p>
+<p><button class="btn" id="signin" type="button">Sign in with BioLock</button></p><p id="signin-msg" role="status" aria-live="polite"></p></div>
+<div class="card"><h2 style="font-size:26px">New here?</h2><p>Pick a public name, then use your fingerprint or face to lock it to this device.</p>
 <form id="signup" class="stack" style="margin-top:14px"><label for="handle">Your name on Branchwell</label>
 <input id="handle" name="handle" required minlength="3" maxlength="30" pattern="[a-z0-9][a-z0-9-]{1,28}[a-z0-9]" autocomplete="username webauthn" autocapitalize="none" spellcheck="false" placeholder="for example river-maple">
 <span class="small muted">3 to 30 lowercase letters, numbers or dashes.</span>
-<button class="btn" type="submit">Make my passkey</button><p id="signup-msg" role="status" aria-live="polite"></p></form></div>
+<button class="btn" type="submit">Make my account</button><p id="signup-msg" role="status" aria-live="polite"></p></form></div>
 </div></section>`;
 }
 
@@ -228,13 +232,14 @@ async function accountPage(env: Env, me: Account, P: PFn) {
   const wait = canVote(me) ? '<p class="muted">You can vote.</p>' : `<p class="muted">You can vote from ${new Date(me.created_at + 864e5).toUTCString().slice(0, 22)} UTC. New accounts wait a day so votes stay fair.</p>`;
   return P('Your account', `<section class="hero" style="grid-template-columns:1fr;padding-bottom:12px"><div><span class="eyebrow">Your account</span><h1 class="sm">${esc(me.handle)}</h1>${wait}</div></section>
 <div class="grid2"><div>
-<h2 style="font-size:28px">Push keys</h2><p class="muted">Git can't use passkeys, so make a push key for each computer. Use your name as the username and the key as the password.</p>
+<h2 style="font-size:28px">Push keys</h2><p class="muted">Git can't use BioLock, so make a push key for each computer. Use your name as the username and the key as the password.</p>
 <form id="make-key" class="stack"><label for="keyname">Name this key</label><input id="keyname" name="keyname" maxlength="60" value="My computer"><button class="btn" type="submit">Make a push key</button><p id="key-msg" role="status" aria-live="polite"></p></form>
 <div id="new-key" class="card" hidden style="margin:12px 0"><p><b>Username:</b> <code id="new-key-user"></code></p><p><b>Push key:</b></p><div class="copy"><code id="new-key-value"></code><button class="btn sm" type="button" data-copy="new-key-value">Copy</button></div></div>
 ${keys.length ? `<table class="list" style="margin-top:14px"><tbody>${keys.map((k) => `<tr><td>${esc(k.name)}<br><span class="small muted">made ${ago(k.created_at)}${k.last_used ? ', used ' + ago(k.last_used) : ', not used yet'}</span></td><td class="r"><button class="btn ghost sm" type="button" data-del-key="${esc(k.id)}">Remove</button></td></tr>`).join('')}</tbody></table>` : ''}
 </div><div>
-<h2 style="font-size:28px">Passkeys</h2><p class="muted">${pks.length} passkey${pks.length === 1 ? '' : 's'} on this account. Add one for each device you use.</p>
-<p><button class="btn ghost" id="add-passkey" type="button">Add a passkey</button></p><p id="pk-msg" role="status" aria-live="polite"></p>
+<h2 style="font-size:28px">Your devices</h2><p class="muted">BioLock is on ${pks.length} device${pks.length === 1 ? '' : 's'} for this account. To add another phone or computer, make a one-time link here and open it there.</p>
+<p><button class="btn ghost" id="make-link" type="button">Make a one-time link</button></p><p id="link-msg" role="status" aria-live="polite"></p>
+<div id="link-box" class="card" hidden style="margin:10px 0"><div class="copy"><code id="link-value"></code><button class="btn sm" type="button" data-copy="link-value">Copy</button></div></div>
 ${orgs.length ? `<h2 style="font-size:28px;margin-top:30px">Your companies</h2><p>${orgs.map((o) => `<a href="/${esc(o.handle)}">${esc(o.name)}</a>`).join(' · ')}</p>` : ''}
 <h2 style="font-size:28px;margin-top:30px">Get started</h2><pre><code>git clone https://branchwell.ai/sunlaid/research.git</code></pre>
 <p><a href="/how-to-contribute">How to contribute</a> · <a href="/new">New repository</a></p>
@@ -242,7 +247,7 @@ ${orgs.length ? `<h2 style="font-size:28px;margin-top:30px">Your companies</h2><
 }
 
 function newRepoBody(me: Account | null, orgs: Org[]) {
-  if (!me) return `<section class="hero" style="grid-template-columns:1fr"><div class="prose"><h1 class="sm">Start a project</h1><p class="lede">Sign in with your passkey first.</p><p class="btns"><a class="btn" href="/signin?back=/new">Sign in</a></p></div></section>`;
+  if (!me) return `<section class="hero" style="grid-template-columns:1fr"><div class="prose"><h1 class="sm">Start a project</h1><p class="lede">Sign in with BioLock first.</p><p class="btns"><a class="btn" href="/signin?back=/new">Sign in</a></p></div></section>`;
   return `<section class="hero" style="grid-template-columns:1fr"><div class="prose"><span class="eyebrow">New project</span><h1 class="sm">Start a project</h1>
 <p class="lede">Every project is public. Anyone can pull it and anyone signed in can push to it.</p>
 <form id="new-repo" class="stack"><label for="owner">Owner</label><select id="owner" name="owner" style="font:inherit;border-radius:999px;padding:12px 16px;border:1.5px solid var(--line);background:var(--card);color:var(--fg)"><option value="${esc(me.handle)}">${esc(me.handle)} (you)</option>${orgs.map((o) => `<option value="${esc(o.handle)}">${esc(o.name)}</option>`).join('')}</select>
@@ -258,7 +263,7 @@ async function featureVotePage(env: Env, url: URL, me: Account | null, P: PFn) {
   if (!f) return P('Feature vote', '<section class="hero" style="grid-template-columns:1fr"><div class="prose"><h1 class="xs">We couldn\'t find that feature</h1></div></section>', { noindex: true });
   const back = encodeURIComponent(url.pathname + url.search);
   const v = url.searchParams.get('v') === 'down' ? -1 : 1;
-  const body = !me ? `<p class="lede">Sign in with your passkey to vote.</p><p><a class="btn" href="/signin?back=${back}">Sign in</a></p>`
+  const body = !me ? `<p class="lede">Sign in with BioLock to vote.</p><p><a class="btn" href="/signin?back=${back}">Sign in</a></p>`
     : f.status !== 'new' ? `<p class="lede">${f.status === 'kept' ? 'This feature already got 3 thumbs up. It stays for good.' : 'This feature got 3 thumbs down and is switched off.'}</p>`
     : `<p class="lede">3 thumbs up keeps it for good. 3 thumbs down switches it off.</p><p class="btns">
 <button class="btn${v > 0 ? '' : ' ghost'}" type="button" data-fvote="1" data-app="${esc(app)}" data-feature="${esc(feature)}">&#128077; Keep it (${f.up})</button>
@@ -465,7 +470,7 @@ async function sitemap(env: Env) {
 const ORG_LD = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'Branchwell', url: SITE, description: 'Open Git hosting where anyone can pull, anyone signed in can push, and votes decide what stays.' })}</script>`;
 const LLMS = `# Branchwell
 
-> Open Git hosting. Anyone can pull. Anyone signed in (passkeys only) can push straight to a branch. No pull requests, no reviews. 3 votes down removes a commit or branch; 3 votes up keeps it for good.
+> Open Git hosting. Anyone can pull. Anyone signed in (BioLock only: fingerprint or face on your own device) can push straight to a branch. No pull requests, no reviews. 3 votes down removes a commit or branch; 3 votes up keeps it for good.
 
 - Clone: git clone https://branchwell.ai/<owner>/<project>.git
 - Companies (each has its own account and projects): ${SITE}/companies

@@ -27,7 +27,7 @@ export function home(stats: { repos: number; companies: number }) {
 <section class="sec"><h2>How it works</h2><p class="sub">Four steps, and nothing waits on a reviewer.</p>
 <ol class="steps">
 <li><b>Pull</b><span>Clone any repository with plain Git. No account needed.</span></li>
-<li><b>Push</b><span>Sign in with a passkey, make a push key, and push straight to a branch.</span></li>
+<li><b>Push</b><span>Sign in with BioLock, make a push key, and push straight to a branch.</span></li>
 <li><b>Checks</b><span>Every push is checked first: no secrets, no huge files, valid data. If it passes, it lands.</span></li>
 <li><b>Vote</b><span>Each new commit is open to votes. 3 up keeps it for good. 3 down takes it back out.</span></li>
 </ol></section>
@@ -36,7 +36,7 @@ export function home(stats: { repos: number; companies: number }) {
 <div class="copy"><code id="clone-research">git clone https://branchwell.ai/sunlaid/research.git</code><button class="btn sm" type="button" data-copy="clone-research">Copy</button></div>
 <p><a href="/companies">See every company</a> · <a href="/research">All the research</a></p></div>
 <div class="cards"><div class="card"><h3>No pull requests</h3><p>Your commit goes in as soon as it passes the checks. The people who use a branch decide what stays.</p></div>
-<div class="card"><h3>Passkeys only</h3><p>Sign in with your face, fingerprint or device PIN. No passwords to steal or forget.</p></div>
+<div class="card"><h3>BioLock only</h3><p>Sign in with the fingerprint or face reader on your own device. No passwords to steal or forget, and no codes to scan.</p></div>
 <div class="card"><h3>History stays honest</h3><p>Nothing is rewritten. A voted-down commit is taken back out with a new commit anyone can see.</p></div></div></section>
 <section class="sec"><div class="band"><div><h2>New features, voted in</h2><p>Apps built on our platform mark every new feature with a small New badge and thumbs up and down. 3 thumbs up and the feature stays for good. 3 thumbs down and it goes away.</p></div>
 <div><a class="btn" href="/features">Add it to an app</a></div></div></section>
@@ -66,10 +66,10 @@ cd research</code></pre>
 export const howToContribute = `<section class="hero" style="grid-template-columns:1fr"><div class="prose">
 <span class="eyebrow">How to contribute</span><h1 class="sm">Push straight to a branch</h1>
 <p class="lede">No pull requests and no waiting for a reviewer. If your commit passes the checks, it lands right away. Then people vote on it.</p>
-<h2>1. Sign in with a passkey</h2>
-<p>Go to <a href="/signin">Sign in</a>, pick a name, and make a passkey with your face, fingerprint or device PIN. There is no password and no email.</p>
+<h2>1. Sign in with BioLock</h2>
+<p>Go to <a href="/signin">Sign in</a>, pick a name, and lock it with the fingerprint or face reader on your device. There is no password and no email. To add another device later, make a one-time link on your account page.</p>
 <h2>2. Make a push key</h2>
-<p>On <a href="/account">your account page</a>, make a push key for each computer. Git can't use passkeys, so this key is how Git proves the push is yours. We show it once. You can remove it any time.</p>
+<p>On <a href="/account">your account page</a>, make a push key for each computer. Git can't use BioLock, so this key is how Git proves the push is yours. We show it once. You can remove it any time.</p>
 <h2>3. Let Git remember it</h2>
 <pre><code># Mac
 git config --global credential.helper osxkeychain
@@ -143,7 +143,7 @@ export const features = `<section class="hero" style="grid-template-columns:1fr"
 &lt;/section&gt;</code></pre>
 <p>That's all. The first time the widget sees an id, the feature starts as new. When people vote it down, the widget hides that element. When they vote it up, the badge stops showing.</p>
 <h2>Voting</h2>
-<p>Tapping a thumb opens a small Branchwell window where people sign in with their passkey and vote. One vote per person per feature. The same fair-vote rules apply as for commits.</p>
+<p>Tapping a thumb opens a small Branchwell window where people sign in with BioLock and vote. One vote per person per feature. The same fair-vote rules apply as for commits.</p>
 <h2>Reading the results yourself</h2>
 <pre><code>GET https://branchwell.ai/api/features?app=yourapp</code></pre>
 <p>It returns each feature's status (<code>new</code>, <code>kept</code> or <code>removed</code>) and its votes. Native apps can call it at launch and switch features on or off the same way.</p>
@@ -163,13 +163,13 @@ export function research() {
   ];
   return `<section class="sec"><div class="prose">
 <h2 id="plan">How Branchwell works</h2>
-<p><b>Where we are:</b> Live. Clone, pull and push work today over HTTPS, with passkey sign-in and voting.</p>
+<p><b>Where we are:</b> Live. Clone, pull and push work today over HTTPS, with BioLock sign-in and voting.</p>
 <p>Branchwell is a simple home for Git repositories. Anyone can pull. Anyone signed in can push straight to a branch. Instead of pull requests and reviewers, people vote on each commit: 3 votes down takes it back out, 3 votes up keeps it for good.</p>
-<h3>How it works</h3><ol><li><b>Pull.</b> Plain Git over HTTPS, no account.</li><li><b>Push.</b> A push key made after passkey sign-in.</li><li><b>Check.</b> Every pushed file is checked before it lands.</li><li><b>Vote.</b> Commits and branches are kept or removed by 3 votes.</li></ol>
+<h3>How it works</h3><ol><li><b>Pull.</b> Plain Git over HTTPS, no account.</li><li><b>Push.</b> A push key made after BioLock sign-in.</li><li><b>Check.</b> Every pushed file is checked before it lands.</li><li><b>Vote.</b> Commits and branches are kept or removed by 3 votes.</li></ol>
 <h3>How it keeps going</h3><p>Branchwell runs on small serverless databases that cost little to run, and we cover that cost ourselves. There are no ads and no paid plans. The code is public domain, so anyone can run their own copy.</p>
 <h3>How we're organized</h3><ul><li>Branchwell<ul><li>Platform: the Git server, storage and sign-in</li><li>Research: keeping sources accurate and summaries plain</li><li>Community: helping new contributors find their way</li></ul></li></ul>
 <p class="small muted">Everyone on the team grows through the same three levels: Explorer (starting out), Builder (growing) and Guide (on the way to mastery).</p>
-<h3>What we've decided</h3><ul><li>No pull requests and no reviews.</li><li>3 votes decide: down removes, up keeps.</li><li>Passkeys only.</li><li>History is never rewritten.</li></ul>
+<h3>What we've decided</h3><ul><li>No pull requests and no reviews.</li><li>3 votes decide: down removes, up keeps.</li><li>BioLock only: fingerprint or face on your own device.</li><li>History is never rewritten.</li></ul>
 <h3>What comes next</h3><ul><li>Download any branch as a zip.</li><li>Search across repositories.</li><li>Sites that rebuild straight from their research here.</li></ul>
 <h3>Start your own</h3><ol><li><b>Clone our source.</b> <code>git clone https://branchwell.ai/branchwell/source.git</code></li><li><b>Deploy it.</b> It runs as one Cloudflare Worker with a D1 database and Durable Objects.</li><li><b>Pick your own rules.</b> Change the vote threshold or the checks in a few lines.</li></ol>
 <h2 id="sources">The research</h2>
@@ -208,7 +208,7 @@ export const privacy = `<section class="hero" style="grid-template-columns:1fr">
 <p class="lede">We keep as little as we can, and we never sell or share it.</p>
 <h2>What we keep</h2>
 <ul><li><b>Your account name</b>, which is public, and when you made it.</li>
-<li><b>Your passkey's public key.</b> Your face, fingerprint and PIN never leave your device and never reach us.</li>
+<li><b>Your BioLock public key.</b> Your fingerprint and face never leave your device and never reach us.</li>
 <li><b>Push keys</b>, stored only as a one-way hash, with when each was last used.</li>
 <li><b>What you push and how you vote.</b> Repositories, commits and votes are public, with your account name.</li>
 <li><b>A salted hash of your network address</b> when you make an account, only to limit new accounts per network.</li>

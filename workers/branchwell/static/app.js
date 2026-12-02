@@ -1,4 +1,4 @@
-// Branchwell client: passkey sign-in, push keys, votes, careers form. No trackers.
+// Branchwell client: BioLock sign-in, push keys, votes, careers form. No trackers.
 (function () {
   'use strict';
   var b2u = function (buf) { var s = ''; new Uint8Array(buf).forEach(function (b) { s += String.fromCharCode(b); }); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
@@ -10,27 +10,36 @@
   function say(el, text, bad) { if (!el) return; el.textContent = text; el.className = bad ? 'err' : 'muted'; }
   var back = function () { var p = new URLSearchParams(location.search).get('back'); return p && p.charAt(0) === '/' && p.charAt(1) !== '/' ? p : '/account'; };
 
-  function register(handle, msg) {
-    if (!window.PublicKeyCredential) { say(msg, 'This browser does not support passkeys. Try a recent Safari, Chrome, Edge or Firefox.', true); return Promise.resolve(); }
-    say(msg, 'Follow your device to make a passkey…');
-    return post('/api/auth/register/options', { handle: handle }).then(function (r) {
+  // BioLock keeps the ids this device enrolled, so sign-in asks only this device (never a QR code for another one).
+  var KEY = 'bw_biolock_ids';
+  function ids() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
+  function remember(id) { try { var a = ids().filter(function (x) { return x !== id; }); a.unshift(id); localStorage.setItem(KEY, JSON.stringify(a.slice(0, 20))); } catch (e) { /* private mode */ } }
+  var NO_BIO = 'This browser can\u2019t use BioLock. Use a recent Safari, Chrome or Edge on a device with a fingerprint or face reader.';
+  function register(handle, msg, link) {
+    if (!window.PublicKeyCredential) { say(msg, NO_BIO, true); return Promise.resolve(); }
+    say(msg, 'Use your fingerprint or face when your device asks…');
+    return post('/api/auth/register/options', { handle: handle, link: link || undefined }).then(function (r) {
       var o = r.options;
       var pk = { challenge: u2b(o.challenge), rp: o.rp, user: { id: u2b(o.user.id), name: o.user.name, displayName: o.user.displayName },
-        pubKeyCredParams: o.pubKeyCredParams, timeout: o.timeout, attestation: o.attestation, authenticatorSelection: o.authenticatorSelection,
+        pubKeyCredParams: o.pubKeyCredParams, timeout: o.timeout, attestation: o.attestation, authenticatorSelection: o.authenticatorSelection, hints: ['client-device'],
         excludeCredentials: (o.excludeCredentials || []).map(function (c) { return { id: u2b(c.id), type: c.type, transports: c.transports }; }) };
       return navigator.credentials.create({ publicKey: pk }).then(function (c) {
         return post('/api/auth/register/verify', { cid: r.cid, response: { id: c.id, rawId: b2u(c.rawId), type: c.type,
           response: { clientDataJSON: b2u(c.response.clientDataJSON), attestationObject: b2u(c.response.attestationObject), transports: c.response.getTransports ? c.response.getTransports() : [] },
-          clientExtensionResults: c.getClientExtensionResults ? c.getClientExtensionResults() : {}, authenticatorAttachment: c.authenticatorAttachment } });
+          clientExtensionResults: c.getClientExtensionResults ? c.getClientExtensionResults() : {}, authenticatorAttachment: c.authenticatorAttachment } })
+          .then(function (j) { remember(c.id); return j; });
       });
     });
   }
   function login(msg) {
-    if (!window.PublicKeyCredential) { say(msg, 'This browser does not support passkeys.', true); return Promise.resolve(); }
-    say(msg, 'Follow your device to use your passkey…');
-    return post('/api/auth/login/options').then(function (r) {
+    if (!window.PublicKeyCredential) { say(msg, NO_BIO, true); return Promise.resolve(); }
+    var mine = ids();
+    if (!mine.length) { say(msg, 'This device has no BioLock for Branchwell yet. On a device where you\u2019re signed in, open your account and make a one-time link to add this one. New here? Make an account below.', true); return Promise.resolve(); }
+    say(msg, 'Use your fingerprint or face when your device asks…');
+    return post('/api/auth/login/options', { ids: mine }).then(function (r) {
       var o = r.options;
-      return navigator.credentials.get({ publicKey: { challenge: u2b(o.challenge), rpId: o.rpId, timeout: o.timeout, userVerification: o.userVerification, allowCredentials: [] } }).then(function (c) {
+      return navigator.credentials.get({ publicKey: { challenge: u2b(o.challenge), rpId: o.rpId, timeout: o.timeout, userVerification: o.userVerification, hints: ['client-device'],
+        allowCredentials: o.allowCredentials.map(function (c) { return { id: u2b(c.id), type: 'public-key', transports: ['internal'] }; }) } }).then(function (c) {
         return post('/api/auth/login/verify', { cid: r.cid, response: { id: c.id, rawId: b2u(c.rawId), type: c.type,
           response: { clientDataJSON: b2u(c.response.clientDataJSON), authenticatorData: b2u(c.response.authenticatorData), signature: b2u(c.response.signature), userHandle: c.response.userHandle ? b2u(c.response.userHandle) : undefined },
           clientExtensionResults: {}, authenticatorAttachment: c.authenticatorAttachment } });
@@ -54,6 +63,25 @@
     var msg = document.getElementById('pk-msg');
     register('', msg).then(function (r) { if (r && r.ok) location.reload(); }).catch(fail(msg));
   });
+  // One-time link to add another device (10 minutes, single use).
+  var mkl = document.getElementById('make-link');
+  if (mkl) mkl.addEventListener('click', function () {
+    var msg = document.getElementById('link-msg');
+    post('/api/auth/device-link/create').then(function (r) {
+      document.getElementById('link-value').textContent = r.url; document.getElementById('link-box').hidden = false;
+      say(msg, 'Open this link on the other device within ' + r.minutes + ' minutes. It works once.');
+    }).catch(fail(msg));
+  });
+  var addDev = document.getElementById('add-device');
+  if (addDev) {
+    var token = location.hash.slice(1);
+    if (!token) { say(document.getElementById('add-msg'), 'This link is missing its code. Make a new one on a signed-in device.', true); addDev.disabled = true; }
+    else { try { history.replaceState(null, '', location.pathname); } catch (e) { /* ignore */ } }
+    addDev.addEventListener('click', function () {
+      var msg = document.getElementById('add-msg');
+      register('', msg, token).then(function (r) { if (r && r.ok) location.href = '/account'; }).catch(fail(msg));
+    });
+  }
   var out = document.getElementById('signout');
   if (out) out.addEventListener('click', function () { post('/api/auth/logout').then(function () { location.href = '/'; }); });
   var mk = document.getElementById('make-key');

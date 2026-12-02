@@ -32,7 +32,7 @@ export async function featuresApi(req: Request, env: Env, url: URL): Promise<Res
 export async function featureVote(req: Request, env: Env): Promise<Response> {
   if (req.headers.get('origin') !== new URL(req.url).origin) return json({ error: 'Bad origin.' }, 403);
   const me = await currentAccount(req, env);
-  if (!me) return json({ error: 'Sign in with your passkey to vote.' }, 401);
+  if (!me) return json({ error: 'Sign in with BioLock to vote.' }, 401);
   if (!canVote(me)) return json({ error: 'New accounts can vote 24 hours after they are made.' }, 403);
   const b = await req.json<{ app: string; feature: string; value: number }>().catch(() => null);
   if (!b || !ID_RE.test(b.app || '') || !ID_RE.test(b.feature || '')) return json({ error: 'Unknown feature.' }, 400);
