@@ -283,16 +283,17 @@ PLANS['commonwakemarine.org'] = dict(
     next=['First electric boat design.', 'First underwater robot prototype.'])
 
 PLANS['tradenook.ai'] = dict(
-    status='The app is in development, first neighborhoods are being chosen, and no nook is open yet.',
-    about=['Tradenook helps neighbors swap, consign and pass along good things. In the app you snap a photo, it writes the listing, and it finds fair trades nearby. There is no haggling: the first offer that fits takes the item.',
+    status='The website for trading is in development, first neighborhoods are being chosen, and no nook is open yet.',
+    about=['Tradenook helps neighbors swap, consign and pass along good things. On tradenook.ai you snap a photo, it writes the listing, and neighbors make offers in Bitcoin from a wallet built into the site. Nothing is priced, there is no haggling, and the first offer takes the item. Every trade needs an open honesty rating from both sides before it closes, and a happy buyer can slide to send extra back as thanks.',
            'Tradenook also plans real neighborhood spaces, called nooks, with swap shelves, pickup lockers, a tool wall, a repair bench, a plant table, a community table, and a packing station for shipping small items.'],
-    how=[('Snap', 'Take a photo and the app writes the listing.'),
-         ('Match', 'The app suggests fair trades with neighbors; the first offer that fits takes it.'),
+    how=[('Snap', 'Take a photo and the website writes the listing.'),
+         ('Offer', 'Neighbors offer in Bitcoin from their passkey-locked wallet; the first offer takes it.'),
          ('Meet at a nook', 'Swap in person, use a pickup locker, or ship small items from the packing station.'),
          ('Consign', 'Leave items at a nook and they are passed along for you.'),
+         ('Rate', 'Both sides rate each other before the trade closes, and can slide to send thanks.'),
          ('Repair and reuse', 'Fix things at the repair bench instead of throwing them out.')],
-    org=N('Tradenook', N('App team'), N('Nook leads', N('Swap shelves and lockers'), N('Consignment'), N('Packing and shipping'), N('Repair bench'), N('Tool wall'), N('Plant and community tables'))),
-    decided=['No haggling: the first offer that fits takes the item.', 'An app plus real neighborhood nooks.', 'Consignment split 50-50.'],
+    org=N('Tradenook', N('Website team'), N('Nook leads', N('Swap shelves and lockers'), N('Consignment'), N('Packing and shipping'), N('Repair bench'), N('Tool wall'), N('Plant and community tables'))),
+    decided=['No haggling: the first offer that fits takes the item.', 'A website (no phone app) plus real neighborhood nooks.', 'Offers in Bitcoin with a built-in wallet; every trade needs an open honesty rating before it closes.', 'Consignment split 50-50.'],
     next=['Choose the first neighborhoods.', 'Open the first nook.'])
 
 PLANS['fieldofwhy.ai'] = dict(
