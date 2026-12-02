@@ -1366,12 +1366,6 @@
   },
   {
    "site": "freeshift.ai",
-   "id": "austin",
-   "size": "1536x1024",
-   "prompt": "the Austin, Texas skyline across Lady Bird Lake at sunrise, people walking and jogging on the lakeside trail, kayaks on the water, no readable signs"
-  },
-  {
-   "site": "freeshift.ai",
    "id": "gym",
    "size": "1536x1024",
    "prompt": "people of different ages working out in a bright, simple public workout space with wooden floors, kettlebells and a rowing machine, morning light"

@@ -214,7 +214,7 @@ P = {
  'freeshift.ai': [
   'A diverse group of part-time team members in different work clothes (clinic scrubs, a grocery apron, a home-services work shirt, a kitchen jacket) walking together along a sunny Austin, Texas street in the morning, smiling, candid',
   'A young woman at a cafe table picking up a work shift on her phone, coffee beside her, relaxed, the phone screen not readable',
-  'A small staffing team planning the week together around a big table in a bright converted warehouse office in Austin, laptops with blurred screens, collaborative',
+  'A small staffing team planning the week together around a big table in a bright converted warehouse office, laptops with blurred screens, collaborative',
   'Close-up of a hand holding a phone with a blurred calendar-like grid of colorful blocks, a backpack strap on the shoulder, travel mood'],
 }
 SIZES = {'hero': '1536x1024', 'how': '1024x1024', 'team': '1536x1024', 'detail': '1024x1024'}
