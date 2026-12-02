@@ -186,7 +186,7 @@ HG_DIV = [
   "When you need more space, we design and build it, with one team handling framing, electrical, plumbing, HVAC and finishes from start to finish.",
   ["Room additions","Accessory dwelling units","Garage builds and conversions","Covered patios and porches","Decks","Structural repairs","Load-bearing wall removal","Permits and inspections","Storm hardening","Accessibility upgrades"]),
  ("remodeling","Kitchen and bath remodeling","kitchen","Kitchens and bathrooms planned, built and finished by one team.",
-  "A remodel touches nearly every trade. Ours stay under one roof: a single project lead coordinates design, demolition, plumbing, electrical, cabinets, tile and paint.",
+  "A remodel touches nearly every trade. Ours stay under one roof: a single project coordinator organizes design, demolition, plumbing, electrical, cabinets, tile and paint.",
   ["Full kitchen remodels","Cabinet and countertop replacement","Backsplashes and tile","Bathroom remodels","Walk-in showers and tub conversions","Accessible bathrooms","Vanities and fixtures","Lighting design","Layout changes","Design help and material selection"]),
  ("carpentry","Carpentry","carpentry","Trim, built-ins, stairs, decks and custom woodwork.",
   "Our carpenters bring fine finish work and solid rough carpentry to every room, inside and out.",
@@ -229,13 +229,13 @@ def homegrove():
              dbg="#0f1612", dfg="#edf1ec", dmut="#a3b0a7", dcard="#16201a", dline="#26332b", da="#8fc79b", daT="#0f1612", dsoft="#1a281f"),
       nav=[("/services/", "Services"), ("/how-we-work/", "How we work"), ("/products/", "Products we install"), ("/fair-pay/", "Fair pay")],
       desc="Homegrove: one company for everything your home needs. Electrical, plumbing, HVAC, remodeling, landscaping, cleaning and more, from our own team.",
-      careers="We're building a team of skilled electricians, plumbers, HVAC technicians, carpenters, painters, cleaners, project leads and more. Tell us what you do and how we can reach you.",
+      careers="We're building a team of skilled electricians, plumbers, HVAC technicians, carpenters, painters, cleaners, project coordinators and more. Tell us what you do and how we can reach you.",
       llms="Homegrove is a home services company getting ready to open: one company for electrical, plumbing, HVAC, lanais and screen enclosures in Florida, storm shutter repair and parts, garage doors, handyman work, construction, kitchen and bath remodeling, carpentry, flooring, painting, windows and doors, appliances, landscaping and irrigation, pool and spa, water filtration, smart home and networking, pest control and cleaning. No roofing. Own employed tradespeople, central scheduling, upfront written quotes, emergency service, maintenance plans and workmanship warranties. Sets up and services Pureloo battery bidet attachments. Not yet booking jobs.")
     out = os.path.join(ROOT, s["domain"])
     prelaunch = '<p class="notice"><b>Opening soon.</b> We’re hiring our team and getting licensed and insured in every trade. We aren’t booking jobs yet.</p>'
     tiles = "".join(f'<a class="d" href="/services/{sl}/">{img(im, n)}<div class="t"><h3>{esc(n)}</h3><p>{esc(sh)}</p></div></a>' for sl, n, im, sh, _, _ in HG_DIV)
     home = f"""<section class="hero"><div><span class="eyebrow">Homegrove</span><h1>One company. Everything your home needs.</h1>
-<p class="lede">Electricians, plumbers, HVAC technicians, carpenters, painters, landscapers, cleaners and more, all on one team. One call, one schedule and one project lead, instead of a dozen different contractors.</p>
+<p class="lede">Electricians, plumbers, HVAC technicians, carpenters, painters, landscapers, cleaners and more, all on one team. One call, one schedule and one project coordinator, instead of a dozen different contractors.</p>
 {prelaunch}<div class="btns"><a class="btn" href="/services/">See all 20 services</a><a class="btn ghost" href="/how-we-work/">How we work</a></div></div>
 {img("hero", "A Homegrove team of tradespeople in front of a home", True)}</section>
 <section class="sec" id="services"><h2>20 trades. One team.</h2><p class="sub">Every service below is done by our own trained, employed tradespeople, never handed off to strangers. Roofing is the one thing we don't do.</p>
@@ -245,8 +245,8 @@ def homegrove():
 <a class="btn" href="/services/lanais/">Lanais and screen enclosures</a></div></section>
 <section class="sec"><h2>Panoramic lanais we design and build</h2><p class="sub">Every Homegrove lanai has wide panoramic panels, in crisp white or straight black.</p>{gallery(LANAI_GAL[:3] + LANAI_BLACK[:3])}<p style="margin-top:20px"><a class="btn ghost" href="/services/lanais/">See all lanais</a></p></section>
 <section class="sec"><h2>Around the home</h2><p class="sub">A few of the kinds of projects our team takes on, inside and out.</p>{gallery(WORK_GAL, False)}</section>
-<section class="sec split"><div>{img("planning", "A Homegrove project lead reviewing a remodel plan with homeowners")}</div><div><h2>You call once. We coordinate the rest.</h2>
-<p>A kitchen remodel can need a plumber, an electrician, a carpenter, a tile setter and a painter. Usually that means five companies and five schedules. With us, one project lead plans every trade in the right order, and you get one plan, one written quote and one point of contact.</p>
+<section class="sec split"><div>{img("planning", "A Homegrove project coordinator reviewing a remodel plan with homeowners")}</div><div><h2>You call once. We coordinate the rest.</h2>
+<p>A kitchen remodel can need a plumber, an electrician, a carpenter, a tile setter and a painter. Usually that means five companies and five schedules. With us, one project coordinator plans every trade in the right order, and you get one plan, one written quote and one point of contact.</p>
 <a class="btn" href="/how-we-work/">How a project works</a></div></section>
 <section class="sec"><h2>How we work</h2><div class="cards">
 <div class="card"><h3>Our own tradespeople</h3><p>Dedicated, employed and trained. The person at your door works for us.</p></div>
@@ -282,10 +282,10 @@ def homegrove():
         ld = {"@context": "https://schema.org", "@type": "Service", "name": n, "serviceType": n, "provider": {"@type": "HomeAndConstructionBusiness", "name": "Homegrove", "url": "https://homegrove.ai/"}, "description": sh}
         write(os.path.join(out, "services", sl, "index.html"), page(s, f"{n} | Homegrove", f"Homegrove {n.lower()}: {sh}", body, f"/services/{sl}/", ld))
         paths.append(f"/services/{sl}/")
-    how = f"""<section class="hero"><div><span class="eyebrow">How we work</span><h1 class="sm">No more juggling contractors</h1><p class="lede">Homegrove is built so you never have to find, vet and schedule a different company for every job. Here's how that works.</p>{prelaunch}</div>{img("planning", "A Homegrove project lead planning with homeowners", True)}</section>
+    how = f"""<section class="hero"><div><span class="eyebrow">How we work</span><h1 class="sm">No more juggling contractors</h1><p class="lede">Homegrove is built so you never have to find, vet and schedule a different company for every job. Here's how that works.</p>{prelaunch}</div>{img("planning", "A Homegrove project coordinator planning with homeowners", True)}</section>
 <section class="sec"><h2>From first call to final walk-through</h2><div class="steps">
 <div class="step"><h3>One request</h3><p>Tell us everything on your list, big or small, in one call or message.</p></div>
-<div class="step"><h3>One project lead</h3><p>A single person plans every trade your project needs and stays your contact throughout.</p></div>
+<div class="step"><h3>One project coordinator</h3><p>A single person plans every trade your project needs and stays your contact throughout.</p></div>
 <div class="step"><h3>One written quote</h3><p>Clear scope and upfront pricing in writing, before anything starts.</p></div>
 <div class="step"><h3>One schedule</h3><p>Trades arrive in the right order, so nobody waits on anybody else.</p></div>
 <div class="step"><h3>One walk-through</h3><p>We check every finished item with you and back it with our warranty.</p></div></div></section>
@@ -293,7 +293,7 @@ def homegrove():
 <section class="sec split flip"><div><h2>Emergency service</h2><p>Burst pipe at midnight? No heat in January? No cooling in August? Our emergency teams answer around the clock for plumbing, electrical, heating, cooling and garage doors.</p></div>{img("emergency", "A Homegrove plumber arriving at night")}</section>
 <section class="sec split"><div><h2>Preventive maintenance</h2><p>Small checks prevent big repairs. Our home care plans schedule HVAC tune-ups, water heater flushes, filter changes, dryer vent cleaning, gutter cleaning, pest prevention and safety checks, so your home stays ahead of trouble.</p></div>{img("maintenance", "A technician replacing a furnace filter")}</section>
 <section class="sec"><h2>Our workmanship warranty</h2><p class="sub">If something we did isn't right, we come back and make it right. Every job comes with a written workmanship warranty, and manufacturer warranties on products we install are registered for you.</p></section>"""
-    write(os.path.join(out, "how-we-work", "index.html"), page(s, "How we work | Homegrove", "One request, one project lead, one written quote, one schedule. Homegrove coordinates every trade, offers emergency service, preventive maintenance and a workmanship warranty.", how, "/how-we-work/"))
+    write(os.path.join(out, "how-we-work", "index.html"), page(s, "How we work | Homegrove", "One request, one project coordinator, one written quote, one schedule. Homegrove coordinates every trade, offers emergency service, preventive maintenance and a workmanship warranty.", how, "/how-we-work/"))
     prods = f"""<section class="hero"><div><span class="eyebrow">Products we install</span><h1 class="sm">Installed and cared for by the people who know them</h1><p class="lede">We install and maintain products made by our partner companies, so the same team that puts them in can keep them running for years.</p>{prelaunch}</div>{img("toilet-install", "A Homegrove plumber installing a toilet", True)}</section>
 <section class="sec split"><div><h2>Pureloo bidet attachments</h2><p>Pureloo turns almost any toilet into a bidet with no plumbing and no outlet: a bidet seat that bolts on, a slim tank with its own water behind the toilet, and swappable battery packs.</p>
 <p>Most people set Pureloo up themselves in about ten minutes. If you would rather not, our team can do it during any visit, show you how it works, and replace any of its parts later.</p>

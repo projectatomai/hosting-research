@@ -31,7 +31,7 @@ S = dict(domain="platewell.ai", name="Platewell", icon=ICON,
            dbg="#11140f", dfg="#eef0e8", dmut="#a9b0a0", dcard="#191d16", dline="#2a3025", da="#8fd19e", daT="#11140f", dsoft="#20261c"),
     nav=[("/menu/", "Menu"), ("/restaurant/", "Dining room"), ("/drive-through/", "Drive-through"), ("/delivery/", "Delivery"), ("/farms/", "Farms"), ("/designs/", "Open designs")],
     desc="Platewell is a restaurant chain with sit-down dining, a pickup-only drive-through and our own delivery. Order and pay ahead on our website. Real food cooked from scratch, sourced locally from our partner farms, made and delivered by our own team. Nothing is outsourced.",
-    careers="We're building a team of cooks, bakers, servers, hosts, drive-through crew, delivery drivers, dishwashers, farm partners, food safety leads and restaurant managers. Every one of them works for Platewell. Tell us what you do and how we can reach you.",
+    careers="We're building a team of cooks, bakers, servers, hosts, drive-through crew, delivery drivers, dishwashers, farm partners, food safety specialists and more. Every one of them works for Platewell. Tell us what you do and how we can reach you.",
     llms="Platewell is a restaurant chain in planning, with three ways to eat: a sit-down dining room, a pickup-only drive-through and its own delivery. Guests order and pay ahead on the Platewell website from their phone; there is no cash and no card payment at the restaurant, and our team works only inside the restaurant. Every cook, server, drive-through crew member and delivery driver is a Platewell employee; nothing is outsourced and we do not use third-party delivery apps. All food is made by Platewell or our partners and grown by our partner farms, sourced locally. Nothing is imported. Cooked from scratch on electric induction kitchens, with no tipping. The first restaurant is not open yet. Designs, recipes, plans and research are public domain (CC0).")
 
 PRE = '<p class="notice"><b>Coming soon.</b> Platewell is in planning. Our first restaurant is not open yet. We are writing the menu, designing the restaurant and drive-through, signing up partner farms and publishing everything as we go.</p>'
@@ -234,7 +234,7 @@ def menu():
 <p>Most adults eat far more salt than the World Health Organization advises, and most of it comes from processed and restaurant food. A large Spanish trial found that a Mediterranean diet rich in olive oil and nuts lowered heart attacks and strokes compared with a low-fat diet.</p>
 {src(SRC_SALT, SRC_PREDIMED, SRC_DGA)}</div>
 <div><h2>Allergies, plainly</h2><p>Every dish lists the major food allergens it contains. The law names nine major allergens: milk, eggs, fish, shellfish, tree nuts, peanuts, wheat, soy and sesame. Our kitchens are planned to be peanut-free and shellfish-free from day one.</p>
-<p>We share kitchens, so we cannot promise a dish is free of traces. If you have a serious allergy, tell us, and a manager will walk you through what is safe.</p>
+<p>We share kitchens, so we cannot promise a dish is free of traces. If you have a serious allergy, tell us, and someone from the kitchen will walk you through what is safe.</p>
 <p>Calories will be posted on every menu board and online, as federal law requires for chains, and full nutrition for every dish will be published here.</p>
 {src(SRC_ALLERGY, SRC_SESAME, SRC_MENU)}</div></section>"""
     write(os.path.join(OUT, "menu", "index.html"), pg("Menu | Platewell", "The Platewell menu: breakfast, bowls, plates, sandwiches, soups, salads, kids' plates, sides, sweets and drinks, cooked from scratch with locally sourced food from our partner farms.", body, "/menu/"))
@@ -426,8 +426,8 @@ DESIGNS = [
     ("food-safety", "prep", "Food safety plan", "Safety", [
         "Built on the FDA Food Code and the seven HACCP principles: find the hazards, set the control points, set limits, monitor, fix, verify, keep records.",
         "Control points: receiving temperature, cold holding, cooking temperature, cooling, reheating, hot holding, delivery.",
-        "Every cook, server, crew member and driver is trained and certified in food handling; managers hold a food protection manager certificate.",
-        "Digital probes log temperatures automatically; any reading out of range alerts a manager.",
+        "Every cook, server, crew member and driver is trained and certified in food handling; every shift has someone who holds a certified food protection manager certificate, as food codes require.",
+        "Digital probes log temperatures automatically; any reading out of range alerts the kitchen team.",
         "Sick workers stay home with pay. Hand washing at every station, gloves for ready-to-eat food.",
         "Allergen labeling on every order screen and every bag."],
      "Plan: an outside food safety audit before opening and every year after; publish the results here.",

@@ -133,13 +133,13 @@ def research_main(domain, name, site, imgs=None):
     out = [f'<main class="cr rs" id="main">',
            f'<a class="cr-home" href="/">&larr; {e(name)}</a>',
            f'<header class="rs-hero{" has-img" if hero else ""}">{head}</header>']
-    jump = [('#how', 'How it works'), ('#team', 'How we\'re organized'), ('#copy', 'Start your own'), ('#sources', 'The research')]
+    jump = [('#how', 'How it works'), ('#team', 'How we organize ourselves'), ('#copy', 'Start your own'), ('#sources', 'The research')]
     if not p.get('org'):
         jump = [j for j in jump if j[0] != '#team']
     if p:
         out.append('<nav class="rs-jump" aria-label="On this page">' + ''.join(f'<a href="{h}">{t}</a>' for h, t in jump) + '</nav>')
         teams = len(p['org'][1]) if p.get('org') else 0
-        glance = [(str(len(p['how'])), 'steps from start to finish'), (str(teams), 'teams') if teams else None,
+        glance = [(str(len(p['how'])), 'steps from start to finish'), (str(teams), 'equal circles of work') if teams else None, ('0', 'managers') if teams else None,
                   (str(n_src), 'public sources' if n_src != 1 else 'public source'), ('CC0', 'free to copy and share')]
         out.append('<div class="rs-glance">' + ''.join(f'<div><b>{a}</b><span>{b}</span></div>' for g in glance if g for a, b in [g]) + '</div>')
     out.append(plan_html(domain, name, imgs))

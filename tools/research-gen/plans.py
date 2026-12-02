@@ -4,13 +4,15 @@ PLANS[domain] = dict(
   status  = one honest line about where things stand,
   about   = paragraphs: what we are building and why,
   how     = [(step, text)]: how we work, drawn as a numbered flow,
-  org     = (name, [children]): how we're organized, drawn as a tree (each child is (name, [children])),
+  org     = (name, [circles]): how we organize ourselves. Self-organized, NO managers (Brad 2026-12-02): top-level children are
+            equal circles of work drawn as a flat network, never a boss tree. Never name a role lead/manager/director/chief/boss.
+            Roles that only exist because the law requires them go under a child named 'Roles ...' plus required='why'.
   decided = what we have decided so far,
   next    = what comes next.
 )
 Copy rules: plain words, "we" voice; never the word for commercial enterprise; no prices, fees or money
 amounts; no other brand's name; no personal names. Every team grows through the same three levels
-(Explorer, Builder, Guide), added under each org chart by build.py.
+(Explorer, Builder, Guide), added under each org section by plan_render.py. Levels show experience, not rank.
 """
 
 T = lambda *kids: list(kids)  # readability helper for org trees
@@ -54,11 +56,12 @@ PLANS['clearmeadow.ai'] = dict(
          ('Whole person', 'Visits cover sleep, mood, food, movement and social connection, not only symptoms.'),
          ('Share openly', 'Our prevention guides are public domain, free for anyone.'),
          ('Refer well', 'Emergencies and specialist care go to the right place quickly.')],
-    org=N('Clearmeadow', N('Clinic leadership', N('Medical director'), N('Clinic operations')),
+    required='Clinics need a licensed medical director to oversee clinical standards. That role signs off on medical safety; it does not manage the team.',
+    org=N('Clearmeadow', N('Clinic circle', N('Licensed medical director (required by law)'), N('Clinic operations')),
           N('Care teams', N('Physicians and nurse practitioners'), N('Nurses'), N('Health coaches'), N('Behavioral health')),
           N('Prevention guides and research')),
     decided=['Free, non-emergency care open to all.', 'Prevention-first, whole-person care.', 'Public-domain prevention guides at /prevention/.'],
-    next=['Choose the first neighborhood.', 'Recruit the medical director and first care team.', 'Line up licensing for the first clinic.'])
+    next=['Choose the first neighborhood.', 'Find the licensed medical director the law requires, and the first care team.', 'Line up licensing for the first clinic.'])
 
 PLANS['kindpaw.ai'] = dict(
     status='Products are concepts in design. Nothing is for sale yet.',
@@ -81,22 +84,22 @@ PLANS['petgrove.ai'] = dict(
          ('Care', 'Grooming and overnight care follow written routines and health checks.'),
          ('Show', 'Families can watch through our planned live cameras.'),
          ('Rate', 'Families rate each visit, and great care is rewarded.')],
-    org=N('Petgrove', N('Location lead', N('Play and daycare team'), N('Grooming team'), N('Overnight care team'), N('Front desk')), N('Animal health advisor'), N('Facilities and cameras')),
+    org=N('Petgrove', N('Location circle', N('Play and daycare'), N('Grooming'), N('Overnight care'), N('Front desk')), N('Animal health advisor'), N('Facilities and cameras')),
     decided=['Daycare, grooming and stays under one roof.', '14 planned live cameras with privacy protections.', 'No tipping.'],
-    next=['Choose the first location.', 'Hire the location lead and first team.'])
+    next=['Choose the first location.', 'Hire the first team for that location.'])
 
 PLANS['homegrove.ai'] = dict(
     status='Opening soon. We are hiring, getting licensed and insured, and not booking jobs yet.',
-    about=['Homegrove is one company for everything a home needs: electrical, plumbing, heating and cooling, carpentry, painting, landscaping, cleaning, Florida lanais and more. One call, one schedule and one project lead instead of a dozen contractors. Roofing is the one thing we do not do.',
+    about=['Homegrove is one company for everything a home needs: electrical, plumbing, heating and cooling, carpentry, painting, landscaping, cleaning, Florida lanais and more. One call, one schedule and one project coordinator instead of a dozen contractors. Roofing is the one thing we do not do.',
            'Every job is done by our own trained, employed tradespeople. Lanais come in two finishes only, crisp white or straight black, always with panoramic panels.'],
     how=[('One call', 'You reach one team for every trade.'),
-         ('One lead', 'A project lead plans the work, schedules the trades and stays with you.'),
+         ('One contact', 'A project coordinator plans the work with the trades, schedules them and stays with you.'),
          ('Our own team', 'Licensed tradespeople we employ do the work, never strangers.'),
-         ('Check', 'The project lead walks through the finished job with you.'),
+         ('Check', 'Your project coordinator walks through the finished job with you.'),
          ('Keep up', 'Maintenance visits keep the home in good shape after the job.')],
-    org=N('Homegrove', N('Project leads', N('Electrical'), N('Plumbing'), N('Heating and cooling'), N('Carpentry and remodeling'), N('Painting'), N('Lanais and screens'), N('Landscaping'), N('Cleaning')), N('Scheduling'), N('Licensing and safety')),
+    org=N('Homegrove', N('Trade circles', N('Electrical'), N('Plumbing'), N('Heating and cooling'), N('Carpentry and remodeling'), N('Painting'), N('Lanais and screens'), N('Landscaping'), N('Cleaning')), N('Project coordinators'), N('Scheduling'), N('Licensing and safety')),
     decided=['20 services, all by our own team.', 'No roofing.', 'Lanais in white or black only, panoramic panels.'],
-    next=['Finish licensing and insurance in every trade.', 'Hire the first project leads.'])
+    next=['Finish licensing and insurance in every trade.', 'Hire the first project coordinators.'])
 
 PLANS['swapwell.ai'] = dict(
     status='In design. Our products are open designs being built and tested now, not for sale yet.',
@@ -226,7 +229,7 @@ PLANS['commongrocer.ai'] = dict(
          ('Source', 'Food comes straight from the farm to our store.'),
          ('Label', 'Everything we sell carries our own label.'),
          ('Stock', 'Small, fresh deliveries keep waste low.')],
-    org=N('Common Grocer', N('Store lead', N('Produce'), N('Meat and dairy'), N('Bakery'), N('Pantry'), N('Front of store')), N('Farmer partnerships'), N('Quality and food safety')),
+    org=N('Common Grocer', N('Store circle', N('Produce'), N('Meat and dairy'), N('Bakery'), N('Pantry'), N('Front of store')), N('Farmer partnerships'), N('Quality and food safety')),
     decided=['Only our own products, never other brands.', 'Direct from local farmers.', 'First store in University Park, Florida.'],
     next=['Sign our first farmer partners.', 'Choose the store site.'])
 
@@ -264,7 +267,8 @@ PLANS['evenharbor.ai'] = dict(
          ('Apply', 'A Washington state charter and federal deposit insurance, after meetings with both regulators.'),
          ('Get ready', 'Systems, office, staff and testing, then a pre-opening exam.'),
          ('Open', 'One neighborhood office plus online banking, with extra oversight in the first years.')],
-    org=N('Evenharbor', N('Board of directors', N('Chief executive', N('Chief credit officer'), N('Chief financial officer'), N('Chief compliance officer'), N('Chief technology and operations officer'), N('Bankers and customer team'))), N('Outside auditor'), N('Charter counsel')),
+    org=N('Evenharbor', N('Lending circle'), N('Accounts and customer circle'), N('Technology and operations circle'), N('Compliance circle'), N('Roles banking law requires', N('Board of directors'), N('Named bank officers'), N('Outside auditor'))),
+    required='Banking law requires a board of directors and named officers who carry legal duties regulators can hold them to. They sign what the law says they must sign. Day-to-day work still runs in self-organized circles, with no managers.',
     decided=['A Washington state-chartered community bank.', 'Online-first with one neighborhood office.', 'First neighborhood: Columbia City; Beacon Hill and Georgetown next.'],
     next=['Recruit the chief executive and board.', 'Pre-filing meetings with Washington state and federal regulators.'])
 
@@ -329,7 +333,7 @@ PLANS['cypressinbloom.com'] = dict(
          ('Train', 'Staff learn the products and how to help medical patients.'),
          ('Track', 'Every product is tracked through the state system from farm to shelf.'),
          ('Keep it safe', 'Our battery is built by an established maker and safety tested before any sale.')],
-    org=N('Cypress in Bloom', N('Store manager', N('Medical consultants'), N('Counter team'), N('Inventory and compliance')), N('Product design: Cypress One')),
+    org=N('Cypress in Bloom', N('Store circle', N('Medical consultants'), N('Counter team'), N('Inventory and compliance')), N('Product design: Cypress One')),
     decided=['Seattle, Washington, built around medical patients.', 'Cypress One battery: one button, small screen, matte black.', 'Matchbooks are the only counter giveaway.'],
     next=['Find an existing Seattle store license to take over.', 'Paid battery samples and safety testing.'])
 
@@ -391,19 +395,19 @@ PLANS['tradenook.ai'] = dict(
          ('Consign', 'Leave items at a nook and they are passed along for you.'),
          ('Rate', 'Both sides rate each other before the trade closes, and can slide to send thanks.'),
          ('Repair and reuse', 'Fix things at the repair bench instead of throwing them out.')],
-    org=N('Tradenook', N('Website team'), N('Nook leads', N('Swap shelves and lockers'), N('Consignment'), N('Packing and shipping'), N('Repair bench'), N('Tool wall'), N('Plant and community tables'))),
+    org=N('Tradenook', N('Website team'), N('Nook circles', N('Swap shelves and lockers'), N('Consignment'), N('Packing and shipping'), N('Repair bench'), N('Tool wall'), N('Plant and community tables'))),
     decided=['No haggling: the first offer that fits takes the item.', 'A website (no phone app) plus real neighborhood nooks.', 'Offers in Bitcoin with a built-in wallet; every trade needs an open honesty rating before it closes.', 'Consignment starts at 50-50 and the seller share rises with trust tier: Explorer 50%, Builder 55%, Guide 60%.', 'Small items ship in three standard box sizes with a printed label.', 'Signet test coins until real funds are switched on.'],
     next=['Choose the first neighborhoods.', 'Open the first nook.'])
 
 PLANS['fieldofwhy.ai'] = dict(
     status='Planned. No centers are open and enrollment has not started.',
     about=['Field of Why AI Learning Centers are planned free, teacher-led, AI-enhanced learning centers for all ages. People learn by asking questions and building real projects.',
-           'Progress means finished work and skills you can show, not test scores. Teachers lead; AI helps each learner go at their own pace.'],
+           'Progress means finished work and skills you can show, not test scores. Teachers guide; AI helps each learner go at their own pace.'],
     how=[('Ask', 'Every project starts with a real question.'),
          ('Build', 'Learners make something real to answer it.'),
          ('Get help', 'Teachers guide, and AI tutors help between sessions.'),
          ('Show', 'Finished work goes in a portfolio anyone can see.')],
-    org=N('Field of Why', N('Center lead', N('Teachers'), N('Mentors'), N('Learning coaches')), N('Curriculum and projects'), N('Learning research')),
+    org=N('Field of Why', N('Center circle', N('Teachers'), N('Mentors'), N('Learning coaches')), N('Curriculum and projects'), N('Learning research')),
     decided=['Free, teacher-led, for all ages.', 'Projects and portfolios, not test scores.'],
     next=['Choose the first center location.'])
 
@@ -539,7 +543,7 @@ PLANS.update({
         [('Add', 'Write down one task.'), ('Organize', 'Group tasks into projects with notes and dates.'), ('Hand off', 'Optionally let an agent take a task.'), ('Finish', 'Review and close the work.')],
         ['Mac app', 'Agent connections', 'Board and sync', 'Research'],
         ['No setup needed to start.', 'Agents are optional.', 'Free and open source.'], ['More agent connections.']),
-    'projectatom.ai': dict(status='Open to everyone, anywhere.',
+    'projectatom.ai': dict(status='Open to everyone, anywhere.', volunteers=True,
         about=['Project ATOM is an independent movement that builds useful, free tools, shares what it learns, and works with the people who use them.',
                'Everything we make is open: apps, designs, plans and research. Anyone can use it, copy it or start their own.'],
         how=[('Use', 'Start with the free apps.'), ('Tell us', 'Share what helps and what is missing.'), ('Build', 'Volunteers and part-time teams improve the tools.'), ('Share', 'Every design and plan is published.')],
@@ -596,7 +600,7 @@ def copy_steps(name, plan):
              ('Pick your name and place', f'Choose your own name and where you will start. You do not need to ask us, and you do not need to call it {name}.')]
     org = plan.get('org')
     if org:
-        steps.append(('Build the team', 'Start with the roles in the chart above. One person can hold several roles at first.'))
+        steps.append(('Build the team', 'Start with the circles above. One person can work in several circles at first. Skip the managers: let the people doing the work decide, and rate each other openly.'))
     steps.append(('Follow the steps', 'Run it the way the "How it works" steps describe, then improve on it.'))
     steps.append(('Share back', 'Publish what you learn, so the next person can start further ahead.'))
     return steps
