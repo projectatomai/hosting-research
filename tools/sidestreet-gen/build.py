@@ -25,7 +25,7 @@ h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.025em;line-height:1.1;margin:
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}.card h3{font-size:19px;margin:0 0 6px}.card p{margin:0;color:var(--mut)}
 .items{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .item{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
-.item .shot{border-radius:0}.item .t{padding:20px 22px 24px}.item h3{margin:0 0 4px;font-size:21px}.k{margin:0 0 8px;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.09em}.item p{margin:0;color:var(--mut)}
+.new-projects .shot img{width:100%;aspect-ratio:3/2;object-fit:cover}.new-projects figure{margin:0}.new-projects figcaption{color:var(--mut);font-size:13px;margin-top:8px}.new-projects .items{margin-top:24px}.new-projects .status{color:var(--mut);font-size:15px;margin:14px 0 0}.item .shot{border-radius:0}.item .t{padding:20px 22px 24px}.item h3{margin:0 0 4px;font-size:21px}.k{margin:0 0 8px;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.09em}.item p{margin:0;color:var(--mut)}
 ul.ticks{list-style:none;padding:0;margin:0;display:grid;gap:10px}ul.ticks li{padding-left:28px;position:relative}ul.ticks li:before{content:"";position:absolute;left:4px;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--a)}
 .sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px;margin:0;padding:0;list-style:none}
 .sw li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;font-size:15px}
@@ -42,7 +42,7 @@ ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0
 MARK = ('<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2c5446"/>'
         '<path d="M9 8h3v15H9zM14 8h3v15h-3zM19 8h3v15h-3zM7 17h18v3H7z" fill="#f3efe6"/></svg>')
 
-NAV = '<nav><a href="/#chair">The chair</a><a href="/#parts">Parts</a><a href="/#colors">Colors</a><a href="/#comfort">Cushions &amp; leg rests</a></nav>'
+NAV = '<nav><a href="/#chair">The chair</a><a href="/#parts">Parts</a><a href="/#colors">Colors</a><a href="/#comfort">Cushions &amp; leg rests</a><a href="/#lanai">Lanai collection</a><a href="/#bradenton">Bradenton</a><a href="/#factory">Factory</a></nav>'
 FOOT = f'<footer>&copy; {NAME} <span aria-hidden="true">·</span> <a href="/privacy/">Privacy</a> <span aria-hidden="true">·</span> <a href="/careers/">Careers</a></footer>'
 DESC = "Adirondack chairs made from solid recycled-plastic lumber, built to last a lifetime, with every board and bolt replaceable. Fitted cushions and matching leg rests."
 
@@ -121,7 +121,26 @@ index = head(f"{NAME} | Adirondack chairs built to last a lifetime", DESC, "/") 
 <article class="item"><div class="shot"><img src="/img/legrest.webp" width="1536" height="1024" alt="A matching Lake Blue leg rest in front of a Lake Blue Adirondack chair" loading="lazy"></div><div class="t"><p class="k">Matching leg rest</p><h3>Adirondack leg rest</h3><p>A low, slatted leg rest built from the same boards and the same stainless bolts as the chair, in every chair color. It slides up to the chair to stretch out, or stands on its own as a footstool.</p></div></article>
 <article class="item"><div class="shot"><img src="/img/legcushion.webp" width="1536" height="1024" alt="A fitted Canvas colored cushion on an Adirondack leg rest" loading="lazy"></div><div class="t"><p class="k">Leg rest cushion</p><h3>Leg rest cushion</h3><p>A fitted pad for the leg rest in the same fabrics and colors as the chair cushions, so the whole set matches.</p></div></article>
 </div></section>
-<p class="note">The Side Street Adirondack, its cushions and its leg rest are in development now. More pieces for porches and patios will follow.</p>
+<section class="sec new-projects" id="lanai" aria-labelledby="lanai-title">
+<div class="split"><div><p class="k">Collection in development</p><h2 id="lanai-title">Furniture for the lanai</h2>
+<p class="sub">Low-profile seating deep enough to settle into, with soft outdoor cushions and compact tables sized for a screened porch. The first finish pairing is a white frame with charcoal-gray cushions and a gray tabletop.</p></div>
+<figure><div class="shot"><img src="/img/lanai-collection.webp" width="1440" height="960" alt="White low-profile lounge chair and loveseat with gray cushions and a matching coffee table in a screened lanai" loading="lazy"></div><figcaption>Side Street Makers concept rendering.</figcaption></figure></div>
+<div class="items">
+<article class="item"><div class="t"><p class="k">01 / Seating</p><h3>Lounge chair and loveseat</h3><p>Low frames designed in our replaceable-board style, in single-seat and two-seat versions.</p></div></article>
+<article class="item"><div class="t"><p class="k">02 / Comfort</p><h3>Deep outdoor cushions</h3><p>Soft seat and back cushions with removable, washable covers designed for outdoor use.</p></div></article>
+<article class="item"><div class="t"><p class="k">03 / Tables</p><h3>Compact coffee and side tables</h3><p>Small tables in the same solid synthetic lumber as the seating, with a white base and gray top.</p></div></article>
+</div><p class="status">These are design concepts. Ordering is not open yet.</p></section>
+
+<section class="sec new-projects" id="bradenton" aria-labelledby="bradenton-title">
+<div class="split rev"><figure><div class="shot"><img src="/img/bradenton-showroom.webp" width="1440" height="960" alt="Concept exterior for a small Florida furniture showroom with a covered display porch" loading="lazy"></div><figcaption>Proposed showroom. This rendering does not depict a confirmed location.</figcaption></figure>
+<div><p class="k">First storefront · Planned</p><h2 id="bradenton-title">Bradenton, Florida</h2>
+<p class="sub">Our first showroom will be in Bradenton. We want you to sit in the chairs, try the cushions, and see how a full lanai set fits together before you buy.</p>
+<p class="status">The showroom is not open yet. An address and opening date have not been announced.</p></div></div></section>
+
+<section class="sec new-projects" id="factory" aria-labelledby="factory-title">
+<p class="k">Local manufacturing · Planned</p><h2 id="factory-title">Built by us, near Bradenton</h2>
+<p class="sub">We plan to build our own furniture at a Side Street Makers factory near Bradenton, Florida. The factory will be separate from the showroom and will make the furniture and its replaceable parts.</p>
+<p class="status">The factory site and opening date have not been announced.</p></section>
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Organization","name":"{NAME}","url":"https://{D}/","logo":"https://{D}/img/og.jpg"}}</script>
 {FOOT}</div></body></html>"""
 
@@ -157,7 +176,7 @@ files = {
     "index.html": index, "privacy/index.html": privacy, "404.html": nf, "careers/index.html": careers,
     "robots.txt": f"User-agent: *\nAllow: /\nSitemap: https://{D}/sitemap.xml\n",
     "sitemap.xml": f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://{D}/</loc></url><url><loc>https://{D}/privacy/</loc></url><url><loc>https://{D}/careers/</loc></url></urlset>\n',
-    "llms.txt": f"# {NAME}\n\n> Outdoor furniture. First piece: the Side Street Adirondack chair, made from solid recycled-plastic (HDPE) synthetic lumber with color all the way through, marine-grade stainless steel hardware, bolted not glued, every board numbered and replaceable with standard bolts. Eight colors. Fitted seat and back cushions, a matching leg rest and leg rest cushion. In development.\n\n- [Home](https://{D}/)\n- [Privacy](https://{D}/privacy/)\n- [Careers](https://{D}/careers/)\n",
+    "llms.txt": f"# {NAME}\n\n> Outdoor furniture. First piece: the Side Street Adirondack chair, made from solid recycled-plastic (HDPE) synthetic lumber with color all the way through, marine-grade stainless steel hardware, bolted not glued, every board numbered and replaceable with standard bolts. Eight colors. Fitted seat and back cushions, a matching leg rest and leg rest cushion. In development.\n\n- [Home](https://{D}/)\n- [Privacy](https://{D}/privacy/)\n- [Careers](https://{D}/careers/)\n\n## In development\n\n- [Lanai collection](https://{D}/#lanai): low-profile lounge chair and loveseat, washable outdoor cushions, and compact coffee and side tables.\n- [Bradenton showroom](https://{D}/#bradenton): planned first storefront in Bradenton, Florida; not open.\n- [Manufacturing](https://{D}/#factory): Side Street Makers plans to build its own furniture at a factory near Bradenton.\n",
 }
 for p, s in files.items():
     fp = os.path.join(root, p); os.makedirs(os.path.dirname(fp), exist_ok=True)
