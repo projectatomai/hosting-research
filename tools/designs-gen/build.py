@@ -114,7 +114,39 @@ MARINE = {
   ],
 }
 
-PAGES = [HOME, FURN, CLOTH, CARRY, MARINE]
+
+BANK = {
+  'site': 'evenharbor.ai', 'slug': 'our-plan', 'label': 'Our plan',
+  'title': 'Our plan to open', 'brand': 'Evenharbor',
+  'lede': 'How a brand-new community bank gets from an idea to open doors in Seattle: the approvals, the people, the place, the systems and the timeline.',
+  'status': 'Being organized. Not a bank yet, and not taking deposits or applications.',
+  'items': [
+   ('@branch', 'A Washington State community bank', 'Chartered in Washington, insured by the FDIC, decisions made in Seattle.', [
+     'We chose a state-chartered community bank so decisions stay local and our regulator is close by in Olympia. Most everyday banking will happen online, with one neighborhood office that is also our headquarters.',
+     '**Two approvals to open.** A state bank charter from the [Washington DFI Division of Banks](https://dfi.wa.gov/banks), which starts with a [Notice of Intention to Organize](https://dfi.wa.gov/sites/default/files/forms/notice-of-intention-to-organize_0.pdf) and a charter application under [WAC 208-528](https://lawfilesext.leg.wa.gov/law/WACPDF/WAC%20208%20%20TITLE/WAC%20208%20-528%20%20CHAPTER/WAC%20208%20-528%20%20COMBINEDCHAPTER.pdf). And FDIC deposit insurance, so every customer deposit is insured from day one ([FDIC organizer handbook](https://www.fdic.gov/regulations/applications/depositinsurance/handbook.pdf)).',
+     '**How review works.** Both regulators meet with us before anything is filed. Every director and officer goes through background checks. Approval comes first as conditional, then we finish raising our starting capital and pass a pre-opening exam before the doors open.']),
+   ('@community', 'People first', 'Regulators approve people before plans.', [
+     '**Who we need before filing:** 5 to 15 organizers from Seattle\'s community and banking world; a board of 7 to 9 with at least two seasoned bank directors and others from real estate, law, accounting and local trades; a CEO with ten-plus years leading a community bank; a chief credit officer for lending; a CFO for accounting and regulatory reports; a compliance and anti-money-laundering officer; a technology and operations lead; a bank-charter law firm; and an independent bank auditor.',
+     '**By opening day:** about 15 to 25 people, including bankers, loan officers, operations and customer care, hired after conditional approval.']),
+   ('@street', 'Starting in Columbia City', 'Our first neighborhood, in the Rainier Valley.', [
+     'A busy main street of small shops and restaurants, many families and newcomers, light rail at the door, and few local bank offices. Beacon Hill and Georgetown come next.',
+     '**The office:** about 3,000 to 5,000 square feet at street level, with a few desks and a meeting room, back-office space and a secure records room. An accessible entrance, alarms and cameras, a small vault or safe room and a secure network closet. The lease only takes effect once the charter is approved.']),
+   ('@everyday', 'Systems we will run on', 'Chosen before filing, because the plan has to name them.', [
+     'A core banking system (the main ledger for accounts, loans and interest), online and mobile banking, debit cards with ATM network access, ACH and wire transfers through a Federal Reserve account, loan software, managed security and fraud monitoring, and bank-grade physical security.',
+     '**Written programs before opening:** anti-money-laundering, consumer compliance, information security, a Community Reinvestment Act plan, vendor management and disaster recovery.']),
+   (None, 'The road to opening day', 'About two years if things go well; we plan for up to thirty months.', [
+     '**Months 1 to 3: Build the team.** Charter lawyer and consultant, CEO and board, organizers, and the bank-in-organization company.',
+     '**Months 3 to 6: Write the plan.** A three-year plan, a market study of our Seattle neighborhoods, vendors and the office site chosen, and pre-filing meetings with Washington DFI and the FDIC.',
+     '**Months 6 to 7: File.** The state charter application and the FDIC deposit insurance application, with background forms for every director and officer.',
+     '**Months 7 to 13: Regulator review.** Questions, interviews and background checks, ending in conditional approval.',
+     '**Months 12 to 20: Raise our starting capital** from investors, held in escrow until final approval.',
+     '**Months 16 to 22: Get ready.** Contracts signed, office built out, staff hired, systems tested.',
+     '**Months 20 to 24: Pre-opening exam, then open.** Regulators inspect, the charter is issued, the doors open.',
+     '**Years 1 to 3:** extra oversight and more frequent exams while we grow.']),
+  ],
+}
+
+PAGES = [HOME, FURN, CLOTH, CARRY, MARINE, BANK]
 
 CSS = '''<style>.dz{max-width:1100px;margin:0 auto;padding:24px 20px 64px}.dz h1{margin:.2em 0 .3em}.dz .dz-lede{font-size:1.2rem;opacity:.85;max-width:720px}
 .dz .dz-status{display:inline-block;margin:10px 0 28px;padding:10px 18px;border-radius:14px;border:1px solid currentColor;font-size:.95rem;opacity:.85}
@@ -130,8 +162,9 @@ def main_html(p):
         body = ''.join(f'<p>{md(x)}</p>' for x in paras)
         head = f'<h2>{html.escape(name)}</h2><p class="dz-sum">{html.escape(summ)}</p>'
         if img:
-            fig = (f'<figure><img src="../img/designs/{img}.webp" width="1200" height="800" loading="lazy" '
-                   f'alt="{html.escape(name)} concept"><figcaption>Concept image.</figcaption></figure>')
+            src = f'../img/{img[1:]}.webp' if img.startswith('@') else f'../img/designs/{img}.webp'
+            fig = (f'<figure><img src="{src}" width="1200" height="800" loading="lazy" '
+                   f'alt="{html.escape(name)} concept">{"" if img.startswith("@") else "<figcaption>Concept image.</figcaption>"}</figure>')
             out.append(f'<section class="dz-item"><div>{fig}</div><div>{head}{body}</div></section>')
         else:
             out.append(f'<section class="dz-item noimg"><div>{head}{body}</div></section>')
@@ -153,7 +186,7 @@ def build(p):
     open(f'{site}/{slug}/index.html', 'w', encoding='utf-8').write(page)
     os.makedirs(f'{site}/img/designs', exist_ok=True)
     for img, *_ in p['items']:
-        if img: shutil.copy(os.path.join(HERE, img + '.webp'), f'{site}/img/designs/{img}.webp')
+        if img and not img.startswith('@'): shutil.copy(os.path.join(HERE, img + '.webp'), f'{site}/img/designs/{img}.webp')
     # footer link on every page
     for f in glob.glob(f'{site}/**/index.html', recursive=True) + [f'{site}/404.html']:
         if not os.path.exists(f): continue
