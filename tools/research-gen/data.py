@@ -424,7 +424,7 @@ SITES['neverwastv.com'] = dict(
   ])
 
 SITES['paygrove.ai'] = dict(
-  intro="Paygrove pays a guaranteed wage plus weekly Bitcoin bonuses and replaces tips with ratings. Here is the public research and rules behind that design.",
+  intro="Paygrove pays a guaranteed wage plus daily Bitcoin bonuses and replaces tips with ratings. Here is the public research and rules behind that design.",
   items=[
     ("Tipping culture in America: public sees a changed landscape", "Pew Research Center", "2023", "https://www.pewresearch.org/2023/11/09/tipping-culture-in-america-public-sees-a-changed-landscape/",
      "Most Americans say tipping is expected in more places than it used to be, and many are unsure how much to tip or feel pressured by tip screens."),

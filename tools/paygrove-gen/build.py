@@ -44,19 +44,7 @@ FOOT = '''</main>
 </body>
 </html>
 '''
-DIAGRAM = '''<figure class="flow" aria-label="How the weekly Bitcoin bonus is worked out">
-<div class="fcol">
-<div class="fbox"><b>Customer reviews</b><span>Stars from customers after each visit</span><em>60% of your score</em></div>
-<div class="fbox"><b>Peer reviews</b><span>Teammates rate how you work together</span><em>40% of your score</em></div>
-</div>
-<div class="fop" aria-hidden="true"><span class="fa">→</span></div>
-<div class="fbox mid"><b>Your score</b><span>0 to 100, from the last four weeks of reviews</span></div>
-<div class="fop" aria-hidden="true">×</div>
-<div class="fbox mid"><b>Your tier</b><span>Explorer, Builder or Guide. Higher tier, more bonus shares</span></div>
-<div class="fop" aria-hidden="true">=</div>
-<div class="fbox gold"><b>Weekly Bitcoin bonus</b><span>Paid every Friday, shown in dollars, paid by the company</span></div>
-<div class="fbase"><b>Plus your guaranteed wage</b><span>At least the minimum wage where you work, through normal payroll. Reviews and tier never lower it.</span></div>
-</figure>'''
+DIAGRAM = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bonus_diagram.html'), encoding='utf-8').read().strip()
 RANKS_HTML = '''<div class="ranks">
 <div class="rank"><i>1</i><b>Explorer</b><span>Everyone starts here, learning the work. 1 bonus share.</span></div>
 <div class="rank"><i>2</i><b>Builder</b><span>Growing: steady high scores and teammates’ backing. 1½ bonus shares.</span></div>
@@ -78,16 +66,16 @@ def write(rel, s):
     p = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w").write(s)
 
-ORG = '''<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Paygrove","url":"https://paygrove.ai","logo":"https://paygrove.ai/img/og.jpg","description":"Fair pay, weekly Bitcoin bonuses shown in dollars, and no-tip customer ratings."}</script>
+ORG = '''<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Paygrove","url":"https://paygrove.ai","logo":"https://paygrove.ai/img/og.jpg","description":"Fair pay, daily Bitcoin bonuses shown in dollars, and no-tip customer ratings."}</script>
 '''
 
 # ---------------- Home ----------------
-write("index.html", head("/", "Paygrove | Fair pay you can see", "Paygrove pays team members a guaranteed wage plus weekly Bitcoin bonuses shown in dollars, and lets customers thank great service with a rating instead of a tip.", ORG) + f'''<div class="wrap">
+write("index.html", head("/", "Paygrove | Fair pay you can see", "Paygrove pays team members a guaranteed wage plus daily Bitcoin bonuses shown in dollars, and lets customers thank great service with a rating instead of a tip.", ORG) + f'''<div class="wrap">
 <section class="hero">
 <div>
 <p class="status">In development. No real money moves yet.</p>
 <h1>Fair pay you can see.</h1>
-<p class="lede">A guaranteed wage, a weekly Bitcoin bonus shown in plain dollars, and a simple way for customers to say thank you without spending a cent. No tip jars. No tip screens.</p>
+<p class="lede">A guaranteed wage, a daily Bitcoin bonus shown in plain dollars, and a simple way for customers to say thank you without spending a cent. No tip jars. No tip screens.</p>
 <div class="btns"><a class="btn" href="/how-it-works/">How it works</a><a class="btn o" href="/rate/">Rate a visit</a></div>
 </div>
 <div class="art"><img src="/img/hero.webp" width="1536" height="1024" alt="A dog groomer in a bright salon smiling at her phone during a short break"></div>
@@ -97,7 +85,7 @@ write("index.html", head("/", "Paygrove | Fair pay you can see", "Paygrove pays 
 <section class="sec"><div class="wrap">
 <p class="eyebrow">How Paygrove works</p>
 <h2>Do great work, earn more Bitcoin.</h2>
-<p class="sub">Your wage is always guaranteed. On top of it, a weekly Bitcoin bonus grows with what customers and teammates say about your work, and with your tier. There are only three tiers.</p>
+<p class="sub">Your wage is always guaranteed. On top of it, a daily Bitcoin bonus grows with what customers and teammates say about your work, and with your tier. There are only three tiers.</p>
 {DIAGRAM}
 {RANKS_HTML}
 <p style="margin-top:22px"><a class="btn o" href="/how-it-works/">See the full rules</a></p>
@@ -112,7 +100,7 @@ write("index.html", head("/", "Paygrove | Fair pay you can see", "Paygrove pays 
 <ol class="steps">
 <li><b>Open your link</b><span>Each visit gets its own one-time link.</span></li>
 <li><b>Tap a rating</b><span>Big, simple buttons. Add a note if you like.</span></li>
-<li><b>Done</b><span>Great ratings raise that person’s weekly bonus. The company pays it, not you.</span></li>
+<li><b>Done</b><span>Great ratings raise that person’s daily bonus. The company pays it, not you.</span></li>
 </ol>
 <p style="margin-top:22px"><a class="btn o" href="/rate/">Rate a visit</a></p>
 </div>
@@ -134,7 +122,7 @@ write("index.html", head("/", "Paygrove | Fair pay you can see", "Paygrove pays 
 <h2>Dollars first. Always.</h2>
 <p class="sub">Your bonus is held in Bitcoin, but the app shows what it’s worth in U.S. dollars, right now. Bitcoin amounts and rates are one tap away when you want them. The point is to show what your money can buy, not to get you trading.</p>
 <div class="cards" style="grid-template-columns:1fr 1fr">
-<div class="card"><h3>See every paycheck</h3><p>Wage, score, tier and Bitcoin bonus, week by week.</p></div>
+<div class="card"><h3>See every paycheck</h3><p>Wage, score, tier and Bitcoin bonus, day by day.</p></div>
 <div class="card"><h3>Your wallet</h3><p>Hold, send, or turn Bitcoin into dollars through supported providers.</p></div>
 <div class="card"><h3>Your ratings</h3><p>See each rating and dispute any you think is wrong.</p></div>
 <div class="card"><h3>Learn as you go</h3><p>Short lessons on fees, price swings, taxes and keeping it safe.</p></div>
@@ -152,7 +140,7 @@ write("index.html", head("/", "Paygrove | Fair pay you can see", "Paygrove pays 
 <div>
 <p class="eyebrow">Fair pay. No tipping.</p>
 <h2>One policy, every company.</h2>
-<p class="sub">Every company that pays through Paygrove follows the same promise: part-time roles up to 39 hours a week, a guaranteed wage, weekly performance bonuses funded by the company, and no tips asked for or accepted. Customers never see a tip prompt.</p>
+<p class="sub">Every company that pays through Paygrove follows the same promise: part-time roles up to 39 hours a week, a guaranteed wage, daily performance bonuses, paid out automatically funded by the company, and no tips asked for or accepted. Customers never see a tip prompt.</p>
 <p><a class="btn o" href="/fair-pay/">Read the fair pay policy</a></p>
 </div>
 </div></section>
@@ -163,7 +151,7 @@ write("index.html", head("/", "Paygrove | Fair pay you can see", "Paygrove pays 
 ''' + FOOT)
 
 # ---------------- How it works ----------------
-write("how-it-works/index.html", head("/how-it-works/", "How Paygrove works | Wages, bonuses and ratings", "How Paygrove pays a guaranteed wage plus a weekly Bitcoin bonus based on customer reviews, peer reviews and one of three tiers, and how reviews are checked, disputed and protected from fraud.") + f'''<div class="wrap">
+write("how-it-works/index.html", head("/how-it-works/", "How Paygrove works | Wages, bonuses and ratings", "How Paygrove pays a guaranteed wage plus a daily Bitcoin bonus based on customer reviews, peer reviews and one of three tiers, and how reviews are checked, disputed and protected from fraud.") + f'''<div class="wrap">
 <section class="hero" style="padding-bottom:40px">
 <div>
 <p class="eyebrow">How it works</p>
@@ -181,7 +169,7 @@ write("how-it-works/index.html", head("/how-it-works/", "How Paygrove works | Wa
 <table class="t">
 <tr><th>Part</th><th>How it’s paid</th><th>Can reviews change it?</th></tr>
 <tr><td><b>Guaranteed wage</b></td><td>Hourly, in U.S. dollars, through regular payroll with normal tax withholding. At or above the legal minimum wage where you work, plus overtime as the law requires.</td><td>Never.</td></tr>
-<tr><td><b>Weekly Bitcoin bonus</b></td><td>Your score × your tier’s bonus shares × the value of one share, set by your company and shown to the team. Paid every Friday in Bitcoin to your wallet, shown in dollars.</td><td>Only the current week’s unpaid bonus. It never goes below zero.</td></tr>
+<tr><td><b>Daily Bitcoin bonus</b></td><td>Your score × your tier’s bonus shares × the value of one share, set by your company and shown to the team. Paid automatically every day in Bitcoin to your wallet, shown in dollars.</td><td>Only the current week’s unpaid bonus. It never goes below zero.</td></tr>
 </table>
 <p>Bonuses are wages too. They show on your pay stub at their dollar value on the day they’re paid, and taxes are withheld and reported the same way as the rest of your pay.</p>
 
@@ -197,10 +185,10 @@ write("how-it-works/index.html", head("/how-it-works/", "How Paygrove works | Wa
 <li><b>Peer reviews are private.</b> You see the stars and notes, not who wrote them. Managers can’t see who wrote what either.</li>
 <li><b>One review per teammate per week.</b> You can’t review yourself, and trading five-star reviews or ganging up on someone is flagged and removed.</li>
 </ul>
-<div class="callout"><b>Example.</b> Maya’s customers gave her 4.8 stars on average (that’s 95) and her teammates 4.6 stars (that’s 90). Her score is 95 × 60% + 90 × 40% = 93. She’s a Builder (tier 2), so her bonus this week is 93% of 1½ shares.</div>
+<div class="callout"><b>Example.</b> Maya’s customers gave her 4.8 stars on average (that’s 95) and her teammates 4.6 stars (that’s 90). Her score is 95 × 60% + 90 × 40% = 93. She’s a Builder (tier 2), so her bonus today is 93% of 1½ shares.</div>
 
 <h2 id="tiers">3. Three tiers</h2>
-<p>There are only three tiers. Your tier sets how many bonus shares you get each week.</p>
+<p>There are only three tiers. Your tier sets how many bonus shares you get each day.</p>
 ''' + RANKS_HTML + '''
 <ul>
 <li><b>Moving up</b> is reviewed every three months. It looks at your score over that time and at what your teammates say.</li>
@@ -247,7 +235,7 @@ write("how-it-works/index.html", head("/how-it-works/", "How Paygrove works | Wa
 ''' + FOOT)
 
 # ---------------- Fair pay ----------------
-write("fair-pay/index.html", head("/fair-pay/", "Fair pay. No tipping. | Paygrove", "The fair pay policy every Paygrove company follows: part-time roles, a guaranteed wage, weekly company-funded Bitcoin bonuses, and no tips.") + f'''<div class="wrap">
+write("fair-pay/index.html", head("/fair-pay/", "Fair pay. No tipping. | Paygrove", "The fair pay policy every Paygrove company follows: part-time roles, a guaranteed wage, daily company-funded Bitcoin bonuses, paid out automatically, and no tips.") + f'''<div class="wrap">
 <section class="hero" style="padding-bottom:40px">
 <div>
 <p class="eyebrow">Our employment policy</p>
@@ -260,12 +248,12 @@ write("fair-pay/index.html", head("/fair-pay/", "Fair pay. No tipping. | Paygrov
 <section class="sec"><div class="wrap prose">
 <h2>The policy</h2>
 <div class="never yes">
-<div>Part-time, up to 39 hours</div><div>A guaranteed wage</div><div>Weekly Bitcoin bonuses</div><div>Rewards paid by the company</div><div>Thanks through ratings</div>
+<div>Part-time, up to 39 hours</div><div>A guaranteed wage</div><div>Daily Bitcoin bonuses</div><div>Rewards paid by the company</div><div>Thanks through ratings</div>
 </div>
 <ol class="steps">
 <li><b>Part-time roles.</b><span>Every role is part-time, up to 39 hours a week.</span></li>
 <li><b>A guaranteed wage.</b><span>Every team member gets a steady hourly wage that meets or beats every wage law where they work, paid through normal payroll.</span></li>
-<li><b>Weekly Bitcoin bonuses.</b><span>On top of that wage, team members get a bonus every week, shown in dollars and paid in Bitcoin. It grows with customer reviews, peer reviews and tier (there are three).</span></li>
+<li><b>Daily Bitcoin bonuses.</b><span>On top of that wage, team members get a bonus every day, paid out automatically, shown in dollars and paid in Bitcoin. It grows with customer reviews, peer reviews and tier (there are three).</span></li>
 <li><b>No tips.</b><span>Team members don’t ask for or accept tips. Customers never see a tip jar, tip line or tip screen.</span></li>
 <li><b>Thanks without spending.</b><span>Customers who loved the service can leave a rating. Great ratings raise that person’s bonus.</span></li>
 <li><b>The company pays the reward.</b><span>Every bonus comes from the company. Customers never pay extra for good service.</span></li>
@@ -274,7 +262,7 @@ write("fair-pay/index.html", head("/fair-pay/", "Fair pay. No tipping. | Paygrov
 <h2>What it means for customers</h2>
 <p>The price you see is the whole price. Nobody will hand you a screen asking for 20%. If someone did a great job, a quick rating is the best way to thank them, and it costs you nothing.</p>
 <h2>What it means for team members</h2>
-<p>You know what you’ll earn before the week starts. Great weeks earn more. Hard weeks never take away what you’re owed. You can always dispute a rating, and you can always see how your bonus was worked out. <a href="/how-it-works/">See the full rules</a>.</p>
+<p>You know what you’ll earn before the week starts. Great days earn more. Hard days never take away what you’re owed. You can always dispute a rating, and you can always see how your bonus was worked out. <a href="/how-it-works/">See the full rules</a>.</p>
 <h2>Bonuses and taxes</h2>
 <p>Bonuses are part of your pay. They are reported at their dollar value when paid, and taxes are withheld the same way as your wage, so there are no surprises at tax time.</p>
 <h2>New to Bitcoin?</h2>
@@ -371,7 +359,7 @@ write("privacy/index.html", head("/privacy/", "Privacy | Paygrove", "How Paygrov
 write("careers/index.html", head("/careers/", "Careers | Paygrove", "Careers at Paygrove. Send us a short request to work with us.", '<link rel="stylesheet" href="/careers/careers.css">\n') + '''<div class="cr">
 <h1>Careers</h1>
 <p>We’re always glad to hear from people who want to build with us. Tell us what kind of work you’d like to do and how we can reach you.</p>
-<p class="cr-bonus">All our roles are part-time, up to 39 hours a week. Team members can earn Bitcoin bonuses based on performance, and get their health care through the holistic clinics we work with. Care outside those clinics is not covered.</p>
+<p class="cr-bonus">All our roles are part-time, up to 39 hours a week. Team members get a Bitcoin bonus every day, paid out automatically, that grows with performance, and get their health care through the holistic clinics we work with. Care outside those clinics is not covered.</p>
 <form id="cr-form" novalidate>
 <label for="cr-request">Your request</label>
 <textarea id="cr-request" name="request" required maxlength="4000" placeholder="What work would you like to do with us? Add an email or phone number so we can reply."></textarea>
@@ -435,7 +423,7 @@ write("rate/index.html", head("/rate/", "Rate your visit | Paygrove", "Rate a vi
 <section class="sec r-how">
 <div class="cards">
 <div class="card"><h3>No tip, ever</h3><p>The price you paid is the whole price. Great service is rewarded by the company.</p></div>
-<div class="card"><h3>Great ratings help</h3><p>A 4 or 5 star rating raises that person’s weekly bonus right away.</p></div>
+<div class="card"><h3>Great ratings help</h3><p>A 4 or 5 star rating raises that person’s daily bonus right away.</p></div>
 <div class="card"><h3>Low ratings are checked</h3><p>A 1 or 2 star rating is reviewed first, and the team member can respond.</p></div>
 </div>
 </section>
@@ -444,7 +432,7 @@ write("rate/index.html", head("/rate/", "Rate your visit | Paygrove", "Rate a vi
 """ + FOOT)
 
 # ---------------- Team app ----------------
-write("app/index.html", head("/app/", "Team app | Paygrove", "The Paygrove team app: your pay, weekly Bitcoin bonus, ratings and team chat, always in dollars first, with passkey sign-in. Preview with sample numbers.", '<link rel="stylesheet" href="/app/app.css">\n<meta name="apple-mobile-web-app-capable" content="yes">\n') + """<div class="wrap">
+write("app/index.html", head("/app/", "Team app | Paygrove", "The Paygrove team app: your pay, daily Bitcoin bonus, ratings and team chat, always in dollars first, with passkey sign-in. Preview with sample numbers.", '<link rel="stylesheet" href="/app/app.css">\n<meta name="apple-mobile-web-app-capable" content="yes">\n') + """<div class="wrap">
 <div class="app-intro">
 <div><p class="eyebrow">Team app preview</p><h1 class="sm">Your pay, in plain dollars.</h1>
 <p class="lede">Pay, ratings, wallet and team chat in one place, with passkey sign-in. It runs here on the web and on any phone, and you can add it to your home screen. The numbers below are samples, and nothing here moves real money.</p></div>
@@ -481,7 +469,7 @@ pages = ["/", "/how-it-works/", "/fair-pay/", "/learn/", "/rate/", "/app/", "/ca
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{D}{p}</loc></url>\n" for p in pages) + "</urlset>\n")
 write("robots.txt", "User-agent: *\nAllow: /\nDisallow: /r/\nSitemap: https://paygrove.ai/sitemap.xml\n")
 write("llms.txt", """# Paygrove
-> Paygrove is a pay and customer-ratings platform in development. Team members get a guaranteed wage through normal payroll, a weekly company-funded Bitcoin bonus always shown in U.S. dollars, that grows with customer reviews (60%), peer reviews (40%) and tier (three tiers). Customers rate visits through a one-time link (receipt QR code, text or email) with no app, no account and no tip.
+> Paygrove is a pay and customer-ratings platform in development. Team members get a guaranteed wage through normal payroll, a daily company-funded Bitcoin bonus, paid out automatically always shown in U.S. dollars, that grows with customer reviews (60%), peer reviews (40%) and tier (three tiers). Customers rate visits through a one-time link (receipt QR code, text or email) with no app, no account and no tip.
 
 - [How it works](https://paygrove.ai/how-it-works/): pay parts, score, three tiers, safeguards, disputes, fraud checks
 - [Fair pay. No tipping.](https://paygrove.ai/fair-pay/): the employment policy every Paygrove company follows

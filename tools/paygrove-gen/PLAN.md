@@ -14,7 +14,7 @@ Where things live
 ## Pay model (Brad 2026-12-02)
 - Base pay: the legal minimum wage where the person works (the higher of federal, state and local),
   in USD, through a normal payroll provider, with normal payroll tax withholding and overtime.
-- Weekly Bitcoin bonus (Brad 2026-12-02) = score × tier shares × company's value of one share. Company-funded.
+- Daily Bitcoin bonus (Brad 2026-12-02) = score × tier shares × company's value of one share. Company-funded.
   - Score 0-100 over a rolling 4 weeks: customer reviews 60% + peer reviews 40% (5★ = 100, 1★ = 0). Customer 1-2★ count only
     after verification. No reviews in a week: score holds.
   - Peer reviews: teammates who worked with you, 1-5★ on teamwork/care/reliability + optional note, weekly, private (reviewee and

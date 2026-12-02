@@ -238,12 +238,12 @@ PLANS['homeandroad.ai'] = dict(
 
 PLANS['paygrove.ai'] = dict(
     status='Built in test mode. Nothing real moves yet.',
-    about=['Paygrove is a pay and ratings platform for teams with no tipping. Team members earn at least the legal minimum wage through normal payroll, plus a weekly performance bonus in Bitcoin, handled as wages with normal withholding.',
+    about=['Paygrove is a pay and ratings platform for teams with no tipping. Team members earn at least the legal minimum wage through normal payroll, plus a daily performance bonus, paid out automatically in Bitcoin, handled as wages with normal withholding.',
            'The bonus comes from a score: customer reviews count for 60% and teammate reviews for 40%. Three levels, Explorer, Builder and Guide, set each person\'s share. Ratings never touch wages or bonuses already earned, and every team member can dispute a rating.'],
     how=[('Work', 'Team members are paid at least minimum wage through normal payroll.'),
          ('Rate', 'Customers rate visits; teammates review each other privately each week.'),
          ('Score', 'Scores roll over four weeks so one bad day does not matter.'),
-         ('Bonus', 'Each week a performance bonus is paid in Bitcoin, on the pay stub as wages.'),
+         ('Bonus', 'Every day a performance bonus is paid out automatically in Bitcoin, on the pay stub as wages.'),
          ('Talk', 'Team chat with reactions and shout-outs keeps it friendly.')],
     org=N('Paygrove', N('Team app', N('Pay and wallet'), N('Ratings'), N('Team chat')), N('Payroll partners'), N('Fairness review for disputes')),
     decided=['No tipping, ever.', 'Three levels: Explorer, Builder and Guide.', 'Passkey sign-in only.'],
@@ -490,7 +490,7 @@ EARN = {
     'chewandrinse.com': 'Chew & Rinse sells nothing and runs no ads. It is a free public guide.',
     'clearmeadow.ai': 'Care is free to patients. The clinics are planned to be funded by partners and community support, with prevention keeping long-term costs low. The exact funding plan is still being decided, and we will publish it here when it is.',
     'kindpaw.ai': 'KindPaw will sell its own products directly, and sell spare parts so products last instead of being replaced.',
-    'petgrove.ai': 'Families pay for daycare, grooming and overnight stays. Team members earn steady pay plus weekly performance bonuses from customer and teammate ratings, with no tipping.',
+    'petgrove.ai': 'Families pay for daycare, grooming and overnight stays. Team members earn steady pay plus daily performance bonuses, paid out automatically from customer and teammate ratings, with no tipping.',
     'swapwell.ai': 'Homeowners and installers buy our products and spare modules, and we rebuild returned modules. Because parts last and come back, each product keeps earning through service instead of being replaced.',
     'homegrove.ai': 'Homeowners pay for each job and for ongoing maintenance plans. Because every trade is in-house, one company earns from the whole home instead of many contractors each taking a cut.',
     'pureloo.ai': 'Pureloo earns from each toilet and its installation, and from service visits over the life of the toilet.',

@@ -22,11 +22,11 @@ var ratings = [
  {d:'Nov 27', s:'Bath and nails', st:1, c:'The price was too high.', status:'Not counted', why:'About pricing, which isn’t up to you.'}
 ];
 var activity = [
- {d:'Nov 27', t:'Weekly Bitcoin bonus', btc:0.001172, then:112.50, dir:1},
+ {d:'Nov 27', t:'Daily Bitcoin bonus', btc:0.001172, then:112.50, dir:1},
  {d:'Nov 24', t:'Turned into dollars', btc:-0.002000, then:186.40, dir:-1},
- {d:'Nov 20', t:'Weekly Bitcoin bonus', btc:0.001010, then:95.00, dir:1},
+ {d:'Nov 20', t:'Daily Bitcoin bonus', btc:0.001010, then:95.00, dir:1},
  {d:'Nov 15', t:'Sent to my other wallet', btc:-0.001000, then:93.10, dir:-1},
- {d:'Nov 13', t:'Weekly Bitcoin bonus', btc:0.001290, then:120.00, dir:1}
+ {d:'Nov 13', t:'Daily Bitcoin bonus', btc:0.001290, then:120.00, dir:1}
 ];
 
 var GIFS=[{id:'party',e:'🎉',word:'Woohoo!',a:'pop',bg:'#ffd166,#ef476f'},{id:'dog',e:'🐶',word:'Good boy!',a:'wag',bg:'#a0e7e5,#4cc9f0'},{id:'fire',e:'🔥',word:'On fire',a:'pulse',bg:'#ffb347,#ff5e62'},{id:'clap',e:'👏',word:'Bravo',a:'shake',bg:'#b8f2a5,#2ec4b6'},{id:'coffee',e:'☕',word:'Coffee time',a:'float',bg:'#f6d6ad,#c08552'},{id:'taco',e:'🌮',word:'Taco Tuesday',a:'spin',bg:'#ffe66d,#ff9f1c'},{id:'cat',e:'🐱',word:'Mood',a:'wag',bg:'#e0c3fc,#8ec5fc'},{id:'rocket',e:'🚀',word:'Let’s go',a:'launch',bg:'#a1c4fd,#5e60ce'},{id:'heart',e:'💚',word:'Thank you',a:'pulse',bg:'#c1f7d5,#2d6a4f'}];
@@ -70,7 +70,7 @@ take: function(){
   return '<div class="pg"><div><h2>Take a payment</h2><p class="small">Customers tap their phone to yours to pay with Bitcoin. Shown in dollars. No tip screen, ever.</p></div>'+
   '<form class="tile fm" id="tform"><label for="tamt">Amount due (dollars)</label><input id="tamt" inputmode="decimal" value="64.00"><label for="tfor">For</label><input id="tfor" value="Dog grooming"><button class="btn" type="submit">Ready to tap</button></form>'+
   '<div id="tbox"></div>'+
-  '<div class="tile"><h3>How it works</h3><p>1. Enter the amount and tap Ready. 2. The customer holds their phone near yours and approves in their Paygrove app. 3. Their app thanks them and asks them to rate the visit. A great rating raises your score and your weekly Bitcoin bonus, paid by the company.</p><p>No tap? Show the QR code instead and they scan it.</p></div></div>';
+  '<div class="tile"><h3>How it works</h3><p>1. Enter the amount and tap Ready. 2. The customer holds their phone near yours and approves in their Paygrove app. 3. Their app thanks them and asks them to rate the visit. A great rating raises your score and your daily Bitcoin bonus, paid by the company.</p><p>No tap? Show the QR code instead and they scan it.</p></div></div>';
 },
 team: function(){
   var ch = chans.map(function(c){return '<button class="ch" data-ch="'+c.id+'"'+(c.id===curCh?' aria-current="true"':'')+'><span>#</span>'+c.id+(c.unread&&c.id!==curCh?'<i>'+c.unread+'</i>':'')+'</button>'}).join('');
@@ -88,7 +88,7 @@ home: function(){
   '<div class="tile"><h3>Your wallet</h3><div class="usd big">'+usd(walletBtc*BTC)+'</div>'+sub(walletBtc)+'<p>What your Bitcoin is worth in dollars right now.</p></div>'+
   '<div class="g2">'+
    '<div class="tile"><h3>Guaranteed wage</h3><div class="usd">'+usd(wage)+'</div><p>'+week.hours+' hours × '+usd(me.rate)+'. Paid Friday by direct deposit. Ratings never change this.</p></div>'+
-   '<div class="tile"><h3>Weekly Bitcoin bonus so far</h3><div class="usd">'+usd(rb)+'</div>'+sub(rb/BTC)+'<p>Tier '+me.rank+' ('+rank().name+', '+rank().shares+' shares) × score '+sc+'. Paid Friday to your wallet.</p></div>'+
+   '<div class="tile"><h3>Bitcoin bonus today</h3><div class="usd">'+usd(rb)+'</div>'+sub(rb/BTC)+'<p>Tier '+me.rank+' ('+rank().name+', '+rank().shares+' shares) × score '+sc+'. Paid Friday to your wallet.</p></div>'+
    '<div class="tile"><h3>Your score: '+sc+'</h3><div class="bar"><i style="width:'+sc+'%"></i></div><p>Customers '+week.cust+' ★ ('+week.custN+' reviews, 60%) · Teammates '+week.peer+' ★ ('+week.peerN+' reviews, 40%). '+week.held+' review being checked.</p></div>'+
   '</div>'+toggle()+
   '<div class="tile"><h3>Latest ratings</h3>'+ratings.slice(0,3).map(rRow).join('')+'<p><a href="#" data-go="ratings">See all ratings</a></p></div>'+
@@ -206,14 +206,14 @@ function gate(){
   $('#panel').innerHTML='<form class="signin fm" id="signin"><h2>Welcome back</h2><p class="small">Sign in with your face or fingerprint. No username or password.</p><button class="btn" type="submit">Sign in with passkey</button><button class="btn o" type="button" data-new>I’m new: set up my account</button><p class="small">Got a new phone? Your company sends you a one-time setup link, and your phone saves a passkey.</p><p class="small">Preview: the button opens the sample account without a real passkey.</p></form>';
 }
 $('#panel').addEventListener('submit',function(e){if(e.target.id==='signin'){e.preventDefault();signedIn=true;try{localStorage.setItem('pg-in','1')}catch(x){}gate();}
-  if(e.target.id==='newpk'){e.preventDefault();$('#panel').innerHTML=payoutForm('Where should your Bitcoin go?','Step 2 of 2. Your weekly Bitcoin bonus needs a wallet.');}
+  if(e.target.id==='newpk'){e.preventDefault();$('#panel').innerHTML=payoutForm('Where should your Bitcoin go?','Step 2 of 2. Your daily Bitcoin bonus needs a wallet.');}
   if(e.target.id==='payout'){e.preventDefault();var m=e.target.querySelector('input[name=pm]:checked').value;
     if(m==='own'){var a=$('#oaddr').value.trim();if(!addrOk(a)){$('#oerr').textContent='That doesn’t look like a Bitcoin address. Copy it again from your wallet app.';$('#oaddr').focus();return;}payout={mode:'own',addr:a};}
     else payout={mode:'paygrove'};
     savePayout();signedIn=true;try{localStorage.setItem('pg-in','1')}catch(x){}var a2=document.getElementById('app');a2.classList.remove('out');cur='wallet';render('wallet');}
 });
 $('#panel').addEventListener('click',function(e){if(e.target.closest('[data-new]')){$('#panel').innerHTML='<form class="signin fm" id="newpk"><h2>Set up your account</h2><p class="small">Step 1 of 2. Open the setup link your company sent you, then save a passkey. Your face or fingerprint becomes your sign-in. No username or password.</p><button class="btn" type="submit">Create my passkey</button><p class="small">Preview: no real passkey is made.</p></form>';}
-  if(e.target.closest('[data-payout]')){$('#wbox').innerHTML=payoutForm('Where your Bitcoin goes','Pick where your weekly Bitcoin bonus is paid.').replace('class="fm"','class="tile fm"');}});
+  if(e.target.closest('[data-payout]')){$('#wbox').innerHTML=payoutForm('Where your Bitcoin goes','Pick where your daily Bitcoin bonus is paid.').replace('class="fm"','class="tile fm"');}});
 $('#panel').addEventListener('change',function(e){if(e.target.name==='pm'){var b=$('#ownbox');if(b)b.hidden=e.target.value!=='own';}});
 render('home');gate();
 })();

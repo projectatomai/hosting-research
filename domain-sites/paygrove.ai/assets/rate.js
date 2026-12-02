@@ -39,7 +39,7 @@ $('r-form').addEventListener('submit',function(e){
     b.disabled=false;
     if(!j._ok){$('r-ferr').textContent=j.error||'That didn’t go through. Please try again.';return;}
     var p=j.person||'them';
-    var msg={bonus:'Your rating raises '+p+'’s bonus this week. The company pays it, not you.',none:'Thanks for letting us know. An okay rating doesn’t change anyone’s pay.',review:'Thanks for telling us. A low rating is checked before it counts, and '+p+' gets a chance to respond. It never touches their wage or earned pay.'}[j.effect];
+    var msg={bonus:'Your rating raises '+p+'’s bonus today. The company pays it, not you.',none:'Thanks for letting us know. An okay rating doesn’t change anyone’s pay.',review:'Thanks for telling us. A low rating is checked before it counts, and '+p+' gets a chance to respond. It never touches their wage or earned pay.'}[j.effect];
     $('r-done-h').textContent=j.effect==='review'?'Thanks for your honesty.':'Thank you!';
     $('r-done-p').textContent=msg;$('r-done-test').hidden=!j.test;show('r-done');
   }).catch(function(){b.disabled=false;$('r-ferr').textContent='We couldn’t reach Paygrove. Please try again.';});

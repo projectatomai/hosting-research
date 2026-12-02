@@ -110,19 +110,19 @@ page('custom/', 'Custom printing', 'Custom printed Clothworks stretch tees for t
 
 BONUS_DIAGRAM = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "paygrove-gen", "bonus_diagram.html")).read()
 # ---- Fair pay
-page('fair-pay/', 'Fair pay and Bitcoin basics', 'How Clothworks pays its team: part-time roles, a guaranteed wage, weekly Bitcoin bonuses and no tipping. Plus Bitcoin basics: fees, price changes, taxes and wallet safety.', '''
+page('fair-pay/', 'Fair pay and Bitcoin basics', 'How Clothworks pays its team: part-time roles, a guaranteed wage, daily Bitcoin bonuses and no tipping. Plus Bitcoin basics: fees, price changes, taxes and wallet safety.', '''
 <section class="hero" style="grid-template-columns:1fr"><div><h1>Fair pay. No tipping.</h1><p class="lede" style="max-width:720px">How we pay the people who make and deliver our clothes, and what everyone on our team should know about Bitcoin.</p></div></section>
 <section class="sec prose"><h2 style="margin-top:0">Our pay policy</h2><ul class="ticks">
 <li>All our roles are part-time, up to 39 hours a week.</li>
 <li>Every team member earns a guaranteed wage that meets or beats every wage law where they work.</li>
-<li>On top of that, team members can earn weekly bonuses paid in Bitcoin, based on performance.</li>
+<li>On top of that, every team member gets a Bitcoin bonus every day, paid out automatically, based on performance.</li>
 <li>Team members get their health care through the holistic clinics we work with. Care outside those clinics is not covered.</li>
 <li>We don't ask for tips and our team doesn't accept them. You'll never see a tipping prompt from us.</li>
 <li>Bonuses are paid by us, never by customers.</li></ul>
-<h2>How bonuses are worked out</h2><p>Each week's bonus comes from what customers and teammates say about someone's work, and from their tier. There are three tiers.</p>
+<h2>How bonuses are worked out</h2><p>Everyone gets a bonus every day, paid out automatically. Its size comes from what customers and teammates say about someone's work, and from their tier. There are three tiers.</p>
 ''' + BONUS_DIAGRAM + '''
 <h2>How customers say thank you</h2><p>After an order, a fitting or a custom print job, you may get a private link by receipt, QR code, text or email to rate your experience. No app and no account are needed, and rating never costs you anything.</p>
-<ul><li>Great ratings raise the bonus a team member can earn that week.</li><li>A verified poor rating may lower a pending bonus that hasn't been earned yet, only where the law allows.</li><li>No rating means no change at all.</li><li>Guaranteed wages, pay already earned and money already in someone's wallet are never reduced.</li></ul>
+<ul><li>Great ratings raise that team member's daily bonus.</li><li>A verified poor rating may lower a pending bonus that hasn't been earned yet, only where the law allows.</li><li>No rating means no change at all.</li><li>Guaranteed wages, pay already earned and money already in someone's wallet are never reduced.</li></ul>
 <h2>Fair to our team</h2><p>Every team member can see each rating that affects them and can dispute it. Disputes are reviewed by a person. We check ratings for fraud, duplicates and abuse, and ratings that fail those checks don't count.</p>
 <h2>Dollars first</h2><p>Our team pay tools always show Bitcoin balances in U.S. dollars first, so you can see what your money buys today. The Bitcoin amount and exchange rate are extra detail. The goal is clear purchasing power, not speculation.</p></section>
 <section class="sec prose"><h2 style="margin-top:0">Bitcoin basics for our team</h2><p>Bitcoin is digital money you can hold yourself.</p>
