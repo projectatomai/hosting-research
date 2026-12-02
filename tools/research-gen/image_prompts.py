@@ -42,9 +42,9 @@ P = {
   'A small pet care team gathered with several dogs on leashes in a sunny outdoor yard',
   'Close-up of a cozy overnight pet suite with a soft bed, a blanket and a water bowl'],
  'swapwell.ai': [
-  'A modern Florida home at golden hour with all-black solar panels on the roof and a glowing pool, seen from the yard',
-  'An engineering lab where prototype solar panels, battery modules and a pool pump drawer sit on test benches with measuring equipment',
-  'Three engineers in plain shirts testing a prototype home battery module on a bright lab bench',
+  'A modern Florida home at golden hour with a glowing pool and a slim, tidy pool equipment cabinet beside the house, seen from the yard, no solar panels',
+  'An engineering lab where a prototype pool pump drawer, a heat-pump heater module and a water filter cartridge sit on test benches with measuring equipment',
+  'Three engineers in plain shirts testing a prototype pool pump motor on a bright lab bench',
   'Close-up of hands sliding a small matte module out of a precise aluminum rail with a stainless thumb latch'],
  'homegrove.ai': [
   'A tidy Florida home exterior with a freshly painted front door, trimmed hedges and a service van parked out front without markings',

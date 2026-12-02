@@ -825,7 +825,7 @@
    "site": "swapwell.ai",
    "id": "c-storm",
    "size": "1536x1024",
-   "prompt": "A Florida house at dusk during a calm moment before a tropical storm, dark clouds gathering over palms, warm lights glowing in every window while neighboring homes are dark, solar panels on the roof",
+   "prompt": "A Florida house at dusk during a calm moment before a tropical storm, dark clouds gathering over palms, warm lights glowing in the windows, a covered pool with its slim equipment cabinet beside the house, plain tile roof with no solar panels",
    "common": "Photorealistic architectural and lifestyle photograph, natural light, warm and calm, true-to-life detail, real people with natural diverse appearances where people appear. No text, no words, no letters, no logos, no signage text, no screens with readable text, no watermarks."
   },
   {
@@ -923,14 +923,14 @@
    "site": "swapwell.ai",
    "id": "c-return-box",
    "size": "1536x1024",
-   "prompt": "A reusable sturdy return crate with foam inserts holding a used battery module and a solar power pod, on a doorstep, ready to be picked up for rebuilding",
+   "prompt": "A reusable sturdy return crate with foam inserts holding a used pool pump motor and a small pool controller board, on a doorstep, ready to be picked up for rebuilding",
    "common": "Photorealistic architectural and lifestyle photograph, natural light, warm and calm, true-to-life detail, real people with natural diverse appearances where people appear. No text, no words, no letters, no logos, no signage text, no screens with readable text, no watermarks."
   },
   {
    "site": "swapwell.ai",
    "id": "c-workshop",
    "size": "1536x1024",
-   "prompt": "A bright, spacious American workshop with long benches where technicians test and rebuild returned battery modules, pump motors and solar power pods, shelves of neatly sorted parts, tall windows",
+   "prompt": "A bright, spacious American workshop with long benches where technicians test and rebuild returned pool pump motors, heat-pump heater cassettes and filter drawers, shelves of neatly sorted parts, tall windows, no solar panels and no batteries",
    "common": "Photorealistic architectural and lifestyle photograph, natural light, warm and calm, true-to-life detail, real people with natural diverse appearances where people appear. No text, no words, no letters, no logos, no signage text, no screens with readable text, no watermarks."
   },
   {
@@ -944,7 +944,7 @@
    "site": "swapwell.ai",
    "id": "c-team",
    "size": "1536x1024",
-   "prompt": "A small diverse team of engineers and technicians in plain shirts standing around a table with a prototype pool equipment drawer, battery module and solar panel, smiling, bright studio-like workshop",
+   "prompt": "A small diverse team of engineers and technicians in plain shirts standing around a table with a prototype pool equipment cabinet with its drawers pulled out and a heat-pump water heater prototype, smiling, bright studio-like workshop, no solar panels",
    "common": "Photorealistic architectural and lifestyle photograph, natural light, warm and calm, true-to-life detail, real people with natural diverse appearances where people appear. No text, no words, no letters, no logos, no signage text, no screens with readable text, no watermarks."
   },
   {

@@ -561,14 +561,14 @@ SITES['moontrace.ai'] = dict(
   ])
 
 
-# Home technology brand (name pending). Sources mirror tools/hometech-gen/build.py.
+# Swapwell home equipment (pool system + hub; solar/battery moved to Sunlaid 2026-12-02). Sources mirror tools/hometech-gen/build.py.
 import importlib.util as _ilu, os as _os
 _spec = _ilu.spec_from_file_location("_ht", _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "hometech-gen", "build.py"))
 _ht_src = open(_spec.origin).read().split("# ---------- pages ----------")[0]
 _ht = {}; exec(_ht_src, _ht)
 SITES['swapwell.ai'] = dict(
-  intro="We design solar panels, home batteries and pool systems that are built to be repaired. Here is the public research behind every design choice.",
-  items=[(t, who, "", u, why) for t, who, u, why in _ht["SRC_SOLAR"] + _ht["SRC_BATTERY"] + _ht["SRC_POOL"]])
+  intro="We design home equipment built to be repaired, starting with an all-in-one electric pool system. Here is the public research behind every design choice.",
+  items=[(t, who, "", u, why) for t, who, u, why in _ht["SRC_POOL"]])
 SITES['stridewell.ai'] = dict(
   intro="We design prosthetic legs and robotic legs. Here is the public research on limb loss, prosthetic and powered legs, exoskeletons and the new science of restoring walking. This is not medical advice.",
   items=[
