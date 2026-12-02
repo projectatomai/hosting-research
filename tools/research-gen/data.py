@@ -732,7 +732,7 @@ SITES['platewell.ai'] = dict(
      "USDA's guide to food hubs: local groups that gather, store and deliver food from many small and mid-sized farms so restaurants, schools and stores can buy local food in volume. A key piece of how a chain can source locally."),
   ])
 SITES['rollwell.ai'] = dict(
-  intro="We are designing affordable, repairable electric cars in Taylor, Texas, with an open battery pack and drive unit, free fast charging and every design in the public domain. Here is the public research behind our plans: batteries, charging, safety, repair, manufacturing and what it takes to build a car in the United States. Nothing here is built or certified yet.",
+  intro="We are designing affordable, repairable electric cars in Taylor, Texas, with an open battery pack and drive unit, free fast charging and every design in the public domain. Every Rollwell is built to drive itself, with a steering wheel kept. Here is the public research behind our plans: batteries, charging, safety, repair, manufacturing, building a car in the United States, and a deep library of self-driving research, datasets and open-source code (each outside work keeps its own license and credit). Nothing here is built or certified yet.",
   items=[
     ("Global EV Outlook 2025", "International Energy Agency", "2025", "https://www.iea.org/reports/global-ev-outlook-2025",
      "The IEA's yearly survey of electric cars worldwide: sales, battery costs, charging and policy. Electric cars keep growing as battery costs fall, and lithium iron phosphate (LFP) batteries have become a large share of the market. It is the big picture our plans start from."),

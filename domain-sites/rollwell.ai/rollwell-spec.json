@@ -56,6 +56,19 @@
       "bidirectional": "Home backup through an approved transfer switch"
     }
   },
+  "self_driving": {
+    "status": "Hardware on every car; features turn on step by step only when proven safe and legal",
+    "steering_wheel_and_pedals": "Kept in every car",
+    "cameras": "12 (8 driving, 4 close-range surround), heated and washed",
+    "radar": "5 (1 long-range imaging radar in front, 4 corner radars)",
+    "lidar": "1 long-range forward lidar in the windshield sensor bar; Roam and Haul add 2 short-range side lidars",
+    "driver_monitoring": "Infrared driver camera; images never leave the car",
+    "positioning": "Dual-band GNSS, IMU and wheel speeds",
+    "computers": "2 independent driving computers with separate power",
+    "day_one": "SAE level 2 driver assistance (driver watches the road)",
+    "goal": "SAE level 3 on highways, level 4 in mapped areas, step by step",
+    "data": "Clip sharing off unless the owner turns it on; faces and plates blurred"
+  },
   "safety": [
     "FMVSS (all applicable)",
     "Automatic emergency braking",
@@ -63,6 +76,8 @@
     "Driver monitoring",
     "Target: top NCAP and IIHS ratings",
     "ISO 26262 functional safety",
+    "ISO 21448 (SOTIF)",
+    "UL 4600 safety case for self-driving",
     "UN R155 cybersecurity"
   ],
   "repair": [

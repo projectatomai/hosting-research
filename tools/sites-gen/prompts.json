@@ -1501,35 +1501,35 @@
    "site": "rollwell.ai",
    "id": "hero",
    "size": "1536x1024",
-   "prompt": "a compact five-door electric hatchback with a clean rounded-rectangle shape, short overhangs, flush door handles, a thin full-width light bar front and rear, large windows, matte sage green paint, black wheel-arch trim and simple 18-inch aero wheels, driving along a quiet two-lane Texas Hill Country road at golden hour, motion in the wheels, wildflowers on the roadside",
+   "prompt": "a compact five-door electric hatchback with a clean rounded-rectangle shape, short overhangs, flush door handles, a thin full-width light bar front and rear, large windows, matte sage green paint, black wheel-arch trim and simple 18-inch aero wheels, driving along a quiet two-lane Texas Hill Country road at golden hour, motion in the wheels, wildflowers on the roadside A slim black sensor bar sits flush along the top center of the windshield, holding a small lidar window and camera lenses; small flush camera lenses in the front fenders and mirror housings.",
    "common": "Photorealistic automotive editorial photograph, natural light, true-to-life detail. No text, no words, no letters, no logos, no badges, no brand marks, no license plate text, no watermarks."
   },
   {
    "site": "rollwell.ai",
    "id": "one",
    "size": "1536x1024",
-   "prompt": "a compact five-door electric hatchback with a clean rounded-rectangle shape, short overhangs, flush door handles, a thin full-width light bar front and rear, large windows, matte sage green paint, black wheel-arch trim and simple 18-inch aero wheels, parked on a quiet tree-lined residential street in a small Texas town, three-quarter front view",
+   "prompt": "a compact five-door electric hatchback with a clean rounded-rectangle shape, short overhangs, flush door handles, a thin full-width light bar front and rear, large windows, matte sage green paint, black wheel-arch trim and simple 18-inch aero wheels, parked on a quiet tree-lined residential street in a small Texas town, three-quarter front view A slim black sensor bar sits flush along the top center of the windshield, holding a small lidar window and camera lenses; small flush camera lenses in the front fenders and mirror housings.",
    "common": "Photorealistic automotive editorial photograph, natural light, true-to-life detail. No text, no words, no letters, no logos, no badges, no brand marks, no license plate text, no watermarks."
   },
   {
    "site": "rollwell.ai",
    "id": "roam",
    "size": "1536x1024",
-   "prompt": "a longer electric crossover wagon in the same clean design language (rounded-rectangle shape, thin full-width light bar, flush glass), long flat roof with black roof rails, deep blue paint, 19-inch aero wheels, on a Texas Hill Country highway pull-out at sunset with bikes on a rear hitch rack, three-quarter view",
+   "prompt": "a longer electric crossover wagon in the same clean design language (rounded-rectangle shape, thin full-width light bar, flush glass), long flat roof with black roof rails, deep blue paint, 19-inch aero wheels, on a Texas Hill Country highway pull-out at sunset with bikes on a rear hitch rack, three-quarter view A slim black sensor bar sits flush along the top center of the windshield, holding a small lidar window and camera lenses; small flush camera lenses in the front fenders and mirror housings.",
    "common": "Photorealistic automotive editorial photograph, natural light, true-to-life detail. No text, no words, no letters, no logos, no badges, no brand marks, no license plate text, no watermarks."
   },
   {
    "site": "rollwell.ai",
    "id": "haul",
    "size": "1536x1024",
-   "prompt": "a compact electric pickup truck in the same clean design language (rounded-rectangle cab, thin full-width light bar), short four-door crew cab and an open five-foot bed, warm sand paint, black bumpers, rugged 18-inch wheels, parked at a Texas ranch with lumber and tools in the bed, a worker plugging a power tool into an outlet in the bed",
+   "prompt": "a compact electric pickup truck in the same clean design language (rounded-rectangle cab, thin full-width light bar), short four-door crew cab and an open five-foot bed, warm sand paint, black bumpers, rugged 18-inch wheels, parked at a Texas ranch with lumber and tools in the bed, a worker plugging a power tool into an outlet in the bed A slim black sensor bar sits flush along the top center of the windshield, holding a small lidar window and camera lenses; small flush camera lenses in the front fenders and mirror housings.",
    "common": "Photorealistic automotive editorial photograph, natural light, true-to-life detail. No text, no words, no letters, no logos, no badges, no brand marks, no license plate text, no watermarks."
   },
   {
    "site": "rollwell.ai",
    "id": "lineup",
    "size": "1536x1024",
-   "prompt": "three electric vehicles parked side by side in a clean bright studio: a compact five-door electric hatchback with a clean rounded-rectangle shape, short overhangs, flush door handles, a thin full-width light bar front and rear, large windows, matte sage green paint, black wheel-arch trim and simple 18-inch aero wheels; a longer electric crossover wagon in the same clean design language (rounded-rectangle shape, thin full-width light bar, flush glass), long flat roof with black roof rails, deep blue paint, 19-inch aero wheels; a compact electric pickup truck in the same clean design language (rounded-rectangle cab, thin full-width light bar), short four-door crew cab and an open five-foot bed, warm sand paint, black bumpers, rugged 18-inch wheels. Consistent family design",
+   "prompt": "three electric vehicles parked side by side in a clean bright studio: a compact five-door electric hatchback with a clean rounded-rectangle shape, short overhangs, flush door handles, a thin full-width light bar front and rear, large windows, matte sage green paint, black wheel-arch trim and simple 18-inch aero wheels; a longer electric crossover wagon in the same clean design language (rounded-rectangle shape, thin full-width light bar, flush glass), long flat roof with black roof rails, deep blue paint, 19-inch aero wheels; a compact electric pickup truck in the same clean design language (rounded-rectangle cab, thin full-width light bar), short four-door crew cab and an open five-foot bed, warm sand paint, black bumpers, rugged 18-inch wheels. Consistent family design A slim black sensor bar sits flush along the top center of the windshield, holding a small lidar window and camera lenses; small flush camera lenses in the front fenders and mirror housings.",
    "common": "Photorealistic automotive editorial photograph, natural light, true-to-life detail. No text, no words, no letters, no logos, no badges, no brand marks, no license plate text, no watermarks."
   },
   {
@@ -1866,6 +1866,97 @@
    "size": "1536x1024",
    "prompt": "A tidy Florida side yard seen at dusk with a wooden barn owl nest box on a tall pole, trimmed shrubs kept clear of the house wall, and a sealed lidded compost bin",
    "common": "Photorealistic editorial photograph, natural light, true-to-life detail. No people. No text, no words, no letters, no logos, no signage text, no watermarks."
+  },
+  {
+   "site": "rollwell.ai",
+   "id": "sd-hero",
+   "size": "1536x1024",
+   "prompt": "a compact sage-green five-door electric hatchback driving on an empty Texas highway at dusk, headlights on, soft blue hour sky, a slim black sensor bar flush along the top center of the windshield holding a small lidar window and camera lenses, calm and confident, low three-quarter front angle",
+   "common": "Photorealistic automotive editorial photograph, natural light, true-to-life detail. No text, no words, no letters, no logos, no badges, no brand marks, no license plate text, no watermarks."
+  },
+  {
+   "site": "rollwell.ai",
+   "id": "sensor-bar",
+   "size": "1536x1024",
+   "prompt": "close-up detail of the top center of an electric car windshield from outside: a slim, sleek black sensor bar flush with the glass holding a small dark lidar window and three small camera lenses, tiny washer nozzles, raindrops beading on the glass, shallow depth of field, sage-green roof edge visible",
+   "common": "Photorealistic automotive editorial photograph, natural light, true-to-life detail. No text, no words, no letters, no logos, no badges, no brand marks, no license plate text, no watermarks."
+  },
+  {
+   "site": "rollwell.ai",
+   "id": "sd-cabin",
+   "size": "1536x1024",
+   "prompt": "inside a calm, bright electric car cabin on a sunny highway, a relaxed adult driver sitting behind a normal steering wheel with hands resting lightly near it, a large center touchscreen showing a simple glowing 3D outline view of the car and nearby cars on the road, physical climate knobs, light fabric seats, view from the back seat",
+   "common": "Photorealistic automotive editorial photograph, natural light, true-to-life detail. No text, no words, no letters, no logos, no badges, no brand marks, no license plate text, no watermarks."
+  },
+  {
+   "site": "rollwell.ai",
+   "id": "sd-sim",
+   "size": "1536x1024",
+   "prompt": "engineers in a bright modern office watching large monitors that show a simulated rainy city street with a virtual car, colored 3D boxes around pedestrians, cyclists and cars, and lidar point clouds as glowing dots; mugs and notebooks on the desk",
+   "common": "Photorealistic automotive editorial photograph, natural light, true-to-life detail. No text, no words, no letters, no logos, no badges, no brand marks, no license plate text, no watermarks."
+  },
+  {
+   "site": "rollwell.ai",
+   "id": "future-hero",
+   "size": "1536x1024",
+   "prompt": "a bright, airy industrial design studio with several full-size future electric vehicle concepts in matte pastel colors arranged in a row: a tiny two-seat city pod, a boxy rounded self-driving shuttle with wide sliding doors, and a small camper van, all sharing the same low flat skateboard platform, designers walking between them",
+   "common": "Photorealistic automotive editorial photograph, natural light, true-to-life detail. No text, no words, no letters, no logos, no badges, no brand marks, no license plate text, no watermarks."
+  },
+  {
+   "site": "rollwell.ai",
+   "id": "f-pod",
+   "size": "1536x1024",
+   "prompt": "a tiny rounded two-seat electric city car concept in pale sage green with big windows, parked in a narrow sunny Austin side street next to bikes and a cafe, small slim sensor bar on its roof edge, friendly and simple",
+   "common": "Photorealistic automotive editorial photograph, natural light, true-to-life detail. No text, no words, no letters, no logos, no badges, no brand marks, no license plate text, no watermarks."
+  },
+  {
+   "site": "rollwell.ai",
+   "id": "f-shuttle",
+   "size": "1536x1024",
+   "prompt": "a small rounded electric self-driving shuttle with wide glass sliding doors and no driver visible, stopped at a shaded neighborhood stop in a small Texas town, an older person and a parent with a stroller stepping aboard via a low flat floor, warm afternoon light",
+   "common": "Photorealistic automotive editorial photograph, natural light, true-to-life detail. No text, no words, no letters, no logos, no badges, no brand marks, no license plate text, no watermarks."
+  },
+  {
+   "site": "rollwell.ai",
+   "id": "f-camp",
+   "size": "1536x1024",
+   "prompt": "a compact electric camper van concept with a pop-up roof tent and an awning, parked by a calm lake at sunset in the Texas Hill Country, a folding table and chairs, warm lights inside, fold-out cooktop powered by the van",
+   "common": "Photorealistic automotive editorial photograph, natural light, true-to-life detail. No text, no words, no letters, no logos, no badges, no brand marks, no license plate text, no watermarks."
+  },
+  {
+   "site": "rollwell.ai",
+   "id": "f-ranch",
+   "size": "1536x1024",
+   "prompt": "a rugged compact electric flatbed truck concept in sand color carrying hay bales and fence posts across a dusty Texas ranch at sunrise, cattle in the distance, mud on the tires, slim sensor bar on the cab roof",
+   "common": "Photorealistic automotive editorial photograph, natural light, true-to-life detail. No text, no words, no letters, no logos, no badges, no brand marks, no license plate text, no watermarks."
+  },
+  {
+   "site": "rollwell.ai",
+   "id": "f-robot-charge",
+   "size": "1536x1024",
+   "prompt": "a small low wheeled charging robot at a shaded parking garage plugging a charging cable into the side port of a parked sage-green electric hatchback by itself, no people, clean concrete, soft daylight",
+   "common": "Photorealistic automotive editorial photograph, natural light, true-to-life detail. No text, no words, no letters, no logos, no badges, no brand marks, no license plate text, no watermarks."
+  },
+  {
+   "site": "rollwell.ai",
+   "id": "f-wireless",
+   "size": "1536x1024",
+   "prompt": "a deep blue electric crossover wagon parked over a flat rectangular wireless charging pad set into the floor of a tidy home garage, a soft glowing outline on the pad, bikes and shelves on the wall, evening light",
+   "common": "Photorealistic automotive editorial photograph, natural light, true-to-life detail. No text, no words, no letters, no logos, no badges, no brand marks, no license plate text, no watermarks."
+  },
+  {
+   "site": "rollwell.ai",
+   "id": "f-grid",
+   "size": "1536x1024",
+   "prompt": "aerial view of a quiet Texas suburban street at dusk with electric cars plugged into home chargers in several driveways, homes with warm lit windows, a few faint soft glowing lines suggesting energy flowing between the cars and homes",
+   "common": "Photorealistic automotive editorial photograph, natural light, true-to-life detail. No text, no words, no letters, no logos, no badges, no brand marks, no license plate text, no watermarks."
+  },
+  {
+   "site": "rollwell.ai",
+   "id": "f-sketch",
+   "size": "1536x1024",
+   "prompt": "an industrial designer's desk seen from above with marker and pencil concept sketches of small electric vehicles on paper: a city pod, a shuttle, a pickup, side views and top views, a sage-green marker and a coffee cup, morning light",
+   "common": "Photorealistic automotive editorial photograph, natural light, true-to-life detail. No text, no words, no letters, no logos, no badges, no brand marks, no license plate text, no watermarks."
   }
  ]
 }

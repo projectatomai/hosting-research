@@ -1,6 +1,6 @@
 # Rollwell
 
-> Rollwell is an electric car company based in Taylor, Texas, USA. It is designing a family of affordable, repairable electric cars on one shared platform: Rollwell One (compact hatchback), Rollwell Roam (family crossover wagon) and Rollwell Haul (compact pickup), plus an open battery pack, an open drive unit, a free fast-charging network and open service information. Everything is in design; no car is built, certified or for sale. Designs, specs and research are public domain (CC0). Websites only, no apps of its own; cars work with the phone apps people already use.
+> Rollwell is an electric car company based in Taylor, Texas, USA. It is designing a family of affordable, repairable electric cars on one shared platform: Rollwell One (compact hatchback), Rollwell Roam (family crossover wagon) and Rollwell Haul (compact pickup), every one built to drive itself (12 cameras, 5 radars, lidar, two computers, steering wheel kept), plus an open battery pack, an open drive unit, a free fast-charging network and open service information. Everything is in design; no car is built, certified or for sale. Designs, specs and research are public domain (CC0). Websites only, no apps of its own; cars work with the phone apps people already use.
 
 - https://rollwell.ai/
 - https://rollwell.ai/cars/
@@ -10,6 +10,9 @@
 - https://rollwell.ai/factory/
 - https://rollwell.ai/designs/
 - https://rollwell.ai/open-specs/
+- https://rollwell.ai/self-driving/
+- https://rollwell.ai/self-driving/library/
+- https://rollwell.ai/future/
 - https://rollwell.ai/fair-pay/
 - https://rollwell.ai/careers/
 - https://rollwell.ai/privacy/
