@@ -509,16 +509,12 @@ BUYING = [
 
 def how():
     body = f"""<section class="hero"><div><span class="eyebrow">How we work</span><h1 class="sm">One team for the whole garden</h1>
-<p class="lede">Most yards are served by five companies that never talk: a nursery, a designer, an installer, a lawn crew and a pest company. Rootward is all five, working from one plan. Here is how it runs, how it keeps going and how we organize ourselves.</p>{PRE}</div>
+<p class="lede">Most yards are served by five companies that never talk: a nursery, a designer, an installer, a lawn crew and a pest company. Rootward is all five, working from one plan. Here is how it runs and how we organize ourselves.</p>{PRE}</div>
 {img("team", "A garden center team standing together among rows of plants", True)}</section>
 <section class="sec"><h2>The loop</h2>{flow_svg()}</section>
 <section class="sec"><h2>How it works for you</h2>
 {steps([("Come in or call us out", "Visit the garden center, or ask for a walk of your yard."), ("One plan", "A design, a plant list and a written quote, from one team."), ("One crew", "The people who plant your garden know the plan and the plants."), ("One care calendar", "Watering, pruning, feeding and pest watch, all on one schedule."), ("One place to ask", "The same team answers, whatever the question.")])}</section>
-<section class="sec split"><div><h2>How it keeps going</h2>
-<p>Rootward pays its way with ordinary, honest work:</p>
-{ticks(["Plants, trees, soil, mulch and pots sold at the garden center", "Garden designs", "Planting, irrigation and building work", "Delivery", "Seasonal garden care plans", "Pest and rodent care"])}
-<p>Because one team does all of it, a plant that struggles is our problem, not someone else's. That gives us every reason to choose well, plant well and keep things alive. We publish no prices here yet; every job gets a written quote before work starts.</p></div>
-{img("center", "A team member helping a customer at the garden center")}</section>
+
 <section class="sec"><h2>How we organize ourselves</h2><p class="sub">Rootward is self-organized. There are no managers and no bosses. Work is shared out in open circles, and the people doing the work decide how it gets done.</p>
 {cards([("Garden center circle", "Runs the benches, the bulk yard, the till and the classes."), ("Growing circle", "Propagates, pots up, scouts for pests and checks roots."), ("Design circle", "Walks yards, draws plans and writes plant lists."), ("Planting and build circle", "Plants, digs, lays paths and sets trees."), ("Water circle", "Designs, installs and tunes irrigation."), ("Tree care circle", "Plants, prunes and checks on trees and palms."), ("Garden care circle", "Looks after gardens through the seasons."), ("Pest and rodent care circle", "Inspects, seals, traps and treats, natural first."), ("Delivery circle", "Loads, drives and places every order.")])}
 <p class="sub" style="margin-top:24px">Anyone can join a circle, pick up an open role or start something new. Teammates and customers rate the work, and nobody's pay hangs on one person's opinion. Our three tiers, Explorer, Builder and Guide, show experience, not rank: Guides teach, nobody gives orders. A few roles exist because the law requires them, such as the certified operator a pest control license needs. Those roles carry legal duties. They do not manage the team.</p>
@@ -529,7 +525,7 @@ def how():
 <section class="sec split flip"><div>{img("workshop", "Neighbors learning to pot plants at a garden center class")}</div><div><h2>Starting in Bradenton, growing nationwide</h2>
 <p>We start with one garden center in Bradenton, Florida, and the crews that work out of it. Then we open more, town by town, across the country. Every garden center gets its own plant list for its own climate, its own local licenses and its own team, with the same open plans behind it.</p>
 <p>You do not have to wait for us. Everything we know is published, and anyone can open their own branch.</p><a class="btn ghost" href="/designs/">See the open designs</a></div></section>"""
-    write(os.path.join(OUT, "how-we-work", "index.html"), pg("How we work | Rootward Gardens", "How Rootward Gardens works: one team for garden center, design, installation, care and pest control; how it keeps going; and how we organize ourselves with no managers.", body, "/how-we-work/"))
+    write(os.path.join(OUT, "how-we-work", "index.html"), pg("How we work | Rootward Gardens", "How Rootward Gardens works: one team for garden center, design, installation, care and pest control; and how we organize ourselves with no managers.", body, "/how-we-work/"))
 
 
 # ---------------------------------------------------------------- open designs

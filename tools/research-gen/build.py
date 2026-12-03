@@ -135,7 +135,7 @@ def research_main(domain, name, site, imgs=None):
     out = [f'<main class="cr rs" id="main">',
            f'<a class="cr-home" href="/">&larr; {e(name)}</a>',
            f'<header class="rs-hero{" has-img" if hero else ""}">{head}</header>']
-    jump = [('#how', 'How it works'), ('#costs', 'What it costs'), ('#setup', 'How to set one up'), ('#copy', 'Start your own'), ('#sources', 'The research')]
+    jump = [('#how', 'How it works'), ('#setup', 'How to set one up'), ('#copy', 'Start your own'), ('#sources', 'The research')]
     if not p.get('org'):
         jump = [j for j in jump if j[0] != '#team']
     if p:

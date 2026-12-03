@@ -66,7 +66,7 @@ def main(out, protomota):
     total = sum(r[2] for r in rows)
     readme = ['# Research', '',
               f'{total:,} public sources from {len(rows)} sites, each summarized in plain words with a link to the original. '
-              'Every site also has its full plan: how it works, how it keeps going, how the team is organized and how to start your own.', '',
+              'Every site also has its full plan: how it works, how the team is organized and how to start your own.', '',
               '## Get it', '', '```sh', 'git clone https://branchwell.ai/research.git', 'cd research', 'git pull   # any time, to get the newest', '```', '',
               '## Add to it', '',
               'Edit any `sites/<site>/README.md` or `sources.json`, commit, and push straight to `main` (or a new branch). '

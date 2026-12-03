@@ -247,7 +247,7 @@ def giving():
 <section class="sec"><h2>Causes that passed</h2>{listed}</section>
 <section class="sec prose"><h2>Give quietly</h2>
 {verse("But when you do merciful deeds, don’t let your left hand know what your right hand does, so that your merciful deeds may be in secret, then your Father who sees in secret will reward you openly.", "Matthew 6:3-4")}
-<p>We never ask you for money. We take no donations and get nothing from any cause we list.</p></section>"""
+</section>"""
     write(os.path.join(OUT, "giving", "index.html"), pg(f"Giving | {NAME}", "Why we recommend giving straight to vetted, volunteer-run causes instead of tithing, and the seven checks every cause must pass.", body, "/giving/"))
 
 
@@ -291,7 +291,7 @@ def start():
     body = f"""<section class="hero" style="grid-template-columns:1fr"><div><span class="eyebrow">Start your own</span><h1 class="sm">Start an online faith community like this one</h1>
 <p class="lede">Everything we do is open: how we make the daily sermon, our prayer group guide and how we check causes. Copy any of it, change it and make it yours.</p></div></section>
 <section class="sec"><div class="steps">{st}</div></section>
-<section class="sec prose"><h2>Our organization model</h2><p>We take no donations and sell nothing. We pay for hosting and sermon making ourselves, keep costs small and publish our methods so anyone can do the same. The code that builds this site is open on Branchwell.</p></section>"""
+<section class="sec prose"><h2>Our organization model</h2><p>We publish our methods and the code that builds this site on Branchwell so anyone can use them.</p></section>"""
     write(os.path.join(OUT, "start", "index.html"), pg(f"Start your own | {NAME}", "How to start an online faith community: a daily sermon, a prayer group guide and honest giving.", body, "/start/"))
 
 

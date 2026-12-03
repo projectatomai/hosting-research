@@ -1,7 +1,7 @@
 """Render a brand's plan (plans.py) as HTML for its research page, and as plain text for Glimmer."""
 import html
 from openmodel import M as OPEN, SERVICES
-from plans import PLANS, EARN, DEFAULT_EARN, copy_steps
+from plans import PLANS, copy_steps
 
 e = lambda s: html.escape(s, quote=True)
 LEVELS = 'Everyone grows through the same three levels: Explorer (starting out), Builder (growing) and Guide (on the way to mastery). Levels show experience, not rank. Guides teach and help; nobody gives orders.'
@@ -150,16 +150,14 @@ def plan_html(domain, name, imgs=None):
     out.append('<h3 class="rs-h3" id="how">How it works</h3><ol class="rs-flow">')
     out += [f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a, b in p['how']]
     out.append('</ol>')
-    out.append(_split(f'<h3 class="rs-h3" id="earn">How it pays for itself</h3><p>{e(EARN.get(domain, DEFAULT_EARN))}</p>', _fig(imgs, 'how'), flip=True))
+    # Keep existing project imagery without rendering project-finance copy.
+    out.append(_fig(imgs, 'how', 'rs-fig rs-finance-free'))
     if not p.get('volunteers'):
         out.append(f'<h3 class="rs-h3" id="pay">How we pay our team</h3><p>{e(CASH_PAY)}</p>')
     om = OPEN.get(domain)
     if om:
-        out.append('<div class="rs-cols">'
-                   '<div class="rs-card"><h3 class="rs-h3" id="costs">What it costs to run</h3><ul class="rs-bullets rs-arrows">'
-                   + ''.join(f'<li>{e(x)}</li>' for x in om['costs']) + '</ul></div>'
-                   '<div class="rs-card"><h3 class="rs-h3" id="setup">How to set one up</h3><ol class="rs-bullets rs-num">'
-                   + ''.join(f'<li><b>{e(a)}.</b> {e(b)}</li>' for a, b in om['setup']) + '</ol></div></div>')
+        out.append('<div class="rs-card"><h3 class="rs-h3" id="setup">How to set one up</h3><ol class="rs-bullets rs-num">'
+                   + ''.join(f'<li><b>{e(a)}.</b> {e(b)}</li>' for a, b in om['setup']) + '</ol></div>')
         if om['services']:
             out.append('<h3 class="rs-h3" id="services">Shared services we use</h3><ul class="rs-services">'
                        + ''.join(f'<li><a href="{SERVICES[k][1]}" rel="noopener">{e(SERVICES[k][0])}</a> <span>{e(SERVICES[k][2])}.</span></li>' for k in om['services'])
@@ -184,14 +182,12 @@ def plan_text(domain, name):
         return ''
     t = [f'## Our organization model: how {name} works', '', f'**Where we are:** {p["status"]}', ''] + [x + '\n' for x in p['about']]
     t += ['### How it works', ''] + [f'{i}. **{a}.** {b}' for i, (a, b) in enumerate(p['how'], 1)] + ['']
-    t += ['### How it pays for itself', '', EARN.get(domain, DEFAULT_EARN), '']
     if not p.get('volunteers'):
         t += ['### How we pay our team', '', CASH_PAY, '']
     if p.get('org'):
         t += org_text(name, p)
     om = OPEN.get(domain)
     if om:
-        t += ['### What it costs to run', ''] + [f'- {x}' for x in om['costs']] + ['']
         t += ['### How to set one up', ''] + [f'{k}. **{a}.** {b}' for k, (a, b) in enumerate(om['setup'], 1)] + ['']
         if om['services']:
             t += ['### Shared services we use', ''] + [f'- [{SERVICES[k][0]}]({SERVICES[k][1]}): {SERVICES[k][2]}.' for k in om['services']] + ['']
