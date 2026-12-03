@@ -43,11 +43,22 @@ sup a{font:600 .7rem var(--sans);color:var(--amb);text-decoration:none}
 ol.refs{padding-left:1.25rem;max-width:46rem}ol.refs li{margin:0 0 1.1rem;color:var(--mut)}ol.refs a{color:var(--ink)}
 footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mut);font:.88rem var(--sans)}footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}footer a{color:var(--mut)}
 @media (max-width:52rem){.hero{grid-template-columns:1fr}.art{max-width:28rem}.facts{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+
+/* Qualitative lineup diagram: no potency scale. */
+.vape-diagram{background:#111;color:#fafafa;border:1px solid #707070;max-width:49rem;margin:1.6rem 0 1rem;padding:clamp(.9rem,3.5vw,2rem);font-family:var(--sans)}
+.vape-diagram figcaption,.vape-diagram .cbd-goal{font-size:.86rem;line-height:1.4;letter-spacing:.06em}
+.vape-diagram figcaption{margin:0 0 .65rem;color:#dedede}
+.vape-diagram ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:0;padding:0;border:1px solid #707070}
+.vape-diagram li{padding:clamp(.65rem,2vw,1.25rem) clamp(.3rem,1.5vw,1rem);text-align:center}
+.vape-diagram li+li{border-left:1px solid #707070}
+.vape-diagram li strong{display:block;font-size:clamp(.88rem,3vw,1.4rem);font-weight:650;line-height:1.2}
+.vape-diagram .cbd-goal{margin:0;border:1px solid #707070;border-top:0;padding:.85rem .55rem;color:#111;background:#f3f3f3;text-align:center}
+.vape-batches{max-width:44rem;margin:1rem 0 0}
 </style>
 <link rel="stylesheet" href="/assets/visitor-odometer.v1.css"><script defer src="/assets/visitor-odometer.v1.js"></script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="w"><a class="brand" href="/">CYPRESS</a><nav aria-label="Main"><a href="#education">Education</a><a href="#working">Working here</a><a href="/careers/">Careers</a></nav></div></header>
+<header><div class="w"><a class="brand" href="/">CYPRESS</a><nav aria-label="Main"><a href="#education">Education</a><a href="#vape-lineup">Vape lineup</a><a href="#working">Working here</a><a href="/careers/">Careers</a></nav></div></header>
 <main id="main">
 <div class="w">
 <section class="hero">
@@ -107,6 +118,23 @@ footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mut);fon
 <li>This page is general information, not medical advice.</li>
 </ul>
 </div></section>
+
+<section class="s" id="vape-lineup" aria-labelledby="vape-lineup-heading"><div class="w">
+<p class="k">Product research</p>
+<h2 id="vape-lineup-heading">Three THC tiers. One CBD goal.</h2>
+<p class="sub">We’re planning three live rosin cartridges: low, medium and high THC relative to one another. Our goal is high CBD in all three.</p>
+<figure class="vape-diagram">
+<figcaption>Relative THC tiers · no potency scale</figcaption>
+<ol aria-label="Planned THC tiers from low to high">
+<li><strong>Low THC</strong></li>
+<li><strong>Medium THC</strong></li>
+<li><strong>High THC</strong></li>
+</ol>
+<p class="cbd-goal"><strong>High CBD is the goal across all three.</strong></p>
+</figure>
+<p class="vape-batches">We plan to publish each batch’s tested cannabinoid profile, including THC and CBD, and its terpene profile. No potencies or formulas are finalized. These concepts are not available for sale.</p>
+</div></section>
+
 
 <section class="s" id="working"><div class="w">
 <p class="k">Working here</p>
