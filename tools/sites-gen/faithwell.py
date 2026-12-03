@@ -73,7 +73,9 @@ def sermons():
 def sermon_card(s, big=False):
     media = ""
     if s.get("video"):
-        media = f'<video controls preload="none" playsinline src="{esc(s["video"])}"{" poster=" + chr(34) + esc(s["poster"]) + chr(34) if s.get("poster") else ""}></video>'
+        poster = f' poster="{esc(s["poster"])}"' if s.get("poster") else ""
+        track = f'<track kind="captions" srclang="en" label="English" src="{esc(s["captions"])}">' if s.get("captions") else ""
+        media = f'<video controls preload="none" playsinline crossorigin="anonymous" src="{esc(s["video"])}"{poster}>{track}</video>'
     elif s.get("audio"):
         media = f'<audio controls preload="none" src="{esc(s["audio"])}"></audio>'
     return (f'<article class="sermon"><span class="when">{esc(s["date_label"])} · {esc(s.get("minutes", "15"))} minutes</span>'

@@ -116,6 +116,17 @@ async function route({ request, env, next }) {
     headers.set('cache-control', up.ok ? 'public, max-age=86400' : 'no-store');
     return new Response(up.body, { status: up.status, headers });
   }
+  // Faithwell daily sermons: video, audio, posters and captions are stored in our media bucket.
+  if (host === 'faithwell.ai' && /^\/media\/sermons\/\d{4}-\d{2}-\d{2}\/[A-Za-z0-9._-]+$/.test(url.pathname)) {
+    if (request.method !== 'GET' && request.method !== 'HEAD') return new Response(null, { status: 405 });
+    const h = new Headers();
+    const range = request.headers.get('range');
+    if (range) h.set('range', range);
+    const up = await fetch('https://media.protomota.com/faithwell' + url.pathname.slice('/media'.length), { method: request.method, headers: h, cf: { cacheEverything: true, cacheTtl: 86400 } });
+    const headers = new Headers(up.headers);
+    headers.set('cache-control', up.ok || up.status === 206 ? 'public, max-age=86400' : 'no-store');
+    return new Response(up.body, { status: up.status, headers });
+  }
   if (host.endsWith('.pages.dev') || host === 'localhost') return next();
   // No sitemaps or llms.txt (they exist only for search engines), and robots.txt never points at one.
   if (/^\/(sitemap[\w-]*\.xml(\.gz)?|llms(-full)?\.txt)$/i.test(url.pathname)) return new Response('Not found', { status: 404, headers: { 'content-type': 'text/plain' } });
