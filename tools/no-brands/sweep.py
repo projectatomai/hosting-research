@@ -7,6 +7,7 @@ python3 tools/no-brands/sweep.py [--check] [domain ...]
 - replaces outside brand/product names with plain words (BRANDS below)
 Source URLs live only in code (tools/research-gen/sources.json, Branchwell research repos).
 Run after the generators and after tools/site-shell/apply.py.
+Use --editorial-only for the narrow public agency/outside retailer policy.
 """
 import os, re, sys
 
@@ -130,9 +131,112 @@ def clean(html):
     return html, n
 
 
+# This pass is deliberately narrower than the legacy credit/link sweep. It is
+# safe to run on committed brochure pages without changing existing link targets,
+# legal notices, protocols, forms, or application/experiment output.
+EDITORIAL_EXCLUDED = {'clearmeadow.ai', 'cypressinbloom.com'}
+LEGAL_ROUTES = {'privacy', 'terms', 'legal', 'disclosures', 'accessibility', 'licenses'}
+APP_ROUTES = {'app', 'apps', 'api', 'market', 'portal', 'checkout', 'x'}
+PROTECTED_TEXT = re.compile(r'(<(?:script|style|pre|code|svg|textarea|select|button|label)\b[^>]*>.*?</(?:script|style|pre|code|svg|textarea|select|button|label)\s*>|<[^>]+>)', re.S | re.I)
+AGENCY_NAMES = [
+    (r'U\.S\. Department of Labor', 'federal labor authorities'),
+    (r'Department of Labor and Industries \(L&amp;I\)', 'state contractor licensing office'),
+    (r'Department of Agriculture and Consumer Services', 'office that licenses pest control'),
+    (r'Minnesota Department of Health', 'Minnesota public health office'),
+    (r'(?:Occupational )?Safety and Health Administration \(OSHA\)', 'federal workplace-safety authorities'),
+    (r'Department of Energy', 'federal energy department'),
+    (r'World Health Organization', 'international health authority'),
+    (r'National Institutes of Health', 'federal health research agency'),
+    (r'National Highway Traffic Safety Administration', 'federal vehicle safety regulator'),
+    (r'Consumer Product Safety Commission', 'federal consumer safety regulator'),
+    (r'NIH-funded ', 'federally funded '),
+    (r'NIH trials', 'Federally funded trials'),
+    (r'NIH (?:trial|study)', 'federally funded study'),
+    (r'NIH', 'federal health research agency'),
+    (r'NOAA', 'federal ocean research agency'),
+    (r'FDA Food Code', 'federal model Food Code'),
+    (r'(?:the )?FDA or any other regulator', 'any regulator'),
+    (r'FDA', 'federal food and medical product regulator'),
+    (r'CDC', 'federal public health agency'),
+    (r'USDA', 'federal agriculture department'),
+    (r"EPA(?:'s|&#x27;s)? WaterSense program", 'federal water-efficiency program'),
+    (r'EPA estimate target', 'target under federal range testing'),
+    (r'EPA', 'federal environmental regulator'),
+    (r'FTC Green Guides', 'federal environmental marketing guidance'),
+    (r'FTC', 'federal consumer protection agency'),
+    (r'CPSC', 'federal consumer product safety'),
+    (r'NIOSH hierarchy of controls', 'workplace hazard-control hierarchy'),
+    (r'OSHA 10 and 30', '10- and 30-hour workplace-safety courses'),
+    (r'OSHA 10', 'a 10-hour workplace-safety course'),
+    (r'OSHA 30', 'a 30-hour workplace-safety course'),
+    (r'OSHA', 'federal workplace-safety agency'),
+    (r'NHTSA', 'federal vehicle safety regulator'),
+]
+# Keep legally/technically material names such as FDIC deposit insurance,
+# FCC Part 15 and exact standard IDs. They are not product referrals.
+EDITORIAL_RE = [(re.compile(r'(?<![\w/.-])(?:' + p + r')(?![\w-])'), value) for p, value in AGENCY_NAMES]
+EDITORIAL_PHRASES = [
+    ('Cornell University and the U.S. Occupational Safety and Health Administration (OSHA) point this out', 'Ergonomics research describes these tradeoffs'),
+    ("companies may do this \"without FDA's approval or knowledge.\"", 'companies may do this without notifying the federal regulator or obtaining its approval.'),
+    ("\"without FDA's approval or knowledge.\"", 'without notifying the federal regulator or obtaining its approval.'),
+    ('&quot;without FDA&#x27;s approval or knowledge.&quot;', 'without notifying the federal regulator or obtaining its approval.'),
+    ('OSHA&#x27;s residential rules', 'federal residential workplace-safety rules'),
+    ('OSHA&#x27;s rules and guidance', 'Federal workplace-safety rules and guidance'),
+    ('OSHA&#x27;s guidance', 'Federal workplace-safety guidance'),
+    ('OSHA plastics machinery guidance; HSE guidance on controlling plastics-processing fumes.', 'Plan controls for machine hazards and plastics-processing fumes.'),
+    ('OSHA plastics machinery guarding guidance.', ''),
+    ('NHTSA&#x27;s 2015 crash causation survey', 'a federal 2015 crash causation survey'),
+    ('report certain crashes to NHTSA', 'report certain crashes to the federal vehicle safety regulator'),
+    ('Under the AIM Act, EPA limits', 'Under the AIM Act, the federal environmental regulator limits'),
+    ('The MAHC is CDC&#x27;s free', 'The MAHC is a free'),
+    ('An EPA overview of pool heating', 'A federal overview of pool heating'),
+    ('USDA economists on why', 'Federal agricultural economists examined why'),
+    ('EPA research on how much', 'Federal research examined how much'),
+    ('FTC consumer reports showed', 'Consumer reports to federal regulators showed'),
+]
+REMOVABLE_RETAIL_COPY = [
+    ('Tangent dimensional lumber lists Bright White and offers samples. Its technical data sheet covers HDPE blends that may include virgin material.', 'For the first white frame, we plan to test an untextured board. Some recycled HDPE blends may include virgin material.'),
+    ('This is a lead, not a selected supplier.', 'No board grade has been selected.'),
+    ('The sheet’s thermal-expansion value illustrates the design issue:', 'A representative thermal-expansion value illustrates the design issue:'),
+]
+EDITORIAL_CREDITS = re.compile(
+    r'<small>(?:CDC, NCHS Data Brief 536 \(2025\)|USDA Economic Research Service, Food Dollar, 2025|USDA, food loss and waste|USDA National Agricultural Library, (?:Twenty-Eight Hour Law|Humane Methods of Slaughter Act))</small>'
+)
+
+def public_editorial(html):
+    html, n = EDITORIAL_CREDITS.subn('', html)
+    # This named agency link is a reading recommendation, not a statutory notice.
+    html, k = re.subn(r' See the <a href="https://www\.fda\.gov/media/81606/download#page=5" rel="noopener">FDA food-labeling guide</a>\.', '', html)
+    n += k
+    parts = PROTECTED_TEXT.split(html)
+    for i in range(0, len(parts), 2):
+        t = parts[i]
+        for a, b in EDITORIAL_PHRASES + REMOVABLE_RETAIL_COPY:
+            if a in t:
+                t = t.replace(a, b)
+                n += 1
+        for rx, rep in EDITORIAL_RE:
+            def replacement(m, rep=rep, t=t):
+                lead = t[:m.start()].rstrip()
+                # A singular institution used as the subject needs an article.
+                if not lead or lead.endswith(('.', '!', '?')):
+                    return 'The ' + rep if rep.startswith('federal ') and not rep.startswith(('federal workplace-safety guidance', 'federal residential workplace-safety rules')) else rep[:1].upper() + rep[1:]
+                return rep
+            t, k = rx.subn(replacement, t)
+            n += k
+        parts[i] = t
+    return ''.join(parts), n
+
+
+def editor_eligible(path):
+    domain, *route = os.path.relpath(path, ROOT).split(os.sep)
+    return domain not in EDITORIAL_EXCLUDED and not (LEGAL_ROUTES | APP_ROUTES) & set(route[:-1])
+
+
 def main():
     args = sys.argv[1:]
     check = '--check' in args
+    editorial = '--editorial-only' in args
     only = {a for a in args if not a.startswith('--')}
     total = files = 0
     for d in sorted(os.listdir(ROOT)):
@@ -144,8 +248,9 @@ def main():
                 if not f.endswith('.html'): continue
                 p = os.path.join(dp, f)
                 s = open(p, encoding='utf-8').read()
-                out, n = clean(s)
-                if 'library' in p:  # link-library cards: summaries only, no work titles
+                if editorial and not editor_eligible(p): continue
+                out, n = public_editorial(s) if editorial else clean(s)
+                if not editorial and 'library' in p:  # link-library cards: summaries only, no work titles
                     out, k = re.subn(r'<div class="card"><h3>[^<]*</h3>', '<div class="card">', out); n += k
                 if n:
                     total += n; files += 1
