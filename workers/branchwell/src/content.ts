@@ -1,4 +1,4 @@
-// The public pages: home, how to pull, how to contribute, how votes work, for apps, research, careers, privacy.
+// The public pages: home, how to pull, how to contribute, how votes work, for apps, research, privacy.
 import { esc } from './html';
 import { CHECKS_TEXT } from './checks';
 
@@ -178,31 +178,6 @@ ${S.map(([t, s, y, u, sum]) => `<p><b><a href="${u}" rel="noopener">${esc(t)}</a
 </div></section>`;
 }
 
-export const careers = `<section class="hero" style="grid-template-columns:1fr"><div class="prose">
-<span class="eyebrow">Careers</span><h1 class="sm">Work with us</h1>
-<p class="lede">Join our team. We're looking for software engineers, people who know Git and storage inside out, researchers who love a good source, writers and community guides. Tell us what you do and how we can reach you.</p>
-<p><b>All our roles are part-time and paid by the hour. Work as much or as little as you want, up to 39 hours a week, and take days off whenever you want. Every team member earns a daily, automatic Bitcoin bonus based on performance, and get their health care through the holistic clinics we work with. Care outside those clinics is not covered.</b></p>
-<form id="cr-form" novalidate style="max-width:640px">
-<label for="cr-name" style="font-weight:700;display:block;margin:0 0 8px">Name</label>
-<input id="cr-name" name="name" required maxlength="120" autocomplete="name" style="width:100%;font:inherit;padding:14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);margin-bottom:14px">
-<label for="cr-email" style="font-weight:700;display:block;margin:0 0 8px">Email</label>
-<input id="cr-email" name="email" type="email" required maxlength="200" autocomplete="email" style="width:100%;font:inherit;padding:14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);margin-bottom:14px">
-<label for="cr-kind" style="font-weight:700;display:block;margin:0 0 8px">What kind of work?</label>
-<select id="cr-kind" name="kind" required style="width:100%;font:inherit;padding:14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);margin-bottom:14px"><option value="">Choose one</option><option value="tech">Tech: software, engineering, IT or data</option><option value="other">Everything else</option></select>
-<div id="cr-tech" hidden>
-<p class="muted" style="margin:0 0 12px">Tech roles need both: a GitHub or Branchwell profile, and your own website. We don't hire for tech roles without them.</p>
-<label for="cr-github" style="font-weight:700;display:block;margin:0 0 8px">GitHub or Branchwell profile</label>
-<input id="cr-github" name="github" type="url" maxlength="300" placeholder="https://branchwell.ai/yourname" style="width:100%;font:inherit;padding:14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);margin-bottom:14px">
-<label for="cr-homepage" style="font-weight:700;display:block;margin:0 0 8px">Your website</label>
-<input id="cr-homepage" name="homepage" type="url" maxlength="300" placeholder="https://yourwebsite.com" style="width:100%;font:inherit;padding:14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);margin-bottom:14px">
-</div>
-<label for="cr-request" style="font-weight:700;display:block;margin:0 0 8px">Message</label>
-<textarea id="cr-request" name="request" required maxlength="4000" rows="6" style="width:100%;font:inherit;padding:14px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--fg)" placeholder="What work would you like to do with us?"></textarea>
-<div style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
-<p><button type="submit" class="btn">Join our team</button></p>
-<p id="cr-msg" role="status" aria-live="polite"></p>
-</form></div></section>`;
-
 export const privacy = `<section class="hero" style="grid-template-columns:1fr"><div class="prose">
 <span class="eyebrow">Privacy</span><h1 class="sm">Privacy</h1>
 <p class="lede">We keep as little as we can, and we never sell or share it.</p>
@@ -211,8 +186,7 @@ export const privacy = `<section class="hero" style="grid-template-columns:1fr">
 <li><b>Your BioLock public key.</b> Your fingerprint and face never leave your device and never reach us.</li>
 <li><b>Push keys</b>, stored only as a one-way hash, with when each was last used.</li>
 <li><b>What you push and how you vote.</b> Repositories, commits and votes are public, with your account name.</li>
-<li><b>A salted hash of your network address</b> when you make an account, only to limit new accounts per network.</li>
-<li><b>Careers requests</b> you send us, with the site name and time.</li></ul>
+<li><b>A salted hash of your network address</b> when you make an account, only to limit new accounts per network.</li></ul>
 <h2>What we don't do</h2>
 <ul><li>No passwords, no email sign-up, no ads and no ad trackers.</li><li>No third-party sign-in.</li><li>Our visitor counter counts visits without cookies or tracking you around the web.</li></ul>
 <h2>Cookies</h2><p>One sign-in cookie, only after you sign in, so the site knows it's you. Nothing else.</p>

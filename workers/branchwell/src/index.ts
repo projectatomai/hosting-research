@@ -92,10 +92,6 @@ export default {
       if (path === '/api/keys/request' && req.method === 'POST') return await keyRequest(req, env);
       if (path === '/api/keys/approve' && req.method === 'POST') return await keyApprove(req, env);
       if (path === '/api/keys/poll' && req.method === 'POST') return await keyPoll(req, env);
-      if (path === '/api/request') {
-        if (!env.CAREERS) return json({ ok: false, error: 'Unavailable' }, 503);
-        return await env.CAREERS.fetch(new Request('https://careers-intake/api/request', req));
-      }
       if (path.startsWith('/api/')) return json({ error: 'Not found' }, 404);
 
       // ---------- pages ----------
@@ -113,7 +109,6 @@ export default {
         case '/how-to-contribute': return P('How to contribute', C.howToContribute, { current: '/how-to-contribute', description: 'Sign in with BioLock, make a push key and push straight to a branch. No pull requests.' });
         case '/rules': return P('How votes work', C.rules, { current: '/rules', description: '3 votes down removes a commit or branch. 3 votes up keeps it for good. Everything else stays.' });
         case '/features': return P('New features, voted in', C.features, { current: '/features', description: 'Add a New badge with thumbs up and down to any app. 3 up keeps a feature, 3 down switches it off.' });
-        case '/careers': return P('Careers', C.careers, { current: '/careers', description: 'Careers at Branchwell. Send us a short request to work with us.' });
         case '/privacy': return P('Privacy', C.privacy, { description: 'What Branchwell keeps and what it never does.' });
         case '/source': return Response.redirect(SITE + '/branchwell/source', 302);
         case '/repos': return reposPage(env, P);
