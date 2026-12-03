@@ -123,10 +123,14 @@ MANTRA = [
     ("Question everything,", "including what you were taught and how you read your holy book."),
     ("Listen to your body.", "It tells you what it needs."),
     ("The church is people, not a building.", "Gather anywhere. No one’s permission needed."),
+    ("Value life, and respect choice.", "People decide for themselves and live with the consequences. Help them choose well with birth control and honest teaching from an early age."),
+    ("Possessions are a lie.", "Things never fill the heart and you can’t take them with you. Your worth is not what you own."),
     ("Never hoard wealth or possessions.", "Keep what you need and share the rest."),
     ("Give away what you don’t need.", "Give the things you own but don’t need to the poor, as much as you can."),
     ("Give to the work, not to overhead.", "Give straight to people in need, never to keep up a building."),
     ("A church should give only good.", "No politics, no money pressure, no fear or shame."),
+    ("Face your fears.", "Name what you are truly afraid of, ask if it is rational, and test your first answer, because it is usually wrong."),
+    ("Step away from money’s grip.", "Own less, owe nothing, keep simple books. We prefer Bitcoin to the debt-backed dollar."),
     ("Remember the seven deadly sins:", "pride, greed, lust, envy, gluttony, wrath and sloth. Practice humility, generosity, self-control, gratitude, moderation, patience and diligence."),
     ("Never party politics. Never asking for money.", ""),
 ]
@@ -440,6 +444,72 @@ def question_page():
           "/question-everything/", "Don’t believe something just because you were taught it. Ask questions, look for yourself and test everything, including how you read your holy book.")
 
 
+def fear_page():
+    teach("Face your fears", "Face your fears",
+          "Fear steers more of our lives than we admit. Our faith asks you to look inside yourself, name what you are truly afraid of, and ask whether that fear is real. Don’t take the first answer that pops into your head. It is usually the wrong one. Try again, try another reason, and test your answer until it holds.",
+          [("There is no fear in love; but perfect love casts out fear.", "1 John 4:18"),
+           ("Search me, God, and know my heart. Try me, and know my thoughts.", "Psalm 139:23")],
+          [("Name what you are truly afraid of", "Most fears hide behind other ones. Be quiet, be honest, and dig.", [
+              ("Sit somewhere quiet", "and ask yourself: what am I really afraid of in my life?"),
+              ("Write it down.", "A fear on paper is smaller than a fear in your head."),
+              ("Ask why, again and again.", "Afraid of losing your job? Why? Afraid of not paying the bills? Why? Keep asking until you reach the real fear underneath."),
+              ("Be gentle with yourself.", "Everyone is afraid of something. Naming it takes courage.")]),
+           ("Don’t trust your first answer", "The first answer that pops into your head is usually the wrong one. It is often a habit, an excuse or something someone told you long ago.", [
+              ("Try again.", "Set the first answer aside and ask the question one more time."),
+              ("Try another reason.", "List two or three other reasons you might feel this way."),
+              ("Think it through.", "Take your time and wrap your head around the whole problem before you decide what it means.")]),
+           ("Pressure-test your answer", "Treat each answer like a claim that has to prove itself.", [
+              ("Is it rational?", "How likely is the thing you fear, really? What has actually happened before?"),
+              ("What is the evidence?", "What do you know for sure, and what are you only guessing?"),
+              ("What is the worst that could happen,", "and could you live through it? Most of the time you could."),
+              ("Would you say this to a friend?", "If a friend told you this fear, what would you tell them?"),
+              ("Keep the answer that holds.", "If an answer falls apart when you test it, it was not the truth.")]),
+           ("There is little to truly fear", "If you really think it through, most of what we fear has no hold on us.", [
+              ("You are free.", "You are not owned by your job, your debts or what the neighbors think."),
+              ("You need far less than you’ve been told.", "Much of what society says you must have, you can live without: the bigger house, the newer car, the latest everything."),
+              ("You are stronger than you think.", "People have lived simply on the land for thousands of years. With some know-how, you could too: find water, make shelter, grow and gather food."),
+              ("Learn simple skills,", "like growing food, fixing things, cooking from scratch and first aid. Each one makes a fear smaller."),
+              ("Be wise, not reckless.", "Overcoming fear isn’t about taking foolish risks. Learn, prepare and go step by step.")]),
+           ("Then act, and overcome", "A fear you understand loses its grip. Work to overcome it.", [
+              ("If the fear is not rational,", "let it go, and notice when it tries to come back."),
+              ("If the fear is real,", "make a small plan and take the first step."),
+              ("Pray about it,", "and talk it over with someone you trust or with your prayer group."),
+              ("Do it again.", "This is a lifelong habit, not a one-time fix.")])],
+          "/fear/", "Look inside, name what you are truly afraid of, ask whether that fear is rational, and pressure-test your first answer, because it is usually wrong.")
+
+
+def choice_page():
+    teach("Life and choice", "Life and choice",
+          "We value every life, and we are fully pro-choice. Each person decides what happens with their own body and their own life, and lives with the consequences of those choices. We hope people choose well, and that is why we teach birth control, awareness and honest sexual health education from an early age.",
+          [("I have set before you life and death, the blessing and the curse. Therefore choose life, that you may live, you and your descendants.", "Deuteronomy 30:19"),
+           ("For you, brothers, were called for freedom. Only don’t use your freedom for gain to the flesh, but through love be servants to one another.", "Galatians 5:13")],
+          [("Pro-life and pro-choice", "These are not opposites for us.", [
+              ("We value life.", "Every person is precious to God."),
+              ("We trust people to choose.", "Decisions about pregnancy belong to the person who is pregnant, not to a church, a crowd or anyone else."),
+              ("Choices have consequences.", "Each of us lives with the results of what we choose, and we learn from them (Galatians 6:7)."),
+              ("No shame, no judgment.", "Whatever someone has chosen, they are welcome here and loved.")]),
+           ("Why we believe this", "These are our reasons for trusting people to make their own decisions and live with their own actions.", [
+              ("Your body is your own.", "No one should have the force of law imposed on their own body. Not by a government, not by a church, not by anyone."),
+              ("Freedom comes from God.", "God gave each of us free will. Even God doesn’t force our choices, so no person or law should force them for us (Galatians 5:1, Deuteronomy 30:19)."),
+              ("Freedom and responsibility go together.", "When you are free to choose, you also own the results. That is how people grow up and grow wise."),
+              ("Conscience belongs between a person and God.", "Each of us will answer for ourselves (Romans 14:12). Hard choices should be made in prayer and with people you trust, not under threat."),
+              ("Only the person knows their whole life.", "Their health, their family, their money, their safety. Strangers and lawmakers don’t, and can’t."),
+              ("Force doesn’t make people good.", "Laws over a person’s body don’t change hearts. They push people into danger, secrecy and shame. Love and good teaching do more."),
+              ("Judging is not our job.", "Jesus told us not to judge (Matthew 7:1) and met people with mercy, not punishment."),
+              ("Prevention works best.", "Birth control, awareness and early, honest teaching mean fewer unplanned pregnancies, and so far fewer hard choices. That is the best way to honor life.")]),
+           ("Help people choose well", "The best way to honor life is to help people make good choices before they ever face a hard one.", [
+              ("Birth control.", "We encourage it. Learn the options, how well each works, and talk with a health worker you trust."),
+              ("Awareness.", "Know your body, your cycle and how pregnancy happens."),
+              ("Protection.", "Use protection to prevent infections as well as pregnancy."),
+              ("Talk openly.", "Partners should talk about birth control and plans before sex, not after.")]),
+           ("Teach early, at every age", "Children are safer when they know the truth. Start as early as possible, in words that fit each age.", [
+              ("Little children:", "the real names for body parts, that their body belongs to them, and that they can always tell a trusted adult if anything feels wrong."),
+              ("Older children:", "how bodies change, how babies are made, and kindness and respect for everyone."),
+              ("Teens:", "consent, healthy relationships, birth control, protection and where to get honest help."),
+              ("Parents first.", "Have these talks at home, often and without embarrassment. Questions are always welcome.")])],
+          "/choice/", "We value life and we are fully pro-choice: people decide and live with the consequences. We encourage birth control, awareness and sexual health education from an early age.")
+
+
 def love_page():
     teach("Love for everyone", "Love for everyone",
           "Jesus gave us one commandment above the rest: love one another as He loved us. That means everyone, with no exceptions. Gay, lesbian, bisexual, transgender and queer people are God’s children, made in His image, and fully welcome here, just as they are.",
@@ -540,13 +610,92 @@ def sins_page():
           "/seven-deadly-sins/", "A reminder of the seven deadly sins (pride, greed, lust, envy, gluttony, wrath and sloth) and the virtue that heals each one.")
 
 
+MONEY_FLOW = """<div class="diagram" role="img" aria-label="Diagram: where new dollars come from. Banks and the Federal Reserve create new dollars when they lend. Every new dollar is matched by a debt that must be paid back with interest, which leads to more borrowing. The dollar is not backed by gold since 1971, only by trust and law.">
+<svg viewBox="0 0 900 360" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="17">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--a)"/></marker></defs>
+<g fill="var(--card)" stroke="var(--line)" stroke-width="2">
+<rect x="20" y="30" width="240" height="96" rx="18"/><rect x="330" y="30" width="240" height="96" rx="18"/><rect x="640" y="30" width="240" height="96" rx="18"/>
+<rect x="330" y="220" width="240" height="96" rx="18"/></g>
+<g fill="var(--fg)" text-anchor="middle" font-weight="700">
+<text x="140" y="70">Someone borrows</text><text x="450" y="70">A bank lends</text><text x="760" y="70">New dollars appear</text><text x="450" y="260">Debt + interest</text></g>
+<g fill="var(--mut)" text-anchor="middle" font-size="15">
+<text x="140" y="98">a person, a company</text><text x="140" y="116">or the government</text>
+<text x="450" y="98">the Federal Reserve</text><text x="450" y="116">stands behind the banks</text>
+<text x="760" y="98">typed into an account,</text><text x="760" y="116">not dug out of the ground</text>
+<text x="450" y="288">must be paid back, so</text><text x="450" y="306">more borrowing follows</text></g>
+<g stroke="var(--a)" stroke-width="3" fill="none" marker-end="url(#ar)">
+<path d="M262 78H326"/><path d="M572 78H636"/><path d="M760 130C760 200 680 268 576 268"/><path d="M326 268C220 268 140 210 140 130"/></g>
+<text x="450" y="352" text-anchor="middle" fill="var(--mut)" font-size="14">Since 1971 the dollar can’t be traded for gold. Its value rests on trust, law and debt.</text>
+</svg></div>"""
+
+MONEY_SUPPLY = """<div class="diagram" role="img" aria-label="Illustration, not to scale: the number of dollars keeps growing without a limit, while the number of bitcoin can never pass 21 million.">
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="16">
+<g stroke="var(--line)" stroke-width="2"><path d="M70 250H870"/><path d="M70 30V250"/></g>
+<path d="M70 240C300 230 500 200 620 140S800 50 860 30" fill="none" stroke="var(--a)" stroke-width="4"/>
+<path d="M70 240C160 170 260 120 400 100S700 90 860 90" fill="none" stroke="var(--fg)" stroke-width="4" stroke-dasharray="10 7"/>
+<path d="M70 90H860" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="3 6"/>
+<text x="640" y="125" fill="var(--a)" font-weight="700">Dollars: no limit</text>
+<text x="420" y="80" fill="var(--fg)" font-weight="700">Bitcoin: never more than 21 million</text>
+<text x="70" y="280" fill="var(--mut)" font-size="14">Time →</text>
+<text x="860" y="280" fill="var(--mut)" font-size="14" text-anchor="end">Illustration, not to scale</text>
+</svg></div>"""
+
+
+def with_head(ml, html):
+    return html.replace("</head>", ml, 1)
+
+
+def money_page():
+    def ul(items):
+        return '<ul class="ticks" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">' + "".join(f"<li><b>{esc(a)}</b> {esc(b)}</li>" for a, b in items) + "</ul>"
+    body = f"""<section class="hero" style="grid-template-columns:1fr"><div><span class="eyebrow">Money</span><h1 class="sm">Money, and stepping away from its grip</h1>
+<p class="lede">Jesus said no one can serve two masters. Much of modern life pushes us to buy more, borrow more and chase more. Our faith asks us to step away from that, slowly and gently: own less, owe nothing, give more, and keep money in its place. This is our faith’s view, not financial advice.</p></div></section>
+<section class="sec">{verse("No one can serve two masters, for either he will hate the one and love the other; or else he will be devoted to one and despise the other. You can’t serve both God and Mammon.", "Matthew 6:24")}
+{verse("The rich rule over the poor. The borrower is servant to the lender.", "Proverbs 22:7")}</section>
+<section class="sec"><h2>Live: the debt, Bitcoin and the dollar</h2><p class="sub">Side by side, right now. The U.S. debt grows every second. Bitcoin’s price moves all day. And the dollar slowly buys less, year after year.</p>
+<div data-money-live></div></section>
+<section class="sec"><h2>What a dollar really is</h2><p class="sub">A dollar is an idea we all agree on. It isn’t backed by gold or silver anymore. It is worth something because people trust it, the law requires it for taxes and debts, and everyone else accepts it. Most new dollars are created as loans, so the whole system runs on debt.</p>
+{MONEY_FLOW}
+<p class="sub" style="margin-top:24px">Because more dollars keep being made, each one slowly buys less. A dollar from 1970 buys only about an eighth as much today.</p></section>
+<section class="sec"><h2>Why we prefer Bitcoin</h2><p class="sub">Bitcoin is money that no bank or country controls. There will never be more than 21 million bitcoin, so no one can print more of it. You can hold it yourself, and send it to anyone in the world without asking permission.</p>
+{MONEY_SUPPLY}
+<div class="notice" style="margin-top:24px"><b>Be careful.</b> Bitcoin’s price swings wildly. It has fallen by more than 70% more than once and could fall again. Only put in what you can afford to lose. Learn before you buy. Never share your secret recovery words with anyone. Nobody from Faithwell will ever ask you for money or bitcoin.</div></section>
+<section class="sec"><h2>Stepping away, slowly</h2><p class="sub">No big leaps. Small, steady steps.</p>
+{ul([("Buy less.", "Before you buy, ask whether you need it. Repair, borrow and share instead."),
+     ("Get out of debt.", "Pay off the highest-interest debt first. Avoid credit card balances and buy-now-pay-later."),
+     ("Keep a cushion.", "Save enough to cover a few months of needs before anything else."),
+     ("Never hoard.", "Keep what you need and give away what you don’t."),
+     ("Try Bitcoin in small amounts,", "if you choose to: a little at a time, after you understand it, and keep it in a wallet you control."),
+     ("Pay your taxes.", "In the United States, buying, selling and spending bitcoin can be taxable. Keep records.")])}</section>
+<section class="sec"><h2>The stock market</h2><p class="sub">Stocks rise and fall, sometimes hard. In 2008 the market lost about half its value, and in early 2020 it fell about a third in a few weeks. Over long stretches U.S. stocks have grown on average, but there is never a guarantee, and money you need soon can be caught in a fall.</p>
+{ul([("Know what you own.", "Owning stock means owning part of companies chasing profit. Ask whether they help or harm people, animals and the earth."),
+     ("Consider stepping away", "from companies that go against your faith, or from the market altogether, slowly and with care."),
+     ("Watch the costs.", "Selling can mean taxes and fees. Check before you move money, especially in retirement accounts."),
+     ("Don’t chase.", "Getting rich quick is how people lose the most. Steady and simple is better.")])}</section>
+<section class="sec"><h2>Keep simple books</h2><p class="sub">You can’t steward what you don’t see. A notebook or a simple spreadsheet is enough.</p>
+<div class="steps">
+<div class="step"><h3>Write down every dollar</h3><p>Everything that comes in and everything that goes out, the day it happens.</p></div>
+<div class="step"><h3>Sort it</h3><p>Three columns: needs, wants and giving.</p></div>
+<div class="step"><h3>Total it monthly</h3><p>See where it went. Cut one want each month and move it to giving or debt.</p></div>
+<div class="step"><h3>Track what you owe</h3><p>List every debt with its interest rate, and watch the total shrink.</p></div>
+<div class="step"><h3>Log your bitcoin</h3><p>The date, the amount and the price for every buy, sell and spend.</p></div>
+</div></section>
+<section class="sec">{verse("Don’t lay up treasures for yourselves on the earth, where moth and rust consume, and where thieves break through and steal; but lay up for yourselves treasures in heaven.", "Matthew 6:19-20")}
+<p class="sub">This page shares our faith’s view of money. It is not personal financial, tax or investment advice. Every choice about your money is yours.</p></section>"""
+    ml = '<link rel="stylesheet" href="/assets/money-live.v1.css"><script defer src="/assets/money-live.v1.js"></script></head>'
+    write(os.path.join(OUT, "money", "index.html"), with_head(ml, pg(f"Money | {NAME}", "Our faith’s view of money: step away from debt and buying more, how the dollar works, why we prefer Bitcoin (and its risks), the stock market and simple bookkeeping.", body, "/money/")))
+
+
 def teachings():
     items = [("/love-for-all/", "Love for everyone", "LGBTQ and trans people are God’s children, made in His image, and fully welcome here."),
+             ("/money/", "Money, and stepping away from its grip", "How the dollar works, why we prefer Bitcoin (and its risks), the stock market and simple books."),
              ("/seven-deadly-sins/", "The seven deadly sins", "Pride, greed, lust, envy, gluttony, wrath and sloth, and the virtue that heals each one."),
              ("/conservation/", "Conservation in everything", "Waste nothing. Care for water, energy, land, soil and wild places."),
              ("/animals/", "How we treat animals", "Pets, farm animals, working animals and wildlife: what they need from us."),
              ("/body/", "Listen to your body", "Body odor is a natural signal. Wash when your body tells you to, and always wash your hands."),
              ("/question-everything/", "Question everything", "Test what you were taught, including how you read your holy book."),
+             ("/choice/", "Life and choice", "We value life and we are fully pro-choice. We encourage birth control and early, honest sex education."),
+             ("/fear/", "Face your fears", "Name what you are truly afraid of, ask if it is rational, and don’t trust your first answer."),
              ("/your-church/", "Is your church good for you?", "Signs of a good church, and when it is time to leave."),
              ("/giving/", "Give to God’s work", "Why we recommend giving straight to vetted, volunteer-run causes."),
              ("/what-we-stand-for/", "What we stand for", "Peace and an end to nuclear weapons, and every good thing we stand for.")]
@@ -651,8 +800,10 @@ def assets():
     if f"'{SITE_ID}'" not in js:
         js = js.replace("'plainsearch']", f"'plainsearch', '{SITE_ID}']", 1)
     open(os.path.join(OUT, "assets", "visitor-odometer.v1.js"), "w").write(js)
+    for f in ("money-live.v1.js", "money-live.v1.css"):  # shared live money widget (tools/money-live)
+        shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "money-live", f), os.path.join(OUT, "assets"))
 
 
 if __name__ == "__main__":
-    assets(); home(); sermons_page(); groups(); groups_page(); unlock_page(); giving(); your_church(); conservation(); animals(); body_page(); question_page(); love_page(); sins_page(); teachings(); stand(); start(); research(); privacy()
+    assets(); home(); sermons_page(); groups(); groups_page(); unlock_page(); giving(); your_church(); conservation(); animals(); body_page(); question_page(); love_page(); fear_page(); choice_page(); sins_page(); money_page(); teachings(); stand(); start(); research(); privacy()
     print("built", OUT)

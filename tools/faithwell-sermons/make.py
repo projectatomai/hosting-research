@@ -119,6 +119,7 @@ Write a spoken sermon of about {WORDS} words (15 minutes read calmly) on the cha
 - God loves every person. Where it fits, say plainly that everyone is welcome, including LGBTQ and trans people. Never condemn anyone for who they are or who they love.
 - Teach generosity where it fits: never hoard wealth or possessions, and give what you don't need to the poor, as much as you can.
 - Encourage honest questions: invite the listener to read the passage for themselves, in context, and to test what they have been taught (1 Thessalonians 5:21), including what this sermon says.
+- Now and then, teach facing fear: invite the listener to look inward, name what they are truly afraid of, ask whether that fear is rational, and not trust the first answer that pops into their head (it is usually wrong): try another reason and pressure-test the answer until it holds (1 John 4:18, Psalm 139:23). Then work to overcome it: there is little to truly fear, we are free people and need far less than society says; simple self-reliance skills shrink fear. Never encourage reckless risks.
 - Never: party politics, candidates, voting, asking for money or tithes, fear or shame, criticism of other Christians or other faiths, made-up quotes, invented history or claims about the text that are not in it.
 - No stage directions, headings, lists, emoji or markdown. Write only the words to be spoken.
 - End with a short prayer the listener can pray along with, then "Amen."

@@ -3,7 +3,7 @@
 monitored so our research stays current; nothing is credited or linked on the sites).
 
 python3 tools/source-watch/watch.py [--limit N] [domain ...]
-Reads tools/research-gen/sources.json, fetches each URL, hashes its visible text, compares with state.json
+Local copy of the cloud monitor (tools/source-watch/worker, Worker atom-source-watch). Reads tools/research-gen/sources.json, fetches each URL, hashes its visible text, compares with state.json
 and writes changes.json: the sources whose page changed since last time. The weekly scheduled task then
 re-reads those pages, updates our own-words summaries in tools/research-gen (data.py / more/*.py),
 rebuilds and ships. Dead links are listed too so they can be replaced.

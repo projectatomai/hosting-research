@@ -1,0 +1,15 @@
+{
+  // Weekly research source monitor (Brad 2026-12-03). Replaces the Mac launchd job.
+  "name": "atom-source-watch",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "r2_buckets": [{ "binding": "BUCKET", "bucket_name": "atom-source-watch" }],
+  // Sundays 03:00-05:50 UTC every 10 minutes: each run checks the next batch until the week's pass is done.
+  "triggers": { "crons": ["*/10 3-5 * * SUN"] },
+  "vars": {
+    "SOURCES_URL": "https://raw.githubusercontent.com/projectatomai/hosting-research/main/tools/research-gen/sources.json",
+    "BATCH": "250"
+  },
+  "observability": { "enabled": true }
+}

@@ -162,6 +162,20 @@ G('sidestreetmakers.com', name='Side Street Makers', kind='place',
 
 G('glintwell.ai', name='Glintwell', kind='guide')
 
+G('lenswell.ai', name='Lenswell', kind='place',
+  place='Start in a clean, temperature-steady industrial space with room for an optics shop, a small clean room and a test lab.',
+  rules=['Electrical and radio rules for connected devices where you sell', 'Product safety and labeling rules', 'Privacy and security rules for home cameras', 'Workplace safety rules for glass, abrasives and coatings'],
+  equip=['Lens grinding and polishing machines', 'A vacuum coating chamber', 'An interferometer and MTF test bench', 'A small clean room for sensor bonding and lens alignment', 'Calibrated lights and a camera test lab'],
+  make='We design our own lenses and image sensors, grind and coat our own glass, and build every camera on one shared sensor and processing platform. Our designs and measurements are open.',
+  first='Design one fixed lens, polish and test it by hand, and build a few home cameras around it before adding more.')
+
+G('reformwell.ai', name='Reformwell', kind='place',
+  place='Start where a public agency wants a better prison, jail or reentry home and will put it under contract and oversight. A small campus of houses near the towns residents come from is ideal; a transition home is a good first step.',
+  rules=['A contract with the public agency responsible for people in custody', 'Every standard, inspection and reporting rule in that contract and in state law', 'The international minimum rules for the treatment of prisoners', 'Licenses for every clinician, teacher and counselor', 'Health privacy rules for records'],
+  equip=['Small houses of private rooms with real doors and no bars', 'Shared kitchens, dining rooms and living rooms', 'Classrooms, trade workshops and a library', 'Clinic and counseling rooms', 'A calm separate unit with private rooms', 'A secure outer edge and a visiting center for families'],
+  make='Our own staff of social workers, clinicians, teachers and peer mentors run every program, and residents cook, maintain and grow much of what the campus needs.',
+  first='Open one transition home for people in their last months before release, prove the results, then grow to a full campus.')
+
 G('stormwell.ai', name='Stormwell', kind='place',
   place='Start in a town where storms hit hard. A shop with room for trucks and stock is enough.',
   rules=['Contractor license where you work', 'Product approval for every shutter, window and door you install', 'Permits and inspections for each job', 'Liability and workers\' compensation insurance'],
