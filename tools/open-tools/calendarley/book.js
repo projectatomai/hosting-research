@@ -78,8 +78,7 @@
     main.append(h('h1', { class: 'ot-h' }, 'One more step'),
       h('p', null, 'Send your request so ' + (P.n || 'we') + ' can confirm ' + req.s + ' on ' + when + '.'),
       h('div', { class: 'ot-bar' },
-        h('a', { class: 'pill primary big', href: mail }, 'Send my request'),
-        h('button', { type: 'button', class: 'pill', onclick: () => K.download('booking.ics', 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Calendarley//EN\r\nBEGIN:VEVENT\r\nUID:' + K.uid() + '@calendarley\r\nDTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z\r\nSUMMARY:' + req.s + ' with ' + (P.n || '').replace(/[,;]/g, ' ') + '\r\nDTSTART:' + req.d.replace(/-/g, '') + 'T' + req.t.replace(':', '') + '00\r\nDTEND:' + req.d.replace(/-/g, '') + 'T' + K.hhmm(K.mins(req.t) + req.m).replace(':', '') + '00\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n', 'text/calendar') }, 'Add to my calendar')),
+        h('a', { class: 'pill primary big', href: mail }, 'Send my request')),
       h('p', { class: 'mut' }, 'If your email does not open, copy this and email it to ' + P.e + ':'),
       h('textarea', { class: 'ot-in', rows: 6, readonly: true, 'aria-label': 'Request to copy' }, body));
   }

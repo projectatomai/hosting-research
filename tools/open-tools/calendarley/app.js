@@ -116,8 +116,6 @@
   // ----- agenda -----
   function agenda(main) {
     main.append(K.bar(h('h1', { class: 'ot-h', style: { margin: 0 } }, 'Next 60 days'), h('span', { class: 'grow' }),
-      h('button', { type: 'button', class: 'pill', onclick: exportIcs }, 'Save as calendar file'),
-      h('button', { type: 'button', class: 'pill', onclick: importIcs }, 'Open calendar file'),
       h('button', { type: 'button', class: 'pill primary', onclick: () => editEvent(null, K.isoDate()) }, '+ New event')));
     let any = false;
     for (let i = 0; i < 60; i++) {
@@ -130,45 +128,7 @@
     if (!any) main.append(h('p', { class: 'ot-empty' }, 'Nothing in the next 60 days.'));
   }
 
-  // ----- calendar files (.ics) -----
-  const icsEsc = (s) => String(s || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
-  function icsEvent(ev) {
-    const d = ev.date.replace(/-/g, '');
-    const lines = ['BEGIN:VEVENT', 'UID:' + ev.id + '@calendarley', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z', 'SUMMARY:' + icsEsc(ev.title)];
-    if (ev.allDay || !ev.start) { lines.push('DTSTART;VALUE=DATE:' + d, 'DTEND;VALUE=DATE:' + K.addDays(ev.date, 1).replace(/-/g, '')); }
-    else { lines.push('DTSTART:' + d + 'T' + ev.start.replace(':', '') + '00', 'DTEND:' + d + 'T' + (ev.end || ev.start).replace(':', '') + '00'); }
-    const rr = { daily: 'FREQ=DAILY', weekdays: 'FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR', weekly: 'FREQ=WEEKLY', monthly: 'FREQ=MONTHLY', yearly: 'FREQ=YEARLY' }[ev.repeat];
-    if (rr) lines.push('RRULE:' + rr + (ev.until ? ';UNTIL=' + ev.until.replace(/-/g, '') : ''));
-    if (ev.where) lines.push('LOCATION:' + icsEsc(ev.where));
-    if (ev.notes) lines.push('DESCRIPTION:' + icsEsc(ev.notes));
-    lines.push('END:VEVENT');
-    return lines.join('\r\n');
-  }
-  const icsWrap = (body) => 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Calendarley//EN\r\n' + body + '\r\nEND:VCALENDAR\r\n';
-  K.icsFor = (evs) => icsWrap(evs.map(icsEvent).join('\r\n'));
-  function exportIcs() { K.download('calendarley-' + K.isoDate() + '.ics', K.icsFor(S.events), 'text/calendar'); }
-  async function importIcs() {
-    const f = await K.pickFile('.ics,text/calendar'); if (!f) return;
-    const text = f.text.replace(/\r?\n[ \t]/g, '');
-    const blocks = text.split('BEGIN:VEVENT').slice(1).map((b) => b.split('END:VEVENT')[0]);
-    let n = 0;
-    for (const b of blocks) {
-      const get = (k) => { const m = b.match(new RegExp('^' + k + '(;[^:\\n]*)?:(.*)$', 'm')); return m ? m[2].trim() : ''; };
-      const ds = get('DTSTART'); if (!ds) continue;
-      const de = get('DTEND');
-      const un = (s) => s.replace(/\\n/g, '\n').replace(/\\([,;\\])/g, '$1');
-      const date = ds.slice(0, 4) + '-' + ds.slice(4, 6) + '-' + ds.slice(6, 8);
-      const allDay = ds.length === 8;
-      const t = (s) => s && s.length >= 13 ? s.slice(9, 11) + ':' + s.slice(11, 13) : '';
-      const rr = get('RRULE');
-      const repeat = /FREQ=DAILY/.test(rr) ? 'daily' : /BYDAY=MO,TU,WE,TH,FR/.test(rr) ? 'weekdays' : /FREQ=WEEKLY/.test(rr) ? 'weekly' : /FREQ=MONTHLY/.test(rr) ? 'monthly' : /FREQ=YEARLY/.test(rr) ? 'yearly' : 'none';
-      const uid = get('UID') || K.uid();
-      if (S.events.some((e) => e.importId === uid || e.id + '@calendarley' === uid)) continue;
-      S.events.push({ id: K.uid(), importId: uid, title: un(get('SUMMARY')) || 'Event', date, allDay, start: allDay ? '' : t(ds), end: allDay ? '' : t(de), color: COLORS[0][0], where: un(get('LOCATION')), notes: un(get('DESCRIPTION')), repeat });
-      n++;
-    }
-    store.save(); render(); K.toast(n + ' events added');
-  }
+  // Calendarley is its own private calendar: it never connects to, syncs with or imports from any outside calendar.
 
   // ----- booking page setup -----
   const b64 = (obj) => btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
