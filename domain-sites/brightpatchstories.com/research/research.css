@@ -100,3 +100,8 @@
 .rs-updated{font-size:14px;opacity:.65;margin-top:28px}
 .rs-topics small{opacity:.6;margin-left:4px}
 .rs-topic{margin-top:44px;padding-top:8px;border-top:1px solid rgba(128,128,128,.25)}
+.rs-num{counter-reset:n}.rs-num li{counter-increment:n}.rs-num li::before{content:counter(n)"."!important}
+.rs-services{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.rs-services li{border:1px solid rgba(128,128,128,.32);border-radius:16px;padding:14px 18px;background:rgba(128,128,128,.05);font-size:16px;line-height:1.55}
+.rs-services a{display:block;font-weight:700;font-size:18px;color:inherit;margin-bottom:4px}
+.rs-services span{opacity:.85}

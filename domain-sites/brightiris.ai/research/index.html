@@ -1,9 +1,7 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>Research · Bright Iris</title>
-<meta name="description" content="How Bright Iris works, how it is organized and how anyone can start their own, plus the public research behind it, with links to every source."><meta content="website" property="og:type"/><meta content="Bright Iris" property="og:site_name"/><meta content="https://brightiris.ai/img/og.jpg" property="og:image"/><meta content="summary_large_image" name="twitter:card"/>
-<meta content="#0e2a3a" name="theme-color"/>
-<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e2a3a'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%233aa7c9'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%230e2a3a'/%3E%3Ccircle cx='19' cy='13' r='1.6' fill='%23fff'/%3E%3C/svg%3E" rel="icon"/>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research · Bright Iris</title><meta name="description" content="How Bright Iris works, how it is organized and how anyone can start their own, plus the public research behind it, with links to every source."><meta property="og:type" content="website"><meta property="og:site_name" content="Bright Iris"><meta property="og:title" content="Research · Bright Iris"><meta property="og:description" content="How Bright Iris works, how it is organized and how anyone can start their own, plus the public research behind it, with links to every source."><meta property="og:url" content="https://brightiris.ai/research/"><meta property="og:image" content="https://brightiris.ai/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e2a3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e2a3a'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%233aa7c9'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%230e2a3a'/%3E%3Ccircle cx='19' cy='13' r='1.6' fill='%23fff'/%3E%3C/svg%3E">
 <style>*{box-sizing:border-box}:root{--bg:#f5f7f8;--fg:#10222d;--mut:#55656f;--card:#ffffff;--line:#dde4e8;--a:#0e2a3a;--ac:#1f8fb3;--tint:#e6f2f6}
 @media (prefers-color-scheme:dark){:root{--bg:#0b1419;--fg:#eef4f6;--mut:#9fb0b9;--card:#121f26;--line:#1f3039;--a:#eef4f6;--ac:#5cc3e3;--tint:#11252e}}
 html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
@@ -29,32 +27,16 @@ ol.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:14p
 .note{color:var(--mut);font-size:15px;padding:8px 0 40px}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mut);font-size:14px}
 section.priv{padding:40px 0 56px;max-width:720px}section.priv h2{font-size:24px;margin-top:28px}a{color:inherit}
-@media (max-width:820px){.hero,.split{grid-template-columns:1fr}.hero{padding:20px 0 44px}.grid3{grid-template-columns:1fr}nav{gap:14px}}
-.pd{background:var(--tint);border-radius:18px;padding:18px 22px;font-size:15px;color:var(--fg);margin:8px 0 28px}
-.warn{border-left:4px solid var(--ac);background:var(--card);border-radius:12px;padding:16px 20px;margin:0 0 26px}
-.prose{max-width:760px}.prose h2{margin-top:44px}.prose p,.prose li{color:var(--fg)}.prose ul{padding-left:22px}.prose li{margin:6px 0}
-.verdict{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 10px;margin:0 0 8px;background:var(--tint);color:var(--ac)}
-.prose ul.meds,.meds{display:grid;gap:14px;margin:0;padding:0;list-style:none}.meds li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
-.meds h3{margin:0 0 2px;font-size:19px}.meds .ex{color:var(--mut);font-size:15px;margin:0 0 8px}.meds p{margin:0 0 6px}.meds .src{font-size:14px;color:var(--mut);margin:6px 0 0}
-.page{padding:20px 0 40px}.page h1{font-size:clamp(36px,5.6vw,58px)}
-.sources{font-size:14px;color:var(--mut)}
-</style><link href="/assets/visitor-odometer.v1.css" rel="stylesheet"/><script defer="" src="/assets/visitor-odometer.v1.js"></script><style id="site-shell">
-.sp{max-width:760px;margin:0 auto;padding:48px 20px 72px;box-sizing:border-box}
-.sp h1{font-size:clamp(34px,5.5vw,52px);line-height:1.08;margin:0 0 18px}
-.sp h2{font-size:clamp(22px,3vw,28px);line-height:1.2;margin:36px 0 10px}
-.sp p,.sp li{font-size:18px;line-height:1.65}.sp p{margin:0 0 14px}.sp a{color:inherit;text-decoration:underline;text-underline-offset:3px}
-.sp .lede{font-size:20px;opacity:.85}
-main.cr,main.rs{padding-top:48px}.cr-home{display:none!important}
-header.top.solid{position:relative}
-</style><link rel="stylesheet" href="/research/research.css">
+@media (max-width:820px){.hero,.split{grid-template-columns:1fr}.hero{padding:20px 0 44px}.grid3{grid-template-columns:1fr}nav{gap:14px}}</style><link rel="stylesheet" href="/research/research.css">
 </head><body><div class="wrap">
-<header><a class="brand" href="/"><svg aria-hidden="true" viewbox="0 0 32 32"><circle cx="16" cy="16" fill="var(--a)" r="15"></circle><circle cx="16" cy="16" fill="var(--ac)" r="9"></circle><circle cx="16" cy="16" fill="var(--a)" r="4"></circle><circle cx="19" cy="13" fill="#fff" r="1.6"></circle></svg>Bright Iris</a><nav><a href="/#habits">Daily habits</a><a href="/desk-setup/">Desk setup</a><a href="/without-glasses/">Without glasses</a><a href="/medicines/">Medicines</a><a href="/research/">Research</a></nav></header><main class="cr rs" id="main">
+<header><a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="var(--a)"/><circle cx="16" cy="16" r="9" fill="var(--ac)"/><circle cx="16" cy="16" r="4" fill="var(--a)"/><circle cx="19" cy="13" r="1.6" fill="#fff"/></svg>Bright Iris</a><nav><a href="/#habits">Daily habits</a><a href="/desk-setup/">Desk setup</a><a href="/without-glasses/">Without glasses</a><a href="/medicines/">Medicines</a><a href="/research/">Research</a></nav></header>
+<main class="cr rs" id="main">
 <a class="cr-home" href="/">&larr; Bright Iris</a>
 <header class="rs-hero has-img"><div class="rs-hero-text"><p class="rs-eyebrow">Research</p><h1>Research</h1><p class="rs-intro">We are an eye-health research group. These are the studies and official sources behind our pages on daily eye habits, going without glasses, eye exercises and medicines that affect the eyes, summarized in our own words. Our summaries are public domain (CC0); each study belongs to its authors.</p><p class="rs-lede">Everything about how Bright Iris works is on this page: the steps, what we have decided, and how to start your own. Then the public research behind it, with a link to every source.</p></div><figure class="rs-hero-fig"><img src="/research/img/hero.webp" alt="A calm home desk by a window: a single large monitor at eye level on a stand" fetchpriority="high" decoding="async"></figure></header>
-<nav class="rs-jump" aria-label="On this page"><a href="#how">How it works</a><a href="#copy">Start your own</a><a href="#sources">The research</a></nav>
+<nav class="rs-jump" aria-label="On this page"><a href="#how">How it works</a><a href="#costs">What it costs</a><a href="#setup">How to set one up</a><a href="#copy">Start your own</a><a href="#sources">The research</a></nav>
 <div class="rs-glance"><div><b>5</b><span>steps from start to finish</span></div><div><b>51</b><span>public sources</span></div><div><b>CC0</b><span>free to copy and share</span></div></div>
 <section class="rs-plan" aria-labelledby="plan">
-<h2 id="plan" class="rs-h2">How Bright Iris works</h2>
+<h2 id="plan" class="rs-h2">Our open model: how Bright Iris works</h2>
 <p class="rs-status"><strong>Where we are:</strong> A research group. We have no locations and sell nothing.</p>
 <div class="rs-split"><div><p>Bright Iris gathers what is known about everyday eye health and shares it plainly: daily habits, a healthy desk setup, what helps when you go without glasses, and how common medicines can affect the eyes.</p><p>We keep claims honest. Eye exercises help a few specific conditions, but they do not reverse nearsightedness, farsightedness, astigmatism or age-related focus loss. When medicine is involved, we always say: talk to your doctor and never stop a medicine on your own.</p></div><figure class="rs-fig"><img src="/research/img/detail.webp" alt="Close-up of a human eye in soft natural light" loading="lazy" decoding="async"></figure></div>
 <h3 class="rs-h3" id="how">How it works</h3><ol class="rs-flow">
@@ -64,13 +46,12 @@ header.top.solid{position:relative}
 <li><b>Publish openly</b><span>Everything goes on this site in the public domain, with every source linked.</span></li>
 <li><b>Update</b><span>When new research changes the picture, we change the guide.</span></li>
 </ol>
-<div class="rs-split rs-flip"><div><h3 class="rs-h3" id="earn">How it keeps going</h3><p>Bright Iris sells nothing and runs no ads. Everything it makes is free and belongs to everyone.</p></div><figure class="rs-fig"><img src="/research/img/how.webp" alt="A person looking out a window at distant trees during a break from desk work" loading="lazy" decoding="async"></figure></div>
-
+<div class="rs-split rs-flip"><div><h3 class="rs-h3" id="earn">How it pays for itself</h3><p>Bright Iris sells nothing and runs no ads. Everything it makes is free and belongs to everyone.</p></div><figure class="rs-fig"><img src="/research/img/how.webp" alt="A person looking out a window at distant trees during a break from desk work" loading="lazy" decoding="async"></figure></div>
+<div class="rs-cols"><div class="rs-card"><h3 class="rs-h3" id="costs">What it costs to run</h3><ul class="rs-bullets rs-arrows"><li>Our own time to research, write and check every page.</li><li>Web hosting.</li><li>Drawings and photos.</li></ul></div><div class="rs-card"><h3 class="rs-h3" id="setup">How to set one up</h3><ol class="rs-bullets rs-num"><li><b>Pick a topic you know.</b> Start with one subject people keep asking about.</li><li><b>Read the research.</b> Use public sources and link every one.</li><li><b>Write it plainly.</b> Short pages, plain words, honest about what is not known.</li><li><b>Publish and keep it current.</b> Fix mistakes in public and date every update.</li></ol></div></div>
 <div class="rs-cols"><div class="rs-card"><h3 class="rs-h3">What we've decided</h3><ul class="rs-bullets rs-checks"><li>No glasses, contacts or surgery: we are a research group only.</li><li>No brand names in our desk advice.</li><li>Every page says when to see an eye doctor.</li></ul></div><div class="rs-card"><h3 class="rs-h3">What comes next</h3><ul class="rs-bullets rs-arrows"><li>More guides for children and screen time.</li><li>A plain guide to reading eye exam results.</li></ul></div></div>
 <h3 class="rs-h3" id="copy">Start your own</h3><p>Nothing here is secret. Anyone can copy how Bright Iris works and open their own version.</p><ol class="rs-steps">
 <li><b>Read this page</b><span>Everything about how Bright Iris works is here and in the public sources below. Our designs, specs and plans are public domain.</span></li>
 <li><b>Pick your name and place</b><span>Choose your own name and where you will start. You do not need to ask us, and you do not need to call it Bright Iris.</span></li>
-
 <li><b>Follow the steps</b><span>Run it the way the &quot;How it works&quot; steps describe, then improve on it.</span></li>
 <li><b>Share back</b><span>Publish what you learn, so the next person can start further ahead.</span></li>
 </ol></section>
@@ -150,5 +131,6 @@ header.top.solid{position:relative}
 <li class="rs-item" id="s51"><p class="rs-src"><span>U.S. Centers for Disease Control and Prevention</span></p><h2><a href="https://cdc.gov/vision-health/about-eye-disorders/why-eye-exams-are-important.html" rel="noopener" target="_blank">Why eye exams are important</a></h2><p>The CDC explains that many serious eye diseases develop without warning signs and that regular exams can catch them early, when treatment works best. It is a plain reference for encouraging people to keep up with checkups.</p><a class="rs-read" href="https://cdc.gov/vision-health/about-eye-disorders/why-eye-exams-are-important.html" rel="noopener" target="_blank" aria-label="Read the original: Why eye exams are important">Read the original &#8599;</a></li>
 </ol>
 <p class="rs-updated">Updated December 2026.</p>
-</main><footer>Bright Iris <span aria-hidden="true">·</span> <a href="/research/">Research</a> <span aria-hidden="true">·</span> <a href="/privacy/">Privacy</a></footer>
+</main>
+<footer>Bright Iris <span aria-hidden="true">·</span> <a href="/research/">Research</a> <span aria-hidden="true">·</span> <a href="/privacy/">Privacy</a></footer>
 </div></body></html>
