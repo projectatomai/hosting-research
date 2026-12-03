@@ -1,0 +1,14 @@
+.sh-grid th.today{color:var(--a)}
+.sh-grid th[scope=row]{background:var(--card);min-width:130px;font-size:15px;color:var(--fg);font-weight:400}
+.sh-cell{min-width:118px}
+.sh-cell.off{background:var(--soft)}
+.sh-shift{all:unset;box-sizing:border-box;display:block;width:100%;margin:0 0 4px;padding:5px 8px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;background:color-mix(in srgb,var(--a) 14%,transparent);border-left:3px solid var(--a)}
+.sh-shift span{display:block;font-weight:400;color:var(--mut)}
+.sh-shift.open{background:none;border:1px dashed var(--a)}
+.sh-shift:focus-visible,.sh-add:focus-visible{outline:2px solid var(--a)}
+.sh-add{all:unset;cursor:pointer;color:var(--mut);font-size:18px;padding:0 8px;border-radius:6px;opacity:.5}
+.sh-cell:hover .sh-add,.sh-add:focus-visible{opacity:1}
+.sh-clock{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.sh-punch{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:22px;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--fg);font:inherit;text-align:left;cursor:pointer;min-height:110px}
+.sh-punch strong{font-size:22px}.sh-punch span{color:var(--mut)}
+.sh-punch.in{border-color:var(--good);background:color-mix(in srgb,var(--good) 10%,var(--card))}

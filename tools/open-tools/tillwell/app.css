@@ -1,0 +1,16 @@
+.tw-wrap{display:grid;grid-template-columns:1fr 380px;gap:16px;align-items:start}
+.tw-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tw-tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:88px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;text-align:left;cursor:pointer}
+.tw-tile:hover{border-color:var(--a)}.tw-tile:active{transform:scale(.98)}
+.tw-tile span{color:var(--mut)}.tw-tile.ghost{border-style:dashed;background:none}
+.tw-cart{position:sticky;top:76px}
+.tw-line{display:grid;grid-template-columns:1fr auto 80px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.tw-name{display:flex;flex-direction:column;min-width:0}.tw-name span{font-size:13px}
+.tw-qty{display:flex;align-items:center;gap:6px}.tw-qty .pill{padding:4px 12px}
+.tw-tot{margin:12px 0}.tw-tot div{display:flex;justify-content:space-between;padding:3px 0}
+.tw-tot .big,.tw-rl.big{font-size:22px;font-weight:700}
+.tw-pay{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tw-pay .pill{justify-content:center}
+.tw-change{font-size:22px;font-weight:700;margin:6px 0}
+.tw-receipt hr{border:0;border-top:1px dashed var(--line)}
+.tw-rl{display:flex;justify-content:space-between;gap:12px;padding:2px 0}
+@media (max-width:860px){.tw-wrap{grid-template-columns:1fr}.tw-cart{position:static}}
