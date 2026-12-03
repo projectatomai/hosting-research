@@ -27,12 +27,12 @@ const SOURCE = {
   'commonwakemarine.org': 'commonwakemarine', 'cypressinbloom.com': 'cypressinbloom', 'evenharbor.ai': 'evenharbor',
   'everbuilt.ai': 'everbuilt', 'fieldofwhy.ai': 'fieldofwhy', 'freeshift.ai': 'freeshift', 'groundroom.ai': 'groundroom',
   'hellolightwell.com': 'hellolightwell', 'homeandroad.ai': 'homeandroad', 'homegrove.ai': 'homegrove',
-  'jobley.ai': 'jobley', 'jotkey.ai': 'jotkey', 'kindpaw.ai': 'kindpaw', 'laceless.ai': 'laceless',
-  'makeaclip.ai': 'makeaclip', 'moontrace.ai': 'moontrace', 'noctvrne.ai': 'noctvrne', 'otherworldvision.com': 'otherworldvision',
+  'jobley.ai': 'jobley', 'kindpaw.ai': 'kindpaw', 'laceless.ai': 'laceless',
+  'makeaclip.ai': 'makeaclip', 'moontrace.ai': 'moontrace',
   'paywell.company': 'paywell', 'petgrove.ai': 'petgrove', 'platewell.ai': 'platewell', 'pulsecanvas.ai': 'pulsecanvas',
-  'pureloo.ai': 'pureloo', 'quillflow.ai': 'quillflow', 'rollwell.ai': 'rollwell', 'rootwardgardens.ai': 'rootwardgardens',
+  'pureloo.ai': 'pureloo', 'rollwell.ai': 'rollwell', 'rootwardgardens.ai': 'rootwardgardens',
   'stridewell.ai': 'stridewell', 'sunlaid.com': 'sunlaid', 'swapwell.ai': 'swapwell', 'textley.ai': 'textley',
-  'tradenook.ai': 'tradenook', 'trendii.ai': 'trendii', 'vexley.ai': 'vexley', 'voxley.si': 'voxley',
+  'tradenook.ai': 'tradenook', 'vexley.ai': 'vexley', 'voxley.si': 'voxley',
   'watchencyclopedia.org': 'watchencyclopedia',
 };
 const SRC_CSS = '<style id="bw-src">.bw-src{display:inline-block;margin:6px 0;padding:6px 0;color:inherit;opacity:.8;text-decoration:underline;text-underline-offset:3px}.bw-src-wrap{margin:0;padding:8px 0}</style>';
