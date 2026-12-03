@@ -16,7 +16,7 @@ ROOT = os.path.join(HERE, '..', '..', 'domain-sites')
 OURS = set(d for d in os.listdir(ROOT) if '.' in d and os.path.isdir(os.path.join(ROOT, d))) | {
     'projectatom.ai', 'protomota.com', 'glimmertoday.ai', 'jotley.ai', 'inkspring.ai', 'bucksley.ai', 'graphley.ai',
     'opentalon.ai', 'textley.ai', 'jobley.ai', 'voxley.si', 'skillfarm.ai', 'lumengesso.com', 'clearwake.ai',
-    'sunlaid.com', 'plainsearch.ai', 'biolock.dev', 'branchwell.ai', 'becomeapro.ai', 'carryspan.ai', 'stormwell.ai', 'glintwell.ai', 'lenswell.ai', 'reformwell.ai',
+    'sunlaid.com', 'plainsearch.ai', 'biolock.dev', 'branchwell.ai', 'becomeapro.ai', 'carryspan.ai', 'stormwell.ai', 'glintwell.ai', 'lenswell.ai', 'reformwell.ai', 'brewwell.ai',
     'paywell.company', 'paywell.site', 'freeshift.ai', 'makeaclip.ai', 'moontrace.ai', 'cypressinbloom.com',
     'hellolightwell.com', 'clearmeadow.ai', 'evenharbor.ai', 'rootwardgardens.ai', 'roofwell.ai', 'faithwell.ai'}
 

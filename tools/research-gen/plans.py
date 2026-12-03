@@ -581,6 +581,7 @@ PLANS['rollwell.ai'] = dict(
 
 # ---------------------------------------------------------------- how each one sustains itself (no prices)
 EARN = {
+    'brewwell.ai': 'Brewwell earns from the coffee, breakfast, donuts and pastries guests buy at the counter. Making everything in the shop, roasting our own coffee and baking only what we expect to sell keep costs and waste down. No tips are asked for, ever.',
     'reformwell.ai': 'Reformwell would be funded only through contracts with public agencies, and would ask to be paid for results after release, such as fewer returns to prison and stable housing and jobs, never for keeping beds full. Nothing is ever charged to residents or their families.',
     'lenswell.ai': 'Lenswell plans to earn from each camera, lens and camera module it makes and sells, and from parts and repairs over the long life of each one. One shared sensor, one lens system and shared parts across every camera keep them affordable.',
     'glintwell.ai': 'Glintwell sells nothing and runs no ads. Every model we finish, and everything we learn making it, is free for anyone to use.',
@@ -689,6 +690,19 @@ PLANS['reformwell.ai'] = dict(
          ('Go home', 'Housing, a job, health care and a mentor on the day of release.')],
     decided=['The goal is release, not life-long confinement.', 'Mostly social workers and clinicians; a small safety team; no weapons inside.', 'Private rooms with real doors, no bars, no cameras inside rooms.', 'Free care, food, essentials and family calls; no commissary.', 'Open faith practice for every faith and for none.', 'Separation within international limits: never more than 15 days in a row.', 'AI for operations; people decide about people.', 'Only under public contract and oversight, paid for results, not beds.', 'All designs and research public domain.'],
     next=['Publish the full model and research.', 'Write the standards for staffing, rooms, separation and AI.', 'Design a first small campus and a transition home.', 'Talk with public agencies about a pilot under their oversight.'])
+
+PLANS['brewwell.ai'] = dict(
+    status='Getting ready. Our first Brewwell is coming to the Seattle area; no shop is open yet.',
+    about=['Brewwell is a chain of small coffee shops run by baristas: coffee, a real breakfast, donuts and fresh pastries.',
+           'Everything is made in each shop\'s own kitchen and nothing is shipped in. We roast our own coffee in the shop and publish every recipe and method.'],
+    how=[('Bake', 'Bakers start before sunrise: bread, croissants and donuts from scratch.'),
+         ('Roast', 'Green coffee roasted in small batches in the shop.'),
+         ('Brew', 'Every drink made to a written recipe, tasted and adjusted daily.'),
+         ('Serve', 'Order and pay at the counter kiosk; breakfast cooked to order.'),
+         ('Rate', 'No tips: guests rate their visit and good ratings raise bonuses.'),
+         ('Give', 'What is left at close is given away, never sold as fresh tomorrow.')],
+    decided=['Everything made in the shop; nothing shipped in.', 'Coffee roasted in the shop.', 'Run by baristas; part-time, hourly, daily bonuses, no tipping.', 'Pay at a counter kiosk: no app, no account, no paper receipt.', 'No foam; real cups for here; compost and give away leftovers.', 'Starting in the Seattle area.', 'All recipes, methods and research public domain.'],
+    next=['Form the company in Washington.', 'Find the first shop in the Seattle area.', 'Food permit and food worker cards.', 'Write and test every recipe.', 'Open the first shop.'])
 
 PLANS['lenswell.ai'] = dict(
     status='Just starting. No Lenswell camera, lens or sensor is built yet.',

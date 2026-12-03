@@ -169,6 +169,13 @@ G('lenswell.ai', name='Lenswell', kind='place',
   make='We design our own lenses and image sensors, grind and coat our own glass, and build every camera on one shared sensor and processing platform. Our designs and measurements are open.',
   first='Design one fixed lens, polish and test it by hand, and build a few home cameras around it before adding more.')
 
+G('brewwell.ai', name='Brewwell', kind='place',
+  place='Start on a street where people walk by in the morning. A small shop with room for a counter, a few tables and a compact kitchen is enough, as long as it can vent an oven, a fryer and a small roaster.',
+  rules=['A food establishment permit from your local health department', 'A food worker card, or your state\'s food handler training, for everyone who touches food', 'Your state\'s retail food code: temperatures, handwashing, cleaning and sick workers', 'Fire rules for fryers and roasters, including a suppression system over the fryer', 'Local packaging and compost rules'],
+  equip=['An espresso machine and two good grinders', 'A small coffee roaster vented outdoors', 'A deck or convection oven and a proofing cabinet', 'A countertop fryer with a lid and thermometer', 'Mixer, scales, sheet pans and a cold room or fridges', 'A counter kiosk for orders, payment and ratings'],
+  make='We make everything ourselves in each shop: donuts, pastries, bread, breakfast, fillings, granola, chai and cold brew, and we roast our own coffee. Every recipe is written in grams and shared.',
+  first='Open one shop with a short menu: espresso drinks, brewed coffee, two kinds of donuts, croissants and one breakfast sandwich. Add more once the team has it down.')
+
 G('reformwell.ai', name='Reformwell', kind='place',
   place='Start where a public agency wants a better prison, jail or reentry home and will put it under contract and oversight. A small campus of houses near the towns residents come from is ideal; a transition home is a good first step.',
   rules=['A contract with the public agency responsible for people in custody', 'Every standard, inspection and reporting rule in that contract and in state law', 'The international minimum rules for the treatment of prisoners', 'Licenses for every clinician, teacher and counselor', 'Health privacy rules for records'],

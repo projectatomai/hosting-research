@@ -8723,6 +8723,134 @@
    "url": "https://www.nist.gov/itl/ai-risk-management-framework"
   }
  ],
+ "brewwell.ai": [
+  {
+   "title": "Food Code 2022",
+   "source": "U.S. Food and Drug Administration",
+   "year": "2022",
+   "url": "https://www.fda.gov/food/fda-food-code/food-code-2022"
+  },
+  {
+   "title": "Chapter 246-215 WAC: Food Service (Washington State Retail Food Code)",
+   "source": "Washington State Department of Health",
+   "year": "2022",
+   "url": "https://doh.wa.gov/bs/node/5752"
+  },
+  {
+   "title": "Food Worker Card",
+   "source": "Washington State Department of Health",
+   "year": "2024",
+   "url": "https://doh.wa.gov/es/node/5754"
+  },
+  {
+   "title": "FASTER Act: Sesame Is the Ninth Major Food Allergen",
+   "source": "U.S. Food and Drug Administration",
+   "year": "2023",
+   "url": "https://www.fda.gov/food/food-allergies/faster-act-sesame-ninth-major-food-allergen"
+  },
+  {
+   "title": "Acrylamide Questions and Answers",
+   "source": "U.S. Food and Drug Administration",
+   "year": "2022",
+   "url": "https://www.fda.gov/food/process-contaminants-food/acrylamide-questions-and-answers"
+  },
+  {
+   "title": "Coffee consumption and health: umbrella review of meta-analyses of multiple health outcomes",
+   "source": "The BMJ",
+   "year": "2017",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29167102/"
+  },
+  {
+   "title": "Spilling the Beans: How Much Caffeine Is Too Much?",
+   "source": "U.S. Food and Drug Administration",
+   "year": "2024",
+   "url": "https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much"
+  },
+  {
+   "title": "Towards a Greater Understanding of Coffee Brewing Fundamentals",
+   "source": "Specialty Coffee Association and University of California, Davis",
+   "year": "2021",
+   "url": "https://sca.coffee/brewing-research"
+  },
+  {
+   "title": "Brewing Temperature and the Sensory Profile of Brewed Coffee",
+   "source": "Specialty Coffee Association",
+   "year": "2021",
+   "url": "https://sca.coffee/sca-news/read/just-published-brewing-temperature-and-the-sensory-profile-of-brewed-coffee"
+  },
+  {
+   "title": "Young Worker Safety in Restaurants",
+   "source": "U.S. Occupational Safety and Health Administration",
+   "year": "2023",
+   "url": "https://www.osha.gov/etools/young-workers-restaurant-safety"
+  },
+  {
+   "title": "Food Service Packaging Requirements",
+   "source": "Seattle Public Utilities",
+   "year": "2024",
+   "url": "https://www.seattle.gov/utilities/your-services/collection-and-disposal/food-and-yard/business-and-commercial-compostables/food-packaging-requirements"
+  },
+  {
+   "title": "Expanded polystyrene (EPS) ban",
+   "source": "Washington State Department of Ecology",
+   "year": "2024",
+   "url": "https://ecology.wa.gov/epsban"
+  },
+  {
+   "title": "Food Donation Basics",
+   "source": "U.S. Environmental Protection Agency",
+   "year": "2024",
+   "url": "https://www.epa.gov/sustainable-management-food/food-donation-basics"
+  },
+  {
+   "title": "Coffee, Caffeine, and Health Outcomes: An Umbrella Review",
+   "source": "Annual Review of Nutrition",
+   "year": "2017",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28826374/"
+  },
+  {
+   "title": "Coffee Decoded: The Science of Dialling-In",
+   "source": "Specialty Coffee Association",
+   "year": "2024",
+   "url": "https://sca.coffee/sca-news/coffee-decoded-14-dialling-in"
+  },
+  {
+   "title": "UC Davis Coffee Center contributes research to new brewing control chart",
+   "source": "University of California, Davis",
+   "year": "2023",
+   "url": "https://coffeecenter.ucdavis.edu/news/uc-davis-coffee-center-contributes-research-new-brewing-control-chart"
+  },
+  {
+   "title": "Sourdough fermentation and health: a review",
+   "source": "Nutrients (open access review)",
+   "year": "2024",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11172170/"
+  },
+  {
+   "title": "Frying oil quality and total polar compounds",
+   "source": "Food Science and Nutrition (open access study)",
+   "year": "2020",
+   "url": "https://doaj.org/article/76259130468740fda7ca88b2682deca7"
+  },
+  {
+   "title": "Evaluation of exposures at a coffee roasting and packaging facility",
+   "source": "National Institute for Occupational Safety and Health",
+   "year": "2016",
+   "url": "https://www.cdc.gov/niosh/hhe/reports/pdfs/2016-0144-3305.pdf"
+  },
+  {
+   "title": "Food Waste Requirements",
+   "source": "Seattle Public Utilities",
+   "year": "2024",
+   "url": "https://www.seattle.gov/utilities/businesses-and-key-accounts/solid-waste/garbage/food-waste-requirements"
+  },
+  {
+   "title": "Single-use coffee cups: life cycle assessment summary",
+   "source": "RECYC-QUEBEC",
+   "year": "2023",
+   "url": "https://www.recyc-quebec.gouv.qc.ca/sites/default/files/documents/acv-tasses-cafe-resume-english.pdf"
+  }
+ ],
  "lenswell.ai": [
   {
    "title": "Thin lenses (University Physics, Volume 3)",

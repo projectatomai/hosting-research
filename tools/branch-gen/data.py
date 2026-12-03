@@ -99,6 +99,8 @@ SITES = {
    'Anyone can start their own Freeshift in their own city, hiring and placing people the same way, without asking us. Keep our name or choose your own. ' + PD, True),
  'roofwell.ai': ('Start your own',
    'Anyone can start their own Roofwell in their own town, installing solar roofs the way we do, without asking us. Keep our name or choose your own. ' + PD, True),
+ 'brewwell.ai': ('Start your own',
+   'Anyone can open their own Brewwell in their own town, making everything in the shop the way we do, without asking us. Keep our name or choose your own. ' + PD, True),
  'reformwell.ai': ('Start your own',
    'Any public agency, nonprofit or community group can run prisons, jails or reentry homes on our model, or start their own Reformwell, without asking us. Keep our name or choose your own. ' + PD, True),
  'lenswell.ai': ('Start your own',

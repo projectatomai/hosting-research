@@ -839,6 +839,36 @@ SITES['reformwell.ai'] = dict(
     ("Housing as a Platform for Formerly Incarcerated Persons", "Justice Quarterly", "2014", "https://krimdok.uni-tuebingen.de/Record/1885476019",
      "Evaluated a state program that gave people with high needs housing and support for their first months out of prison. Participants had fewer new convictions and fewer returns to prison for new crimes than similar people without housing help."),
   ])
+SITES['brewwell.ai'] = dict(
+  intro="Brewwell is a chain of coffee shops in the Seattle area, run by baristas, where coffee, breakfast, donuts and pastries are all made in the shop. Here is the public research behind how we work: food safety rules, allergens, coffee brewing science, caffeine and health, safe frying and baking, team safety and less waste, all in our own words.",
+  items=[
+    ("Food Code 2022", "U.S. Food and Drug Administration", "2022", "https://www.fda.gov/food/fda-food-code/food-code-2022",
+     "The national model rules for restaurants and food shops: keep cold food at 41 degrees Fahrenheit or colder and hot food at 135 or hotter, wash hands often, no bare hands on ready-to-eat food, keep sick workers home and train a person in charge on every shift. Most states, including Washington, build their own rules on it."),
+    ("Chapter 246-215 WAC: Food Service (Washington State Retail Food Code)", "Washington State Department of Health", "2022", "https://doh.wa.gov/bs/node/5752",
+     "Washington's rules for every place that serves food, based on the national model code. They cover temperatures, cooking, cleaning, employee health, permits and inspections by the local health department."),
+    ("Food Worker Card", "Washington State Department of Health", "2024", "https://doh.wa.gov/es/node/5754",
+     "In Washington, everyone who handles unpackaged food must get a food worker card within 14 days of starting work, by taking a short course and test on safe food handling. Our team gets theirs before their first shift."),
+    ("FASTER Act: Sesame Is the Ninth Major Food Allergen", "U.S. Food and Drug Administration", "2023", "https://www.fda.gov/food/food-allergies/faster-act-sesame-ninth-major-food-allergen",
+     "Since January 2023 the United States counts nine major food allergens: milk, eggs, fish, shellfish, tree nuts, peanuts, wheat, soybeans and sesame. These cause most serious food allergy reactions, so our kiosk lists them for every item."),
+    ("Acrylamide Questions and Answers", "U.S. Food and Drug Administration", "2022", "https://www.fda.gov/food/process-contaminants-food/acrylamide-questions-and-answers",
+     "Acrylamide forms when starchy foods are fried, baked or roasted at high heat, including in coffee and baked goods. Cooking to a golden color rather than dark brown makes less of it. We fry and bake to golden."),
+    ("Coffee consumption and health: umbrella review of meta-analyses of multiple health outcomes", "The BMJ", "2017", "https://pubmed.ncbi.nlm.nih.gov/29167102/",
+     "Pulled together more than 200 reviews of coffee and health. Drinking about three to four cups a day was more often linked to benefit than harm, including lower risk of death from any cause and of several diseases. Pregnant women were the main exception, where more coffee was linked to some risks."),
+    ("Spilling the Beans: How Much Caffeine Is Too Much?", "U.S. Food and Drug Administration", "2024", "https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much",
+     "For healthy adults, about 400 milligrams of caffeine a day, roughly four or five cups of coffee, is not generally linked to harmful effects. Sensitivity varies a lot, and people who are pregnant, breastfeeding or on some medicines may need less."),
+    ("Towards a Greater Understanding of Coffee Brewing Fundamentals", "Specialty Coffee Association and University of California, Davis", "2021", "https://sca.coffee/brewing-research",
+     "A large study of how brew strength and extraction change how coffee tastes to people. It found that tasters split into groups that prefer different strengths and roasts, so there is no single perfect cup, which is why we taste and adjust every day."),
+    ("Brewing Temperature and the Sensory Profile of Brewed Coffee", "Specialty Coffee Association", "2021", "https://sca.coffee/sca-news/read/just-published-brewing-temperature-and-the-sensory-profile-of-brewed-coffee",
+     "Tested drip coffee brewed at different water temperatures. When strength and extraction were kept the same, temperature alone made little difference to taste, so getting the ratio and grind right matters more."),
+    ("Young Worker Safety in Restaurants", "U.S. Occupational Safety and Health Administration", "2023", "https://www.osha.gov/etools/young-workers-restaurant-safety",
+     "A guide to the main injuries in food service: burns from hot liquids, oil and ovens, cuts, slips on wet floors and strains from lifting. It shows simple ways to prevent each, which our team safety checklist follows."),
+    ("Food Service Packaging Requirements", "Seattle Public Utilities", "2024", "https://www.seattle.gov/utilities/your-services/collection-and-disposal/food-and-yard/business-and-commercial-compostables/food-packaging-requirements",
+     "In Seattle, to-go containers, cups, lids and utensils from food shops must be compostable or recyclable, and food waste must go to compost, not the trash."),
+    ("Expanded polystyrene (EPS) ban", "Washington State Department of Ecology", "2024", "https://ecology.wa.gov/epsban",
+     "Washington bans foam cups, plates, bowls, clamshells and trays for food service, and requires shops to give utensils, straws, lids for cold drinks and condiment packets only when a customer asks."),
+    ("Food Donation Basics", "U.S. Environmental Protection Agency", "2024", "https://www.epa.gov/sustainable-management-food/food-donation-basics",
+     "Explains how food shops can give away safe, unsold food, and that federal law protects people and organizations who donate food in good faith from liability. We give away what is left at the end of each day."),
+  ])
 SITES['lenswell.ai'] = dict(
   intro="We design and build cameras, lenses and image sensors in Taylor, Texas, and every camera shoots 4K at 24 or 60 frames a second. Here is the public research behind our work: optics and optical glass, lens design and making, image sensors, video standards, image processing and camera security, all in our own words.",
   items=[
