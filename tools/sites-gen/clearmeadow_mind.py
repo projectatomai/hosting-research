@@ -481,7 +481,7 @@ def hub_body():
 <p>On these pages we explain changes in mood, thinking and behavior in plain words, with everyday examples.</p>
 <h2>Explore by experience</h2><div class="mhgrid">{cards}</div>
 <h2>Our approach</h2>
-<p>We pay attention to what people are experiencing instead of assigning mental-health diagnoses.</p><p>We favor community-based support today when it can meet someone’s needs safely. Our long-term goal is to replace stand-alone psychiatric institutions with support in people’s own communities.</p>
+<p>We pay attention to what people are experiencing instead of assigning mental-health diagnoses.</p><p>Clearmeadow advocates community-based support now. Our long-term goal is to replace stand-alone psychiatric institutions with support in people’s own communities.</p>
 <h2>Reflection and connection</h2>
 <p>For everyday reflection, explore <a href="https://faithwell.ai/">Faithwell</a> or <a href="https://glimmertoday.ai/">Glimmer</a>. These are not crisis services.</p>
 <p><a href="/mental-health/suicide-prevention/">Suicide prevention: warning signs and what to do</a></p>
