@@ -691,6 +691,12 @@ def money_page():
      ("Lower the payment the honest way.", "A bigger down payment, a better rate, shopping several lenders and refinancing when rates drop can all shrink it. Skip any trick that costs you more later."),
      ("Know the trade-off.", "A longer loan means you pay more interest in total over the years. You’re trading a bigger total for a smaller monthly payment."),
      ("Read every line.", "Watch for balloon payments, rates that jump later and hidden fees before you sign.")])}</section>
+<section class="sec"><h2>Cheap land in the country</h2><p class="sub">Land out in the country costs a fraction of land in the city. Buy it, and build your life on it.</p>
+{ul([("Buy cheap country land.", "Look past the city and the suburbs. Small towns and rural counties often have land for far less."),
+     ("Build your home on it.", "A simple, well-built house on cheap land can cost much less than buying in town."),
+     ("Build your organization on it too.", "A workshop, a farm stand, a garden, a small shop: put your work where the land is cheap."),
+     ("Check before you buy.", "Water, road access, power, soil, flood risk and local building rules. Walk the land yourself."),
+     ("Grow food and conserve.", "Use the land gently: a garden, rainwater, trees and room for animals and wildlife.")])}</section>
 <section class="sec"><h2>Stepping away, slowly</h2><p class="sub">No big leaps. Small, steady steps.</p>
 {ul([("Buy less.", "Before you buy, ask whether you need it. Repair, borrow and share instead."),
      ("Get out of debt.", "Pay off the highest-interest debt first. Avoid credit card balances and buy-now-pay-later."),
