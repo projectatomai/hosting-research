@@ -72,7 +72,10 @@ def main(domain, site_dir, tpl=None):
 
 
 def inner(bare):
-    return re.search(r'<main\b[^>]*>(.*)</main>', bare, re.S).group(1)
+    """Inner HTML wrapped in the guide's own class, so the numbered-step CSS still applies inside another layout."""
+    m = re.search(r'<main\b([^>]*)>(.*)</main>', bare, re.S)
+    cls = re.search(r'class="([^"]*)"', m.group(1))
+    return f'<div class="{cls.group(1) if cls else "sg"}">{m.group(2)}</div>'
 
 
 def ts_module(domain, out):
