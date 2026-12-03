@@ -123,7 +123,7 @@ MANTRA = [
     ("Question everything,", "including what you were taught and how you read your holy book."),
     ("Listen to your body.", "It tells you what it needs."),
     ("The church is people, not a building.", "Gather anywhere. No one’s permission needed."),
-    ("Value life, and respect choice.", "People decide for themselves and live with the consequences. Help them choose well with birth control and honest teaching from an early age."),
+    ("Value life, and respect choice.", "Man’s laws don’t own your body. People decide for themselves and live with the consequences. Help them choose well with birth control and honest teaching from an early age."),
     ("Possessions are a lie.", "Things never fill the heart and you can’t take them with you. Your worth is not what you own."),
     ("Never hoard wealth or possessions.", "Keep what you need and share the rest."),
     ("Give away what you don’t need.", "Give the things you own but don’t need to the poor, as much as you can."),
@@ -488,6 +488,11 @@ def choice_page():
               ("We trust people to choose.", "Decisions about pregnancy belong to the person who is pregnant, not to a church, a crowd or anyone else."),
               ("Choices have consequences.", "Each of us lives with the results of what we choose, and we learn from them (Galatians 6:7)."),
               ("No shame, no judgment.", "Whatever someone has chosen, they are welcome here and loved.")]),
+           ("Man’s laws do not own your body", "Your body was given to you by God. No law made by people controls it, and no institution of man deserves your reverence.", [
+              ("Laws are made by people.", "Governments, courts and churches are human institutions. They change, they make mistakes and they serve whoever holds power."),
+              ("Don’t revere the institutions of man.", "Give your reverence to God, not to governments, churches or courts. Question them like you question everything else."),
+              ("We must obey God rather than men.", "When man’s rules reach into your body and your conscience, they have gone where they don’t belong (Acts 5:29)."),
+              ("Stay wise and safe.", "Know the laws where you live and what they could mean for you, so you can protect yourself and the people you love.")]),
            ("Why we believe this", "These are our reasons for trusting people to make their own decisions and live with their own actions.", [
               ("Your body is your own.", "No one should have the force of law imposed on their own body. Not by a government, not by a church, not by anyone."),
               ("Freedom comes from God.", "God gave each of us free will. Even God doesn’t force our choices, so no person or law should force them for us (Galatians 5:1, Deuteronomy 30:19)."),
