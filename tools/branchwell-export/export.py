@@ -80,7 +80,7 @@ def main(out, protomota):
     open(os.path.join(out, 'README.md'), 'w').write('\n'.join(readme))
     open(os.path.join(out, 'CONTRIBUTING.md'), 'w').write('\n'.join([
         '# Contributing', '',
-        '1. Sign in at https://branchwell.ai/signin with a passkey (face, fingerprint or device PIN).',
+        '1. Sign in at https://branchwell.ai/signin with BioLock (face, fingerprint or device PIN).',
         '2. Make a push key at https://branchwell.ai/account. Git asks for it the first time you push.',
         '3. Edit, commit, push:', '', '```sh', 'git add -A', 'git commit -m "Add a source on ..."', 'git push', '```', '',
         'Your commit lands right away if it passes the checks (no secrets, no file over 10 MB, valid JSON). '

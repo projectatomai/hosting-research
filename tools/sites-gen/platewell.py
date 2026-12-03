@@ -91,7 +91,7 @@ SRC_ELEV = ("Chick-fil-A elevated drive-thru, 2024", "https://www.chick-fil-a.co
 SRC_MQTT = ("OASIS MQTT 5.0 standard", "https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html")
 SRC_SW = ("MDN: using service workers", "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers")
 SRC_OFFLINE = ("web.dev: the offline cookbook", "https://web.dev/articles/offline-cookbook")
-SRC_WEBAUTHN = ("W3C Web Authentication (passkeys) Level 3", "https://www.w3.org/TR/webauthn-3/")
+SRC_WEBAUTHN = ("W3C Web Authentication Level 3", "https://www.w3.org/TR/webauthn-3/")
 SRC_IP = ("IEC 60529: degrees of protection (IP code)", "https://law.resource.org/pub/us/cfr/ibr/inc/iec/iec.60529.2013.pdf")
 SRC_RUGGED = ("Zebra: understanding ruggedness", "https://www.zebra.com/content/dam/zebra_new_ia/en-us/solutions-verticals/product/Mobile_Computers/guide/mobile-computers-guide-understanding-ruggedness.pdf")
 SRC_CELL = ("IEC 62133-2: safety of lithium cells", "https://webstore.iec.ch/en/publication/32662")
@@ -410,7 +410,7 @@ DESIGNS = [
         "Tough enough for a busy kitchen and dining room: spills, steam, heat, drops and wet hands.",
         "Sends each order to the kitchen screens in about a second over the restaurant Wi-Fi, and keeps it safe if the Wi-Fi drops.",
         "Takes no payments and stores no card numbers. Guests pay only on our website, on their own phone.",
-        "Staff sign in with passkeys. No passwords.",
+        "Staff sign in with BioLock keys. No passwords.",
         "Full requirements, kitchen message format, software, parts and build steps on its own page."],
      "Plan: start with off-the-shelf rugged handhelds running our open app, then build our own device from the open board and case files.",
      [SRC_MQTT, SRC_IP, SRC_CM5]),
@@ -420,7 +420,7 @@ DESIGNS = [
         "Insulated box with a heated compartment and a cold compartment; fits our cargo bikes and small electric cars.",
         "Bags sealed in the kitchen with a numbered tab; a broken seal means a remake.",
         "Orders fire so food leaves the kitchen as the driver is ready; long trips carry one order at a time.",
-        "Ordering and paying only on our own website; passkey sign-in only, no passwords."],
+        "Ordering and paying only on our own website; BioLock sign-in only, no passwords."],
      "Plan: probe food temperature at the door on test deliveries across each zone, in every season, and redraw zones from the results.",
      [SRC_DELIVTEMP, SRC_CODE, SRC_CARGO]),
     ("food-safety", "prep", "Food safety plan", "Safety", [
@@ -498,7 +498,7 @@ PAD_REQ = [
     ("Power", ["A full shift of 10 hours or more on one battery", "Swappable battery, changed in seconds without turning off", "Charging cradle at the pass, so a fresh pad is always ready", "Battery anyone can replace with no tools", "Safety-tested lithium cells (IEC 62133-2)"]),
     ("Talks to the kitchen", ["Restaurant Wi-Fi (Wi-Fi 6) with strong encryption (WPA3)", "Order on the kitchen screen in about one second", "Kitchen sends back a ticket number so the crew know it arrived", "Bluetooth headset with push-to-talk to the kitchen", "Camera reads the order code on a guest's phone"]),
     ("Never loses an order", ["Every order is saved on the pad first, then sent", "If the Wi-Fi drops, orders wait on the pad and send when it returns", "Each order carries the pad's number and a count, so none are lost or sent twice", "Menu and allergens are stored on the pad, so it works with no connection", "The hub keeps a log of every order for the shift"]),
-    ("Safe and private", ["Takes no payments and stores no card numbers. Guests pay only on our website", "Staff sign in with a passkey at the start of a shift. No passwords", "Each pad has its own certificate, so only our pads can send orders", "Software updates are signed, so nobody can slip in fake ones", "A lost pad can be locked from the hub in seconds", "Orders keep no names or phone numbers after the shift"]),
+    ("Safe and private", ["Takes no payments and stores no card numbers. Guests pay only on our website", "Staff sign in with BioLock at the start of a shift. No passwords", "Each pad has its own certificate, so only our pads can send orders", "Software updates are signed, so nobody can slip in fake ones", "A lost pad can be locked from the hub in seconds", "Orders keep no names or phone numbers after the shift"]),
     ("Easy for everyone", ["Large text and high contrast modes", "Pictures of every dish, with allergens shown in bold", "Light buzz to confirm each tap", "Works in English and Spanish to start, with more languages to follow", "Training mode for new crew, with practice orders that never reach the kitchen"]),
 ]
 
@@ -533,7 +533,7 @@ def order_pad():
 <p class="notice"><b>An open plan, not a product for sale.</b> We are writing the full plan for this device in the open, so anyone can build one. Everything here is public domain.</p></div>
 {img("orderpad", "A rugged handheld order device with a rubber edge and hand strap, showing a simple menu with dish pictures", True)}</section>
 <section class="sec"><h2>What it does</h2><div class="steps">
-<div class="step"><h3>Sign in</h3><p>At the start of a shift, a crew member picks up a charged pad from the cradle and signs in with a passkey.</p></div>
+<div class="step"><h3>Sign in</h3><p>At the start of a shift, a crew member picks up a charged pad from the cradle and signs in with BioLock.</p></div>
 <div class="step"><h3>Take the order</h3><p>Tap the dishes, changes and allergens while you talk with the guest at the table.</p></div>
 <div class="step"><h3>Send</h3><p>One tap sends the order to the kitchen. A ticket number comes back in about a second.</p></div>
 <div class="step"><h3>Pay on the phone</h3><p>The bill goes to the guest's phone and they pay on our website. Staff never handle money.</p></div></div></section>
@@ -590,7 +590,7 @@ def shared():
     priv = """<section class="priv"><h1 class="sm">Privacy</h1><p>Platewell keeps this site simple. We use no cookies, no ads and no tracking scripts, and we never sell information.</p>
 <h2>Visitor count</h2><p>The home page shows a simple visitor count. It stores a running total and a number in your own browser, nothing about who you are.</p>
 <h2>What you send us</h2><p>If you send a careers request, we keep only what you write, and use it only to reply.</p>
-<h2>Orders and sign-in</h2><p>Online ordering is not open yet. When it opens, we will keep only what we need to cook and deliver your order, and any sign-in will use passkeys only, with no passwords.</p>
+<h2>Orders and sign-in</h2><p>Online ordering is not open yet. When it opens, we will keep only what we need to cook and deliver your order, and any sign-in will use BioLock only, with no passwords.</p>
 <h2>Hosting</h2><p>This site is served by Cloudflare, which processes standard request data to deliver and protect it.</p></section>"""
     write(os.path.join(OUT, "privacy", "index.html"), pg("Privacy | Platewell", "How Platewell handles privacy.", priv, "/privacy/"))
     nf = '<section class="hero" style="grid-template-columns:1fr"><div><h1 class="sm">Page not found</h1><p class="lede">That page doesn’t exist.</p><a class="btn" href="/">Go home</a></div></section>'

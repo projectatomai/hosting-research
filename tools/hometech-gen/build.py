@@ -99,10 +99,10 @@ SRC_LOCK = [
   "A hands-on review of one of the first Aliro-ready products. It shows phone-tap unlocking already works today with wallet keys."),
  ("Aqara U400 review: HomeKit's futuristic smart lock has arrived", "9to5Mac", "https://9to5mac.com/2026/04/20/aqara-u400-review-homekits-futuristic-smart-lock-has-arrived/",
   "A review of a lock that unlocks hands-free as you walk up, using ultra-wideband. It shows what good, fast phone unlocking feels like."),
- ("Physical badge access meets passkeys: a technical guide", "Corbado", "https://corbado.com/blog/physical-badge-access-passkeys",
-  "Explains how passkeys (the FIDO2 sign-in standard) can be used to open doors, and the real limits today. Phones do not yet act as tap-to-open passkey cards on their own, so our design uses the phone's normal passkey prompt instead."),
+ ("Physical badge access meets BioLock keys: a technical guide", "Corbado", "https://corbado.com/blog/physical-badge-access-passkeys",
+  "Explains how BioLock keys (the FIDO2 sign-in standard) can be used to open doors, and the real limits today. Phones do not yet act as tap-to-open BioLock key cards on their own, so our design uses the phone's normal BioLock key prompt instead."),
  ("Device-bound vs. synced credentials", "SciTePress (academic paper)", "https://scitepress.org/publishedPapers/2025/133806/pdf/index.html",
-  "Compares passkeys that stay on one device with passkeys that sync across a person's devices, and the security trade-offs of each. It shaped how our hub decides which passkeys to trust for a door."),
+  "Compares BioLock keys that stay on one device with BioLock keys that sync across a person's devices, and the security trade-offs of each. It shaped how our hub decides which BioLock keys to trust for a door."),
  ("No key, no problem: vulnerabilities in Master Lock smart locks", "USENIX WOOT 2025", "https://www.usenix.org/conference/woot25/presentation/diao",
   "Researchers found ways into popular smart locks through weak app and cloud design. It is why our lock has no cloud account and no lock-maker app."),
  ("NFCGate: opening the door for NFC security research with a smartphone", "TU Darmstadt (arXiv)", "https://arxiv.org/pdf/2008.03913",
@@ -160,18 +160,18 @@ SRC_CARD = [
 ]
 
 SRC_OPEN = [
- ("Passkeys", "FIDO Alliance", "https://fidoalliance.org/passkeys/",
-  "The open, industry-wide passkey standard. Passkeys belong to no single company: any phone, computer or security key that follows FIDO can open our lock."),
+ ("BioLock keys", "FIDO Alliance", "https://fidoalliance.org/passkeys/",
+  "The open, industry-wide BioLock key standard. BioLock keys belong to no single company: any phone, computer or security key that follows FIDO can open our lock."),
  ("Web Authentication (WebAuthn) Level 3", "W3C", "https://www.w3.org/TR/webauthn-3/",
-  "The public web standard for passkeys. Our hub's invite and sign-in pages use it, so they work in any modern browser on any phone."),
+  "The public web standard for BioLock keys. Our hub's invite and sign-in pages use it, so they work in any modern browser on any phone."),
  ("Client to Authenticator Protocol (CTAP 2.2)", "FIDO Alliance", "https://fidoalliance.org/specifications/",
-  "The open protocol a phone or key fob uses to talk to a passkey device over NFC or Bluetooth. The lock speaks it directly."),
+  "The open protocol a phone or key fob uses to talk to a BioLock key device over NFC or Bluetooth. The lock speaks it directly."),
  ("OpenSK: open-source security key firmware", "Google (Apache 2.0)", "https://github.com/google/OpenSK",
-  "Open firmware written in Rust that implements FIDO2. A proven open base we can study and build our lock's passkey code on, with no closed parts."),
+  "Open firmware written in Rust that implements FIDO2. A proven open base we can study and build our lock's BioLock key code on, with no closed parts."),
  ("libfido2", "Yubico (BSD)", "https://github.com/Yubico/libfido2",
-  "An open library for talking to FIDO2 keys. We use it on the hub and in our test bench to check every passkey path."),
+  "An open library for talking to FIDO2 keys. We use it on the hub and in our test bench to check every BioLock key path."),
  ("FIDO Certified program", "FIDO Alliance", "https://fidoalliance.org/certification/",
-  "Independent testing that proves a device follows the FIDO standard. We plan to certify the lock's passkey and NFC key paths."),
+  "Independent testing that proves a device follows the FIDO standard. We plan to certify the lock's BioLock key and NFC key paths."),
  ("Matter", "Connectivity Standards Alliance", "https://csa-iot.org/all-solutions/matter/",
   "The open smart-home standard. Our lock is a Matter door lock, so the hub, or any Matter controller you already own, can run it with no cloud."),
  ("Aliro", "Connectivity Standards Alliance", "https://csa-iot.org/all-solutions/aliro/",
@@ -199,13 +199,13 @@ def build(s, out, page, img, esc, write, os):
     N = s["name"]
     paths = []
     tiles = f"""<div class="tiles">
-<a class="d" href="/lock/">{img("c-lock-hero", f"The {N} Passkey Lock on a front door")}<div class="t"><h3>Passkey Lock</h3><p>One of our first products. Face Unlock opens it as you walk up, and it locks itself when you leave. Share access without handing out codes.</p></div></a>
+<a class="d" href="/lock/">{img("c-lock-hero", f"The {N} Lock on a front door")}<div class="t"><h3>Smart Lock</h3><p>One of our first products. Face Unlock opens it as you walk up, and it locks itself when you leave. Share access without handing out codes.</p></div></a>
 <a class="d" href="/pool/">{img("tech-pool-core", f"The {N} all-in-one pool system beside a pool")}<div class="t"><h3>Pool system</h3><p>Pump, electric heater, filter and sanitizer in one quiet cabinet.</p></div></a>
 <a class="d" href="/hub/">{img("c-hub", f"The {N} home hub on a wall")}<div class="t"><h3>Home hub</h3><p>One small, open controller that runs your equipment at home, with no cloud.</p></div></a>
 <a class="d" href="/concepts/">{img("c-waterheater", "A heat-pump water heater concept")}<div class="t"><h3>What comes next</h3><p>A heat-pump water heater, an EV charger and a pool robot dock, built the same way.</p></div></a></div>"""
 
     hub = f"""{TECH_CSS}<section class="hero"><div><span class="eyebrow">Taylor, Texas</span><h1>Home equipment built to be repaired, not replaced</h1>
-<p class="lede">Based in Taylor, Texas, we design and make the equipment that keeps a home running. Our first products are the Passkey Lock, a front door lock that unlocks with Face Unlock as you walk up, locks itself when you walk away, and also opens with the passkey on your phone, and an all-in-one electric pool system. Every product is modular. When a part wears out, you swap that part, not the whole thing.</p>
+<p class="lede">Based in Taylor, Texas, we design and make the equipment that keeps a home running. Our first products are the BioLock door lock, a front door lock that unlocks with Face Unlock as you walk up, locks itself when you walk away, and also opens with the BioLock key on your phone, and an all-in-one electric pool system. Every product is modular. When a part wears out, you swap that part, not the whole thing.</p>
 {STATUS}<div class="btns"><a class="btn" href="#lines">See the products</a><a class="btn ghost" href="/open-specs/">Open specs</a></div></div>
 {img("tech-pool-night", "A warm pool at blue hour beside a home", True)}</section>
 <section class="sec" id="lines"><h2>One idea, room by room</h2><p class="sub">Most home equipment is sealed shut and thrown out when one part fails. Ours is built from modules with standard connectors, so a technician, or you, can replace just the part that broke.</p>{tiles}</section>
@@ -228,7 +228,7 @@ def build(s, out, page, img, esc, write, os):
 <div class="card"><h3>Pool robot dock</h3><p>A cleaning robot that charges from the pool system and parks out of sight.</p></div>
 <div class="card"><h3>Storm mode</h3><p>When a storm is forecast, the hub heats water, cools the house, pauses the pool and checks every door is locked.</p></div></div></section>
 <section class="sec">{OPEN_NOTE}</section>"""
-    write(os.path.join(out, "index.html"), page(s, f"{N} | Home technology built to be repaired", f"{N}, based in Taylor, Texas, designs modular home equipment built to be repaired, starting with the Passkey Lock and an all-in-one electric pool system. Open designs.", hub, "/"))
+    write(os.path.join(out, "index.html"), page(s, f"{N} | Home technology built to be repaired", f"{N}, based in Taylor, Texas, designs modular home equipment built to be repaired, starting with the BioLock door lock and an all-in-one electric pool system. Open designs.", hub, "/"))
     paths.append("/")
 
     pool = f"""{TECH_CSS}<section class="hero"><div><span class="eyebrow">{N} pool system</span><h1 class="sm">Your whole pool pad in one quiet cabinet</h1>
@@ -319,9 +319,9 @@ def build(s, out, page, img, esc, write, os):
 <section class="sec">{OPEN_NOTE}</section>"""
     write(os.path.join(out, "open-specs", "index.html"), page(s, f"Open specs | {N}", f"Open specs for {N} home technology: shared module rules, the energy hub protocol, repair guides, manufacturing plan and research. Public domain.", specs, "/open-specs/"))
     paths.append("/open-specs/")
-    lock = f"""{TECH_CSS}<section class="hero"><div><span class="eyebrow">The {N} Passkey Lock</span><h1 class="sm">A front door that knows your face</h1>
-<p class="lede">Walk up and the door unlocks with Face Unlock. Walk away and it locks itself. A small camera on the lock recognizes your face, right on the lock, with nothing sent to the internet. Your phone's passkey works too. To let someone in, you send an invite and they add their own face or passkey. No codes to share, no app to download.</p>
-{STATUS}<div class="btns"><a class="btn" href="/lock/requirements/">Requirements and research</a><a class="btn ghost" href="#share">How sharing works</a></div></div>{img("c-lock-hero", f"The {N} Passkey Lock on a front door", True)}</section>
+    lock = f"""{TECH_CSS}<section class="hero"><div><span class="eyebrow">The {N} Lock</span><h1 class="sm">A front door that knows your face</h1>
+<p class="lede">Walk up and the door unlocks with Face Unlock. Walk away and it locks itself. A small camera on the lock recognizes your face, right on the lock, with nothing sent to the internet. Your phone's BioLock key works too. To let someone in, you send an invite and they add their own face or BioLock key. No codes to share, no app to download.</p>
+{STATUS}<div class="btns"><a class="btn" href="/lock/requirements/">Requirements and research</a><a class="btn ghost" href="#share">How sharing works</a></div></div>{img("c-lock-hero", f"The {N} Lock on a front door", True)}</section>
 <section class="sec"><h2>Face Unlock: walk up, walk in</h2><div class="steps">
 <div class="step"><h3>Walk up</h3><p>A motion sensor wakes the lock as you reach the door. No phone needed, even with full hands.</p></div>
 <div class="step"><h3>It checks it's really you</h3><p>A camera with a depth sensor and infrared light checks the shape of a real face, so a photo, a screen or a mask does not fool it, day or night.</p></div>
@@ -330,7 +330,7 @@ def build(s, out, page, img, esc, write, os):
 <div class="step"><h3>Door shut and lined up</h3><p>A tiny sensor in the tip of the deadbolt reads a small magnet in the strike plate. It knows the door is fully closed and the bolt is lined up with the strike hole. If it isn't, the bolt never throws, so it can't jam or lock against the frame.</p></div>
 <div class="step"><h3>You walk away</h3><p>Once the door is closed and no one is in front of it, a short timer starts. You choose the time on the hub page, 30 seconds by default.</p></div>
 <div class="step"><h3>It locks</h3><p>The bolt turns and the sensor confirms it went all the way into the strike. If the door has sagged or anything blocks the bolt, it pulls back, stays unlocked and sends an alert to the hub so you can fix the door.</p></div></div>
-<p class="sub" style="margin-top:14px">You can't be locked out by it: Face Unlock and your passkey still open the door, the inside thumb turn always works, and an easy switch on the inside of the door turns auto-lock on or off.</p></section>
+<p class="sub" style="margin-top:14px">You can't be locked out by it: Face Unlock and your BioLock still open the door, the inside thumb turn always works, and an easy switch on the inside of the door turns auto-lock on or off.</p></section>
 <section class="sec split"><div><h2>One switch for auto-lock</h2><p>Right beside the thumb turn on the inside of the door is a simple slide switch. Up means auto-lock is on. Down means it's off, for a party, moving day or carrying groceries in. A small light shows which way it's set, and the hub page shows it too.</p><p>The switch is a real switch, not a menu. Anyone in the house can use it without a phone.</p></div>{img("c-lock-switch", "The inside of the lock with a thumb turn and an auto-lock slide switch")}</section>
 <section class="sec"><h2>The sensor in the deadbolt</h2><p class="sub">Most smart locks guess the door is shut from a separate sensor stuck to the frame. Ours checks at the one spot that matters: where the bolt meets the strike.</p>{BOLT_SVG}</section>
 <section class="sec split"><div><h2>How it decides to lock</h2><p>A tiny sealed sensor in the tip of the deadbolt reads a small magnet set into the strike plate. When the door is closed, the magnet sits right in front of the bolt and the signal is strong and centered. When the door is open, there is no signal. When the door has sagged or swollen, the signal is there but off-center.</p>
@@ -350,22 +350,22 @@ def build(s, out, page, img, esc, write, os):
 <section class="sec"><h2>Research behind the bolt sensor</h2>{sources(SRC_BOLT)}</section>
 <section class="sec"><h2>Or open it with your phone</h2><div class="steps">
 <div class="step"><h3>Tap</h3><p>Hold your phone near the lock, or just walk up if your phone supports hands-free.</p></div>
-<div class="step"><h3>Confirm</h3><p>Your phone asks for your face, fingerprint or phone code, like any passkey sign-in.</p></div>
+<div class="step"><h3>Confirm</h3><p>Your phone asks for your face, fingerprint or phone code, like any BioLock sign-in.</p></div>
 <div class="step"><h3>Open</h3><p>The lock checks the signature and turns the bolt. Nothing secret ever leaves your phone.</p></div></div></section>
-<section class="sec split" id="share"><div><h2>Give someone access with a link</h2><p>Open your home hub's page in any browser and choose "Add a person." The hub makes a one-time invite link. You send it however you like. Your guest can add their face, their passkey, an NFC card, or any mix.</p>
-<p>Your guest opens the link and their phone makes a new passkey for your door, with their face or fingerprint. Only the public half of that passkey is sent to your lock. To add a face, the guest stands at the door once while the invite is open, and the lock learns it on the spot. Their face never leaves the lock. You pick when it works: always, weekdays from 9 to 5, or just this Saturday. Remove it any time and it stops working at once.</p></div>{img("c-lock-share", "A homeowner adding a guest's passkey from a simple web page")}</section>
+<section class="sec split" id="share"><div><h2>Give someone access with a link</h2><p>Open your home hub's page in any browser and choose "Add a person." The hub makes a one-time invite link. You send it however you like. Your guest can add their face, their BioLock key, an NFC card, or any mix.</p>
+<p>Your guest opens the link and their phone makes a new BioLock key for your door, with their face or fingerprint. Only the public half of that BioLock key is sent to your lock. To add a face, the guest stands at the door once while the invite is open, and the lock learns it on the spot. Their face never leaves the lock. You pick when it works: always, weekdays from 9 to 5, or just this Saturday. Remove it any time and it stops working at once.</p></div>{img("c-lock-share", "A homeowner adding a guest's BioLock key from a simple web page")}</section>
 <section class="sec split"><div><h2>Tap a card or a key fob</h2><p>Not everyone wants to use a phone. Kids, grandparents, dog walkers and cleaners can carry a small NFC card or key fob instead. Tap it on the round reader and the door opens.</p>
 <p>Our cards use secure chips (MIFARE DESFire EV3) that answer a fresh encrypted challenge every time, so they can't be copied the way old building badges can. Security keys that speak FIDO2 over NFC work too. Old 125 kHz cards are not accepted.</p>
 <p>Add a card by tapping it once while the hub's "Add a card" page is open. Lost a card? Remove it from the hub page and it stops working at once, from anywhere.</p></div>{img("c-lock-card", "A hand tapping a small NFC key fob on the round reader of the lock")}</section>
-<section class="sec"><h2>Why passkeys are safer than codes</h2><div class="facts">
+<section class="sec"><h2>Why BioLock keys are safer than codes</h2><div class="facts">
 <div class="fact"><b>Your face stays on the door</b><p>Face patterns are kept in a secure chip in the lock, encrypted, and can be wiped from the hub page in one tap. You can turn Face Unlock off at any time.</p></div>
-<div class="fact"><b>Nothing to steal</b><p>A door code can be watched, guessed or passed on. A passkey's secret never leaves the phone, and the lock only stores the public half.</p></div>
-<div class="fact"><b>Every person is separate</b><p>Each guest has their own passkey, so you can see who came in and remove one person without changing anyone else's access.</p></div>
-<div class="fact"><b>Locked to the owner</b><p>A passkey needs the phone owner's face, fingerprint or phone code, so a lost phone does not open your door.</p></div>
+<div class="fact"><b>Nothing to steal</b><p>A door code can be watched, guessed or passed on. A BioLock key's secret never leaves the phone, and the lock only stores the public half.</p></div>
+<div class="fact"><b>Every person is separate</b><p>Each guest has their own BioLock key, so you can see who came in and remove one person without changing anyone else's access.</p></div>
+<div class="fact"><b>Locked to the owner</b><p>A BioLock key needs the phone owner's face, fingerprint or phone code, so a lost phone does not open your door.</p></div>
 <div class="fact"><b>No cloud to break into</b><p>Researchers keep finding smart locks opened through weak apps and cloud accounts. Ours has neither. It talks only to your hub at home.</p></div></div></section>
-<section class="sec"><h2>Where things stand today, honestly</h2><p class="sub">Phones can already open some locks. In 2026 the industry released Aliro 1.0, a shared standard that lets a key in your phone's wallet open locks from many brands, and the first Aliro locks and keypads are on sale. Some locks on sale already unlock by face, usually tied to the maker's app and account. What no lock does yet is accept the ordinary passkeys people already use to sign in, keep Face Unlock fully local with no account at all, or let an owner share access with a simple invite link. That is the part we are building. Our lock will also support Aliro wallet keys, so it works with what phones already do.</p></section>
+<section class="sec"><h2>Where things stand today, honestly</h2><p class="sub">Phones can already open some locks. In 2026 the industry released Aliro 1.0, a shared standard that lets a key in your phone's wallet open locks from many brands, and the first Aliro locks and keypads are on sale. Some locks on sale already unlock by face, usually tied to the maker's app and account. What no lock does yet is accept the ordinary BioLock keys people already use to sign in, keep Face Unlock fully local with no account at all, or let an owner share access with a simple invite link. That is the part we are building. Our lock will also support Aliro wallet keys, so it works with what phones already do.</p></section>
 <section class="sec"><h2>Built only on open standards</h2><p class="sub">Nothing in this lock depends on any one phone company. It does not use Apple Home Key, Apple Wallet or HomeKit, or any other company's private system. Every part runs on public standards anyone can use:</p>{table([
- ("Passkeys", "FIDO2 and WebAuthn, open standards from the FIDO Alliance and the W3C, built into every major phone and browser"),
+ ("BioLock keys", "FIDO2 and WebAuthn, open standards from the FIDO Alliance and the W3C, built into every major phone and browser"),
  ("Face Unlock", "Our own on-lock face matching, with open-source models we publish"),
  ("NFC cards and fobs", "ISO 14443 NFC, the open contactless standard"),
  ("Home network", "Matter over Thread, open standards from the Connectivity Standards Alliance"),
@@ -381,12 +381,12 @@ def build(s, out, page, img, esc, write, os):
  ("Face sharing", "Guests enroll their own face at the door with a one-time invite from the hub"),
  ("NFC cards and fobs", "Secure MIFARE DESFire EV3 cards and fobs with AES challenge on every tap, plus FIDO2 NFC security keys; 125 kHz cards refused"),
  ("Card sharing", "Add a card by tapping it once from the hub page; remove it from anywhere and it stops at once"),
- ("Passkey path", "Tap the lock's NFC tag or scan its small screen; the phone's normal passkey prompt (WebAuthn) signs a fresh challenge from the lock"),
+ ("BioLock key path", "Tap the lock's NFC tag or scan its small screen; the phone's normal BioLock key prompt (WebAuthn) signs a fresh challenge from the lock"),
  ("Wallet keys", "Optional: Aliro, the open multi-brand standard, over NFC, Bluetooth and ultra-wideband. No Apple Home Key or HomeKit dependency"),
  ("Who can enter", "Stored as public keys in a secure chip inside the lock, with schedules for each person"),
  ("Sharing", "Invite links from the home hub's local web page. No app, no account with us"),
  ("Home network", "Matter over Thread to the hub. Works with other Matter controllers too"),
- ("Offline", "The lock checks passkeys itself, so it opens even if the hub, Wi-Fi or internet is down"),
+ ("Offline", "The lock checks BioLock keys itself, so it opens even if the hub, Wi-Fi or internet is down"),
  ("Relay protection", "Distance and timing checks on every unlock, plus owner confirmation on the phone"),
  ("Power", "Rechargeable battery pack that slides into the inside of the lock. Comes with two packs: one in the lock, one charging on the USB-C dock"),
  ("Battery life", "Designed for about 3 months per pack with Face Unlock on, longer with it off; the hub warns you about a week ahead"),
@@ -406,7 +406,7 @@ def build(s, out, page, img, esc, write, os):
  ("Motor and gear pack", "One module, replaced without taking the deadbolt out of the door."),
  ("Bolt sensor and strike magnet", "The sensor tip and the magnet in the strike plate are standard parts that swap with a screwdriver."),
  ("Key cylinder", "Standard size. Any locksmith can rekey or replace it."),
- ("Secure chip board", "Plug-in board. Your passkeys move to a new one only with your approval."),
+ ("Secure chip board", "Plug-in board. Your BioLock keys move to a new one only with your approval."),
 ], ("Part", "How it is replaced"))}</section>
 <section class="sec"><h2>Concept drawings</h2><p class="sub">Concept images of the lock we are designing. Final parts will change as we test them.</p>{gal(img, [
  ("c-lock-hero", "On the door", "A slim deadbolt with a face camera, a small screen and a tap spot."),
@@ -421,7 +421,7 @@ def build(s, out, page, img, esc, write, os):
  ("c-lock-guest", "A guest arrives", "A visitor opens the door with their own phone, during the hours you set."),
 ])}</section>
 <section class="sec"><h2>Our build plan</h2><div class="steps">
-<div class="step"><h3>Prove face and passkey</h3><p>A bench prototype where a face, checked on the lock with liveness tests, or a phone's passkey prompt opens a bolt, with no internet.</p></div>
+<div class="step"><h3>Prove face and BioLock key</h3><p>A bench prototype where a face, checked on the lock with liveness tests, or a phone's BioLock key prompt opens a bolt, with no internet.</p></div>
 <div class="step"><h3>Add Aliro and Matter</h3><p>Join the standards groups, add wallet keys and Thread, and pass interop testing.</p></div>
 <div class="step"><h3>Build the lock body</h3><p>Start from a proven Grade 1 deadbolt and design our reader front, motor pack, battery tray and bolt-tip sensor around it.</p></div>
 <div class="step"><h3>Prove the bolt sensor</h3><p>Test the bolt-tip sensor and strike magnet on doors that sag, swell in humid weather and get slammed, until it never locks with the door open and always catches a misaligned bolt.</p></div>
@@ -429,37 +429,37 @@ def build(s, out, page, img, esc, write, os):
 <div class="step"><h3>Certify and test in homes</h3><p>Lock safety and durability testing, then a small run on real doors in Taylor, Texas homes.</p></div></div></section>
 <section class="sec"><h2>Research behind this design</h2><p class="sub">The full list of what the lock must do, every standard it must pass and all our research is on one page.</p><p><a class="btn" href="/lock/requirements/">Lock requirements and all research</a></p>{sources(SRC_LOCK)}<h3 style="margin-top:28px">NFC cards</h3>{sources(SRC_CARD)}</section>
 <section class="sec">{OPEN_NOTE}</section>"""
-    write(os.path.join(out, "lock", "index.html"), page(s, f"Passkey Lock | {N}", f"The {N} Passkey Lock: your door unlocks with Face Unlock or the passkey on your phone, matched locally, shared by invite link. No codes, no app, no cloud. Open design.", lock, "/lock/"))
+    write(os.path.join(out, "lock", "index.html"), page(s, f"Smart Lock | {N}", f"The {N} Lock: your door unlocks with Face Unlock or the BioLock key on your phone, matched locally, shared by invite link. No codes, no app, no cloud. Open design.", lock, "/lock/"))
     paths.append("/lock/")
 
     R = lambda rows: table(rows, ("Requirement", "What it must do"))
-    req = f"""{TECH_CSS}<section class="hero"><div><span class="eyebrow">The {N} Passkey Lock</span><h1 class="sm">Requirements and research</h1>
+    req = f"""{TECH_CSS}<section class="hero"><div><span class="eyebrow">The {N} Lock</span><h1 class="sm">Requirements and research</h1>
 <p class="lede">Everything the lock must do, every standard it must pass, and all the research behind it. Built only on open standards that no single company owns.</p>
-{STATUS}<div class="btns"><a class="btn" href="/lock/">Back to the lock</a><a class="btn ghost" href="#research">Jump to research</a></div></div>{img("c-lock-exploded", "Every part of the Passkey Lock laid out", True)}</section>
-<section class="sec"><h2>Open passkeys, explained simply</h2><div class="facts">
-<div class="fact"><b>What a passkey is</b><p>A secret key made on your phone or key fob. It never leaves the device. The lock sends a fresh challenge, your device signs it after you confirm with your face or fingerprint, and the lock checks the signature. Nothing reusable is ever sent.</p></div>
-<div class="fact"><b>Who owns the standard</b><p>No one company. Passkeys are FIDO2, written by the FIDO Alliance, and WebAuthn, a W3C web standard. Hundreds of companies built them together, and any device can follow them.</p></div>
-<div class="fact"><b>Nothing from Apple</b><p>We use no Apple Home Key, Wallet or HomeKit. Any phone that supports FIDO passkeys works, Android or iPhone, through the open standard alone.</p></div>
-<div class="fact"><b>Open code we build on</b><p>OpenSK (Rust, Apache 2.0) for the passkey code on the lock and libfido2 (BSD) for the hub and test bench. Our own code will be public domain.</p></div>
+{STATUS}<div class="btns"><a class="btn" href="/lock/">Back to the lock</a><a class="btn ghost" href="#research">Jump to research</a></div></div>{img("c-lock-exploded", "Every part of the BioLock door lock laid out", True)}</section>
+<section class="sec"><h2>Open BioLock keys, explained simply</h2><div class="facts">
+<div class="fact"><b>What a BioLock key is</b><p>A secret key made on your phone or key fob. It never leaves the device. The lock sends a fresh challenge, your device signs it after you confirm with your face or fingerprint, and the lock checks the signature. Nothing reusable is ever sent.</p></div>
+<div class="fact"><b>Who owns the standard</b><p>No one company. BioLock keys are FIDO2, written by the FIDO Alliance, and WebAuthn, a W3C web standard. Hundreds of companies built them together, and any device can follow them.</p></div>
+<div class="fact"><b>Nothing from Apple</b><p>We use no Apple Home Key, Wallet or HomeKit. Any phone that supports FIDO BioLock keys works, Android or iPhone, through the open standard alone.</p></div>
+<div class="fact"><b>Open code we build on</b><p>OpenSK (Rust, Apache 2.0) for the BioLock key code on the lock and libfido2 (BSD) for the hub and test bench. Our own code will be public domain.</p></div>
 </div></section>
 <section class="sec"><h2>Functional requirements</h2>{R([
  ("F1 Face Unlock", "Wakes on approach, checks a live face with depth and infrared, and unlocks in under 1 second. Works day or night. Up to 20 faces per lock."),
  ("F2 Hands-free entry", "Unlocks as an approved person walks up, with no phone, card or button."),
- ("F3 Passkey unlock", "Opens with any FIDO2 passkey on a phone or key fob, over NFC or Bluetooth, after the person confirms on their device."),
+ ("F3 BioLock key unlock", "Opens with any FIDO2 BioLock key on a phone or key fob, over NFC or Bluetooth, after the person confirms on their device."),
  ("F4 NFC cards and fobs", "Accepts MIFARE DESFire EV3 cards and FIDO2 NFC keys only. Never accepts 125 kHz proximity cards or plain card ID numbers."),
  ("F5 Bolt-tip sensor", "A Hall sensor in the deadbolt tip and a magnet in the strike plate confirm the door is fully shut and lined up before the bolt moves."),
  ("F6 Auto-lock", "Locks after the door is shut and no one is in front of it, after a delay the owner sets (30 seconds by default, 10 seconds to 10 minutes)."),
  ("F7 Misalignment stop", "If the door is not lined up, the bolt does not throw. If the bolt meets resistance, it pulls back, stays unlocked and alerts the hub within 5 seconds."),
  ("F8 Lock confirmed", "After locking, the sensor confirms the bolt is fully seated in the strike. A half-thrown bolt counts as a fault and sends an alert."),
  ("F9 Auto-lock switch", "A physical slide switch on the inside turns auto-lock on or off, with a small light and the same state shown on the hub."),
- ("F10 Sharing by link", "The owner makes a one-time invite link on the hub. The guest makes their own passkey with it. Access can be always, a schedule or one visit, and can be removed at any time."),
+ ("F10 Sharing by link", "The owner makes a one-time invite link on the hub. The guest makes their own BioLock key with it. Access can be always, a schedule or one visit, and can be removed at any time."),
  ("F11 Inside exit", "The inside thumb turn always works by hand, with no power and no sign-in. No one can ever be locked inside."),
  ("F12 Key backup", "A standard key cylinder that any locksmith can rekey."),
  ("F13 Entry log", "Every unlock, lock, fault and access change is logged on the lock and hub, kept at home and readable by the owner."),
  ("F14 No app, no account", "Set up and managed from the home hub's web page. No phone app, no online account, no cloud."),
 ])}</section>
 <section class="sec"><h2>Security and privacy requirements</h2>{R([
- ("S1 Keys stay in a secure chip", "Passkey and card keys live in a certified secure element (Common Criteria EAL5+ or better) and can't be read out."),
+ ("S1 Keys stay in a secure chip", "BioLock and card keys live in a certified secure element (Common Criteria EAL5+ or better) and can't be read out."),
  ("S2 Face data stays on the lock", "Faces are stored only as an encrypted pattern inside the secure chip. No photos, no upload, no cloud, ever. Deleting a person wipes it."),
  ("S3 Spoof resistance", "Face Unlock must pass ISO/IEC 30107-3 presentation attack testing (photos, screens, masks) at an outside lab. False accept rate 1 in 1,000,000 or better."),
  ("S4 Fair matching", "Matching accuracy checked across ages, genders and skin tones against NIST methods, with results published."),
@@ -468,7 +468,7 @@ def build(s, out, page, img, esc, write, os):
  ("S7 Signed firmware", "Only firmware signed by us installs. Updates come from the hub over the home network, and the owner approves each one."),
  ("S8 Open to testing", "Full source and designs public. Independent researchers attack each version before release, and we publish what they find."),
  ("S9 Tamper alert", "Removing the outside reader or forcing the bolt sends an alert and wipes nothing a thief could use."),
- ("S10 Owner control", "Only the owner can add or remove people. Every change needs the owner's own passkey."),
+ ("S10 Owner control", "Only the owner can add or remove people. Every change needs the owner's own BioLock key."),
 ])}</section>
 <section class="sec"><h2>Power requirements</h2>{R([
  ("P1 Two packs", "Ships with 2 rechargeable lithium packs: one in the lock, one charging on the dock."),
@@ -489,7 +489,7 @@ def build(s, out, page, img, esc, write, os):
 ])}</section>
 <section class="sec"><h2>Connectivity requirements</h2>{R([
  ("C1 Matter over Thread", "A certified Matter door lock on Thread. Works with our hub or any Matter controller."),
- ("C2 Works offline", "Face, passkey, card, key and auto-lock all work with no internet and with the hub turned off."),
+ ("C2 Works offline", "Face, BioLock key, card, key and auto-lock all work with no internet and with the hub turned off."),
  ("C3 Optional wallet keys", "Aliro wallet keys as an option. No Apple Home Key, Wallet or HomeKit."),
  ("C4 Door state", "Reports door open, shut, aligned, locked and fault using the Matter door lock states."),
 ])}</section>
@@ -500,18 +500,18 @@ def build(s, out, page, img, esc, write, os):
  ("FCC Part 15", "Radio rules for Thread, Bluetooth and NFC", "All radios, before sale in the U.S."),
  ("ISED (Canada)", "Radio rules for sale in Canada", "All radios"),
  ("Matter certification", "Interop as a Matter door lock", "Firmware and Thread radio"),
- ("FIDO Certified", "Follows the FIDO2 passkey standard", "Passkey and NFC key paths"),
+ ("FIDO Certified", "Follows the FIDO2 standard", "BioLock key and NFC key paths"),
  ("ISO/IEC 30107-3", "Face spoof (presentation attack) resistance", "Face Unlock camera and model"),
  ("UN 38.3", "Lithium battery shipping safety", "Each battery pack"),
  ("IEC 62368-1", "Electrical product safety", "Lock, dock and packs"),
  ("IP65", "Dust and water resistance", "Outside reader"),
 ], ("Standard", "What it proves", "Applies to"))}</section>
-<section class="sec" id="research"><h2>All research</h2><h3>Open standards: passkeys, Matter, radios, face testing and lock grades</h3>{sources(SRC_OPEN)}
-<h3 style="margin-top:28px">Smart locks and passkeys</h3>{sources(SRC_LOCK)}
+<section class="sec" id="research"><h2>All research</h2><h3>Open standards: FIDO2, Matter, radios, face testing and lock grades</h3>{sources(SRC_OPEN)}
+<h3 style="margin-top:28px">Smart locks and BioLock keys</h3>{sources(SRC_LOCK)}
 <h3 style="margin-top:28px">Deadbolt sensor and auto-lock</h3>{sources(SRC_BOLT)}
 <h3 style="margin-top:28px">NFC cards and fobs</h3>{sources(SRC_CARD)}</section>
 <section class="sec">{OPEN_NOTE}</section>"""
-    write(os.path.join(out, "lock", "requirements", "index.html"), page(s, f"Passkey Lock requirements and research | {N}", f"Every requirement for the {N} Passkey Lock: functional, security, power, mechanical, connectivity and certifications (UL 437, BHMA Grade 1, FCC, Matter, FIDO), plus all research. Open standards only.", req, "/lock/requirements/"))
+    write(os.path.join(out, "lock", "requirements", "index.html"), page(s, f"Smart Lock requirements and research | {N}", f"Every requirement for the {N} Lock: functional, security, power, mechanical, connectivity and certifications (UL 437, BHMA Grade 1, FCC, Matter, FIDO), plus all research. Open standards only.", req, "/lock/requirements/"))
     paths.append("/lock/requirements/")
 
     hub_pg = f"""{TECH_CSS}<section class="hero"><div><span class="eyebrow">{N} home hub</span><h1 class="sm">One small box that runs it all, at home</h1>
@@ -566,7 +566,7 @@ def build(s, out, page, img, esc, write, os):
     conc = f"""{TECH_CSS}<section class="hero" style="grid-template-columns:1fr"><div class="prose"><span class="eyebrow">Concepts</span><h1 class="sm">Every concept we are working on</h1>
 <p class="lede">These are concept images, made to show ideas while we design and test. They are not photos of finished products. Like everything here, they are public domain.</p></div></section>
 <section class="sec"><h2>Pool</h2>{gal(img, [("tech-pool-core","The cabinet","One quiet box."),("c-pool-exploded","Drawers out","Six modules."),("tech-pump","Pump","Variable speed."),("tech-heater","Heater","Heat pump, heats and cools."),("c-pool-drawer","Filter","Reusable cartridge."),("c-pool-sanitizer","Sanitizer","Salt and UV."),("c-pool-old-new","Before and after","From clutter to one cabinet."),("tech-pool-night","Warm nights","Heated by the air.")])}</section>
-<section class="sec"><h2>What we are designing next</h2>{gal(img, [("c-lock-hero","Passkey Lock","Opens with your phone."),("c-lock-exploded","Lock parts","Every module, apart."),("c-hub","Home hub","The local brain."),("c-waterheater","Heat-pump water heater","Same hub, same modules."),("c-ev-charger","EV charger","Charges on your schedule."),("c-robot-dock","Pool robot dock","Charges from the pool system.")])}</section>
+<section class="sec"><h2>What we are designing next</h2>{gal(img, [("c-lock-hero","Smart Lock","Opens with your phone."),("c-lock-exploded","Lock parts","Every module, apart."),("c-hub","Home hub","The local brain."),("c-waterheater","Heat-pump water heater","Same hub, same modules."),("c-ev-charger","EV charger","Charges on your schedule."),("c-robot-dock","Pool robot dock","Charges from the pool system.")])}</section>
 <section class="sec"><h2>The people and the place</h2>{gal(img, [("c-team","Our team","Engineers and technicians."),("c-workshop","Workshop","Rebuilds in the U.S."),("c-return-box","Return crate","Everything comes back.")])}</section>
 <section class="sec">{OPEN_NOTE}</section>"""
     write(os.path.join(out, "concepts", "index.html"), page(s, f"Concepts | {N}", f"Concept images of every {N} product and idea: the pool system, the home hub and what comes next.", conc, "/concepts/"))
@@ -595,10 +595,10 @@ def main():
     s = dict(domain=DOMAIN, name=NAME, icon=ICON,
              c=dict(bg="#f6f3ec", fg="#1d252c", mut="#5b6268", card="#fffdf8", line="#e3ded3", a="#b5562a", aT="#fffaf3", soft="#ece6da",
                     dbg="#11161a", dfg="#eef0f1", dmut="#a6adb3", dcard="#182027", dline="#28323a", da="#eba06a", daT="#11161a", dsoft="#1c252c"),
-             nav=[("/lock/", "Passkey Lock"), ("/pool/", "Pool"), ("/hub/", "Hub"), ("/how-swapping-works/", "Swapping"), ("/recycling/", "Recycling"), ("/concepts/", "Concepts"), ("/open-specs/", "Open specs")],
-             desc=f"{NAME}, based in Taylor, Texas, designs modular home equipment built to be repaired, starting with the Passkey Lock and an all-in-one electric pool system.",
+             nav=[("/lock/", "Smart Lock"), ("/pool/", "Pool"), ("/hub/", "Hub"), ("/how-swapping-works/", "Swapping"), ("/recycling/", "Recycling"), ("/concepts/", "Concepts"), ("/open-specs/", "Open specs")],
+             desc=f"{NAME}, based in Taylor, Texas, designs modular home equipment built to be repaired, starting with the BioLock door lock and an all-in-one electric pool system.",
              careers="We're looking for people to join our team in Taylor, Texas: electrical, mechanical and firmware engineers, security engineers, pool and HVAC technicians, repair techs and builders. Tell us what you do and how we can reach you.",
-             llms=f"{NAME} (Taylor, Texas) designs and will make modular home equipment built to be repaired: an all-in-one electric pool system (variable-speed pump, R-290 heat-pump heater, filter, salt and UV sanitizer, controller) in slide-out drawers, the Passkey Lock (unlocks with local Face Unlock with depth/IR liveness checks, or a phone passkey via WebAuthn; owners share access by enrolling a guest's passkey from the hub; also Aliro wallet keys; Matter over Thread; no app, no cloud), and an open, local home hub; next a heat-pump water heater, EV charger and pool robot dock. All designs are open (CC0). In design; not for sale yet.")
+             llms=f"{NAME} (Taylor, Texas) designs and will make modular home equipment built to be repaired: an all-in-one electric pool system (variable-speed pump, R-290 heat-pump heater, filter, salt and UV sanitizer, controller) in slide-out drawers, the BioLock door lock (unlocks with local Face Unlock with depth/IR liveness checks, or a phone BioLock key via WebAuthn; owners share access by enrolling a guest's BioLock key from the hub; also Aliro wallet keys; Matter over Thread; no app, no cloud), and an open, local home hub; next a heat-pump water heater, EV charger and pool robot dock. All designs are open (CC0). In design; not for sale yet.")
     out = os.path.join(G.ROOT, DOMAIN)
     os.makedirs(os.path.join(out, "img"), exist_ok=True)
     src = os.path.join(G.ROOT, "homegrove.ai", "img")

@@ -32,7 +32,7 @@ S = dict(domain="freeshift.ai", name="Freeshift", icon=ICON,
     nav=[("/how-it-works/", "How it works"), ("/anywhere/", "Work anywhere"), ("/companies/", "For companies"), ("/health/", "Health")],
     desc="Freeshift is a staffing company that hires you once, then lets you work at any of our partner companies, in any city we serve, whenever you want. Part-time, paid by the hour, with a Bitcoin bonus every day.",
     careers="We're hiring people for every kind of work our partner companies do: clinics, grocery stores, restaurants, home services, workshops, pet care, shipping and offices, plus recruiters, payroll and onboarding specialists and consultants for our own team.",
-    llms="Freeshift is a staffing and consulting company headquartered in Gig Harbor, Washington. It hires each person once as an hourly employee and places them at many partner companies, in any city and country it serves. Team members start and stop work whenever they want, pick their own shifts, move between companies and cities freely, and work part-time up to 39 hours a week across all companies combined. They are paid by the hour at or above minimum wage, plus a Bitcoin bonus every day, paid automatically, with no tipping. Pay, shifts and ratings run on Paywell (paywell.company). Health care, eye care and a gym come through Clearmeadow holistic clinics (clearmeadow.ai). Sign-in uses passkeys only. Freeshift is opening now; shifts open as partner companies open.")
+    llms="Freeshift is a staffing and consulting company headquartered in Gig Harbor, Washington. It hires each person once as an hourly employee and places them at many partner companies, in any city and country it serves. Team members start and stop work whenever they want, pick their own shifts, move between companies and cities freely, and work part-time up to 39 hours a week across all companies combined. They are paid by the hour at or above minimum wage, plus a Bitcoin bonus every day, paid automatically, with no tipping. Pay, shifts and ratings run on Paywell (paywell.company). Health care, eye care and a gym come through Clearmeadow holistic clinics (clearmeadow.ai). Sign-in uses BioLock only. Freeshift is opening now; shifts open as partner companies open.")
 
 PAYWELL = '<a href="https://paywell.company/" rel="noopener">Paywell</a>'
 CLEARMEADOW = '<a href="https://clearmeadow.ai/" rel="noopener">Clearmeadow</a>'
@@ -89,7 +89,7 @@ def home():
 <div class="cards">{fc}</div></section>
 <section class="sec split"><div>{img("shift", "A young man on a porch picking up a work shift on his phone")}</div><div><h2>Pick up a shift in seconds</h2>
 <p>Every open shift at every partner company near you shows up on your phone. Tap one to take it. Can't make it after all? Drop it, no penalty, and it goes right back for someone else.</p>
-<p>Shifts, pay, bonuses and ratings all live in one place: {PAYWELL}, signed in with a passkey. No passwords.</p>
+<p>Shifts, pay, bonuses and ratings all live in one place: {PAYWELL}, signed in with BioLock. No passwords.</p>
 <a class="btn" href="/how-it-works/">See how it works</a></div></section>
 <section class="sec split flip"><div>{img("move", "A woman with a backpack walking through a bright train station to a new city")}</div><div><h2>Take your work with you</h2>
 <p>Moving? Change your home city in the app. If we already work there, you can pick up shifts the same day. Your tier and ratings travel with you.</p>
@@ -108,7 +108,7 @@ def home():
 
 STEPS = [
     ("Send a request", "Fill in your name, email and a short message on our Careers page."),
-    ("Make your account", "Create your Paywell account with a passkey. No password to remember."),
+    ("Make your account", "Create your Paywell account with BioLock. No password to remember."),
     ("Tax forms online", "Fill in your federal W-4, and your state's form where there is one, right on your phone."),
     ("A quick video ID check", "Show your ID documents on a short live video call. We confirm you can work in the U.S. with E-Verify, usually in seconds."),
     ("Add how you get paid", "A bank account for your hourly pay, and a Bitcoin wallet for your daily bonus."),
@@ -135,7 +135,7 @@ def how():
 <details><summary>Can I work for more than one company?</summary><p>Yes. That's the point. You're employed by Freeshift, so every partner company we serve is open to you.</p></details>
 <details><summary>Am I an employee or a contractor?</summary><p>An employee. Everyone on our team is an hourly employee, with every protection that comes with that.</p></details>
 <details><summary>Do I get tips?</summary><p>No. We don't allow tipping. Instead, you get a Bitcoin bonus every day, paid out automatically, that grows with your ratings.</p></details>
-<details><summary>How do I sign in?</summary><p>With a passkey on your phone or computer, through {PAYWELL}. There are no passwords.</p></details>
+<details><summary>How do I sign in?</summary><p>With a BioLock key on your phone or computer, through {PAYWELL}. There are no passwords.</p></details>
 </section>"""
     write(os.path.join(OUT, "how-it-works", "index.html"), pg("How it works | Freeshift", "How Freeshift works: join once online in minutes, pick your own shifts at any partner company, move anywhere, and get paid by the hour plus a daily Bitcoin bonus.", body, "/how-it-works/"))
 
@@ -208,7 +208,7 @@ def shared():
     priv = """<section class="priv"><h1 class="sm">Privacy</h1><p>Freeshift keeps this site simple. We use no cookies, no ads and no tracking scripts, and we never sell information.</p>
 <h2>Visitor count</h2><p>The home page shows a simple visitor count. It stores a running total and a number in your own browser, nothing about who you are.</p>
 <h2>What you send us</h2><p>If you send a careers request, we keep only what you write, and use it only to reply.</p>
-<h2>Sign-in</h2><p>Team accounts use passkeys only, with no passwords.</p>
+<h2>Sign-in</h2><p>Team accounts use BioLock only, with no passwords.</p>
 <h2>Hosting</h2><p>This site is served by Cloudflare, which processes standard request data to deliver and protect it.</p></section>"""
     write(os.path.join(OUT, "privacy", "index.html"), pg("Privacy | Freeshift", "How Freeshift handles privacy.", priv, "/privacy/"))
     nf = '<section class="hero" style="grid-template-columns:1fr"><div><h1 class="sm">Page not found</h1><p class="lede">That page doesn’t exist.</p><a class="btn" href="/">Go home</a></div></section>'

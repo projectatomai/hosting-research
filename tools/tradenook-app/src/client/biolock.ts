@@ -1,4 +1,4 @@
-// Passkeys (WebAuthn) for sign-in, plus the PRF extension to lock the wallet backup.
+// BioLock keys (WebAuthn) for sign-in, plus the PRF extension to lock the wallet backup.
 const b64u = (buf: ArrayBuffer | Uint8Array): string => {
   const bytes = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
   let s = '';
@@ -13,9 +13,9 @@ export const unb64u = (s: string): Uint8Array<ArrayBuffer> => {
 };
 export { b64u };
 
-export const passkeysSupported = (): boolean => typeof window.PublicKeyCredential === 'function' && !!navigator.credentials;
+export const bioLockSupported = (): boolean => typeof window.PublicKeyCredential === 'function' && !!navigator.credentials;
 
-export async function createPasskey(o: { challenge: string; rp: { id: string; name: string }; user: { id: string; name: string; displayName: string } }) {
+export async function createBioLock(o: { challenge: string; rp: { id: string; name: string }; user: { id: string; name: string; displayName: string } }) {
   const cred = (await navigator.credentials.create({
     publicKey: {
       challenge: unb64u(o.challenge),
@@ -28,12 +28,12 @@ export async function createPasskey(o: { challenge: string; rp: { id: string; na
       extensions: { prf: {} } as AuthenticationExtensionsClientInputs,
     },
   })) as PublicKeyCredential | null;
-  if (!cred) throw new Error('Passkey creation was cancelled.');
+  if (!cred) throw new Error('BioLock key creation was cancelled.');
   const r = cred.response as AuthenticatorAttestationResponse;
   return { id: cred.id, clientDataJSON: b64u(r.clientDataJSON), attestationObject: b64u(r.attestationObject) };
 }
 
-export async function getPasskey(o: { challenge: string; rpId: string }, allow?: string, prfSalt?: Uint8Array<ArrayBuffer>) {
+export async function getBioLock(o: { challenge: string; rpId: string }, allow?: string, prfSalt?: Uint8Array<ArrayBuffer>) {
   const extensions: Record<string, unknown> = {};
   if (prfSalt) extensions.prf = { eval: { first: prfSalt } };
   const cred = (await navigator.credentials.get({

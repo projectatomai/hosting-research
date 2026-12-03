@@ -1,8 +1,8 @@
 # Paywell plan
 
 Status 2026-12-02: Paygrove was renamed Paywell and merged with the old Paywell starter. Live at https://paywell.company with a
-**working test-mode web app** (/app/): passkeys, teams, setup links, daily check-ins, rating links, take payment, signet wallet
-locked by passkey, team chat. Test coins only; no real money moves.
+**working test-mode web app** (/app/): BioLock keys, teams, setup links, daily check-ins, rating links, take payment, signet wallet
+locked by BioLock key, team chat. Test coins only; no real money moves.
 
 Where things live
 - Site: `domain-sites/paywell.company/` (pages built by `tools/paywell-gen/build.py`; then research-gen, site-shell,
@@ -33,8 +33,8 @@ Where things live
   (Petgrove, Homegrove, Pureloo, Clothworks).
 
 ## Signup: where the Bitcoin goes (Brad 2026-12-02)
-- After the passkey is made, step 2 asks: "Create a wallet for me" (default; non-custodial wallet made with the account, backup locked by the passkey via /api/vault) or "Use my own wallet" (paste an address; checked for bech32/bech32m checksum or base58 format; bonuses sent there each payday).
-- Changeable any time in Wallet > Where your bonus goes. Live: changing the payout address needs passkey re-confirm + 24-hour hold + notice (anti-hijack).
+- After the BioLock key is made, step 2 asks: "Create a wallet for me" (default; non-custodial wallet made with the account, backup locked by the BioLock key via /api/vault) or "Use my own wallet" (paste an address; checked for bech32/bech32m checksum or base58 format; bonuses sent there each payday).
+- Changeable any time in Wallet > Where your bonus goes. Live: changing the payout address needs BioLock key re-confirm + 24-hour hold + notice (anti-hijack).
 
 ## Team chat (Brad 2026-12-02)
 - Part of the team app (web first): channels per company, messages, emoji reactions, GIFs, shout-outs. Warm and fun, not corporate.
@@ -42,12 +42,12 @@ Where things live
 - GIFs in the preview are our own animated stickers (no third-party GIF service, which would track people). A GIF search can come later through our own proxy.
 - Chat never affects pay; shout-outs are just kind words.
 
-## Sign-in (Brad 2026-12-02, final): passkeys only, on all our sites and apps
-- WebAuthn passkeys (face or fingerprint). No usernames, no passwords, no Apple or Google sign-in.
-- Accounts are issued by the company: a one-time setup link (short expiry, single use) registers the first passkey; adding a device needs a new link.
+## Sign-in (Brad 2026-12-02, final): BioLock only, on all our sites and apps
+- WebAuthn BioLock keys (face or fingerprint). No usernames, no passwords, no Apple or Google sign-in.
+- Accounts are issued by the company: a one-time setup link (short expiry, single use) registers the first BioLock key; adding a device needs a new link.
 - Server: verify WebAuthn assertions (challenge in KV, 5-minute expiry), store only public keys, rate-limit attempts.
-- Money moves (send, convert) always show a review screen and ask for the passkey again (user verification required).
-- Risk: whoever gets a setup link can enroll a passkey. Links go only to the person's own phone/email, expire in 24 hours, and every new device shows in Security with a notice.
+- Money moves (send, convert) always show a review screen and ask for the BioLock key again (user verification required).
+- Risk: whoever gets a setup link can enroll a BioLock key. Links go only to the person's own phone/email, expire in 24 hours, and every new device shows in Security with a notice.
 
 ## Tap to pay (Brad 2026-12-02)
 - No kiosks. Team members' phones running the Paywell app take payment: the customer taps their phone (with the Paywell app) to the team member's phone and approves in their own app, priced in USD, paid in Bitcoin.
@@ -59,11 +59,11 @@ Where things live
 
 ## Paywell Android app: person-to-person Bitcoin by tapping phones (built 2026-12-02)
 - Code: apps/paywell-android (Kotlin, Compose, BDK 3.2.0). CI: .github/workflows/paywell-android.yml builds the APK and an emulator smoke test; APK + screenshots on release `paywell-android-test`. Move to its own repo (projectatomai/paywell) when one can be created.
-- Wallet backup locked by the passkey (Brad 2026-12-02): nobody writes down recovery words. On create, the app makes a passkey
+- Wallet backup locked by the BioLock key (Brad 2026-12-02): nobody writes down recovery words. On create, the app makes a BioLock key
   (Credential Manager, RP ID paywell.company until paywell.company is ours) with the WebAuthn PRF extension.
   HKDF(PRF) gives an AES-256-GCM key that encrypts the wallet words on the phone, plus an access value whose SHA-256 the server keeps.
   The locked box goes to D1 `vault` via POST /api/vault/save|get|delete (30 calls / 10 min per IP). We can't open it: non-custodial.
-  New phone: sign in with the synced passkey, fetch, decrypt. No passkey/PRF available: wallet still works, Home shows "Backup is off".
+  New phone: sign in with the synced BioLock key, fetch, decrypt. No BioLock key/PRF available: wallet still works, Home shows "Backup is off".
   assetlinks.json (served by paywell-api.js) pins the committed TEST signing key app/paywell-test.keystore; swap for a private release key at launch.
   Daily use: words also kept on the phone under an Android Keystore key. Face/fingerprint to open and to confirm every payment.
 - Signet only (test coins, no value) while TEST_MODE = true. Mainnet needs the checks below.
@@ -80,7 +80,7 @@ Where things live
 ## Mobile apps (next, via app-factory once money flows are approved)
 - The web app at /app/ is the single source of the UI and works now on any phone (add to home screen).
 - iPhone: SwiftUI app, XcodeGen, Paywell's own bundle id and Apple team, TestFlight only (never submit for
-  review; Brad submits). Passkeys + Face ID, push for "bonus paid" and "new rating".
+  review; Brad submits). BioLock keys + Face ID, push for "bonus paid" and "new rating".
 - Android: Kotlin + Compose, same API, internal testing track.
 - Both are thin clients over a Paywell API (Workers + D1 for ratings; payroll and wallet data come from the
   licensed providers below). Wallet keys never stored by Paywell servers.

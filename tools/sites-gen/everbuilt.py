@@ -480,7 +480,7 @@ SYS = [
         "One home hub in the service wall runs it all locally. The house keeps working with the internet off.",
         "Open standards only: Matter over Thread and Wi-Fi. Any Matter app or controller can join; nothing is locked to us.",
         "Leak sensors under every sink and fixture close the main water valve automatically.",
-        "Passkeys only for sign-in, no passwords; no cameras inside the home; data stays in the house unless the owner chooses to share it.",
+        "BioLock only for sign-in, no passwords; no cameras inside the home; data stays in the house unless the owner chooses to share it.",
         "Security updates for the life of the home; if we ever stopped, everything keeps working locally."],
      "Smart devices have stopped working when a company shut its cloud down. Local control and open standards are how we avoid that, and we follow public security baselines for connected devices.",
      S_HOME),
@@ -588,7 +588,7 @@ DESIGNS = [
     ("hub", "hub", "Home hub and smart system", "Smart home", [
         "Local home hub and Thread border router in the service wall.",
         "Matter for every device; no account or cloud required.",
-        "Automatic water shutoff on leaks; linked alarms; passkey sign-in.",
+        "Automatic water shutoff on leaks; linked alarms; BioLock sign-in.",
         "Security updates for the life of the home."],
      "Plan: run a full house of devices on the hub for a year with the internet unplugged half the time; outside security testing against public IoT baselines.",
      S_HOME),
@@ -650,7 +650,7 @@ def shared():
     priv = """<section class="priv"><h1 class="sm">Privacy</h1><p>Everbuilt keeps this site simple. We use no cookies, no ads and no tracking scripts, and we never sell information.</p>
 <h2>Visitor count</h2><p>The home page shows a simple visitor count. It stores a running total and a number in your own browser, nothing about who you are.</p>
 <h2>What you send us</h2><p>If you send us a note on our careers page, we keep only what you write, and use it only to reply.</p>
-<h2>Sign-in</h2><p>There is no sign-in on this site. If we ever add one, it will use passkeys only, with no passwords.</p>
+<h2>Sign-in</h2><p>There is no sign-in on this site. If we ever add one, it will use BioLock only, with no passwords.</p>
 <h2>Hosting</h2><p>This site is served by Cloudflare, which processes standard request data to deliver and protect it.</p></section>"""
     write(os.path.join(OUT, "privacy", "index.html"), pg("Privacy | Everbuilt", "How Everbuilt handles privacy.", priv, "/privacy/"))
     nf = '<section class="hero" style="grid-template-columns:1fr"><div><h1 class="sm">Page not found</h1><p class="lede">That page doesn’t exist.</p><a class="btn" href="/">Go home</a></div></section>'

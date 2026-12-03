@@ -2,7 +2,7 @@
 // Open source (Unlicense). Schema: tools/tradenook-app/schema.sql.
 //
 // Model:
-// - Passkey-only sign-in (WebAuthn, verified here). No usernames, passwords or email.
+// - BioLock-only sign-in (WebAuthn, verified here). No usernames, passwords or email.
 // - No listed prices. A buyer makes one offer in sats. The first offer that meets the seller's private
 //   minimum (if they set one) takes the item. No counter-offers, no haggling.
 // - Every trade is paid in Bitcoin straight to the seller's wallet. We check the payment on chain.
@@ -126,7 +126,7 @@ function cborDecode(buf: Uint8Array): { value: Cbor; end: number } {
 // ---------- WebAuthn ----------
 interface AuthData { rpIdHash: Uint8Array; flags: number; counter: number; credId?: Uint8Array; cose?: Map<Cbor, Cbor>; }
 function parseAuthData(ad: Uint8Array): AuthData {
-  if (ad.length < 37) fail(400, 'Bad passkey data.');
+  if (ad.length < 37) fail(400, 'Bad BioLock key data.');
   const rpIdHash = ad.slice(0, 32);
   const flags = ad[32];
   const counter = ((ad[33] << 24) >>> 0) + (ad[34] << 16) + (ad[35] << 8) + ad[36];
@@ -135,7 +135,7 @@ function parseAuthData(ad: Uint8Array): AuthData {
     const len = (ad[53] << 8) | ad[54];
     out.credId = ad.slice(55, 55 + len);
     const { value } = cborDecode(ad.slice(55 + len));
-    if (!(value instanceof Map)) fail(400, 'Bad passkey key.');
+    if (!(value instanceof Map)) fail(400, 'Bad BioLock key.');
     out.cose = value as Map<Cbor, Cbor>;
   }
   return out;
@@ -145,20 +145,20 @@ function coseToJwk(cose: Map<Cbor, Cbor>): { jwk: JsonWebKey; alg: number } {
   const kty = cose.get(1), alg = Number(cose.get(3));
   if (kty === 2 && alg === -7) {
     const x = cose.get(-2), y = cose.get(-3);
-    if (!(x instanceof Uint8Array) || !(y instanceof Uint8Array)) fail(400, 'Bad passkey key.');
+    if (!(x instanceof Uint8Array) || !(y instanceof Uint8Array)) fail(400, 'Bad BioLock key.');
     return { jwk: { kty: 'EC', crv: 'P-256', x: b64u(x as Uint8Array), y: b64u(y as Uint8Array), ext: true }, alg };
   }
   if (kty === 3 && alg === -257) {
     const n = cose.get(-1), e = cose.get(-2);
-    if (!(n instanceof Uint8Array) || !(e instanceof Uint8Array)) fail(400, 'Bad passkey key.');
+    if (!(n instanceof Uint8Array) || !(e instanceof Uint8Array)) fail(400, 'Bad BioLock key.');
     return { jwk: { kty: 'RSA', n: b64u(n as Uint8Array), e: b64u(e as Uint8Array), alg: 'RS256', ext: true }, alg };
   }
   if (kty === 1 && alg === -8) {
     const x = cose.get(-2);
-    if (!(x instanceof Uint8Array)) fail(400, 'Bad passkey key.');
+    if (!(x instanceof Uint8Array)) fail(400, 'Bad BioLock key.');
     return { jwk: { kty: 'OKP', crv: 'Ed25519', x: b64u(x as Uint8Array), ext: true }, alg };
   }
-  return fail(400, 'This passkey type is not supported. Try another device.');
+  return fail(400, 'This BioLock key type is not supported. Try another device.');
 }
 
 // ECDSA signatures from authenticators are DER; WebCrypto wants raw r||s.
@@ -197,10 +197,10 @@ async function verifySig(jwkText: string, alg: number, data: Uint8Array, sig: Ui
 
 function checkClientData(raw: Uint8Array, type: string, challenge: string, origin: string): void {
   let cd: { type?: string; challenge?: string; origin?: string };
-  try { cd = JSON.parse(dec.decode(raw)); } catch { return fail(400, 'Bad passkey data.'); }
-  if (cd.type !== type) fail(400, 'Bad passkey response.');
+  try { cd = JSON.parse(dec.decode(raw)); } catch { return fail(400, 'Bad BioLock key data.'); }
+  if (cd.type !== type) fail(400, 'Bad BioLock key response.');
   if (cd.challenge !== challenge) fail(400, 'This sign-in expired. Please try again.');
-  if (cd.origin !== origin) fail(400, 'This passkey belongs to a different site.');
+  if (cd.origin !== origin) fail(400, 'This BioLock key belongs to a different site.');
 }
 
 // ---------- bech32 check for testnet/signet addresses ----------
@@ -386,7 +386,7 @@ async function handle(req: Request, env: Env, url: URL): Promise<Response> {
   }
   const body: Record<string, unknown> = method === 'POST' ? ((await req.json().catch(() => ({}))) as Record<string, unknown>) : {};
 
-  // ----- passkeys -----
+  // ----- BioLock keys -----
   if (path === '/api/auth/register/start' && method === 'POST') {
     await limit(db, 'reg:' + ipKey, 20, 36e5);
     const name = str(body.name, 40);
@@ -406,11 +406,11 @@ async function handle(req: Request, env: Env, url: URL): Promise<Response> {
     checkClientData(clientData, 'webauthn.create', c, origin);
     const att = cborDecode(unb64u(str(body.attestationObject, 20000))).value as Map<Cbor, Cbor>;
     const authData = att instanceof Map ? att.get('authData') : null;
-    if (!(authData instanceof Uint8Array)) fail(400, 'Bad passkey data.');
+    if (!(authData instanceof Uint8Array)) fail(400, 'Bad BioLock key data.');
     const ad = parseAuthData(authData as Uint8Array);
-    if (!equal(ad.rpIdHash, await sha256(rpId))) fail(400, 'This passkey belongs to a different site.');
+    if (!equal(ad.rpIdHash, await sha256(rpId))) fail(400, 'This BioLock key belongs to a different site.');
     if (!(ad.flags & 0x01)) fail(400, 'Please confirm with your face, fingerprint or screen lock.');
-    if (!ad.credId || !ad.cose) fail(400, 'Bad passkey data.');
+    if (!ad.credId || !ad.cose) fail(400, 'Bad BioLock key data.');
     const { jwk, alg } = coseToJwk(ad.cose!);
     const credId = b64u(ad.credId!);
     const now = Date.now();
@@ -432,16 +432,16 @@ async function handle(req: Request, env: Env, url: URL): Promise<Response> {
     if (!ch) fail(400, 'This sign-in expired. Please try again.');
     const { c } = JSON.parse(ch!.challenge) as { c: string };
     const cred = await db.prepare('SELECT * FROM creds WHERE id=?').bind(str(body.id, 400)).first<{ id: string; user_id: string; jwk: string; alg: number; counter: number }>();
-    if (!cred) fail(400, 'We don’t know this passkey. If you’re new, create an account first.');
+    if (!cred) fail(400, 'We don’t know this BioLock key. If you’re new, create an account first.');
     const clientData = unb64u(str(body.clientDataJSON, 4000));
     checkClientData(clientData, 'webauthn.get', c, origin);
     const authData = unb64u(str(body.authenticatorData, 4000));
     const ad = parseAuthData(authData);
-    if (!equal(ad.rpIdHash, await sha256(rpId))) fail(400, 'This passkey belongs to a different site.');
+    if (!equal(ad.rpIdHash, await sha256(rpId))) fail(400, 'This BioLock key belongs to a different site.');
     if (!(ad.flags & 0x01)) fail(400, 'Please confirm with your face, fingerprint or screen lock.');
     const ok = await verifySig(cred!.jwk, cred!.alg, concat(authData, await sha256(clientData)), unb64u(str(body.signature, 2000)));
-    if (!ok) fail(400, 'That passkey didn’t check out. Please try again.');
-    if (ad.counter && cred!.counter && ad.counter <= cred!.counter) fail(400, 'This passkey looks copied. Please use your own device.');
+    if (!ok) fail(400, 'That BioLock key didn’t check out. Please try again.');
+    if (ad.counter && cred!.counter && ad.counter <= cred!.counter) fail(400, 'This BioLock key looks copied. Please use your own device.');
     await db.batch([
       db.prepare('DELETE FROM challenges WHERE id=?').bind(str(body.cid, 64)),
       db.prepare('UPDATE creds SET counter=? WHERE id=?').bind(ad.counter, cred!.id),
@@ -506,7 +506,7 @@ async function handle(req: Request, env: Env, url: URL): Promise<Response> {
   }
 
   // ----- signed-in only -----
-  if (!me) fail(401, 'Please sign in with your passkey first.');
+  if (!me) fail(401, 'Please sign in with your BioLock first.');
   const user = me!;
 
   if (path === '/api/me' && method === 'GET') {
@@ -538,7 +538,7 @@ async function handle(req: Request, env: Env, url: URL): Promise<Response> {
     const B = /^[A-Za-z0-9_-]+$/;
     if (!B.test(cred) || !B.test(blob) || !B.test(salt)) fail(400, 'Bad backup.');
     const owns = await db.prepare('SELECT 1 FROM creds WHERE id=? AND user_id=?').bind(cred, user.id).first();
-    if (!owns) fail(400, 'That passkey isn’t yours.');
+    if (!owns) fail(400, 'That BioLock key isn’t yours.');
     await db.prepare('INSERT INTO vault (user_id, cred, blob, salt, updated) VALUES (?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET cred=excluded.cred, blob=excluded.blob, salt=excluded.salt, updated=excluded.updated').bind(user.id, cred, blob, salt, Date.now()).run();
     return json({ ok: true });
   }

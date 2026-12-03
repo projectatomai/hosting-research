@@ -1,10 +1,10 @@
 // In-browser Bitcoin wallet (signet test coins while we test).
-// "Create a wallet for me": a new key is made here, locked with a key only your passkey can produce
+// "Create a wallet for me": a new key is made here, locked with a key only your BioLock can produce
 // (WebAuthn PRF), and the locked box is stored on our server. We can never open it.
 import * as btc from '@scure/btc-signer';
 import { secp256k1 } from '@noble/curves/secp256k1.js';
 import { api } from './api.ts';
-import { b64u, unb64u, getPasskey } from './passkey.ts';
+import { b64u, unb64u, getBioLock } from './biolock.ts';
 
 const NET = btc.TEST_NETWORK; // signet uses the same address format as testnet (tb1...)
 const LOCAL_KEY = 'tn_wallet_device_key';
@@ -19,18 +19,18 @@ async function aesKey(prf: Uint8Array<ArrayBuffer>, salt: Uint8Array<ArrayBuffer
   return crypto.subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt, info: new TextEncoder().encode('tradenook wallet v1') }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
 }
 
-async function prfFromPasskey(salt: Uint8Array<ArrayBuffer>, cred?: string): Promise<{ prf: Uint8Array<ArrayBuffer> | null; credId: string }> {
+async function prfFromBioLock(salt: Uint8Array<ArrayBuffer>, cred?: string): Promise<{ prf: Uint8Array<ArrayBuffer> | null; credId: string }> {
   // A local challenge is fine here: we only need the PRF output, not a server-checked sign-in.
   const challenge = b64u(crypto.getRandomValues(new Uint8Array(32)));
-  const r = await getPasskey({ challenge, rpId: location.hostname }, cred, salt);
+  const r = await getBioLock({ challenge, rpId: location.hostname }, cred, salt);
   return { prf: r.prf ? new Uint8Array(r.prf) : null, credId: r.body.id };
 }
 
-/** Make a new wallet, lock it with the passkey and save the locked box. Returns the address and where the key lives. */
-export async function createWallet(): Promise<{ address: string; where: 'passkey' | 'device' }> {
+/** Make a new wallet, lock it with the BioLock key and save the locked box. Returns the address and where the key lives. */
+export async function createWallet(): Promise<{ address: string; where: 'biolock' | 'device' }> {
   const priv = secp256k1.utils.randomSecretKey();
   const salt = crypto.getRandomValues(new Uint8Array(32));
-  const { prf, credId } = await prfFromPasskey(salt);
+  const { prf, credId } = await prfFromBioLock(salt);
   if (prf) {
     const key = await aesKey(prf, salt);
     const iv = crypto.getRandomValues(new Uint8Array(12));
@@ -39,15 +39,15 @@ export async function createWallet(): Promise<{ address: string; where: 'passkey
     blob.set(iv); blob.set(ct, iv.length);
     await api('/vault', { cred: credId, blob: b64u(blob), salt: b64u(salt) });
     unlocked = priv;
-    return { address: addressOf(priv), where: 'passkey' };
+    return { address: addressOf(priv), where: 'biolock' };
   }
-  // This browser can't lock with the passkey yet: keep the key on this device only.
+  // This browser can't lock with the BioLock key yet: keep the key on this device only.
   try { localStorage.setItem(LOCAL_KEY, b64u(priv)); } catch { /* private window */ }
   unlocked = priv;
   return { address: addressOf(priv), where: 'device' };
 }
 
-/** Unlock with the passkey (or the device copy). */
+/** Unlock with the BioLock key (or the device copy). */
 export async function unlock(expectAddress: string): Promise<Uint8Array> {
   if (unlocked && addressOf(unlocked) === expectAddress) return unlocked;
   let local: string | null = null;
@@ -58,13 +58,13 @@ export async function unlock(expectAddress: string): Promise<Uint8Array> {
   }
   const v = await api<{ cred: string; blob: string; salt: string }>('/vault');
   const salt = unb64u(v.salt);
-  const { prf } = await prfFromPasskey(salt, v.cred);
-  if (!prf) throw new Error('This browser couldn’t open your wallet with your passkey. Try Chrome, Safari or Edge on the device where you made it.');
+  const { prf } = await prfFromBioLock(salt, v.cred);
+  if (!prf) throw new Error('This browser couldn’t open your wallet with your BioLock. Try Chrome, Safari or Edge on the device where you made it.');
   const blob = unb64u(v.blob);
   const key = await aesKey(prf, salt);
   let priv: Uint8Array;
   try { priv = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: blob.slice(0, 12) }, key, blob.slice(12))); }
-  catch { throw new Error('That passkey didn’t open this wallet. Use the passkey you made it with.'); }
+  catch { throw new Error('That BioLock key didn’t open this wallet. Use the BioLock key you made it with.'); }
   if (addressOf(priv) !== expectAddress) throw new Error('That wallet doesn’t match your account address.');
   unlocked = priv;
   return priv;

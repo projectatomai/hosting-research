@@ -616,7 +616,7 @@ def shared():
     priv = """<section class="priv"><h1 class="sm">Privacy</h1><p>Rootward Gardens keeps this site simple. We use no cookies, no ads and no tracking scripts, and we never sell information.</p>
 <h2>Visitor count</h2><p>The home page shows a simple visitor count. It stores a running total and a number in your own browser, nothing about who you are.</p>
 <h2>What you send us</h2><p>If you write to us about joining our team, we keep only what you write, and use it only to reply.</p>
-<h2>Sign-in</h2><p>There is no sign-in on this site. If we ever add one, it will use passkeys only, with no passwords.</p>
+<h2>Sign-in</h2><p>There is no sign-in on this site. If we ever add one, it will use BioLock only, with no passwords.</p>
 <h2>Hosting</h2><p>This site is served by Cloudflare, which processes standard request data to deliver and protect it.</p></section>"""
     write(os.path.join(OUT, "privacy", "index.html"), pg("Privacy | Rootward Gardens", "How Rootward Gardens handles privacy.", priv, "/privacy/"))
     nf = '<section class="hero" style="grid-template-columns:1fr"><div><h1 class="sm">Page not found</h1><p class="lede">That page doesn’t exist.</p><a class="btn" href="/">Go home</a></div></section>'

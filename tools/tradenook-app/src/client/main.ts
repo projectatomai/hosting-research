@@ -1,7 +1,7 @@
 // Tradenook market: the whole website in one small TypeScript app. Open source (Unlicense).
 import qrcode from 'qrcode-generator';
 import { api, ApiError, type Config, type Listing, type Me, type PublicUser, type Trade, type Trust } from './api.ts';
-import { createPasskey, getPasskey, passkeysSupported } from './passkey.ts';
+import { createBioLock, getBioLock, bioLockSupported } from './biolock.ts';
 import * as wallet from './wallet.ts';
 
 const app = document.getElementById('app')!;
@@ -48,7 +48,7 @@ async function busy(btn: HTMLButtonElement | null, fn: () => Promise<void>): Pro
   if (btn) { btn.disabled = true; btn.textContent = 'Working…'; }
   try { await fn(); } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
-    flash(/NotAllowedError|cancel|timed out/i.test(msg) ? 'The passkey step was cancelled. Try again when you’re ready.' : msg);
+    flash(/NotAllowedError|cancel|timed out/i.test(msg) ? 'The BioLock key step was cancelled. Try again when you’re ready.' : msg);
   } finally { if (btn && btn.isConnected) { btn.disabled = false; btn.textContent = label!; } }
 }
 function on(sel: string, ev: string, fn: (e: Event, el: HTMLElement) => void): void {
@@ -257,15 +257,15 @@ async function viewSell(): Promise<void> {
 
 async function viewSignIn(): Promise<void> {
   if (me) { go('#/me'); return; }
-  const ok = passkeysSupported();
+  const ok = bioLockSupported();
   app.innerHTML = `<div class="auth">
-    <h1>Sign in with a passkey</h1>
+    <h1>Sign in with BioLock</h1>
     <p class="lede">Your face, fingerprint or screen lock is your key. No passwords, no email, nothing to remember.</p>
-    ${ok ? '' : '<p class="warn">This browser doesn’t support passkeys. Try a recent Chrome, Safari, Edge or Firefox.</p>'}
+    ${ok ? '' : '<p class="warn">This browser doesn’t support BioLock keys. Try a recent Chrome, Safari, Edge or Firefox.</p>'}
     <div class="two">
       <div class="box"><h3>I’m new here</h3>
-        <form id="reg"><label class="fld"><span>Name neighbors will see</span><input name="name" maxlength="40" required placeholder="Sam R."></label><button class="pill">Create my passkey</button></form></div>
-      <div class="box"><h3>I’ve been here before</h3><p class="mut">Use the passkey you made on Tradenook.</p><button class="pill" id="login">Sign in</button></div>
+        <form id="reg"><label class="fld"><span>Name neighbors will see</span><input name="name" maxlength="40" required placeholder="Sam R."></label><button class="pill">Set up BioLock</button></form></div>
+      <div class="box"><h3>I’ve been here before</h3><p class="mut">Use the BioLock key you made on Tradenook.</p><button class="pill" id="login">Sign in</button></div>
     </div></div>`;
   const after = (): void => { const h = sessionStorage.getItem('tn_after'); sessionStorage.removeItem('tn_after'); go(h && h !== '#/signin' ? h : '#/'); };
   $('#reg').addEventListener('submit', (e) => {
@@ -273,7 +273,7 @@ async function viewSignIn(): Promise<void> {
     const name = (new FormData(e.target as HTMLFormElement).get('name') as string).trim();
     busy((e.target as HTMLFormElement).querySelector('button'), async () => {
       const s = await api<{ cid: string; options: any }>('/auth/register/start', { name });
-      const cred = await createPasskey(s.options);
+      const cred = await createBioLock(s.options);
       await api('/auth/register/finish', { cid: s.cid, ...cred });
       await loadMe();
       flash(`Welcome, ${name}! Next, set up your wallet.`, 'ok');
@@ -283,7 +283,7 @@ async function viewSignIn(): Promise<void> {
   const lb = $<HTMLButtonElement>('#login');
   lb.addEventListener('click', () => busy(lb, async () => {
     const s = await api<{ cid: string; options: any }>('/auth/login/start', {});
-    const r = await getPasskey(s.options);
+    const r = await getBioLock(s.options);
     await api('/auth/login/finish', { cid: s.cid, ...r.body });
     await loadMe();
     flash('Signed in.', 'ok');
@@ -298,7 +298,7 @@ async function viewWallet(): Promise<void> {
     app.innerHTML = `<h1>Your wallet</h1>
     <p class="lede">Every trade is paid in Bitcoin. While we test, the market runs on Bitcoin signet: test coins with no value.</p>
     <div class="two">
-      <div class="box"><h3>Create a wallet for me</h3><p>We make a wallet right here in your browser and lock its backup with your passkey. We store only the locked box and can never open it. No recovery words to write down.</p><button class="pill" id="mk">Create my wallet</button></div>
+      <div class="box"><h3>Create a wallet for me</h3><p>We make a wallet right here in your browser and lock its backup with your BioLock. We store only the locked box and can never open it. No recovery words to write down.</p><button class="pill" id="mk">Create my wallet</button></div>
       <form class="box" id="own"><h3>Use my own wallet</h3><p>Paste a receiving address from a wallet you already use. For testing, it must be a signet address starting with tb1.</p><label class="fld"><span>Your address</span><input name="address" required placeholder="tb1q…" autocomplete="off" spellcheck="false"></label><button class="pill ghost">Use this address</button></form>
     </div>`;
     const mk = $<HTMLButtonElement>('#mk');
@@ -306,7 +306,7 @@ async function viewWallet(): Promise<void> {
       const r = await wallet.createWallet();
       await api('/wallet', { kind: 'mine', address: r.address });
       await loadMe();
-      flash(r.where === 'passkey' ? 'Your wallet is ready and locked with your passkey.' : 'Your wallet is ready. This browser can’t lock it with a passkey, so it lives on this device only.', 'ok');
+      flash(r.where === 'biolock' ? 'Your wallet is ready and locked with your BioLock.' : 'Your wallet is ready. This browser can’t lock it with BioLock, so it lives on this device only.', 'ok');
       const h = sessionStorage.getItem('tn_after'); sessionStorage.removeItem('tn_after');
       if (h) go(h); else route();
     }));
@@ -332,7 +332,7 @@ async function viewWallet(): Promise<void> {
       <p class="mut small">Need test coins? Get free ones from a <a href="https://signetfaucet.com" target="_blank" rel="noopener">signet faucet</a>.</p></div>
     <div class="box"><h3>Receive</h3><div class="qr">${qrSvg('bitcoin:' + u.walletAddress)}</div><p class="addr">${esc(u.walletAddress)}</p><button class="pill ghost" id="cp">Copy address</button></div>
   </div>
-  ${mine ? `<form class="box" id="send"><h3>Send</h3><p class="mut">Your passkey unlocks the wallet for each payment.</p>
+  ${mine ? `<form class="box" id="send"><h3>Send</h3><p class="mut">Your BioLock unlocks the wallet for each payment.</p>
     <div class="row2"><label class="fld"><span>To address</span><input name="to" required placeholder="tb1q…" spellcheck="false"></label>
     <label class="fld"><span>Amount (sats)</span><input name="sats" inputmode="numeric" required></label></div><button class="pill">Send</button></form>`
     : `<div class="box"><p>This is your own wallet. Send from the wallet app you use.</p></div>`}
