@@ -11,7 +11,7 @@ import html, os, re, sys, uuid
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'domain-sites', 'faithwell.ai'))
 NS = uuid.UUID('0c7b1e5a-7f3d-4f0e-8a41-faith0000000'.replace('faith', 'fa17a'))
-PAGES = ['choice', 'money', 'fear', 'question-everything', 'love-for-all', 'conservation', 'animals', 'body',
+PAGES = ['choice', 'money', 'fear', 'parks', 'question-everything', 'love-for-all', 'conservation', 'animals', 'body',
          'seven-deadly-sins', 'what-we-stand-for', 'your-church', 'giving', 'prayer-groups']
 CAT = 'faithwell-lessons'
 

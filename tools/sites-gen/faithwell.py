@@ -239,6 +239,7 @@ def giving():
 <section class="sec split"><div><h2>Where a tithe usually goes</h2><p>Surveys of church budgets find that staff pay is usually the biggest cost, often around half of everything given, with buildings and upkeep next. That leaves a small share for helping people outside the church walls.</p>
 <p>That isn’t wrong, but it isn’t what most people picture when they give. You can give in a way where the money reaches the hungry, the sick and the lonely directly.</p></div>
 <div>{verse("Let each man give according as he has determined in his heart; not grudgingly, or under compulsion; for God loves a cheerful giver.", "2 Corinthians 9:7")}</div></section>
+<section class="sec"><h2>Give to our parks and public land</h2><p class="sub">This is where we believe your giving should go first: preserving our national parks and public land, and keeping every park free for everyone, not just citizens. <a href="/parks/">Read why</a>.</p></section>
 <section class="sec"><h2>How we check every cause</h2><p class="sub">We list only causes that pass all seven checks. No exceptions, and we check again every year.</p>
 <ol class="check">{vet}</ol></section>
 <section class="sec"><h2>Causes that passed</h2>{listed}</section>
@@ -520,6 +521,29 @@ def choice_page():
           "/choice/", "We value life and we are fully pro-choice: people decide and live with the consequences. We encourage birth control, awareness and sexual health education from an early age.")
 
 
+def parks_page():
+    teach("Our parks and public land", "Parks and public land",
+          "God made the land for everyone. Go out and visit your national parks, forests and wild places. And when you give, give here: to preserving our parks and public land, and to keeping it free for everyone.",
+          [("The earth is Yahweh’s, with its fullness; the world, and those who dwell in it.", "Psalm 24:1"),
+           ("Yahweh God took the man, and put him into the garden of Eden to cultivate and keep it.", "Genesis 2:15")],
+          [("Go visit", "Wild places heal the body and the soul. Nothing on earth preaches like a mountain, a canyon or a quiet forest.", [
+              ("Visit a national park.", "Go this year. Take your family, your friends or your prayer group."),
+              ("Start close to home.", "State parks, forests, trails, lakes and beaches are public land too."),
+              ("Leave no trace.", "Take nothing but pictures, leave nothing but footprints, and stay on the trail."),
+              ("Pray outside.", "Some of the best church there is happens under the open sky.")]),
+           ("Give here", "This is where we believe your giving should go.", [
+              ("Give to our parks.", "Support the upkeep, protection and care of national and state parks."),
+              ("Give to preserving public land.", "Help protect forests, wetlands, prairies, rivers and wildlife habitat so they stay wild and shared."),
+              ("Give your time too.", "Join a trail cleanup or a tree planting on public land."),
+              ("Everybody should give.", "Parks belong to all of us, so all of us should help keep them.")]),
+           ("Free for everyone", "We believe every park should be free to enter, for everyone.", [
+              ("No entry fees.", "No one should have to pay to stand on land that already belongs to all of us."),
+              ("Everyone, not just citizens.", "Visitors from anywhere in the world are welcome. God’s creation has no border fee."),
+              ("Supported by all of us.", "Fund the parks through everyone’s giving and public support, not tickets at the gate."),
+              ("Keep public land public.", "Never sell it off. Once it’s gone, it’s gone for good.")])],
+          "/parks/", "Visit your national parks, give to preserving parks and public land, and keep every park free for everyone, not just citizens.")
+
+
 def love_page():
     teach("Love for everyone", "Love for everyone",
           "Jesus gave us one commandment above the rest: love one another as He loved us. That means everyone, with no exceptions. Gay, lesbian, bisexual, transgender and queer people are God’s children, made in His image, and fully welcome here, just as they are.",
@@ -752,6 +776,7 @@ def teachings():
              ("/choice/", "Life and choice", "We value life and we are fully pro-choice. We encourage birth control and early, honest sex education."),
              ("/fear/", "Face your fears", "Name what you are truly afraid of, ask if it is rational, and don’t trust your first answer."),
              ("/your-church/", "Is your church good for you?", "Signs of a good church, and when it is time to leave."),
+             ("/parks/", "Our parks and public land", "Visit your parks, give to preserving public land, and keep every park free for everyone."),
              ("/giving/", "Give to God’s work", "Why we recommend giving straight to vetted, volunteer-run causes."),
              ("/what-we-stand-for/", "What we stand for", "Peace and an end to nuclear weapons, and every good thing we stand for.")]
     cards = "".join(f'<a class="card" href="{h}" style="text-decoration:none"><h3>{esc(t)}</h3><p>{esc(d)}</p></a>' for h, t, d in items)
@@ -860,5 +885,5 @@ def assets():
 
 
 if __name__ == "__main__":
-    assets(); home(); sermons_page(); groups(); groups_page(); unlock_page(); giving(); your_church(); conservation(); animals(); body_page(); question_page(); love_page(); fear_page(); choice_page(); sins_page(); money_page(); teachings(); stand(); start(); research(); privacy()
+    assets(); home(); sermons_page(); groups(); groups_page(); unlock_page(); giving(); your_church(); conservation(); animals(); body_page(); question_page(); love_page(); fear_page(); parks_page(); choice_page(); sins_page(); money_page(); teachings(); stand(); start(); research(); privacy()
     print("built", OUT)
