@@ -1,12 +1,12 @@
 /* Live money widget: U.S. debt, Bitcoin and the dollar, side by side. Theme with the --ml-* variables. */
 .money-live{--ml-card:var(--ml-bg,rgba(127,127,127,.06));--ml-text:var(--ml-ink,currentColor);--ml-soft:var(--ml-muted,rgba(127,127,127,.95));--ml-rule:var(--ml-line,rgba(127,127,127,.25));--ml-red:var(--ml-down,#c0392b);--ml-green:var(--ml-up,#2e8b57);--ml-gold:var(--ml-accent,#c98a1b);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin:24px 0;color:var(--ml-text)}
 .money-live *{box-sizing:border-box}
-.ml-card{background:var(--ml-card);border:1px solid var(--ml-rule);border-radius:16px;padding:18px 18px 14px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.ml-card{container-type:inline-size;background:var(--ml-card);border:1px solid var(--ml-rule);border-radius:16px;padding:18px 18px 14px;min-width:0;display:flex;flex-direction:column;gap:6px}
 .ml-k{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ml-soft);display:flex;align-items:center;gap:8px}
 .ml-live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ml-red);animation:ml-pulse 1.6s infinite}
 .ml-card.btc .ml-live{background:var(--ml-gold)}.ml-card.usd .ml-live{display:none}
 @keyframes ml-pulse{0%,100%{opacity:1}50%{opacity:.25}}
-.ml-big{font-variant-numeric:tabular-nums;font-weight:700;font-size:clamp(1.25rem,4.4vw,1.75rem);line-height:1.15;overflow-wrap:anywhere;transition:color .6s}
+.ml-big{font-variant-numeric:tabular-nums;font-weight:700;font-size:clamp(1rem,8.4cqi,1.75rem);line-height:1.15;white-space:nowrap;transition:color .6s}
 .ml-big.up{color:var(--ml-green)}.ml-big.down{color:var(--ml-red)}
 .ml-sub{font-size:.9rem;color:var(--ml-soft);line-height:1.4}
 .ml-svg{width:100%;height:auto;display:block;margin-top:6px;overflow:visible}
