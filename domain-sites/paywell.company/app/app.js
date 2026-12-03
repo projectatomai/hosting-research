@@ -21,7 +21,7 @@ const colorFor = (id) => COLORS[[...String(id)].reduce((a, c) => a + c.charCodeA
 
 let S = null;          // summary from the server
 let price = 0;         // USD per BTC
-let wallet = null;     // { w, words } in memory only, after passkey unlock
+let wallet = null;     // { w, words } in memory only, after BioLock key unlock
 let chainState = null; // last wallet sync
 let cur = 'home', curCh = 'general', chatTimer = null, lastMsg = 0, chatMsgs = [];
 let lastCred = null;   // credential id used this session (for the vault)
@@ -35,12 +35,12 @@ async function api(path, body) {
 }
 async function loadPrice() { try { const j = await api('/api/chain/price'); price = j.usd || 0; } catch (e) {} }
 
-// ---------- Passkeys (WebAuthn) with the PRF extension for the wallet lock ----------
+// ---------- BioLock keys (WebAuthn) with the PRF extension for the wallet lock ----------
 let PRF_IN = null;
 async function prfIn() { if (!PRF_IN) PRF_IN = new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode('paywell-wallet-vault-v1'))); return PRF_IN; }
-const passkeysOk = () => !!(window.PublicKeyCredential && navigator.credentials && navigator.credentials.create);
+const bioLockOk = () => !!(window.PublicKeyCredential && navigator.credentials && navigator.credentials.create);
 
-async function createPasskey(name) {
+async function createBioLock(name) {
   const { challenge, rpId } = await api('/api/app/challenge', {});
   const cred = await navigator.credentials.create({ publicKey: {
     challenge: unb64u(challenge), rp: { id: rpId, name: 'Paywell' },
@@ -57,7 +57,7 @@ async function createPasskey(name) {
     prfOn: !!(ext.prf && ext.prf.enabled),
   };
 }
-async function getPasskey(allowId) {
+async function getBioLock(allowId) {
   const { challenge, rpId } = await api('/api/app/challenge', {});
   const pk = { challenge: unb64u(challenge), rpId, userVerification: 'required', timeout: 120000, extensions: { prf: { eval: { first: await prfIn() } } } };
   if (allowId) pk.allowCredentials = [{ type: 'public-key', id: unb64u(allowId) }];
@@ -69,13 +69,13 @@ async function getPasskey(allowId) {
     prf: ext.prf && ext.prf.results && ext.prf.results.first ? new Uint8Array(ext.prf.results.first) : null,
   };
 }
-function passkeyError(e) {
-  if (e && e.name === 'NotAllowedError') return 'The passkey step was cancelled or timed out. Try again.';
-  if (e && e.name === 'InvalidStateError') return 'This device already has a Paywell passkey. Use “Sign in” instead.';
+function bioLockError(e) {
+  if (e && e.name === 'NotAllowedError') return 'The BioLock key step was cancelled or timed out. Try again.';
+  if (e && e.name === 'InvalidStateError') return 'This device already has a Paywell BioLock key. Use “Sign in” instead.';
   return (e && e.message) || 'Something went wrong. Try again.';
 }
 
-// ---------- Wallet lock: AES-GCM key from the passkey's PRF secret (HKDF), same as everywhere else in Paywell ----------
+// ---------- Wallet lock: AES-GCM key from the BioLock key's PRF secret (HKDF), same as everywhere else in Paywell ----------
 async function hkdf(prf, salt, info) {
   const k = await crypto.subtle.importKey('raw', prf, 'HKDF', false, ['deriveBits']);
   return new Uint8Array(await crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt: salt.length ? salt : new Uint8Array(32), info: enc.encode(info) }, k, 256));
@@ -94,7 +94,7 @@ async function vaultOpen(credId, prf) {
   return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: box.slice(0, 12), additionalData: enc.encode(credId) }, key, box.slice(12)));
 }
 async function unlockWallet(cred) {
-  if (!cred.prf) throw new Error('This browser’s passkeys can’t open a locked wallet yet. Try Chrome or Safari, or use your own wallet.');
+  if (!cred.prf) throw new Error('This browser’s BioLock keys can’t open a locked wallet yet. Try Chrome or Safari, or use your own wallet.');
   const words = await vaultOpen(cred.payload.id, cred.prf);
   wallet = { w: PWW.open(words) };
   return wallet;
@@ -118,20 +118,20 @@ function gate(msg) {
   if (setup) return setupScreen(setup);
   panel().innerHTML = '<div class="signin"><h2>Paywell team app</h2><p class="small">Sign in with your face, fingerprint or screen lock. No username or password.</p>' +
     (msg ? '<p class="err" role="alert">' + esc(msg) + '</p>' : '') +
-    (passkeysOk() ? '<button class="btn" type="button" data-act="signin">Sign in with passkey</button>' : '<p class="note">This browser doesn’t support passkeys. Try a recent Chrome, Safari, Edge or Firefox.</p>') +
+    (bioLockOk() ? '<button class="btn" type="button" data-act="signin">Sign in with BioLock</button>' : '<p class="note">This browser doesn’t support BioLock keys. Try a recent Chrome, Safari, Edge or Firefox.</p>') +
     '<div class="or"><span>or</span></div>' +
-    '<form class="fm" id="startteam"><h3>Start a test team</h3><p class="small">Try everything for real: passkey sign-in, ratings, peer reviews, scores, tiers, team chat and a Bitcoin wallet on the test network. Test coins have no value and no real money moves.</p>' +
+    '<form class="fm" id="startteam"><h3>Start a test team</h3><p class="small">Try everything for real: BioLock sign-in, ratings, peer reviews, scores, tiers, team chat and a Bitcoin wallet on the test network. Test coins have no value and no real money moves.</p>' +
     '<label for="sname">Your first name</label><input id="sname" required maxlength="40" autocomplete="given-name">' +
     '<label for="steam">Team name</label><input id="steam" required maxlength="60" placeholder="e.g. Maple Street Bakery">' +
-    '<button class="btn o" type="submit">Create my passkey and team</button></form>' +
+    '<button class="btn o" type="submit">Set up BioLock and team</button></form>' +
     '<p class="small">Joining a team? Open the setup link your team sent you.</p></div>';
 }
 async function setupScreen(token) {
   panel().innerHTML = '<div class="signin"><p class="small">Checking your setup link…</p></div>';
   try {
     const s = await api('/api/app/setup', { token });
-    panel().innerHTML = '<div class="signin"><h2>Welcome, ' + esc(s.name) + '</h2><p class="small">You’ve been added to <b>' + esc(s.team) + '</b>. Save a passkey on this device and your face, fingerprint or screen lock becomes your sign-in.</p>' +
-      '<p class="err" id="serr" role="alert"></p><button class="btn" type="button" data-act="join" data-token="' + esc(token) + '" data-name="' + esc(s.name) + '">Create my passkey</button></div>';
+    panel().innerHTML = '<div class="signin"><h2>Welcome, ' + esc(s.name) + '</h2><p class="small">You’ve been added to <b>' + esc(s.team) + '</b>. Set up BioLock on this device and your face, fingerprint or screen lock becomes your sign-in.</p>' +
+      '<p class="err" id="serr" role="alert"></p><button class="btn" type="button" data-act="join" data-token="' + esc(token) + '" data-name="' + esc(s.name) + '">Set up BioLock</button></div>';
   } catch (e) {
     history.replaceState(null, '', '/app/');
     gate(e.message);
@@ -141,7 +141,7 @@ async function setupScreen(token) {
 function payoutScreen(note) {
   panel().innerHTML = '<form class="fm signin wide" id="payoutf"><h2>Where should your Bitcoin go?</h2><p class="small">Your daily Bitcoin bonus needs a wallet. You can change this any time.</p>' +
     (note ? '<p class="err" role="alert">' + esc(note) + '</p>' : '') +
-    '<label class="choice"><input type="radio" name="pm" value="paywell" checked><span><b>Create a wallet for me</b><span class="small">Easiest. Made right here with your account, and your passkey locks its backup. Nothing to write down.</span></span></label>' +
+    '<label class="choice"><input type="radio" name="pm" value="paywell" checked><span><b>Create a wallet for me</b><span class="small">Easiest. Made right here with your account, and your BioLock locks its backup. Nothing to write down.</span></span></label>' +
     '<label class="choice"><input type="radio" name="pm" value="own"><span><b>Use my own wallet</b><span class="small">Paste the address of a wallet you already have. Bonuses go straight there.</span></span></label>' +
     '<div id="ownbox" hidden><label for="oaddr">Your Bitcoin wallet address</label><input id="oaddr" autocomplete="off" spellcheck="false" placeholder="tb1… while in test mode"></div>' +
     '<button class="btn" type="submit">Continue</button></form>';
@@ -181,15 +181,15 @@ const views = {
   take() {
     const need = S.me.payout === 'paywell' && !wallet;
     return '<div class="pg"><div><h2>Get paid</h2><p class="small">Show this to the customer. They scan it, or tap it on Android, and pay from any Bitcoin wallet. Shown in dollars. No tip screen, ever.</p></div>' +
-      (need ? '<div class="tile"><p>Unlock your wallet first so we know where the payment goes.</p><button class="btn" data-act="unlock">Unlock wallet with passkey</button></div>' :
+      (need ? '<div class="tile"><p>Unlock your wallet first so we know where the payment goes.</p><button class="btn" data-act="unlock">Unlock wallet with BioLock</button></div>' :
       '<form class="tile fm" id="takef"><label for="tamt">Amount (dollars)</label><input id="tamt" inputmode="decimal" placeholder="25.00"><label for="tfor">For</label><input id="tfor" maxlength="60" placeholder="e.g. Dog grooming"><button class="btn" type="submit">Show payment code</button></form>') +
       '<div id="tbox"></div></div>';
   },
   wallet() {
     const own = S.me.payout === 'own';
-    let h = '<div class="pg"><div class="tile"><h3>Where your daily bonus goes</h3><div class="row"><div class="l">' + (own ? '<b>Your own wallet</b><span class="mono">' + esc(S.me.payoutAddr) + '</span>' : '<b>Your Paywell wallet</b><span>Made with your account. Your passkey locks its backup; we can’t open it.</span>') + '</div><div class="r"><button class="btn o sm" data-act="payout">Change</button></div></div></div>';
+    let h = '<div class="pg"><div class="tile"><h3>Where your daily bonus goes</h3><div class="row"><div class="l">' + (own ? '<b>Your own wallet</b><span class="mono">' + esc(S.me.payoutAddr) + '</span>' : '<b>Your Paywell wallet</b><span>Made with your account. Your BioLock locks its backup; we can’t open it.</span>') + '</div><div class="r"><button class="btn o sm" data-act="payout">Change</button></div></div></div>';
     if (!own || wallet) {
-      if (!wallet) h += '<div class="tile"><h3>Wallet</h3><p>Locked. Your passkey opens it.</p><button class="btn" data-act="unlock">Unlock wallet with passkey</button><p class="err" id="werr" role="alert"></p></div>';
+      if (!wallet) h += '<div class="tile"><h3>Wallet</h3><p>Locked. Your BioLock opens it.</p><button class="btn" data-act="unlock">Unlock wallet with BioLock</button><p class="err" id="werr" role="alert"></p></div>';
       else {
         const st = chainState;
         h += '<div class="tile"><h3>Wallet balance</h3><div class="usd big">' + (st ? usdSats(st.balance) : '…') + '</div><p>' + (st ? st.balance.toLocaleString() + ' sats on the test network' + (price ? ' · ' + usd(Math.round(price * 100)) + ' per BTC' : '') : 'Checking the network…') + '</p></div>' +
@@ -211,14 +211,14 @@ const views = {
     let h = '<div class="pg"><div><h2>' + esc(S.org.name) + '</h2><p class="small">Three tiers: Explorer (1 share), Builder (1½), Guide (2). Tiers are reviewed every three months.</p></div><div class="tile">' +
       S.team.map((m) => '<div class="row"><div class="l"><b>' + esc(m.name) + (m.id === S.me.id ? ' (you)' : '') + '</b><span>' + esc(S.tiers[m.tier].name) + '</span></div><div class="r">' +
         (S.me.admin && m.id !== S.me.id ? '<select data-tier="' + esc(m.id) + '" aria-label="Tier for ' + esc(m.name) + '">' + [1, 2, 3].map((t) => '<option value="' + t + '"' + (t === m.tier ? ' selected' : '') + '>' + S.tiers[t].name + '</option>').join('') + '</select>' : tierChip(m.tier)) + '</div></div>').join('') + '</div>';
-    if (S.me.admin) h += '<form class="tile fm" id="invitef"><h3>Add a teammate</h3><p>Makes a one-time setup link (good for 24 hours). Send it only to them, by text or email. Opening it lets them save a passkey and join.</p><label for="iname">Their first name</label><input id="iname" required maxlength="40"><label for="itier">Tier</label><select id="itier"><option value="1">Explorer</option><option value="2">Builder</option><option value="3">Guide</option></select><button class="btn" type="submit">Make setup link</button><div id="iout"></div></form>';
+    if (S.me.admin) h += '<form class="tile fm" id="invitef"><h3>Add a teammate</h3><p>Makes a one-time setup link (good for 24 hours). Send it only to them, by text or email. Opening it lets them set up BioLock and join.</p><label for="iname">Their first name</label><input id="iname" required maxlength="40"><label for="itier">Tier</label><select id="itier"><option value="1">Explorer</option><option value="2">Builder</option><option value="3">Guide</option></select><button class="btn" type="submit">Make setup link</button><div id="iout"></div></form>';
     return h + '</div>';
   },
   security() {
     return '<div class="pg"><div><h2>Security</h2></div><div class="tile">' +
-      '<div class="check"><i>✓</i><div><b>Passkey sign-in</b><div class="small">Your face, fingerprint or screen lock is your sign-in. No username, no password, nothing to steal or forget.</div></div></div>' +
-      '<div class="check"><i>✓</i><div><b>Wallet locked by your passkey</b><div class="small">Your wallet’s backup is locked on your device before it reaches us. We store it but can’t open it. Nothing to write down.</div></div></div>' +
-      '<div class="check"><i>✓</i><div><b>Confirm before money moves</b><div class="small">Sending, and changing where your bonus goes, always asks for your passkey again.</div></div></div>' +
+      '<div class="check"><i>✓</i><div><b>BioLock sign-in</b><div class="small">Your face, fingerprint or screen lock is your sign-in. No username, no password, nothing to steal or forget.</div></div></div>' +
+      '<div class="check"><i>✓</i><div><b>Wallet locked by your BioLock</b><div class="small">Your wallet’s backup is locked on your device before it reaches us. We store it but can’t open it. Nothing to write down.</div></div></div>' +
+      '<div class="check"><i>✓</i><div><b>Confirm before money moves</b><div class="small">Sending, and changing where your bonus goes, always asks for your BioLock again.</div></div></div>' +
       '<div class="check"><i>✓</i><div><b>Reviews stay in your team</b><div class="small">Only signed-in members of your own team can see your team’s ratings and reviews.</div></div></div>' +
       '</div><p><button class="btn o" data-act="signout">Sign out</button></p><div class="note">We will never ask for a setup link or recovery words, by phone, text, email or in person. Anyone who asks is trying to steal from you.</div></div>';
   },
@@ -263,7 +263,7 @@ function receiveBox() {
   $('#wbox').innerHTML = '<div class="tile center"><h3>Your receive address</h3><div class="qrbox">' + PWW.qrSvg('bitcoin:' + a) + '</div><p class="mono">' + esc(a) + '</p><button class="btn o sm" data-copy="' + esc(a) + '">Copy address</button></div>';
 }
 function sendBox() {
-  $('#wbox').innerHTML = '<form class="tile fm" id="sendf"><h3>Send Bitcoin</h3><label for="sto">To address</label><input id="sto" autocomplete="off" spellcheck="false" placeholder="tb1…"><label for="samt">Amount (dollars)</label><input id="samt" inputmode="decimal" placeholder="5.00"><p class="small" id="sout"></p><button class="btn" type="submit">Review and confirm with passkey</button><p class="err" role="alert" id="serr"></p><p class="small">Bitcoin payments can’t be undone. Check the address and amount.</p></form>';
+  $('#wbox').innerHTML = '<form class="tile fm" id="sendf"><h3>Send Bitcoin</h3><label for="sto">To address</label><input id="sto" autocomplete="off" spellcheck="false" placeholder="tb1…"><label for="samt">Amount (dollars)</label><input id="samt" inputmode="decimal" placeholder="5.00"><p class="small" id="sout"></p><button class="btn" type="submit">Review and confirm with BioLock</button><p class="err" role="alert" id="serr"></p><p class="small">Bitcoin payments can’t be undone. Check the address and amount.</p></form>';
 }
 
 // ---------- Events ----------
@@ -280,23 +280,23 @@ document.addEventListener('click', async (e) => {
   try {
     if (act === 'gifs') { const g = $('#gifs'); g.hidden = !g.hidden; return; }
     if (act === 'signin') {
-      t.disabled = true; t.textContent = 'Waiting for your passkey…';
-      const c = await getPasskey();
+      t.disabled = true; t.textContent = 'Waiting for your BioLock…';
+      const c = await getBioLock();
       await api('/api/app/login', { credential: c.payload });
       S = await api('/api/app/me');
       if (S.me.payout === 'paywell' && c.prf) { try { await unlockWallet(c); } catch (x) {} }
       cur = 'home'; render(); loadPrice(); return;
     }
     if (act === 'join') {
-      t.disabled = true; t.textContent = 'Waiting for your passkey…';
-      const c = await createPasskey(t.dataset.name);
+      t.disabled = true; t.textContent = 'Waiting for your BioLock…';
+      const c = await createBioLock(t.dataset.name);
       await api('/api/app/register', { credential: c.payload, setup: t.dataset.token });
       history.replaceState(null, '', '/app/');
       await afterSignup(c);
       return;
     }
     if (act === 'unlock') {
-      const c = await getPasskey();
+      const c = await getBioLock();
       await unlockWallet(c);
       chainState = null; render(); refreshWallet(); return;
     }
@@ -306,7 +306,7 @@ document.addEventListener('click', async (e) => {
     if (act === 'payout') { payoutScreen(); return; }
     if (act === 'signout') { await api('/api/app/logout', {}); S = null; wallet = null; chainState = null; gate(); return; }
   } catch (x) {
-    const msg = passkeyError(x);
+    const msg = bioLockError(x);
     const where = $('#werr') || $('#serr');
     if (S && !where) { alertBox(msg); } else if (where) where.textContent = msg; else gate(msg);
   }
@@ -339,7 +339,7 @@ document.addEventListener('submit', async (e) => {
     if (f.id === 'startteam') {
       const name = $('#sname').value.trim(), team = $('#steam').value.trim();
       if (!name || !team) return fail('Add your first name and a team name.');
-      const c = await createPasskey(name);
+      const c = await createBioLock(name);
       await api('/api/app/register', { credential: c.payload, name, team });
       await afterSignup(c);
       return;
@@ -349,18 +349,18 @@ document.addEventListener('submit', async (e) => {
       if (mode === 'own') {
         const addr = $('#oaddr').value.trim();
         if (!PWW.validAddress(addr)) return fail('That doesn’t look like a test-network Bitcoin address (they start with tb1).');
-        const c = await getPasskey();
+        const c = await getBioLock();
         await api('/api/app/payout', { mode: 'own', addr, credential: c.payload });
       } else {
-        // Make the wallet here, lock its backup with the passkey and store the locked copy with us.
+        // Make the wallet here, lock its backup with the BioLock key and store the locked copy with us.
         let c = window._signupCred && window._signupCred.prf ? window._signupCred : null;
-        if (!c) c = await getPasskey();
-        if (!c.prf) return fail('This browser’s passkeys can’t lock a wallet backup yet. Choose “Use my own wallet”, or try Chrome or Safari.');
+        if (!c) c = await getBioLock();
+        if (!c.prf) return fail('This browser’s BioLock keys can’t lock a wallet backup yet. Choose “Use my own wallet”, or try Chrome or Safari.');
         let words = null;
         try { words = await vaultOpen(c.payload.id, c.prf); } catch (x) { words = PWW.newWords(); await vaultSave(c.payload.id, c.prf, words); }
         wallet = { w: PWW.open(words) };
         const body = { mode: 'paywell', walletAddr: wallet.w.address(0) };
-        if (S.me.payout === 'own') { const c2 = await getPasskey(c.payload.id); body.credential = c2.payload; }
+        if (S.me.payout === 'own') { const c2 = await getBioLock(c.payload.id); body.credential = c2.payload; }
         await api('/api/app/payout', body);
       }
       window._signupCred = null;
@@ -399,8 +399,8 @@ document.addEventListener('submit', async (e) => {
       const rate = Math.max(1, Math.ceil(fees['3'] || 2));
       if (!chainState) chainState = await PWW.sync(wallet.w);
       const tx = PWW.buildPayment(wallet.w, chainState, to, sats, rate);
-      if (!confirm('Send ' + usd(Math.round(dollars * 100)) + ' (' + sats.toLocaleString() + ' test sats) plus a network fee of about ' + usdSats(tx.fee) + '? You’ll confirm with your passkey next.')) { btn.disabled = false; return; }
-      await getPasskey(lastCred || undefined); // a fresh face, fingerprint or screen-lock check before money moves
+      if (!confirm('Send ' + usd(Math.round(dollars * 100)) + ' (' + sats.toLocaleString() + ' test sats) plus a network fee of about ' + usdSats(tx.fee) + '? You’ll confirm with your BioLock next.')) { btn.disabled = false; return; }
+      await getBioLock(lastCred || undefined); // a fresh face, fingerprint or screen-lock check before money moves
       const r = await fetch('/api/chain/tx', { method: 'POST', body: tx.hex }).then((x) => x.json());
       if (r.error) return fail('The network didn’t take it: ' + r.error);
       $('#wbox').innerHTML = '<div class="tile center"><div class="big-ok">✓</div><h3>Sent</h3><p class="mono small">' + esc(r.txid) + '</p></div>';
@@ -415,7 +415,7 @@ document.addEventListener('submit', async (e) => {
       const v = $('#sayin').value.trim(); if (!v) { btn.disabled = false; return; }
       $('#sayin').value = ''; await pollChat(v); btn.disabled = false; $('#sayin').focus(); return;
     }
-  } catch (x) { fail(passkeyError(x)); }
+  } catch (x) { fail(bioLockError(x)); }
 });
 document.addEventListener('click', async (e) => {
   const b = e.target.closest('#nfcw'); if (!b) return;

@@ -1,10 +1,10 @@
 // Paywell team app API (paywell.company/api/app/* and /api/chain/*). Open source, public domain.
 //
-// TEST MODE: everything works for real (passkey accounts, teams, setup links, customer ratings, peer reviews,
+// TEST MODE: everything works for real (BioLock key accounts, teams, setup links, customer ratings, peer reviews,
 // scores, tiers, daily bonus amounts, team chat, a Bitcoin wallet on the signet test network) but no real money
 // moves. Daily bonuses are worked out and shown; paying them needs a licensed payroll and custody partner first.
 //
-// Sign-in is passkeys only (WebAuthn). We store each passkey's public key, never a password.
+// Sign-in is BioLock only (WebAuthn). We store each BioLock key's public key, never a password.
 // Needs the D1 binding PAYWELL_DB (schema: tools/paywell-gen/schema.sql).
 
 const RP_ID = 'paywell.company';
@@ -70,7 +70,7 @@ function coseToJwk(m) {
   const kty = m.get(1), alg = m.get(3);
   if (kty === 2 && alg === -7) return { kty: 'EC', crv: 'P-256', x: b64u(m.get(-2)), y: b64u(m.get(-3)), alg: 'ES256' };
   if (kty === 3 && alg === -257) return { kty: 'RSA', n: b64u(m.get(-1)), e: b64u(m.get(-2)), alg: 'RS256' };
-  throw new Error('Unsupported passkey type');
+  throw new Error('Unsupported BioLock key type');
 }
 function derToRaw(der) { // ECDSA DER signature -> 64-byte r||s
   let i = 2; if (der[1] & 0x80) i = 2 + (der[1] & 0x7f);
@@ -79,7 +79,7 @@ function derToRaw(der) { // ECDSA DER signature -> 64-byte r||s
 }
 async function checkClientData(db, cdj, type, request) {
   const cd = JSON.parse(new TextDecoder().decode(unb64u(cdj)));
-  if (cd.type !== type) throw new Error('Wrong passkey step');
+  if (cd.type !== type) throw new Error('Wrong BioLock key step');
   const origin = new URL(request.url).origin;
   if (!ORIGINS.includes(cd.origin) && cd.origin !== origin) throw new Error('Wrong website');
   const row = await db.prepare('SELECT exp FROM chal WHERE id=?').bind(cd.challenge).first();
@@ -90,7 +90,7 @@ async function checkClientData(db, cdj, type, request) {
 async function verifyAssertion(db, c, request) {
   await checkClientData(db, c.clientDataJSON, 'webauthn.get', request);
   const cred = await db.prepare('SELECT * FROM creds WHERE id=?').bind(c.id).first();
-  if (!cred) throw new Error('We don’t know this passkey. Use your setup link first.');
+  if (!cred) throw new Error('We don’t know this BioLock key. Use your setup link first.');
   const ad = unb64u(c.authenticatorData);
   const a = parseAuthData(ad);
   if (b64u(a.rpIdHash) !== b64u(await sha256(RP_ID))) throw new Error('Wrong website');
@@ -105,7 +105,7 @@ async function verifyAssertion(db, c, request) {
     const key = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
     ok = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, unb64u(c.signature), data);
   }
-  if (!ok) throw new Error('Passkey check failed.');
+  if (!ok) throw new Error('BioLock key check failed.');
   await db.prepare('UPDATE creds SET counter=?, used=? WHERE id=?').bind(a.counter, Date.now(), c.id).run();
   return cred.person;
 }
@@ -204,7 +204,7 @@ export async function appApi(request, env, path) {
   let b = {};
   if (method === 'POST') { try { b = await request.json(); } catch {} }
   try {
-    // A fresh challenge for any passkey step (5 minutes).
+    // A fresh challenge for any BioLock key step (5 minutes).
     if (path === '/api/app/challenge' && method === 'POST') {
       if (await limited(db, request, 'chal', 60, 6e5)) return json({ error: 'Too many tries. Wait a few minutes.' }, 429);
       const id = rid(32);
@@ -217,7 +217,7 @@ export async function appApi(request, env, path) {
       if (!row || row.used || row.exp < Date.now()) return json({ error: 'This setup link has expired or was already used. Ask your team for a new one.' }, 404);
       return json({ name: row.name, team: row.team });
     }
-    // Create an account with a new passkey: either start a test team, or join one with a setup link.
+    // Create an account with a new BioLock key: either start a test team, or join one with a setup link.
     if (path === '/api/app/register' && method === 'POST') {
       if (await limited(db, request, 'reg', 20, 36e5)) return json({ error: 'Too many new accounts from here. Try again later.' }, 429);
       const c = b.credential || {};
@@ -267,14 +267,14 @@ export async function appApi(request, env, path) {
 
     if (path === '/api/app/me' && method === 'GET') return json(await summary(db, p));
 
-    // Where the daily bonus goes. Changing it needs a fresh passkey check.
+    // Where the daily bonus goes. Changing it needs a fresh BioLock key check.
     if (path === '/api/app/payout' && method === 'POST') {
       const mode = b.mode === 'own' ? 'own' : 'paywell';
       const addr = clean(b.addr, 100);
       if (mode === 'own' && !/^(bc1|tb1)[02-9ac-hj-np-z]{20,90}$|^[13mn2][a-km-zA-HJ-NP-Z1-9]{25,34}$/.test(addr)) throw new Error('That doesn’t look like a Bitcoin address.');
       if (mode === 'own' || p.payout_mode === 'own') {
         const who = await verifyAssertion(db, b.credential || {}, request);
-        if (who !== p.id) throw new Error('Use your own passkey.');
+        if (who !== p.id) throw new Error('Use your own BioLock key.');
       }
       await db.prepare('UPDATE people SET payout_mode=?, payout_addr=? WHERE id=?').bind(mode, mode === 'own' ? addr : (b.walletAddr ? clean(b.walletAddr, 100) : null), p.id).run();
       return json({ ok: true });

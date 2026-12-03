@@ -137,7 +137,7 @@ write("index.html", head("/", "Paywell | Fair pay you can see", "Paywell pays te
 <div class="card"><h3>Team chat</h3><p>Channels for your crew, shout-outs, GIFs and shift swaps. Friendly, not corporate.</p></div>
 <div class="card"><h3>Take payment</h3><p>The customer pays at the kiosk on the counter, then rates the visit right there. Nothing to do on their phone, and no tip screens.</p></div>
 <div class="card"><h3>Daily check-in</h3><p>Rate the teammates you worked with today, in under a minute.</p></div>
-<div class="card"><h3>Passkey sign-in</h3><p>Your face or fingerprint is your login. No usernames, no passwords.</p></div>
+<div class="card"><h3>BioLock sign-in</h3><p>Your face or fingerprint is your login. No usernames, no passwords.</p></div>
 </div>
 <p style="margin-top:22px"><a class="btn" href="/app/">Open the team app</a></p>
 </div>
@@ -222,7 +222,7 @@ write("how-it-works/index.html", head("/how-it-works/", "How Paywell works | Wag
 <li><b>Tap “Dispute”</b><span>Any rating in your app, within 14 days. Say what happened in your own words.</span></li>
 <li><b>The rating is paused</b><span>A disputed rating has no effect on your bonus while it’s reviewed.</span></li>
 <li><b>Someone fair reviews it</b><span>A trained reviewer outside your own team, never someone from your own team.</span></li>
-<li><b>Decision in 5 business days</b><span>You get the reason in writing. If it’s unclear, you win.</span></li>
+<li><b>Decision in 5 working days</b><span>You get the reason in writing. If it’s unclear, you win.</span></li>
 </ol>
 <div class="photo"><img src="/img/dispute.webp" width="1536" height="1024" alt="Two coworkers talking calmly at a break room table" loading="lazy"></div>
 </div>
@@ -240,9 +240,9 @@ write("how-it-works/index.html", head("/how-it-works/", "How Paywell works | Wag
 
 <h2 id="wallet">7. Your wallet, your choice</h2>
 <div class="photo" style="margin:14px 0 18px"><img src="/img/keys.webp" width="1536" height="1024" alt="A person unlocking a phone with their face at a bus stop in the morning" loading="lazy"></div>
-<p>When you sign up, you choose where your Bitcoin goes: <b>we create a wallet for you</b> with your account (your passkey locks its backup, nothing to write down), or <b>you paste the address of a wallet you already have</b> and bonuses go straight there. You can switch any time.</p>
+<p>When you sign up, you choose where your Bitcoin goes: <b>we create a wallet for you</b> with your account (your BioLock locks its backup, nothing to write down), or <b>you paste the address of a wallet you already have</b> and bonuses go straight there. You can switch any time.</p>
 <p>Bonuses paid to your Paywell wallet land in the app. You can keep them there, send them to another wallet you control, spend them where Bitcoin is accepted, or turn them into dollars through a licensed provider. It works the other way too: if you’d like, you can choose to turn some of your own dollars into Bitcoin after payday, through a licensed provider, always your choice and never required. <a href="/learn/">Learn the basics</a> before you move anything.</p>
-<p><b>Your keys, not ours.</b> A wallet we make for you is opened only by your passkey. We keep a locked backup we cannot open, so we can never move your coins, and neither can anyone who breaks into our servers.</p>
+<p><b>Your keys, not ours.</b> A wallet we make for you is opened only by your BioLock. We keep a locked backup we cannot open, so we can never move your coins, and neither can anyone who breaks into our servers.</p>
 </div></section>
 ''' + FOOT)
 
@@ -285,7 +285,7 @@ write("fair-pay/index.html", head("/fair-pay/", "Fair pay. No tipping. | Paywell
 # ---------------- Learn ----------------
 lessons = [
 ("hold", "Hold Bitcoin without a bank", "Bitcoin lives in a wallet, not a bank account. Your Paywell wallet works on your phone. You don’t need a bank account to receive your bonus or to keep it.",
- "<p>A wallet holds the keys that prove the Bitcoin is yours. Think of it like the key to a safe: whoever has the key can open it. That’s why your Paywell wallet keeps a locked backup, opened only by your passkey.</p>"),
+ "<p>A wallet holds the keys that prove the Bitcoin is yours. Think of it like the key to a safe: whoever has the key can open it. That’s why your Paywell wallet keeps a locked backup, opened only by your BioLock.</p>"),
 ("send", "Send it to another wallet", "You can move your Bitcoin to any other wallet you control, like a hardware wallet or another app.",
  "<p>Every wallet has an address, a long string of letters and numbers or a QR code. Always copy and paste or scan it, never type it by hand, and send a small test amount first. Bitcoin sent to the wrong address can’t be pulled back.</p><p>Sending uses a network fee. The app shows the fee in dollars before you confirm.</p>"),
 ("spend", "Spend it where it’s accepted", "Some shops, websites and services take Bitcoin directly. You scan their code and confirm the amount in dollars.",
@@ -295,7 +295,7 @@ lessons = [
 ]
 L = "".join(f'<div class="card" id="{i}"><h3>{t}</h3><p>{p}</p></div>' for i, t, p, _ in lessons)
 LD = "".join(f'<h3>{t}</h3>{d}' for i, t, p, d in lessons)
-write("learn/index.html", head("/learn/", "Bitcoin basics | Paywell", "Plain-English Bitcoin basics for team members: holding, sending, spending and converting Bitcoin, plus fees, price swings, taxes, wallet security and passkey-locked backups.") + f'''<div class="wrap">
+write("learn/index.html", head("/learn/", "Bitcoin basics | Paywell", "Plain-English Bitcoin basics for team members: holding, sending, spending and converting Bitcoin, plus fees, price swings, taxes, wallet security and BioLock-locked backups.") + f'''<div class="wrap">
 <section class="hero" style="padding-bottom:40px">
 <div>
 <p class="eyebrow">Bitcoin basics</p>
@@ -328,22 +328,22 @@ write("learn/index.html", head("/learn/", "Bitcoin basics | Paywell", "Plain-Eng
 <div class="split top" style="gap:28px">
 <ul>
 <li>Lock the app with your phone’s face, fingerprint or passcode.</li>
-<li>Sign in with your passkey (your face or fingerprint). There’s no password to steal.</li>
-<li>Never share a passkey setup link or any recovery words with anyone, including anyone who says they work for us. We will never ask.</li>
+<li>Sign in with your BioLock (your face or fingerprint). There’s no password to steal.</li>
+<li>Never share a setup link or any recovery words with anyone, including anyone who says they work for us. We will never ask.</li>
 <li>Watch out for messages that rush you or promise to double your money. Those are scams.</li>
 <li>Check addresses carefully, and send a small test first.</li>
 </ul>
 <div class="photo"><img src="/img/secure.webp" width="1536" height="1024" alt="A small fireproof box on a shelf holding a folded paper card and a steel plate" loading="lazy"></div>
 </div>
-<h2 id="recovery">Your backup, locked by your passkey</h2>
+<h2 id="recovery">Your backup, locked by your BioLock</h2>
 <p>Every wallet has secret keys. Most apps make you write down 12 or 24 recovery words and keep them safe forever. With Paywell you don’t have to.</p>
 <ul>
-<li>When you create your wallet, your phone locks a backup of its keys with your passkey (your face or fingerprint) and stores the locked backup with us.</li>
-<li>Only your passkey can open it. We keep a locked box we can’t open, so nobody here can see or move your Bitcoin.</li>
-<li>Your passkey syncs through your phone’s password manager. On a new phone, sign in with it and your wallet comes back.</li>
-<li>Keep your phone’s password manager account safe, and add a second device you trust, so you never lose your passkey.</li>
+<li>When you create your wallet, your phone locks a backup of its keys with your BioLock (your face or fingerprint) and stores the locked backup with us.</li>
+<li>Only your BioLock can open it. We keep a locked box we can’t open, so nobody here can see or move your Bitcoin.</li>
+<li>Your BioLock syncs through your phone’s password manager. On a new phone, sign in with it and your wallet comes back.</li>
+<li>Keep your phone’s password manager account safe, and add a second device you trust, so you never lose your BioLock.</li>
 </ul>
-<p>Moving from another wallet app? Enter its recovery words once, and from then on your passkey keeps the backup.</p>
+<p>Moving from another wallet app? Enter its recovery words once, and from then on your BioLock keeps the backup.</p>
 <h2>Questions?</h2>
 <p>The team app has short lessons on each of these, and you can ask your own AI assistant to explain anything here in more detail.</p>
 </div></section>
@@ -358,8 +358,8 @@ write("privacy/index.html", head("/privacy/", "Privacy | Paywell", "How Paywell 
 <h2>Rating pages</h2>
 <p>When you rate a visit we keep the rating, any note you write, the visit it belongs to, and the time. We use basic signals such as how many ratings come from one network to stop fraud, and we don’t sell or share them. Team members see your rating and note, never your contact details.</p>
 <h2>Team app</h2>
-<p>Team chat messages are visible to your company’s team and kept until they’re deleted. Sign-in uses passkeys, so we never hold a password; your face or fingerprint never leaves your device.</p>
-<p>For team members we keep what’s needed to pay you correctly and follow the law: pay records, bonus records, ratings, disputes, wallet activity and tax records. Payroll and money conversion are handled by licensed partners who follow their own privacy rules. Your wallet backup is locked on your phone with your passkey before it reaches us. We store it but can’t open it, and only you can get it back.</p>
+<p>Team chat messages are visible to your company’s team and kept until they’re deleted. Sign-in uses BioLock, so we never hold a password; your face or fingerprint never leaves your device.</p>
+<p>For team members we keep what’s needed to pay you correctly and follow the law: pay records, bonus records, ratings, disputes, wallet activity and tax records. Payroll and money conversion are handled by licensed partners who follow their own privacy rules. Your wallet backup is locked on your phone with your BioLock before it reaches us. We store it but can’t open it, and only you can get it back.</p>
 <h2>Careers requests</h2>
 <p>If you send a request on our Careers page, we keep your message so we can reply.</p>
 <h2>Your choices</h2>
@@ -446,7 +446,7 @@ write("rate/index.html", head("/rate/", "Rate your visit | Paywell", "Rate a vis
 """ + FOOT)
 
 # ---------------- Team app ----------------
-write("app/index.html", head("/app/", "Team app | Paywell", "The Paywell team app: start a team, sign in with a passkey, check in on teammates, send rating links, take payment, hold a Bitcoin wallet and chat. Test mode: test coins only.", '<link rel="stylesheet" href="/app/app.css">\n<meta name="apple-mobile-web-app-capable" content="yes">\n') + """<div class="wrap">
+write("app/index.html", head("/app/", "Team app | Paywell", "The Paywell team app: start a team, sign in with BioLock, check in on teammates, send rating links, take payment, hold a Bitcoin wallet and chat. Test mode: test coins only.", '<link rel="stylesheet" href="/app/app.css">\n<meta name="apple-mobile-web-app-capable" content="yes">\n') + """<div class="wrap">
 <div class="app-intro">
 <div><p class="eyebrow">Team app · test mode</p><h1 class="sm">Your pay, in plain dollars.</h1>
 <p class="lede">Start a test team, add your teammates, and use every part of Paywell: daily check-ins, customer rating links, taking payment, your own Bitcoin wallet and team chat. It all runs here on the web, on any phone or computer. Test mode uses test coins, and no real money moves.</p></div>
@@ -457,7 +457,7 @@ write("app/index.html", head("/app/", "Team app | Paywell", "The Paywell team ap
 </nav>
 <div class="panel" id="panel" tabindex="-1" aria-live="polite"><p class="small center">Loading…</p></div>
 </div>
-<p class="small" style="margin:18px 0 40px">Sign-in is a passkey only: your face, fingerprint or screen lock. No passwords. The wallet runs on Bitcoin’s test network (signet), and its backup is locked by your passkey so we can never open it. All of this code is open: see <a href="/open/">Open code</a>.</p>
+<p class="small" style="margin:18px 0 40px">Sign-in is BioLock only: your face or fingerprint. No passwords. The wallet runs on Bitcoin’s test network (signet), and its backup is locked by your BioLock so we can never open it. All of this code is open: see <a href="/open/">Open code</a>.</p>
 </div>
 <script src="/app/wallet.js" defer></script>
 <script src="/app/app.js" defer></script>
@@ -466,10 +466,10 @@ write("app/index.html", head("/app/", "Team app | Paywell", "The Paywell team ap
 # ---------------- Open code ----------------
 import shutil
 SRC = [
- ("domain-sites/functions/paywell-app.js", "paywell-app.js", "Team app server: passkey sign‑up and sign‑in (WebAuthn checked on our server), teams, setup links, daily check-ins, scores, daily bonus math, chat, rating links, and the test-network Bitcoin proxy."),
- ("domain-sites/functions/paywell-api.js", "paywell-api.js", "Customer rating links (signed, one use, 14 days) and the wallet vault that stores a passkey-locked backup we cannot open."),
- ("tools/paywell-gen/schema.sql", "schema.sql", "The whole database: teams, people, passkeys, sessions, check-ins, ratings, chat, vault."),
- ("domain-sites/paywell.company/app/app.js", "app.js", "The team app in the browser: screens, passkeys, wallet lock (PRF + HKDF + AES‑GCM), check-ins, payments, chat."),
+ ("domain-sites/functions/paywell-app.js", "paywell-app.js", "Team app server: BioLock sign‑up and sign‑in (WebAuthn checked on our server), teams, setup links, daily check-ins, scores, daily bonus math, chat, rating links, and the test-network Bitcoin proxy."),
+ ("domain-sites/functions/paywell-api.js", "paywell-api.js", "Customer rating links (signed, one use, 14 days) and the wallet vault that stores a BioLock-locked backup we cannot open."),
+ ("tools/paywell-gen/schema.sql", "schema.sql", "The whole database: teams, people, BioLock keys, sessions, check-ins, ratings, chat, vault."),
+ ("domain-sites/paywell.company/app/app.js", "app.js", "The team app in the browser: screens, BioLock sign-in, wallet lock (PRF + HKDF + AES‑GCM), check-ins, payments, chat."),
  ("tools/paywell-gen/app-src/wallet-src.js", "wallet-src.js", "The wallet: BIP39 words, BIP84 addresses, building and signing payments, QR codes. Built with audited open libraries (@scure)."),
  ("domain-sites/paywell.company/assets/rate.js", "rate.js", "The customer rating page."),
  ("tools/paywell-gen/bonus_diagram.html", "bonus_diagram.html", "The daily bonus diagram used on this site and on every brand’s fair pay page."),
@@ -489,7 +489,7 @@ write("open/index.html", head("/open/", "Open code | Paywell", "All of Paywell i
 <p class="lede">Every line of Paywell is public and free to copy, change and use, for any reason, with no permission needed. The code, the database, the designs, the logo and the full pay model are all here. We give it away on purpose: fair pay should be easy for every company to start.</p>
 <div class="btns"><a class="btn" href="https://branchwell.ai/paywell/website">See it all on Branchwell</a><a class="btn o" href="/research/">Read the research</a></div>
 </div>
-<div class="art"><img src="/img/open.webp" width="1536" height="1024" alt="A laptop on a workbench showing code beside a notebook with a hand-drawn diagram of the bonus formula" loading="lazy"></div>
+<div class="art"><img src="/img/open.webp" width="1536" height="1024" alt="A laptop on a workbench beside a notebook with a hand-drawn diagram of the bonus formula" loading="lazy"></div>
 </section>
 </div>
 
@@ -504,9 +504,9 @@ write("open/index.html", head("/open/", "Open code | Paywell", "All of Paywell i
 <h2>How it fits together</h2>
 <ol class="steps">
 <li><b>A website, nothing to install</b><span>The site, the team app and the rating pages are plain web pages served from the edge. They work on any phone or computer, and you can add the app to your home screen.</span></li>
-<li><b>Passkeys only</b><span>Sign-in uses WebAuthn passkeys: your face, fingerprint or screen lock. There are no passwords to steal. Our server checks every passkey signature itself.</span></li>
+<li><b>BioLock only</b><span>Sign-in uses BioLock (WebAuthn built into your device): your face or fingerprint. There are no passwords to steal. Our server checks every BioLock key signature itself.</span></li>
 <li><b>A small database</b><span>One SQLite database (Cloudflare D1) holds teams, people, check-ins, ratings and chat. Sessions are stored only as a fingerprint (hash) of the token.</span></li>
-<li><b>A wallet we can’t open</b><span>The wallet is made in your browser. Its backup words are locked with a key that only your passkey can produce (the WebAuthn PRF extension), then stored with us as a sealed box.</span></li>
+<li><b>A wallet we can’t open</b><span>The wallet is made in your browser. Its backup words are locked with a key that only your BioLock can produce (the WebAuthn PRF extension), then stored with us as a sealed box.</span></li>
 <li><b>Signed rating links</b><span>Each visit gets a link signed by the server (HMAC-SHA256). It works once, for 14 days, and can’t be faked or reused.</span></li>
 <li><b>The math is public</b><span>Score = customer reviews 60% + peer check-ins 40%, from 0 to 100. Daily bonus = score × tier shares × the value of one share. Tiers: Explorer 1, Builder 1½, Guide 2.</span></li>
 </ol>
@@ -516,27 +516,19 @@ write("open/index.html", head("/open/", "Open code | Paywell", "All of Paywell i
 <li>Copy the <code>domain-sites</code> folder and the <code>tools/paywell-gen</code> folder from the repository.</li>
 <li>Create a D1 database and load <code>schema.sql</code> into it.</li>
 <li>Deploy to Cloudflare Pages with that database bound as <code>PAYWELL_DB</code>.</li>
-<li>Change the domain name in <code>paywell-app.js</code> (it’s the passkey website ID), and you have your own Paywell.</li>
+<li>Change the domain name in <code>paywell-app.js</code> (it’s the BioLock website ID), and you have your own Paywell.</li>
 </ol>
 <div class="callout"><b>Before real money moves.</b> Test mode uses Bitcoin’s test network. Paying real wages needs a licensed payroll provider, normal tax withholding and reporting, and the money transmitter rules in each state. Our <a href="/research/">research page</a> lists the sources.</div>
 </div></section>
 ''' + FOOT)
 
-# ---------------- Pay (opened by an NFC tap or QR from a Paywell phone) ----------------
-write("pay/index.html", head("/pay/", "Pay | Paywell", "Pay with Bitcoin by tapping phones. Shown in dollars.", '<meta name="robots" content="noindex">\n<link rel="stylesheet" href="/assets/rate.css">\n') + """<div class="wrap rate">
-<p class="status">Test mode: test coins only, no real value.</p>
-<section id="p-none"><h1 class="sm">Pay by tapping phones</h1><p class="lede">Hold your phone to a Paywell phone, or scan its code. This page opens with the payment ready.</p></section>
-<section id="p-req" hidden>
-<p class="eyebrow">Payment request</p>
-<h1 class="sm" id="p-usd"></h1>
-<p class="lede" id="p-for"></p>
-<p class="small" id="p-btc"></p>
-<div class="btns"><a class="btn" id="p-open" href="#">Pay in my Bitcoin wallet</a><button class="btn o" id="p-copy" type="button">Copy address</button></div>
-<p class="small" style="margin-top:14px">The Paywell app pays with one tap and your face or fingerprint. Any Bitcoin wallet works too.</p>
-<div id="p-rate" hidden class="callout" style="margin-top:28px"><b>After you pay:</b> how was your visit? No tip. A great rating raises their bonus, and the company pays it.<p style="margin:14px 0 0"><a class="btn" id="p-rate-a" href="#">Rate your visit</a></p></div>
-</section>
-</div>
-<script src="/assets/pay.js" defer></script>
+# ---------------- Pay (old phone links): payment now happens at the counter kiosk ----------------
+write("pay/index.html", head("/pay/", "Pay at the counter | Paywell", "Customers pay at the counter kiosk. No phone needed.", '<meta name="robots" content="noindex">\n') + """<div class="wrap"><section style="padding:60px 0 90px">
+<p class="eyebrow">Paying</p>
+<h1 class="sm">Pay at the counter kiosk.</h1>
+<p class="lede">Customers pay right at the kiosk by the register, then tap a rating. No phone, no app and no tip screen.</p>
+<div class="btns"><a class="btn" href="/rate/">See how the kiosk works</a><a class="btn o" href="/">Home</a></div>
+</section></div>
 """ + FOOT)
 
 pages = ["/", "/how-it-works/", "/fair-pay/", "/learn/", "/rate/", "/app/", "/open/", "/research/", "/privacy/"]

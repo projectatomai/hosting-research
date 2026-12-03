@@ -37,8 +37,8 @@ async function verify(env, token) {
 const pub = (v) => ({ brand: v.b || '', service: v.s || '', person: v.p, photo: v.ph || '', date: v.d || '', sample: !!v.t });
 
 // Wallet vault (paywell.company/api/vault/*): keeps each person's wallet backup so they never write down recovery words.
-// The phone encrypts the backup with a key that only their passkey can produce (WebAuthn PRF), so we store a locked box
-// we cannot open. `auth` is a second value from the same passkey; we keep only its SHA-256, and it is needed to read,
+// The phone encrypts the backup with a key that only their BioLock key can produce (WebAuthn PRF), so we store a locked box
+// we cannot open. `auth` is a second value from the same BioLock key; we keep only its SHA-256, and it is needed to read,
 // replace or delete the box. Needs only the D1 binding PAYWELL_DB.
 const B64U = /^[A-Za-z0-9_-]+$/;
 async function sha(s) { return b64u(new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(s)))); }
@@ -61,19 +61,19 @@ async function vault(request, env, path) {
   const row = await db.prepare('SELECT auth, blob, salt, updated FROM vault WHERE cred=?').bind(cred).first();
   const owns = row && row.auth === authHash;
   if (path === '/api/vault/get') {
-    if (!owns) return json({ error: 'No backup found for this passkey.' }, 404);
+    if (!owns) return json({ error: 'No backup found for this BioLock key.' }, 404);
     return json({ blob: row.blob, salt: row.salt, updated: row.updated });
   }
   if (path === '/api/vault/save') {
     const blob = String(b.blob || ''), salt = String(b.salt || '');
     if (!B64U.test(blob) || blob.length > 4096 || !B64U.test(salt) || salt.length > 64) return json({ error: 'bad request' }, 400);
-    if (row && !owns) return json({ error: 'This passkey already has a different backup.' }, 409);
+    if (row && !owns) return json({ error: 'This BioLock key already has a different backup.' }, 409);
     await db.prepare('INSERT INTO vault (cred, auth, blob, salt, created, updated) VALUES (?,?,?,?,?,?) ON CONFLICT(cred) DO UPDATE SET blob=excluded.blob, salt=excluded.salt, updated=excluded.updated')
       .bind(cred, authHash, blob, salt, now, now).run();
     return json({ ok: true, updated: now });
   }
   if (path === '/api/vault/delete') {
-    if (!owns) return json({ error: 'No backup found for this passkey.' }, 404);
+    if (!owns) return json({ error: 'No backup found for this BioLock key.' }, 404);
     await db.prepare('DELETE FROM vault WHERE cred=?').bind(cred).run();
     return json({ ok: true });
   }

@@ -121,7 +121,7 @@ page('fair-pay/', 'Fair pay and Bitcoin basics', 'How Clothworks pays its team: 
 <li>Bonuses are paid by us, never by customers.</li></ul>
 <h2>How bonuses are worked out</h2><p>Everyone gets a bonus every day, paid out automatically. Its size comes from what customers and teammates say about someone's work, and from their tier. There are three tiers.</p>
 ''' + BONUS_DIAGRAM + '''
-<h2>How customers say thank you</h2><p>After an order, a fitting or a custom print job, you may get a private link by receipt, QR code, text or email to rate your experience. No app and no account are needed, and rating never costs you anything.</p>
+<h2>How customers say thank you</h2><p>After an order, a fitting or a custom print job, you can rate your experience on the kiosk at our counter. No phone, no app and no account are needed, and rating never costs you anything.</p>
 <ul><li>Great ratings raise that team member's daily bonus.</li><li>A verified poor rating may lower a pending bonus that hasn't been earned yet, only where the law allows.</li><li>No rating means no change at all.</li><li>Guaranteed wages, pay already earned and money already in someone's wallet are never reduced.</li></ul>
 <h2>Fair to our team</h2><p>Every team member can see each rating that affects them and can dispute it. Disputes are reviewed by a person. We check ratings for fraud, duplicates and abuse, and ratings that fail those checks don't count.</p>
 <h2>Dollars first</h2><p>Our team pay tools always show Bitcoin balances in U.S. dollars first, so you can see what your money buys today. The Bitcoin amount and exchange rate are extra detail. The goal is clear purchasing power, not speculation.</p></section>

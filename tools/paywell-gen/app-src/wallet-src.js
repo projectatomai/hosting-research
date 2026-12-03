@@ -1,6 +1,6 @@
 // Paywell browser wallet (signet test network while in test mode). Public domain.
 // Keys are made and used only in the browser. The backup leaves the browser only after it is locked
-// with the person's passkey (see app.js), so we never see the words or keys.
+// with the person's BioLock key (see app.js), so we never see the words or keys.
 import * as btc from '@scure/btc-signer';
 import { HDKey } from '@scure/bip32';
 import { generateMnemonic, mnemonicToSeedSync, validateMnemonic } from '@scure/bip39';

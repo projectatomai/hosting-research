@@ -103,16 +103,16 @@ PLANS['homegrove.ai'] = dict(
 
 PLANS['swapwell.ai'] = dict(
     status='In design. Our products are open designs being built and tested now, not for sale yet.',
-    about=['Based in Taylor, Texas, we design and make home equipment. Our first products are the Passkey Lock, a front door lock that opens with Face Unlock, locks itself when you walk away, or with the passkey on your phone and lets owners share access by adding a guest\'s passkey, and an all-in-one electric pool system: a variable-speed pump, a heat-pump heater, a filter, a sanitizer and one controller, each in a slide-out drawer, run by an open home hub.',
+    about=['Based in Taylor, Texas, we design and make home equipment. Our first products are the BioLock door lock, a front door lock that opens with Face Unlock, locks itself when you walk away, or with the BioLock key on your phone and lets owners share access by adding a guest\'s BioLock, and an all-in-one electric pool system: a variable-speed pump, a heat-pump heater, a filter, a sanitizer and one controller, each in a slide-out drawer, run by an open home hub.',
            'Every product is built from modules with standard parts, so a worn part is replaced, never the whole machine. Old modules come back to be rebuilt or recycled.'],
     how=[('Design in the open', 'Drawings, specs and research are public as soon as they exist.'),
          ('Prototype', 'Small batches are built and tested in real homes and real weather.'),
          ('Certify', 'Independent labs test every product for safety before any sale.'),
          ('Build', 'Final assembly and module rebuilds in our own U.S. workshop.'),
          ('Care', 'Spare modules for life, public repair guides, and take-back at the end.')],
-    org=N('Our company', N('Product design', N('Pool system'), N('Passkey Lock'), N('Home hub'), N('Water heater and next products')), N('Testing and certification'), N('Workshop and rebuilds'), N('Technicians and repair guides')),
+    org=N('Our company', N('Product design', N('Pool system'), N('Door lock'), N('Home hub'), N('Water heater and next products')), N('Testing and certification'), N('Workshop and rebuilds'), N('Technicians and repair guides')),
     decided=['Modular everything, standard parts, no glue where a bolt works.', 'All-electric pool heating with a natural refrigerant.', 'Works fully offline on open standards.'],
-    next=['Build first prototypes of the pump drawer, heater cassette and hub.', 'Prove the passkey door lock on a bench, then add Aliro and Matter.', 'Start safety certification.', 'Publish full repair guides.'])
+    next=['Build first prototypes of the pump drawer, heater cassette and hub.', 'Prove the BioLock door lock on a bench, then add Aliro and Matter.', 'Start safety certification.', 'Publish full repair guides.'])
 
 PLANS['pureloo.ai'] = dict(
     status='In design. Pureloo is not available yet, and every number is a design target.',
@@ -167,7 +167,7 @@ PLANS['freeshift.ai'] = dict(
          ('Companies pay us', 'Each partner company pays an hourly rate for the hours worked there, covering wages, taxes, insurance and bonuses.'),
          ('Register everywhere', 'We register as the employer in each state and use local partners in other countries.')],
     org=N('Freeshift', N('Team members', N('Explorer'), N('Builder'), N('Guide')), N('Partner companies'), N('Shift board on Paywell'), N('Payroll and taxes'), N('Workers\' compensation'), N('State and country registrations'), N('Consulting')),
-    decided=['One employer for everyone; nobody is a contractor.', 'Part-time only, up to 39 hours a week across all companies.', 'Start and stop anytime, move anywhere, switch companies freely.', 'Hourly pay plus a Bitcoin bonus every day. No tipping.', 'Headquarters in Gig Harbor, Washington.', 'Passkey sign-in only.'],
+    decided=['One employer for everyone; nobody is a contractor.', 'Part-time only, up to 39 hours a week across all companies.', 'Start and stop anytime, move anywhere, switch companies freely.', 'Hourly pay plus a Bitcoin bonus every day. No tipping.', 'Headquarters in Gig Harbor, Washington.', 'BioLock sign-in only.'],
     next=['Form the company in Washington.', 'Choose a multi-state payroll provider and enroll in E-Verify.', 'Buy workers\' compensation coverage.', 'Register in Texas and Florida.', 'Open the shift board on Paywell.'])
 
 PLANS['stridewell.ai'] = dict(
@@ -290,12 +290,12 @@ PLANS['homeandroad.ai'] = dict(
     next=['Florida approval of our name and forms.'])
 
 PLANS['paywell.company'] = dict(
-  status="Working today in test mode: passkeys, teams, daily check-ins, rating links, take payment, a test-network wallet and team chat. No real money moves yet.",
+  status="Working today in test mode: BioLock keys, teams, daily check-ins, rating links, take payment, a test-network wallet and team chat. No real money moves yet.",
   about=[
     "Paywell is an open pay and ratings platform for teams, with no tipping. Every role is part-time and paid by the hour. Team members work as much or as little as they want, up to 39 hours a week, and take days off whenever they want. Team members earn at least the legal minimum wage through normal payroll, on the same payday every time, plus a daily performance bonus paid out automatically in Bitcoin and handled as wages, with normal withholding.",
     "The bonus comes from a score from 0 to 100: customer reviews count for 60% and the daily peer check-in for 40%. Three tiers, Explorer, Builder and Guide, set each person's bonus shares (1, 1 and a half, 2). Daily bonus = score × tier shares × the value of one share, set by the company and shown to the whole team.",
     "Ratings never touch wages, payday, earned pay, wallet balances or bonuses already paid. Low customer ratings are checked before they count, any rating can be disputed, and a missing check-in is never counted as a yes or a no.",
-    "Each person picks where the bonus goes: a wallet we make for them, opened only by their passkey (we store a locked backup we cannot open), or a wallet they already have. Turning Bitcoin into dollars, or their own dollars into Bitcoin, is always optional and goes through licensed providers.",
+    "Each person picks where the bonus goes: a wallet we make for them, opened only by their BioLock key (we store a locked backup we cannot open), or a wallet they already have. Turning Bitcoin into dollars, or their own dollars into Bitcoin, is always optional and goes through licensed providers.",
     "How it earns: companies that use Paywell would pay a small service fee for payroll, ratings and chat; bonuses are always funded by the company, never by customers. Everything, code included, is public domain so anyone can run their own copy.",
   ],
   how=[
@@ -307,7 +307,7 @@ PLANS['paywell.company'] = dict(
     ("Talk", "Team chat with channels, GIF stickers and shout-outs keeps it warm and fun."),
   ],
   org=["Paywell", [
-    ["Team app (web)", [["Pay and daily bonus", []], ["Daily check-in", []], ["Customer rating links", []], ["Take payment", []], ["Wallet (passkey-locked)", []], ["Team chat", []]]],
+    ["Team app (web)", [["Pay and daily bonus", []], ["Daily check-in", []], ["Customer rating links", []], ["Take payment", []], ["Wallet (BioLock-locked)", []], ["Team chat", []]]],
     ["Each company's team", [["Guides (2 shares)", []], ["Builders (1½ shares)", []], ["Explorers (1 share)", []]]],
     ["Fairness reviewers (disputes, outside the team)", []],
     ["Licensed partners", [["Payroll provider", []], ["Bitcoin conversion provider", []]]],
@@ -319,8 +319,8 @@ PLANS['paywell.company'] = dict(
     "Daily automatic Bitcoin bonuses, handled as wages.",
     "Customer reviews 60%, daily peer check-ins 40%.",
     "Three tiers: Explorer, Builder and Guide.",
-    "Passkey sign-in only. No passwords.",
-    "Non-custodial wallet: only the person's passkey opens it.",
+    "BioLock sign-in only. No passwords.",
+    "Non-custodial wallet: only the person's BioLock key opens it.",
     "Website only, on every device. No app store apps.",
     "All code, designs and the model are public domain.",
   ],
@@ -396,7 +396,7 @@ PLANS['tradenook.ai'] = dict(
     about=['Tradenook helps neighbors swap, consign and pass along good things. On tradenook.ai you snap a photo, it writes the listing, and neighbors make offers in Bitcoin from a wallet built into the site. Nothing is priced, there is no haggling, and the first offer that meets the seller\'s private minimum takes the item. Every trade needs an open honesty rating from both sides before it closes, and a happy buyer can slide to send extra back as thanks.',
            'Tradenook also plans real neighborhood spaces, called nooks, with swap shelves, pickup lockers, a tool wall, a repair bench, a plant table, a community table, and a packing station for shipping small items.'],
     how=[('Snap', 'Take a photo and the website writes the listing.'),
-         ('Offer', 'Neighbors offer in Bitcoin from their passkey-locked wallet; the first offer that meets the seller\'s private minimum takes it.'),
+         ('Offer', 'Neighbors offer in Bitcoin from their BioLock-locked wallet; the first offer that meets the seller\'s private minimum takes it.'),
          ('Meet at a nook', 'Swap in person, use a pickup locker, or ship small items from the packing station.'),
          ('Consign', 'Leave items at a nook and they are passed along for you.'),
          ('Rate', 'Both sides rate each other before the trade closes, and can slide to send thanks.'),

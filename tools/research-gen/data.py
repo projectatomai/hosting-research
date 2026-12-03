@@ -420,7 +420,7 @@ SITES['neverwastv.com'] = dict(
   ])
 
 SITES['paywell.company'] = dict(
-  intro="Paywell pays a guaranteed wage plus a daily Bitcoin bonus, replaces tips with ratings, and signs people in with passkeys only. These are the public sources behind each part of that design: pay law, taxes, money rules, reviews, fairness and the technology. Our summaries are public domain (CC0); each source belongs to its authors. Nothing here is legal or tax advice.",
+  intro="Paywell pays a guaranteed wage plus a daily Bitcoin bonus, replaces tips with ratings, and signs people in with BioLock only. These are the public sources behind each part of that design: pay law, taxes, money rules, reviews, fairness and the technology. Our summaries are public domain (CC0); each source belongs to its authors. Nothing here is legal or tax advice.",
   items=[
     ("Tipping culture in America: public sees a changed landscape", "Pew Research Center", "2023", "https://www.pewresearch.org/2023/11/09/tipping-culture-in-america-public-sees-a-changed-landscape/",
      "Most Americans say tipping is expected in more places than it used to be, and many are unsure how much to tip or feel pressured by tip screens. Paywell removes the tip screen entirely."),
@@ -457,7 +457,7 @@ SITES['paywell.company'] = dict(
     ("Understanding employment taxes", "Internal Revenue Service", "", "https://www.irs.gov/businesses/small-businesses-self-employed/understanding-employment-taxes",
      "Income tax withholding, Social Security, Medicare and unemployment taxes that apply to all wages, bonuses included."),
     ("Application of FinCEN's regulations to certain business models involving convertible virtual currencies", "FinCEN, U.S. Treasury", "2019", "https://www.fincen.gov/resources/statutes-regulations/guidance/application-fincens-regulations-certain-business-models",
-     "Explains when handling other people's virtual currency makes a company a money transmitter. Unhosted wallets, where only the user holds the keys, are treated differently. Our wallet is non-custodial: only the person's passkey can open it."),
+     "Explains when handling other people's virtual currency makes a company a money transmitter. Unhosted wallets, where only the user holds the keys, are treated differently. Our wallet is non-custodial: only the person's BioLock key can open it."),
     ("Money services business definition", "FinCEN, U.S. Treasury", "", "https://www.fincen.gov/money-services-business-definition",
      "Who must register as a money services business. Converting dollars and Bitcoin is done only through licensed providers, never by Paywell itself."),
     ("Money Transmission Modernization Act", "Conference of State Bank Supervisors", "", "https://www.csbs.org/csbs-money-transmission-modernization-act-mtma",
@@ -465,13 +465,13 @@ SITES['paywell.company'] = dict(
     ("FTC announces final rule banning fake reviews and testimonials", "Federal Trade Commission", "2024", "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials",
      "The federal rule bans fake reviews, buying reviews and suppressing negative ones. Paywell ratings are never bought, never edited, and low ratings are checked, not hidden."),
     ("Web Authentication Level 3", "W3C", "", "https://www.w3.org/TR/webauthn-3/",
-     "The open standard behind passkeys, including the PRF extension that lets a passkey produce a secret key. We use it for sign-in and to lock the wallet backup."),
-    ("Passkeys", "FIDO Alliance", "", "https://fidoalliance.org/passkeys/",
-     "Passkeys replace passwords with a key kept on your device and unlocked by your face, fingerprint or screen lock. They can't be phished or reused."),
+     "The open standard behind BioLock, including the PRF extension that lets a sign-in key produce a secret key. We use it for sign-in and to lock the wallet backup."),
+    ("Passwordless sign-in", "FIDO Alliance", "", "https://fidoalliance.org/passkeys/",
+     "FIDO sign-in keys replace passwords with a key kept on your device and unlocked by your face, fingerprint or screen lock. They can't be phished or reused."),
     ("Implementing phishing-resistant MFA", "CISA", "2022", "https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf",
      "The U.S. cybersecurity agency calls FIDO/WebAuthn sign-in the gold standard against phishing. That is why Paywell has no passwords at all."),
     ("RFC 5869: HKDF key derivation", "IETF", "2010", "https://www.rfc-editor.org/rfc/rfc5869",
-     "The standard method we use to turn the passkey's secret into two separate keys: one to lock the wallet backup and one to prove it is yours."),
+     "The standard method we use to turn the BioLock key's secret into two separate keys: one to lock the wallet backup and one to prove it is yours."),
     ("Bitcoin: a peer-to-peer electronic cash system", "Satoshi Nakamoto", "2008", "https://bitcoin.org/bitcoin.pdf",
      "The original paper describing Bitcoin, the network our bonuses are paid on."),
     ("BIP 39: mnemonic code for generating deterministic keys", "Bitcoin Improvement Proposals", "", "https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki",
@@ -566,7 +566,7 @@ SITES['sidestreetmakers.com'] = dict(
   ])
 
 SITES['tradenook.ai'] = dict(
-  intro="Tradenook helps neighbors swap, consign and pass along good things through local nooks and a simple website with a built-in Bitcoin wallet. Here is the public research on reuse, fair matching, Bitcoin and passkeys that shapes how we work.",
+  intro="Tradenook helps neighbors swap, consign and pass along good things through local nooks and a simple website with a built-in Bitcoin wallet. Here is the public research on reuse, fair matching, Bitcoin and BioLock keys that shapes how we work.",
   items=[
     ("Reducing and reusing basics", "U.S. Environmental Protection Agency", "", "https://www.epa.gov/recycle/reducing-and-reusing-basics",
      "Reusing things keeps them out of landfills and avoids the energy and materials needed to make new ones. The EPA ranks reuse above recycling for that reason."),
@@ -578,8 +578,8 @@ SITES['tradenook.ai'] = dict(
      "Lloyd Shapley and Alvin Roth showed how to match people fairly when there are no prices, including trading cycles where each person gives one thing and gets another. Our trade chains build on this idea, with one simple rule: no haggling, and the first offer takes the item."),
     ("Bitcoin: A Peer-to-Peer Electronic Cash System", "Satoshi Nakamoto", "2008", "https://bitcoin.org/bitcoin.pdf",
      "The original Bitcoin paper describes money that moves directly between two people without a bank in the middle. Tradenook offers settle this way, wallet to wallet."),
-    ("Passkeys", "FIDO Alliance", "", "https://fidoalliance.org/passkeys/",
-     "Passkeys replace passwords with a key that stays on your own devices and can't be phished. Tradenook uses a passkey to lock each person's wallet backup."),
+    ("Passwordless sign-in", "FIDO Alliance", "", "https://fidoalliance.org/passkeys/",
+     "FIDO sign-in keys replace passwords with a key that stays on your own devices and can't be phished. Tradenook uses a BioLock key to lock each person's wallet backup."),
   ])
 
 SITES['watchencyclopedia.org'] = dict(
@@ -627,7 +627,7 @@ _spec = _ilu.spec_from_file_location("_ht", _os.path.join(_os.path.dirname(_os.p
 _ht_src = open(_spec.origin).read().split("# ---------- pages ----------")[0]
 _ht = {}; exec(_ht_src, _ht)
 SITES['swapwell.ai'] = dict(
-  intro="We design home equipment built to be repaired: an all-in-one electric pool system and a door lock that opens with your passkey. Here is the public research behind every design choice.",
+  intro="We design home equipment built to be repaired: an all-in-one electric pool system and a door lock that opens with BioLock. Here is the public research behind every design choice.",
   items=[(t, who, "", u, why) for t, who, u, why in _ht["SRC_POOL"] + _ht["SRC_OPEN"] + _ht["SRC_LOCK"] + _ht["SRC_BOLT"] + _ht["SRC_CARD"]])
 SITES['freeshift.ai'] = dict(
   intro="We are a staffing company that hires people once and lets them work at many companies, in many places, on their own schedule. Here is the public research behind how we hire, pay and place our team: flexible work, remote hiring checks, pay in Bitcoin, workers' compensation and the rules for shared employers. This is not legal or tax advice.",
