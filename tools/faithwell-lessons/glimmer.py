@@ -32,7 +32,10 @@ def text(path):
     main = html.unescape(re.sub(r'<[^>]+>', '', main))
     main = re.sub(r'[ \t]+', ' ', main)
     main = '\n'.join(l.strip() for l in main.split('\n'))
-    main = re.sub(r'\n{3,}', '\n\n', main).strip()
+    lines = [l for l in main.split('\n') if not re.fullmatch(r'(Today’s sermon|Start a prayer group|All our teachings)+', l)]
+    while lines and (not lines[0] or lines[0] == title):
+        lines.pop(0)
+    main = re.sub(r'\n{3,}', '\n\n', '\n'.join(lines)).strip()
     return title, main
 
 
