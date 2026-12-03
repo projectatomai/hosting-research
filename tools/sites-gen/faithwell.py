@@ -123,6 +123,7 @@ MANTRA = [
     ("Question everything,", "including what you were taught and how you read your holy book."),
     ("Listen to your body.", "It tells you what it needs."),
     ("The church is people, not a building.", "Gather anywhere. No one’s permission needed."),
+    ("Possessions are a lie.", "Things never fill the heart and you can’t take them with you. Your worth is not what you own."),
     ("Never hoard wealth or possessions.", "Keep what you need and share the rest."),
     ("Give away what you don’t need.", "Give the things you own but don’t need to the poor, as much as you can."),
     ("Give to the work, not to overhead.", "Give straight to people in need, never to keep up a building."),
