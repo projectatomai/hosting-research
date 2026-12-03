@@ -35,10 +35,12 @@ const SOURCE = {
   'tradenook.ai': 'tradenook', 'vexley.ai': 'vexley', 'voxley.si': 'voxley',
   'watchencyclopedia.org': 'watchencyclopedia',
 };
-const SRC_CSS = '<style id="bw-src">.bw-src{display:inline-block;margin:6px 0;padding:6px 0;color:inherit;opacity:.8;text-decoration:underline;text-underline-offset:3px}.bw-src-wrap{margin:0;padding:8px 0}</style>';
+// Every footer is just "Research · Source" (Brad, 2026-12-03): no company name, nothing else, cleanly spaced.
+const NO_RESEARCH = new Set(['vexley.ai']);
+const SRC_CSS = '<style id="bw-src">footer .ft-min{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 14px;width:100%;margin:0;padding:18px 0;font-size:15px;line-height:1.5}footer .ft-min a{color:inherit;text-decoration:underline;text-underline-offset:3px;padding:4px 0}footer .ft-min span{opacity:.55}.bw-src-wrap{margin:0;padding:18px 0;text-align:center}</style>';
 
 // Every HTML page gets the no-orphans fix (no single word alone on a last line), whatever generator built it,
-// and a "Source" link in its footer to the file on Branchwell that builds it.
+// and a footer that is only "Research · Source" (Source = the file on Branchwell that builds the page).
 // NO SEO on any site (Brad, 2026-12-02): nothing on our sites tries to optimize for a search engine.
 // Backstop for tools/no-seo/strip.py: drop canonical/hreflang links, schema.org JSON-LD, keyword and
 // search-console verification tags, and index/follow robots tuning (a plain "noindex" stays: it keeps private pages private).
@@ -62,12 +64,13 @@ function finish(res, host, path) {
   const org = SOURCE[host];
   if (org) {
     const href = `https://branchwell.ai/${org}/website/for${path.replace(/[^A-Za-z0-9._~\/-]/g, '')}`;
-    const link = `<a class="bw-src" href="${href}" rel="noopener">Source</a>`;
+    const src = `<a href="${href}" rel="noopener">Source</a>`;
+    const line = `<nav class="ft-min" aria-label="Footer">${NO_RESEARCH.has(host) ? '' : '<a href="/research/">Research</a><span aria-hidden="true">·</span>'}${src}</nav>`;
     let done = false;
     rw = rw
       .on('head', { element(el) { el.append(SRC_CSS, { html: true }); } })
-      .on('footer', { element(el) { if (!done) { done = true; el.append(' ' + link, { html: true }); } } })
-      .on('body', { element(el) { el.onEndTag((end) => { if (!done) { done = true; end.before(`<p class="bw-src-wrap" style="text-align:center">${link}</p>`, { html: true }); } }); } });
+      .on('footer', { element(el) { if (!done) { done = true; el.setInnerContent(line, { html: true }); } } })
+      .on('body', { element(el) { el.onEndTag((end) => { if (!done) { done = true; end.before(`<footer class="bw-src-wrap">${line}</footer>`, { html: true }); } }); } });
   }
   return rw.transform(res);
 }

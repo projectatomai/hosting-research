@@ -14,7 +14,7 @@ ASSETS = ('visitor-odometer.v1.css', 'visitor-odometer.v1.js')
 # domain folder -> site ID registered in protomota-com app/api/visits/route.ts
 SITES = {
     'brightiris.ai': 'brightiris', 'brightpatchstories.com': 'brightpatchstories', 'calendarley.ai': 'calendarley',
-    'carryspan.ai': 'carryspan', 'champagnedamage.com': 'champagnedamage', 'chewandrinse.com': 'chewandrinse',
+    'carryspan.ai': 'carryspan', 'cypressinbloom.com': 'cypress', 'champagnedamage.com': 'champagnedamage', 'chewandrinse.com': 'chewandrinse',
     'clearmeadow.ai': 'clearmeadow', 'clearwake.ai': 'clearwake', 'clothworks.ai': 'clothworks', 'commongrocer.ai': 'commongrocer',
     'commonwakemarine.org': 'commonwakemarine', 'cyclical.systems': 'cyclical', 'evenharbor.ai': 'evenharbor',
     'fieldofwhy.ai': 'fieldofwhy', 'groundroom.ai': 'groundroom', 'homeandroad.ai': 'homeandroad',
