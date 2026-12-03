@@ -1009,3 +1009,59 @@ SITES['sipwell.ai'] = dict(
     ("Aluminum: Material-Specific Data", "U.S. Environmental Protection Agency", "2024", "https://www.epa.gov/facts-and-figures-about-materials-waste-and-recycling/aluminum-material-specific-data",
      "Aluminum cans are among the most recycled packages and can be remade into new cans again and again, which is why we use cans and glass and never plastic bottles."),
   ])
+
+# ---------------------------------------------------------------- 2026-12-03: Stockley, Storewell, Crewwell, Mailley, Bookley, Tillwell
+SITES['stockley.ai'] = dict(
+  intro="Stockley is a smart robotic warehouse in Austin, Texas that stores what our organizations make and rents space to anyone. Here is the public research behind how we plan to run it safely: lifts, lifting, robots, fire and heat.",
+  items=[
+    ("Powered Industrial Trucks, 29 CFR 1910.178", "U.S. Occupational Safety and Health Administration", "", "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.178",
+     "The federal rule for forklifts and other powered lifts: only trained and evaluated drivers may operate one, every truck is checked before each shift, and training is refreshed after any accident or near miss. Our pallet area follows it."),
+    ("Warehousing: Standards and Enforcement", "U.S. Occupational Safety and Health Administration", "", "https://www.osha.gov/warehousing/standards-enforcement",
+     "Lists the safety rules that matter most in warehouses: lifts, loading docks, conveyors, materials storage, manual lifting, hazard communication, fire safety and exits. It is our checklist for the building."),
+    ("Applications Manual for the Revised NIOSH Lifting Equation", "National Institute for Occupational Safety and Health", "1994", "https://www.cdc.gov/niosh/docs/94-110/",
+     "A method for working out how heavy a load a person can lift safely, given how far, how high and how often they reach. It is why our stations bring shelves to waist height and heavy items get two people or a lift."),
+    ("Heat Exposure", "U.S. Occupational Safety and Health Administration", "", "https://www.osha.gov/heat-exposure",
+     "Explains how heat harms workers and how to prevent it: water, rest, shade, cooling and getting new workers used to heat gradually. A Texas warehouse needs real cooling, not fans alone."),
+  ])
+SITES['storewell.ai'] = dict(
+  intro="Storewell runs private self-storage facilities that we own, starting in the Seattle area. Here is the public research behind how we plan to run them fairly and safely.",
+  items=[
+    ("Chapter 19.150 RCW: Self-Service Storage Facilities", "Washington State Legislature", "", "https://lawfilesext.leg.wa.gov/law/RCWPDF/RCW%20%2019%20%20TITLE/RCW%20%2019%20.150%20%20CHAPTER/RCW%20%2019%20.150%20%20CHAPTER.pdf",
+     "Washington's law for self-storage: what a rental agreement must say, the notices owed to a renter who falls behind, how long they must be given, and the steps required before stored property can be sold. We follow every step and add more time and more contact."),
+    ("Heat Exposure", "U.S. Occupational Safety and Health Administration", "", "https://www.osha.gov/heat-exposure",
+     "How to protect people working in heat. Our team moves boxes and furniture on hot days, so water, shade and rest are part of every shift."),
+  ])
+SITES['crewwell.ai'] = dict(
+  intro="Crewwell builds and sends out field crews for ships and boats, roads and building sites, and storm response. Here is the public research behind how we train them and keep them safe.",
+  items=[
+    ("Merchant Mariner Credential", "U.S. Coast Guard National Maritime Center", "", "https://www.dco.uscg.mil/Our-Organization/MMC",
+     "Explains the credential that people working on many U.S. ships must hold, and how to apply for it. Our marine crews hold the credential and endorsements their vessel needs before they sail."),
+    ("STCW frequently asked questions", "U.S. Coast Guard National Maritime Center", "", "https://www.dco.uscg.mil/Portals/9/NMC/pdfs/faq/stcw_faq.pdf",
+     "Answers common questions about the international training standard for seafarers: basic safety training in survival, firefighting, first aid and personal safety, and when refresher training is due."),
+    ("Manual on Uniform Traffic Control Devices, Part 6: Temporary Traffic Control", "Federal Highway Administration", "", "https://mutcd.fhwa.dot.gov/pdfs/11th_Edition/part6.pdf",
+     "The national rules for setting up work zones on roads: signs, cones, barriers, flaggers and the space between traffic and the crew. Every road crew is trained on it."),
+    ("Work Zone Worker Safety", "Federal Highway Administration", "", "https://ops.fhwa.dot.gov/wz/workersafety/",
+     "Gathers practices that protect road workers from passing traffic and from construction equipment inside the work zone."),
+    ("Heat Exposure", "U.S. Occupational Safety and Health Administration", "", "https://www.osha.gov/heat-exposure",
+     "Water, rest, shade and a slow start for new workers prevent heat illness. Florida road and storm crews need all four."),
+    ("Hurricane Preparedness and Response", "U.S. Occupational Safety and Health Administration", "", "https://www.osha.gov/hurricane",
+     "Describes the hazards of storm cleanup, such as downed power lines, chainsaws, falling trees, flood water and mold, and how to work safely around each."),
+  ])
+SITES['mailley.ai'] = dict(
+  intro="Mailley is a delivery service for packages and urgent documents, starting in Austin, Texas. Here is the public research behind what a private carrier may carry in the U.S., in our own words.",
+  items=[
+    ("39 CFR 320.6: Suspension for extremely urgent letters", "U.S. Code of Federal Regulations", "", "https://www.law.cornell.edu/cfr/text/39/320.6",
+     "The rule that lets private carriers deliver extremely urgent letters, but only when they meet strict delivery-time or charge conditions. Ordinary letters stay with the public postal service."),
+    ("39 CFR Part 320: Suspension of the Private Express Statutes", "U.S. Code of Federal Regulations", "", "https://www.ecfr.gov/current/title-39/chapter-I/subchapter-E/part-320",
+     "The full list of exceptions to the public postal service's sole right to carry letters, such as urgent letters and certain documents. We stay inside them."),
+    ("Postal Explorer: Private Express Statutes", "U.S. Postal Service", "", "https://pe.usps.com/cpim/ftp/manuals/qsg300/Q608.pdf",
+     "A short public summary of what the private express laws cover and what they don't. Packages and parcels are not letters, so private carriers may deliver them."),
+  ])
+SITES['bookley.ai'] = dict(
+  intro="Bookley is a free online library of public domain books. Here is the public research behind which books we may copy and share, in our own words.",
+  items=[
+    ("Duration of Copyright (Circular 15A)", "U.S. Copyright Office", "", "https://www.copyright.gov/circs/circ15a.pdf",
+     "Explains how long copyright lasts in the USA for works made at different times. Works published long enough ago have passed into the public domain, which is what lets Bookley share them freely."),
+    ("Lifecycle of copyright: 1930 works in the public domain", "Library of Congress, Copyright Office blog", "2025", "https://blogs.loc.gov/copyright/2025/12/lifecycle-of-copyright-1930-works-in-the-public-domain/",
+     "Each January, another year of works enters the public domain in the USA. This explains the yearly change and what it means for books, music and film."),
+  ])

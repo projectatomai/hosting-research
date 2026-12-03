@@ -215,7 +215,11 @@ def pages(site_dir):
         rel = os.path.relpath(os.path.dirname(p), site_dir).replace(os.sep, '/')
         if rel != '.': yield rel, p
 
+# Open tools: the apps build their own screen in the browser; never wrap them in the site shell.
+OPEN_TOOLS = {'calendarley.ai', 'rosterley.ai', 'tillwell.ai'}
+
 def needs(site, rel, home_sig, page_path):
+    if site in OPEN_TOOLS and (rel in ('app', 'book') or rel.endswith('/app')): return False
     if (site, rel) in SKIP or any(site == s and rel.startswith(p) for s, p in SKIP_PREFIX): return False
     page = load(page_path)
     h = site_header(page)
@@ -234,6 +238,7 @@ def main(argv):
             print(f'{site}: home has no header/footer, skipped'); continue
         sig = nav_sig(hh)
         for rel, p in pages(sd):
+            if site in OPEN_TOOLS and (rel in ('app', 'book') or rel.endswith('/app')): continue
             if not needs(site, rel, sig, p) and not (GENERIC.match(rel) and load(p).find(attrs={MARK: True})): continue
             if check:
                 if needs(site, rel, sig, p): print(f'{site}/{rel}'); bad += 1

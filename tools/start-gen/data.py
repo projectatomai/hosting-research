@@ -287,3 +287,34 @@ G('sipwell.ai', name='Sipwell', kind='place',
   equip=['A juice press', 'Mixing tanks', 'A pasteurizer', 'A small bottling or canning line', 'A test bench for sugar and acidity'],
   make='We press fruit, brew tea, mix, bottle and test every drink ourselves. Our recipes and methods are shared.',
   first='Start with two sparkling waters and one unsweetened tea.')
+
+G('stockley.ai', name='Stockley', kind='place',
+  place='Start in a tall, plain building near highways and the people who will store things with you. Room for a dock, a robot field and a pallet area is enough.',
+  rules=['Building and fire permits for a warehouse with high storage', 'Workplace safety rules for lifts and lifting', 'Insurance for stored goods', 'A plain rental agreement for people who store things'],
+  equip=['Robot shelves and small floor robots', 'Packing stations with lights and scales', 'A dock with doors for trucks', 'Electric lifts for the pallet area', 'Sprinklers rated for high storage'],
+  make='We plan to design and build our own robots and write our own software, and publish both.',
+  first='Start with people, shelves and carts in a small space, then add robots one zone at a time.')
+G('storewell.ai', name='Storewell', kind='place',
+  place='Start near homes and apartments, where people need room. A building you can own, with parking and a loading area, is best.',
+  rules=['Zoning that allows self-storage', 'Building and fire permits', 'Your state\'s self-storage law for rental agreements and late notices', 'Insurance'],
+  equip=['Units of several sizes with solid doors', 'Climate control for indoor units', 'BioLock readers at the gate and doors', 'Carts, dollies and a loading dock', 'Cameras for gates, halls and the yard'],
+  make='Our own team runs and cares for every building.',
+  first='Open one small building with lockers and small and medium units, then add drive-up units.')
+G('crewwell.ai', name='Crewwell', kind='place',
+  place='Start where the work is: near a port, busy roads and towns that get storms. A yard for trucks and gear is enough.',
+  rules=['Credentials for every crew member at sea', 'Contractor licenses where road and site work needs them', 'Workplace safety training', 'Insurance for crews and equipment'],
+  equip=['Trucks and trailers', 'Hand and power tools', 'Work-zone signs, cones and barriers', 'Chainsaws, tarps and pumps for storm work', 'Marine safety gear'],
+  make='Our own crews do every job with our own gear.',
+  first='Start with one road and site crew. Add storm and marine crews as people are trained.')
+G('mailley.ai', name='Mailley', kind='place',
+  place='Start in one city with a small sorting hub near the center and a few counter kiosks around town.',
+  rules=['Your country\'s postal laws on what private carriers may carry', 'Commercial vehicle registration and driver licenses', 'Insurance for packages and vehicles'],
+  equip=['A sorting hub with shelves and scanners', 'Electric vans and cargo bikes', 'Counter kiosks that weigh, measure and take payment', 'Route planning software'],
+  make='Our own carriers sort and deliver every package.',
+  first='Start with packages in one neighborhood, then grow street by street.')
+G('bookley.ai', name='Bookley', kind='software',
+  place='Start anywhere. All you need is web hosting and storage for book files.',
+  rules=['Copy and share only books that are public domain where you are, and check each book\'s rights'],
+  equip=['Web hosting', 'Storage for book files', 'Our reader and library code'],
+  make='Our own code copies, checks and serves every book.',
+  first='Start with a small shelf of well-loved public domain books, then copy the rest.')

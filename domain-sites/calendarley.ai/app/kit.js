@@ -152,7 +152,7 @@
         catch { K.toast('That file could not be read.'); }
       } }, 'Import'));
     const top = K.h('header', { class: 'ot-top' },
-      K.h('a', { class: 'ot-brand', href: '/' }, K.h('span', { class: 'ot-dot', 'aria-hidden': 'true' }), cfg.name), tabs, menu);
+      K.h('a', { class: 'ot-brand', href: document.documentElement.dataset.home || '/' }, K.h('span', { class: 'ot-dot', 'aria-hidden': 'true' }), cfg.name), tabs, menu);
     document.body.append(top, main, K.h('p', { class: 'ot-foot' }, 'Your data stays in this browser. Export it any time to keep a copy or move it.'));
     const want = location.hash.slice(1);
     go(cfg.tabs.some((t) => t.id === want) ? want : cfg.tabs[0].id);

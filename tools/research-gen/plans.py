@@ -586,6 +586,12 @@ EARN = {
     'teawell.ai': 'Teawell plans to earn from the tea it blends, packs and sells online and in stores. Growing our own herbs and buying tea direct keep costs down and pay farms fairly.',
     'crumbwell.ai': 'Crumbwell plans to earn from the baked goods people order online. Baking only what is ordered keeps waste and cost low.',
     'sipwell.ai': 'Sipwell plans to earn from the drinks it makes and sells through grocery stores, shops and cafes.',
+    'stockley.ai': "Stockley plans to earn from the space people rent and the packing work we do for them. Storing our own organizations' products keeps the building full from day one.",
+    'storewell.ai': 'Storewell plans to earn from the units people rent. Owning every building, instead of leasing, keeps costs steady for the long run.',
+    'crewwell.ai': 'Crewwell plans to earn from the work its crews do for the organizations and towns that call on them.',
+    'mailley.ai': 'Mailley plans to earn from each package and urgent document it carries.',
+    'bookley.ai': 'Bookley sells nothing and runs no ads. Every book is free for anyone to read, copy and share.',
+    'tillwell.ai': 'Tillwell sells nothing and runs no ads. Every tool is free for anyone to use.',
     'brewwell.ai': 'Brewwell earns from the coffee, breakfast, donuts and pastries guests buy at the counter. Making everything in the shop, roasting our own coffee and baking only what we expect to sell keep costs and waste down. No tips are asked for, ever.',
     'reformwell.ai': 'Reformwell would be funded only through contracts with public agencies, and would ask to be paid for results after release, such as fewer returns to prison and stable housing and jobs, never for keeping beds full. Nothing is ever charged to residents or their families.',
     'lenswell.ai': 'Lenswell plans to earn from each camera, lens and camera module it makes and sells, and from parts and repairs over the long life of each one. One shared sensor, one lens system and shared parts across every camera keep them affordable.',
@@ -766,3 +772,59 @@ PLANS['sipwell.ai'] = dict(
     how=[('Press', 'Florida fruit, pressed fresh.'), ('Brew', 'Tea and ginger.'), ('Mix', 'Written recipes by weight.'), ('Bottle', 'Glass and cans.'), ('Test', 'Every batch.')],
     decided=['Little or no added sugar; no artificial sweeteners.', 'Glass and aluminum only.', 'No health claims we cannot prove.', 'Made in Bradenton, Florida.', 'Part-time, hourly, daily bonuses, no tipping.'],
     next=['Form the company in Florida.', 'Juice safety plan.', 'Set up the drink works.', 'First drinks on shelves.'])
+
+# ---------------------------------------------------------------- 2026-12-03 (Brad bought these domains)
+PLANS['stockley.ai'] = dict(
+    status='In design. Stockley has no building and stores nothing yet.',
+    about=['Stockley is a smart robotic warehouse in Austin, Texas. It stores the products our organizations make and sell, and anyone can rent a bin, a shelf or a pallet spot.',
+           'Small floor robots carry whole shelves to packing stations, so people never walk the aisles. Everything is counted at every step, and every design and rule is public.'],
+    how=[('Arrive', 'Booked deliveries at the dock.'), ('Check', 'Every item counted, weighed and photographed.'), ('Store', 'Robots slot shelves where they fit best.'),
+         ('Bring', 'The shelf comes to a person at a station.'), ('Pack', 'People pack by hand with paper and reused boxes.'), ('Out', 'Picked up, or handed to a carrier.')],
+    org=None,
+    decided=['Robots carry shelves; people pack.', 'Robots and people work in separate zones.', 'Anyone can rent space.', 'Software in Rust, published as public domain.', 'Based in Austin, Texas.'],
+    next=['Form the organization in Texas.', 'Design the first floor robot and station.', 'Write the safety rules for the robot field.', 'Find the first building near Austin.'])
+PLANS['storewell.ai'] = dict(
+    status='Getting ready. Our first Storewell is planned for the Seattle area; we own no facility yet.',
+    about=['Storewell runs private self-storage facilities that we own, starting in the Seattle area.',
+           'Units come in every size, people get in with BioLock instead of keys or codes, and our team is on site every day.'],
+    how=[('Choose', 'Pick a unit size.'), ('Sign in', 'BioLock at our kiosk, once.'), ('Move in', 'Free carts and a loading dock.'),
+         ('Come back', 'Your fingerprint or face opens the gate and your door.'), ('Care', 'We keep halls clean, dry, lit and watched.'), ('Leave', 'Take everything back any time.')],
+    org=None,
+    decided=['We own every facility.', 'BioLock entry; no keys or codes.', 'Cameras outside units only, never inside.', 'Pay at the counter kiosk, no paper receipts.', 'Starting in the Seattle area.'],
+    next=['Form the organization in Washington.', 'Find the first site in the Seattle area.', 'Design units, halls and the kiosk.', 'Write our rental agreement in plain words.'])
+PLANS['crewwell.ai'] = dict(
+    status='Just starting. Crewwell has no crews in the field yet.',
+    about=['Crewwell builds and sends out trained field crews: crews for ships and boats, road and site crews, and storm-response crews.',
+           'Crews are small teams that train and work together, based in Bradenton, Florida, with their own gear.'],
+    how=[('Ask', 'A job comes in.'), ('Plan', 'Crew, safety plan and equipment.'), ('Gear up', 'Checked tools, trucks and boats.'),
+         ('Work', 'One crew, one job.'), ('Wrap up', 'Photos, notes and lessons learned.'), ('Rest', 'Real rest before the next job.')],
+    org=None,
+    decided=['Three kinds of crews: marine, road and site, storm.', 'We pay for every course and credential.', 'Anyone can stop work if it looks unsafe.', 'Based in Bradenton, Florida.'],
+    next=['Form the organization in Florida.', 'Write the training paths.', 'Build the first road and site crew.', 'Train the first marine crew.'])
+PLANS['mailley.ai'] = dict(
+    status='Just starting. Mailley does not deliver anything yet.',
+    about=['Mailley delivers packages and urgent documents, starting in Austin, Texas, then across the country, then the world.',
+           'Carriers use electric vans, cargo bikes and their own feet. We never use mailboxes, because in the U.S. only the public postal service may.'],
+    how=[('Drop off', 'At a counter kiosk.'), ('Sort', 'Scanned and sorted by street at the hub.'), ('Route', 'Planned for the fewest miles.'),
+         ('Carry', 'Electric van, bike or on foot.'), ('Deliver', 'Handed over or left in your safe spot, with a photo.'), ('Grow', 'One city at a time.')],
+    org=None,
+    decided=['Packages and urgent documents only; no ordinary letters, no mailboxes.', 'Electric vehicles and bikes.', 'Send at a counter kiosk; no app needed.', 'Starting in Austin, Texas.'],
+    next=['Form the organization in Texas.', 'Open the first sorting hub in Austin.', 'Plan the first routes.', 'Link a second Texas city.'])
+PLANS['bookley.ai'] = dict(
+    status='Open and growing. The library copies public domain books into its own storage every minute.',
+    about=['Bookley is a free online library of public domain books. Read any book in your browser or download it.',
+           'We check every book\'s rights before we copy it, and keep only books that are public domain in the USA.'],
+    how=[('Find', 'Search by title, author or subject.'), ('Read', 'Our reader works in any modern browser.'), ('Keep', 'Download a standard e-book file.'),
+         ('Share', 'Public domain books are free to share.'), ('Grow', 'A few more books copied every minute.'), ('Check', 'New books picked up every week.')],
+    org=None,
+    decided=['Public domain books only.', 'No account, no ads, no tracking.', 'Every book stored in our own storage.', 'A reader with no add-ons.'],
+    next=['Finish copying the whole catalog.', 'Add more collections of free books.', 'Better covers and reading lists.', 'Offline reading.'])
+PLANS['tillwell.ai'] = dict(
+    status='Open. Five free tools work in your browser today.',
+    about=['Tillwell is our tools website: checkout, stock, books, work orders and a store builder, all free.',
+           'Every tool runs in your browser with no account, and your data stays on your own device.'],
+    how=[('Open', 'Pick a tool; nothing to install.'), ('Use', 'Everything saves in your browser.'), ('Keep', 'Save a file any time.'),
+         ('Move', 'Open the file on another computer.'), ('Share', 'All the code is public domain.'), ('Next', 'BioLock sign-in and shared team data.')],
+    org=None,
+    decided=['Free, no ads, no tracking.', 'Data stays in your browser for now.', 'One shared look and kit for every tool.'],
+    next=['BioLock sign-in.', 'Shared team data.', 'Payments through Paywell in Checkout and Store builder.'])

@@ -5,6 +5,7 @@ import { clearwakeFetch } from './clearwake-fetch.js';
 import { paywellApi } from './paywell-api.js';
 import { tradenookApi } from './tradenook-api.ts';
 import { calendarleyApi } from './calendarley-api.js';
+import { bookleyApi } from './bookley-api.js';
 import { faithwellApi } from './faithwell-api.js';
 import { moneyLive } from './money-live.js';
 import { NO_ORPHANS } from './_no-orphans.js';
@@ -12,7 +13,7 @@ import { NO_ORPHANS } from './_no-orphans.js';
 // Branch previews (<branch>.atom-domain-sites.pages.dev) for sites whose domain isn't attached yet.
 const PREVIEWS = { sidestreet: 'sidestreetmakers.com', freeshift: 'freeshift.ai',
   // Open tools waiting on their domains (Brad buys them): tillwell.atom-domain-sites.pages.dev and so on.
-  tillwell: 'tillwell.ai', stockley: 'stockley.ai', rosterley: 'rosterley.ai', bookley: 'bookley.ai', crewwell: 'crewwell.ai', storewell: 'storewell.ai', glintwell: 'glintwell.ai', lenswell: 'lenswell.ai', reformwell: 'reformwell.ai', brewwell: 'brewwell.ai', vinewell: 'vinewell.ai', popwell: 'popwell.ai', teawell: 'teawell.ai', crumbwell: 'crumbwell.ai', sipwell: 'sipwell.ai' };
+  tillwell: 'tillwell.ai', stockley: 'stockley.ai', rosterley: 'rosterley.ai', bookley: 'bookley.ai', crewwell: 'crewwell.ai', storewell: 'storewell.ai', mailley: 'mailley.ai', glintwell: 'glintwell.ai', lenswell: 'lenswell.ai', reformwell: 'reformwell.ai', brewwell: 'brewwell.ai', vinewell: 'vinewell.ai', popwell: 'popwell.ai', teawell: 'teawell.ai', crumbwell: 'crumbwell.ai', sipwell: 'sipwell.ai' };
 
 const ALIASES = {
   'inkspring.si': 'inkspring.ai',
@@ -40,6 +41,8 @@ const SOURCE = {
   'stridewell.ai': 'stridewell', 'sunlaid.com': 'sunlaid', 'swapwell.ai': 'swapwell', 'textley.ai': 'textley',
   'tradenook.ai': 'tradenook', 'vexley.ai': 'vexley', 'voxley.si': 'voxley',
   'watchencyclopedia.org': 'watchencyclopedia',
+  'tillwell.ai': 'tillwell', 'rosterley.ai': 'rosterley', 'stockley.ai': 'stockley', 'storewell.ai': 'storewell',
+  'bookley.ai': 'bookley', 'crewwell.ai': 'crewwell', 'mailley.ai': 'mailley',
 };
 // Every footer is just "Research · Source" (Brad, 2026-12-03): no company name, nothing else, cleanly spaced.
 const NO_RESEARCH = new Set(['vexley.ai']);
@@ -98,7 +101,7 @@ export async function onRequest(ctx) {
   return finish(await route(ctx), u.hostname.toLowerCase(), u.pathname);
 }
 
-async function route({ request, env, next }) {
+async function route({ request, env, next, waitUntil }) {
   const url = new URL(request.url);
   let host = url.hostname.toLowerCase();
   if (host.startsWith('www.')) {
@@ -129,6 +132,8 @@ async function route({ request, env, next }) {
   if (host === 'tradenook.ai' && url.pathname.startsWith('/api/')) return tradenookApi(request, env, url);
   // Calendarley request inbox: sealed booking requests, read only by the calendar owner (D1 calendarley).
   if (host === 'calendarley.ai' && url.pathname.startsWith('/api/')) return calendarleyApi(request, env, url);
+  // Bookley library: public domain books copied into R2 (binding BOOKLEY_R2 = atom-data, under bookley/).
+  if (host === 'bookley.ai' && url.pathname.startsWith('/api/')) return bookleyApi(request, env, url, waitUntil);
   // Watch Encyclopedia: pictures and data for its big entries are stored in our media bucket.
   if (host === 'watchencyclopedia.org' && /^\/media\/(five-thousand-years|everything-launched)\/[A-Za-z0-9._\/-]+$/.test(url.pathname) && !url.pathname.includes('..')) {
     if (request.method !== 'GET' && request.method !== 'HEAD') return new Response(null, { status: 405 });
