@@ -399,7 +399,7 @@ def suicide(r):
 <ul><li><b>Ask.</b> Ask directly: "Are you thinking about suicide?" Research shows asking does not put the idea in someone's head.{r(3)}</li>
 <li><b>Keep them safe.</b> Put time and distance between the person and any means, such as firearms or stockpiled medicines.</li>
 <li><b>Be there.</b> Listen without judging. You don't need the perfect words.</li>
-<li><b>Help them connect.</b> In the U.S., call or text <a href="tel:988">988</a> together. If someone is in immediate danger or has taken an overdose, call <a href="tel:911">911</a>.</li>
+<li><b>Help them connect.</b> In the U.S., <a href="tel:988">988</a> is available for a suicide crisis. <a href="tel:911">911</a> is the emergency number for immediate danger or overdose.</li>
 <li><b>Follow up.</b> Check in over the next days and weeks.{r(1,2)}</li></ul>
 <h2>Common myths</h2>
 {table([
