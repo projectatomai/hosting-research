@@ -272,7 +272,7 @@ write("fair-pay/index.html", head("/fair-pay/", "Fair pay. No tipping. | Paywell
 </div>
 <ol class="steps">
 <li><b>Part-time roles.</b><span>Every role is part-time and paid by the hour. Team members work as much or as little as they want, up to 39 hours a week, and take days off whenever they want.</span></li>
-<li><b>A guaranteed wage.</b><span>Every team member gets a steady hourly wage that meets or beats every wage law where they work, paid through normal payroll.</span></li>
+<li><b>A guaranteed wage.</b><span>Every team member gets a steady hourly wage that meets or beats every wage law where they work, mailed in cash in $100 bills and rounded up to the next $100.</span></li>
 <li><b>Daily Bitcoin bonuses.</b><span>On top of that wage, team members get a bonus every day, paid out automatically, shown in dollars and paid in Bitcoin. It grows with customer reviews, peer reviews and tier (there are three).</span></li>
 <li><b>No tips.</b><span>Team members don’t ask for or accept tips. Customers never see a tip jar, tip line or tip screen.</span></li>
 <li><b>Thanks without spending.</b><span>Customers who loved the service can leave a rating. Great ratings raise that person’s bonus.</span></li>

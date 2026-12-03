@@ -87,7 +87,9 @@ def code_links(domain):
 
 PAY = ('Hire people part-time and pay by the hour, at least your local minimum wage. Let them work as much or as little '
        'as they want, up to 39 hours a week, and take days off whenever they want. Pay a bonus every day, automatically, '
-       'that grows with how well each person does, based on customer ratings. No tipping.')
+       'that grows with how well each person does, based on customer ratings. No tipping. We mail pay in cash, in $100 bills, '
+       'with a pay record showing hours and taxes withheld, and round every payment up to the next $100, cash or Bitcoin. '
+       'If pay is lost or never arrives, send another automatically, no questions asked.')
 SELF = ('No managers. The people doing the work decide together, rate each other openly, and grow through three levels: '
         'Explorer, Builder and Guide. Levels show experience, not rank. Everyone jumps in wherever the work is.')
 SHARED = ('Shared services you can use, or replace with your own: <a href="https://paywell.site" rel="noopener">Paywell</a> '

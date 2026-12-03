@@ -248,4 +248,5 @@ if __name__ == '__main__':
     # every subpage keeps its site's own header, nav, theme and footer (tools/site-shell): always last
     subprocess.run([sys.executable, os.path.join(HERE, '..', 'site-shell', 'apply.py'), *sorted(only)], check=False)
     # no credits, no outbound links, no outside brands (tools/no-brands): after the shell
+    subprocess.run([sys.executable, os.path.join(HERE, '..', 'pay-note', 'apply.py'), *sorted(only)], check=False)
     subprocess.run([sys.executable, os.path.join(HERE, '..', 'no-brands', 'sweep.py'), *sorted(only)], check=False)

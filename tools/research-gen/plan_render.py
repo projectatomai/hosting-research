@@ -13,9 +13,13 @@ PRINCIPLES = [
     ('Everything in the open', 'Plans, decisions, numbers and every circle\'s work are written down where everyone can read them.'),
     ('Peer review, not performance reviews', 'After each shift, teammates rate each other and customers rate the work. Nobody\'s pay depends on one person\'s opinion.'),
     ('Recognized every day', 'A bonus is paid out automatically every day, based on those customer and teammate ratings.'),
+    ('Paid in cash, by mail', 'Pay is mailed to each person in cash, in $100 bills, with a pay record showing hours and taxes withheld. Every payment, cash or Bitcoin, is rounded up to the next $100. If it is lost or never arrives, we send another automatically. No questions asked.'),
     ('Fair when people disagree', 'The people involved talk it through first. If they cannot settle it, a trained reviewer from outside the team helps.'),
 ]
 VOLUNTEER_PRINCIPLE = ('Recognized openly', 'Good work is thanked in the open by the people it helped, and anyone can see who built what.')
+CASH_PAY = ('Everyone is paid by the hour, part-time, with a bonus every day. Pay is mailed to each person in cash, in $100 bills, '
+            'with a pay record showing their hours and the taxes withheld. Every payment is rounded up to the next $100, whether it comes '
+            'in cash or in Bitcoin. If pay gets lost in the mail or does not arrive for any reason, we automatically send another. No questions asked.')
 REQUIRED_NOTE = 'Some roles exist only because the law requires them. People in those roles carry the legal duties the law gives them, but they do not manage the team.'
 
 
@@ -75,7 +79,8 @@ def network_svg(name, circles):
 
 
 def _principles(p):
-    return [VOLUNTEER_PRINCIPLE if (p.get('volunteers') and a == 'Recognized every day') else (a, b) for a, b in PRINCIPLES]
+    return [VOLUNTEER_PRINCIPLE if (p.get('volunteers') and a == 'Recognized every day') else (a, b) for a, b in PRINCIPLES
+            if not (p.get('volunteers') and a == 'Paid in cash, by mail')]
 
 
 def org_html(name, p):
@@ -146,6 +151,8 @@ def plan_html(domain, name, imgs=None):
     out += [f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a, b in p['how']]
     out.append('</ol>')
     out.append(_split(f'<h3 class="rs-h3" id="earn">How it pays for itself</h3><p>{e(EARN.get(domain, DEFAULT_EARN))}</p>', _fig(imgs, 'how'), flip=True))
+    if not p.get('volunteers'):
+        out.append(f'<h3 class="rs-h3" id="pay">How we pay our team</h3><p>{e(CASH_PAY)}</p>')
     om = OPEN.get(domain)
     if om:
         out.append('<div class="rs-cols">'
@@ -178,6 +185,8 @@ def plan_text(domain, name):
     t = [f'## Our organization model: how {name} works', '', f'**Where we are:** {p["status"]}', ''] + [x + '\n' for x in p['about']]
     t += ['### How it works', ''] + [f'{i}. **{a}.** {b}' for i, (a, b) in enumerate(p['how'], 1)] + ['']
     t += ['### How it pays for itself', '', EARN.get(domain, DEFAULT_EARN), '']
+    if not p.get('volunteers'):
+        t += ['### How we pay our team', '', CASH_PAY, '']
     if p.get('org'):
         t += org_text(name, p)
     om = OPEN.get(domain)
