@@ -131,6 +131,7 @@ write("index.html", head("/", "Paywell | Fair pay you can see", "Paywell pays te
 <p class="sub">Your bonus is held in Bitcoin, but the app shows what it’s worth in U.S. dollars, right now. Bitcoin amounts and rates are one tap away when you want them. The point is to show what your money can buy, not to get you trading.</p>
 <div class="cards" style="grid-template-columns:1fr 1fr">
 <div class="card"><h3>See every paycheck</h3><p>Wage, score, tier and Bitcoin bonus, day by day.</p></div>
+<div class="card"><h3>Cash in the mail</h3><p>Your pay is mailed to you in cash, rounded up to the next $100. If it’s lost or never arrives, we send another automatically. No questions asked.</p></div>
 <div class="card"><h3>Your wallet, your keys</h3><p>We make a wallet that only you can open, or you use your own. Hold it, send it, or turn it into dollars through a licensed provider.</p></div>
 <div class="card"><h3>Your ratings</h3><p>See each rating and dispute any you think is wrong.</p></div>
 <div class="card"><h3>Learn as you go</h3><p>Short lessons on fees, price swings, taxes and keeping it safe.</p></div>
@@ -177,10 +178,17 @@ write("how-it-works/index.html", head("/how-it-works/", "How Paywell works | Wag
 ''' + DIAGRAM + '''
 <table class="t">
 <tr><th>Part</th><th>How it’s paid</th><th>Can reviews change it?</th></tr>
-<tr><td><b>Guaranteed wage</b></td><td>Hourly, in U.S. dollars, through regular payroll with normal tax withholding. At or above the legal minimum wage where you work, plus overtime as the law requires. Paid on the same payday every time.</td><td>Never. Base pay and payday never depend on ratings.</td></tr>
-<tr><td><b>Daily Bitcoin bonus</b></td><td>Your score × your tier’s bonus shares × the value of one share, set by your company and shown to the team. Paid automatically every day in Bitcoin to your wallet, shown in dollars.</td><td>Only today’s bonus, before it’s paid. It never goes below zero.</td></tr>
+<tr><td><b>Guaranteed wage</b></td><td>Hourly, in U.S. dollars, with normal tax withholding. At or above the legal minimum wage where you work, plus overtime as the law requires. Mailed to you in cash, in $100 bills, on the same payday every time, rounded up to the next $100.</td><td>Never. Base pay and payday never depend on ratings.</td></tr>
+<tr><td><b>Daily Bitcoin bonus</b></td><td>Your score × your tier’s bonus shares × the value of one share, set by your company and shown to the team. Paid automatically every day in Bitcoin to your wallet, shown in dollars, and rounded up to the next $100.</td><td>Only today’s bonus, before it’s paid. It never goes below zero.</td></tr>
 </table>
 <p>Bonuses are wages too. They show on your pay stub at their dollar value on the day they’re paid, and taxes are withheld and reported the same way as the rest of your pay. If you work overtime, these bonuses are counted in your regular rate, so your overtime pay goes up with them, as federal law requires.</p>
+<h3 id="mail">How your pay reaches you</h3>
+<ul>
+<li><b>Cash in the mail.</b> Every team member who uses Paywell gets their pay mailed to them in cash.</li>
+<li><b>Always rounded up.</b> Every payment is rounded up to the next $100, whether it comes in $100 bills or in Bitcoin.</li>
+<li><b>Lost or late? We send another.</b> If an envelope is lost in the mail, never arrives, or doesn’t reach you for any other reason, we send another one automatically. No questions asked.</li>
+<li><b>Taxes and records.</b> Taxes are still withheld and reported, and a pay record comes with every payment.</li>
+</ul>
 
 <h2 id="score">2. Your score: customers and teammates</h2>
 <p>Your score runs from 0 to 100 and uses recent reviews and updates every day, so one bad day can’t sink it.</p>
@@ -274,7 +282,7 @@ write("fair-pay/index.html", head("/fair-pay/", "Fair pay. No tipping. | Paywell
 <h2>What it means for customers</h2>
 <p>The price you see is the whole price. Nobody will hand you a screen asking for 20%. If someone did a great job, a quick rating is the best way to thank them, and it costs you nothing.</p>
 <h2>What it means for team members</h2>
-<p>You know what you’ll earn before the week starts. Great days earn more. Hard days never take away what you’re owed. You can always dispute a rating, and you can always see how your bonus was worked out. <a href="/how-it-works/">See the full rules</a>.</p>
+<p>Your pay is mailed to you in cash, rounded up to the next $100, and if it’s ever lost we send another automatically, no questions asked. You know what you’ll earn before the week starts. Great days earn more. Hard days never take away what you’re owed. You can always dispute a rating, and you can always see how your bonus was worked out. <a href="/how-it-works/">See the full rules</a>.</p>
 <h2>Bonuses and taxes</h2>
 <p>Bonuses are part of your pay. They are reported at their dollar value when paid, and taxes are withheld the same way as your wage, so there are no surprises at tax time.</p>
 <h2>New to Bitcoin?</h2>
