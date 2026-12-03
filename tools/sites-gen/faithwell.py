@@ -697,6 +697,12 @@ def money_page():
      ("Build your organization on it too.", "A workshop, a farm stand, a garden, a small shop: put your work where the land is cheap."),
      ("Check before you buy.", "Water, road access, power, soil, flood risk and local building rules. Walk the land yourself."),
      ("Grow food and conserve.", "Use the land gently: a garden, rainwater, trees and room for animals and wildlife.")])}</section>
+<section class="sec"><h2>Build whole communities, not just one shop</h2><p class="sub">One organization standing alone struggles. Build the things that support it, all around it, and the whole place grows strong together.</p>
+{ul([("Think in circles, not lines.", "Ask what your organization needs to work well, and build those pieces too."),
+     ("Make what you sell.", "Run a grocery? Start your own farm and grow your own food. Run a café? Grow the produce and bake the bread."),
+     ("Cut out the middlemen.", "Every middleman takes a cut and adds nothing you can’t do yourself."),
+     ("Do the work yourself.", "Learn the skills, share them with your neighbors and keep the work, and the money, close to home."),
+     ("Lift each other up.", "The farm feeds the store, the store feeds the town, the town supports the farm. That’s a community.")])}</section>
 <section class="sec"><h2>Stepping away, slowly</h2><p class="sub">No big leaps. Small, steady steps.</p>
 {ul([("Buy less.", "Before you buy, ask whether you need it. Repair, borrow and share instead."),
      ("Get out of debt.", "Pay off the highest-interest debt first. Avoid credit card balances and buy-now-pay-later."),
