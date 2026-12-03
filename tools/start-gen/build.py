@@ -87,7 +87,7 @@ def code_links(domain):
 
 PAY = ('Hire people part-time and pay by the hour, at least your local minimum wage. Let them work as much or as little '
        'as they want, up to 39 hours a week, and take days off whenever they want. Pay a bonus every day, automatically, '
-       'that grows with how well each person does, based on customer ratings. No tipping. We mail pay in cash, in $100 bills, '
+       'that grows with how well each person does, based on customer ratings. No tipping. Mail pay in cash, in $100 bills, '
        'with a pay record showing hours and taxes withheld, and round every payment up to the next $100, cash or Bitcoin. '
        'If pay is lost or never arrives, send another automatically, no questions asked.')
 SELF = ('No managers. The people doing the work decide together, rate each other openly, and grow through three levels: '
@@ -146,12 +146,13 @@ def steps_software(d, g, p):
     code = code_links(d)
     where = (ul(list(code)) if code else
              '<p>Our code goes up on <a href="https://branchwell.ai" rel="noopener">Branchwell</a> as soon as it is ready.</p>')
-    s = [('Learn how it works', f'<p>Read <a href="/research/">our research page</a>: how {e(name)} works and every public source behind it.</p>'),
+    s = [('Learn how it works', f'<p>Read <a href="/research/">our research page</a>: how {e(name)} works and the public research behind it.</p>'),
          ('Get the code', '<p>All of our code is public domain: free to use, copy and change, with no sign-up.</p>' + where),
          ('Build and run it', '<p>Follow the build notes in the code. Run it on your own computer first, then test it on every device you plan to support.</p>'),
          ('Pick your name and put it online', f'<p>You don\'t need to ask us, and you don\'t need to call it {e(name)}. '
           'Host it anywhere, on any domain, in any country. Change anything you like.</p>'),
          ('Keep it honest', '<p>Keep it free of ads and tracking, keep people\'s data private, and say plainly what works and what doesn\'t yet.</p>'),
+         ('Pay your team well', f'<p>{PAY}</p>'),
          ('Share back', '<p>Put your changes on <a href="https://branchwell.ai" rel="noopener">Branchwell</a> so anyone can build on them, '
           'the same way you built on ours.</p>')]
     return s
@@ -160,12 +161,13 @@ def steps_software(d, g, p):
 def steps_guide(d, g, p):
     name = g['name']
     code = code_links(d)
-    s = [('Read our research', f'<p>Start with <a href="/research/">our research page</a>. Every source {e(name)} uses is linked there.</p>'),
+    s = [('Read our research', f'<p>Start with <a href="/research/">our research page</a>. It has everything {e(name)} has learned, in our own words.</p>'),
          ('Take everything', '<p>Our summaries, drawings and pages are public domain (CC0): free to copy, change and translate.'
           + (' The files are here:</p>' + ul(list(code)) if code else '</p>')),
          ('Make it yours', f'<p>You don\'t need to ask us, and you don\'t need to call it {e(name)}. Translate it, add your own '
           'local sources, and fit it to the people you serve.</p>'),
-         ('Check every claim', '<p>Link every claim to a strong source. Say plainly when the evidence is weak, and update pages when research changes.</p>'),
+         ('Check every claim', '<p>Back every claim with strong research and keep your source list in your own code. Say plainly when the evidence is weak, and update pages when research changes.</p>'),
+         ('Pay your team well', f'<p>{PAY}</p>'),
          ('Put it online', '<p>Host it anywhere, on any domain, in any country. No ads, no tracking.</p>'),
          ('Share back', '<p>Publish what you add in the public domain, and put your files on '
           '<a href="https://branchwell.ai" rel="noopener">Branchwell</a> so the next person can start further ahead.</p>')]
