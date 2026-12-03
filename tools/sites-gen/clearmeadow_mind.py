@@ -1,8 +1,6 @@
 """Clearmeadow /mental-health/: mental health AWARENESS pages (not diagnosis or treatment).
 
-Brad 2026-12-02: our clinics offer mental and psychological health awareness, not care by licensed
-psychologists or psychiatrists. Each page: what it is, signs, myths, stigma, what helps, latest research,
-when to get help, a crisis box (988 / 911) and numbered, linked sources (NIMH, WHO, peer-reviewed).
+Clearmeadow describes experiences without assigning mental-health diagnoses. Each page covers signs, misconceptions and research. Sources stay here, not in the public article. Suicide-prevention guidance is kept on the relevant guide.
 Our words are public domain (CC0). Imported by build.py. Images: domain-sites/clearmeadow.ai/mental-health/img/<id>.webp
 (gpt-image-2.6; prompts in /mnt/project-files/clearmeadow-mind/prompts.json).
 """
@@ -30,15 +28,7 @@ CSS = """<style>
 @media (max-width:620px){.mh table,.mh thead,.mh tbody,.mh tr,.mh td,.mh th{display:block}.mh thead{display:none}.mh td{border:0;padding:4px 0}.mh tr{border-bottom:1px solid var(--line);padding:10px 0}.mh td:first-child{width:auto}}
 </style>"""
 
-CRISIS = """<aside class="crisis" aria-label="Crisis help"><h2>If you or someone near you is in crisis</h2>
-<p><b>Call or text <a href="tel:988">988</a></b> or chat at <a href="https://988lifeline.org/chat/" rel="noopener" target="_blank">988lifeline.org</a> to reach the 988 Suicide &amp; Crisis Lifeline in the US. It's free, confidential and open 24 hours a day. Veterans can press 1 after dialing 988.</p>
-<p>If someone is in immediate danger, or has taken an overdose, <b>call <a href="tel:911">911</a></b>. Outside the US, call your local emergency number.</p></aside>"""
-
-AWARE = """<div class="aware"><p><b>Awareness, not diagnosis.</b> Clearmeadow shares mental health awareness: plain, sourced information so people can notice signs early, talk openly and know when to get help. Our team does not diagnose or treat mental illness. For that, see a licensed professional such as a psychiatrist, psychologist, counselor or your primary care clinician.</p></div>"""
-
-PD = (f'<p class="pd">Our words on this page are public domain (<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener" target="_blank">CC0</a>). '
-      'Copy, print and share them freely. Each linked source belongs to its authors. This is general awareness information, not medical advice '
-      f'and not a diagnosis. Research changes, so check the linked sources. Updated {UPDATED}.</p>')
+PD = f'<p class="pd">Our words on this page are public domain (CC0). Updated {UPDATED}.</p>'
 
 NIMH = "https://www.nimh.nih.gov/health/topics/"
 WHO = "https://www.who.int/news-room/fact-sheets/detail/"
@@ -64,7 +54,7 @@ def topic(slug, img, title, card, desc, sources):
 
 
 # ------------------------------------------------------------------ depression
-@topic("depression", "depression", "Depression", "More than sadness. Common, real and treatable.",
+@topic("depression", "depression", "Low mood and loss of interest", "What a lasting change in mood or interest can feel like.",
        "Depression in plain words: what it is, signs to look for, common myths, stigma, what helps and the latest research, with sources.",
        [("Depression", "National Institute of Mental Health (NIMH)", NIMH + "depression"),
         ("Depressive disorder (depression) fact sheet", "World Health Organization", WHO + "depression"),
@@ -99,7 +89,7 @@ def depression(r):
  ("Antidepressants don't work, or change who you are.", "A large 2018 review of 522 trials found all 21 antidepressants studied worked better than placebo for adults with major depression. They don't change your personality, though finding the right one can take time."),
  ("You have to have a reason to be depressed.", "Depression can happen when life looks fine from the outside."),
 ])}
-<h2>Stigma that still lingers</h2>
+<h2>Language and assumptions</h2>
 <p>There is real progress. A US study tracking public attitudes from 1996 to 2018 found stigma toward depression dropped for the first time, and more people now see it as a health problem. Even so, many people still say they wouldn't want to work closely with someone who has depression.{r(8)} Men, older adults and many communities still feel pressure to hide it, and that silence keeps people from getting help.</p>
 <h2>What helps</h2>
 <ul><li><b>Talk therapies</b> such as cognitive behavioral therapy (CBT) and interpersonal therapy.{r(1)}</li>
@@ -112,12 +102,12 @@ def depression(r):
 <li>In 2023 the FDA approved zuranolone, the first pill made for postpartum depression, taken for 14 days.{r(6)}</li>
 <li>Psilocybin therapy (the active compound in "magic mushrooms") met its main goal in phase 3 trials for treatment-resistant depression, and an application was sent to the FDA in November 2026. It is <b>not approved</b>, and using mushrooms on your own is not the same as the controlled trial treatment.{r(7)}</li>
 <li>US experts recommend screening all adults and teens 12 and older for depression in regular care.{r(9)}</li></ul>
-<h2>When to get help</h2>
-<p>See a licensed professional if symptoms last two weeks or more, or get in the way of work, school or relationships. Get help right away for any thoughts of suicide: call or text 988.</p>"""
+<h2>What to notice</h2>
+<p>Notice when changes in sleep, mood or energy persist or get in the way of work, school or relationships. Our <a href="/mental-health/suicide-prevention/">suicide prevention guide</a> covers warning signs that need immediate attention.</p>"""
 
 
 # ------------------------------------------------------------------ anxiety
-@topic("anxiety", "anxiety", "Anxiety disorders", "When worry and fear don't switch off.",
+@topic("anxiety", "anxiety", "Worry, fear and panic", "When fear or worry makes ordinary things harder.",
        "Anxiety disorders in plain words: generalized anxiety, panic, phobias and social anxiety, signs, myths, stigma, what helps and new research.",
        [("Anxiety disorders", "NIMH", NIMH + "anxiety-disorders"),
         ("Anxiety disorders fact sheet", "World Health Organization", WHO + "anxiety-disorders"),
@@ -143,7 +133,7 @@ def anxiety(r):
  ("A panic attack can make you lose your mind.", "Panic attacks feel terrifying but don't cause madness. They usually peak within minutes."),
  ("Anxious people just need to relax.", "If relaxing were enough, they would. Anxiety disorders need real tools and sometimes medicine."),
 ])}
-<h2>Stigma that still lingers</h2>
+<h2>Language and assumptions</h2>
 <p>Anxiety is often brushed off as being dramatic, shy or "a worrier." Many people, especially men and older adults, hide it or treat only the physical symptoms. At work and school, people may fear they'll be seen as unable to cope. Naming it plainly helps people seek care sooner.</p>
 <h2>What helps</h2>
 <ul><li><b>Cognitive behavioral therapy (CBT)</b>, including gradual exposure to feared situations.{r(1)}</li>
@@ -152,12 +142,12 @@ def anxiety(r):
 <h2>Latest research</h2>
 <ul><li>In a 2023 trial of 276 adults, an 8-week mindfulness-based stress reduction course worked as well as escitalopram, a common anxiety medicine.{r(3)}</li>
 <li>Since 2023, US experts recommend screening adults 64 and younger for anxiety, including during pregnancy and after birth.{r(4)}</li></ul>
-<h2>When to get help</h2>
-<p>See a licensed professional if worry or fear lasts for weeks, causes panic attacks, or makes you avoid daily life. Call 911 for chest pain you can't explain.</p>"""
+<h2>What to notice</h2>
+<p>Notice when fear or worry persists, causes panic, or leads you to avoid the things you normally do. New, unexplained chest pain can be an emergency; don’t assume it is anxiety.</p>"""
 
 
 # ------------------------------------------------------------------ bipolar
-@topic("bipolar", "bipolar", "Bipolar disorder", "Big shifts in mood and energy, and why early care matters.",
+@topic("bipolar", "bipolar", "Shifts in mood and energy", "Recognizing changes in someone’s usual sleep, energy and activity.",
        "Bipolar disorder in plain words: mania and depression, signs, myths, stigma, what helps and the latest research.",
        [("Bipolar disorder", "NIMH", NIMH + "bipolar-disorder"),
         ("Mental disorders fact sheet", "World Health Organization", WHO + "mental-disorders"),
@@ -182,7 +172,7 @@ def bipolar(r):
  ("People with bipolar can't work or have stable lives.", "With steady treatment, many people stay well for long stretches and lead full lives."),
  ("Once you feel better, you can stop treatment.", "Stopping medicine suddenly is a common cause of relapse. Any change should be planned with a clinician."),
 ])}
-<h2>Stigma that still lingers</h2>
+<h2>Language and assumptions</h2>
 <p>"Bipolar" is often used as an insult for anyone whose mood changes. That casual use makes it harder for people to say they have it. Many people also wait years for an accurate diagnosis: a review of studies found an average gap of about six years between first symptoms and treatment, often because early depression is treated without noticing past highs.{r(3)}</p>
 <h2>What helps</h2>
 <ul><li><b>Mood-stabilizing medicine</b> such as lithium, and some other medicines, prescribed and monitored by a psychiatrist.{r(1)}</li>
@@ -192,12 +182,12 @@ def bipolar(r):
 <h2>Latest research</h2>
 <ul><li>Lithium has long been linked with fewer suicides: a 2013 review of trials found people on lithium had lower suicide risk.{r(4)} A 2022 review argued the trials are too small to be certain, and the debate continues.{r(5)} It remains a first-line medicine in many guidelines.</li>
 <li>Gene studies point to biology shared with depression and schizophrenia, opening doors to new treatments.{r(6)}</li></ul>
-<h2>When to get help</h2>
-<p>See a licensed professional if you notice cycles of unusually high energy and low mood. Get help right away for risky behavior during a high, signs of psychosis, or any thoughts of suicide.</p>"""
+<h2>What to notice</h2>
+<p>Notice changes from someone’s usual sleep, energy and behavior, especially if they are taking risks or can no longer manage daily tasks.</p>"""
 
 
 # ------------------------------------------------------------------ schizophrenia
-@topic("schizophrenia", "schizophrenia", "Schizophrenia and psychosis", "Often feared, often misunderstood, and treatable.",
+@topic("schizophrenia", "schizophrenia", "Changes in perception and thinking", "What it can feel like when your thoughts or senses change.",
        "Schizophrenia and psychosis in plain words: what they are, early signs, myths about violence and split personality, stigma, treatment and new research.",
        [("Schizophrenia", "NIMH", NIMH + "schizophrenia"),
         ("Schizophrenia fact sheet", "World Health Organization", WHO + "schizophrenia"),
@@ -233,7 +223,7 @@ def schizophrenia(r):
  ("There's no recovery.", "Many people improve a great deal, especially with early care. Some recover fully, many live independently and work."),
  ("Hearing voices always means schizophrenia.", "Not always. Voices can come with other conditions, grief, lack of sleep or drugs, and some people hear them without illness."),
 ])}
-<h2>Stigma that still lingers</h2>
+<h2>Language and assumptions</h2>
 <p>Schizophrenia carries some of the heaviest stigma of any health condition. The same study that found stigma toward depression falling found attitudes toward schizophrenia had not improved, and the false link to violence stayed strong.{r(4)} Movies and news coverage feed this fear. Stigma makes families wait, and people with schizophrenia face exclusion, unemployment and homelessness. WHO notes that people with schizophrenia die 10 to 20 years earlier than the general public, mostly from preventable physical illnesses.{r(2)}</p>
 <h2>What helps</h2>
 <ul><li><b>Antipsychotic medicines</b>, prescribed and managed by a psychiatrist.{r(1)}</li>
@@ -243,12 +233,12 @@ def schizophrenia(r):
 <h2>Latest research</h2>
 <ul><li>In September 2024 the FDA approved a medicine combining xanomeline and trospium, the first schizophrenia medicine in decades that works on a different brain system (muscarinic receptors) rather than blocking dopamine directly.{r(6)}</li>
 <li>Early intervention programs, now in every US state, aim to shorten the time between first symptoms and good care.{r(5,8)}</li></ul>
-<h2>When to get help</h2>
-<p>If someone shows early signs of psychosis, help them see a licensed professional soon. Earlier care leads to better outcomes. If they may harm themselves or others, call 988 or 911.</p>"""
+<h2>What to notice</h2>
+<p>Notice changes in how someone communicates, handles daily tasks or makes sense of what’s happening around them. Respond calmly and without arguing about what they are experiencing.</p>"""
 
 
 # ------------------------------------------------------------------ PTSD
-@topic("ptsd", "ptsd", "PTSD and trauma", "When the danger is over but the body still reacts.",
+@topic("ptsd", "ptsd", "Life after a frightening experience", "How distress can continue after the danger has passed.",
        "Post-traumatic stress disorder in plain words: what it is, signs, myths, stigma, what helps and the latest research.",
        [("Post-traumatic stress disorder", "NIMH", NIMH + "post-traumatic-stress-disorder-ptsd"),
         ("Post-traumatic stress disorder fact sheet", "World Health Organization", WHO + "post-traumatic-stress-disorder"),
@@ -271,7 +261,7 @@ def ptsd(r):
  ("It shows up right away or not at all.", "Symptoms can start months or even years after the event."),
  ("Talking about it will only make it worse.", "Trauma-focused therapies that work through memories carefully are among the most effective treatments."),
 ])}
-<h2>Stigma that still lingers</h2>
+<h2>Language and assumptions</h2>
 <p>Many people, especially veterans, first responders and men, fear being seen as broken or dangerous. Survivors of sexual violence may fear not being believed. That silence can lead to years of struggling alone, often with alcohol or drugs.</p>
 <h2>What helps</h2>
 <ul><li><b>Trauma-focused talk therapies</b> such as prolonged exposure, cognitive processing therapy and EMDR have the strongest evidence.{r(5)}</li>
@@ -280,12 +270,12 @@ def ptsd(r):
 <h2>Latest research</h2>
 <ul><li>In August 2024 the FDA declined to approve MDMA-assisted therapy for PTSD and asked for another trial, citing concerns about study design. Research continues, but it is not an approved treatment.{r(4)}</li>
 <li>Shorter therapies, such as written exposure therapy with as few as five sessions, are being studied to reach more people.{r(5)}</li></ul>
-<h2>When to get help</h2>
-<p>See a licensed professional if reactions to a past event last more than a month or keep you from living your life. Call or text 988 for any thoughts of suicide. Veterans can press 1.</p>"""
+<h2>What to notice</h2>
+<p>Notice whether reactions persist, make daily tasks harder or lead you to avoid parts of your life. Our <a href="/mental-health/suicide-prevention/">suicide prevention guide</a> covers warning signs that need immediate attention.</p>"""
 
 
 # ------------------------------------------------------------------ OCD
-@topic("ocd", "ocd", "Obsessive-compulsive disorder", "Not about being neat. Unwanted thoughts and urges that take over.",
+@topic("ocd", "ocd", "Intrusive thoughts and repeated rituals", "When unwanted thoughts or urges take up more time.",
        "Obsessive-compulsive disorder (OCD) in plain words: obsessions and compulsions, myths, stigma, what helps and research.",
        [("Obsessive-compulsive disorder", "NIMH", NIMH + "obsessive-compulsive-disorder-ocd"),
         ("Obsessive-compulsive disorder: when unwanted thoughts or repetitive behaviors take over", "NIMH", "https://www.nimh.nih.gov/health/publications/obsessive-compulsive-disorder-when-unwanted-thoughts-or-repetitive-behaviors-take-over"),
@@ -306,19 +296,19 @@ def ocd(r):
  ("People with OCD might act on their scary thoughts.", "Intrusive thoughts in OCD go against what a person wants. Their distress shows how much they reject them."),
  ("They could stop if they tried.", "Compulsions are driven by intense anxiety. Willpower alone rarely works; treatment does."),
 ])}
-<h2>Stigma that still lingers</h2>
+<h2>Language and assumptions</h2>
 <p>Jokes about OCD make it seem trivial, and people with taboo intrusive thoughts often feel too ashamed to say them out loud, even to a clinician. Many wait years before getting help.</p>
 <h2>What helps</h2>
 <ul><li><b>Exposure and response prevention (ERP)</b>, a type of CBT where people gradually face triggers without doing the ritual.{r(1,2)}</li>
 <li><b>Medicines</b> such as certain antidepressants, often at higher doses, prescribed by a licensed clinician.{r(1)}</li></ul>
 <h2>Latest research</h2>
 <ul><li>In 2018 the FDA cleared deep transcranial magnetic stimulation (TMS) for adults with OCD who haven't improved with standard treatment.{r(3)}</li></ul>
-<h2>When to get help</h2>
-<p>See a licensed professional if thoughts or rituals take up a lot of time, cause distress, or get in the way of daily life.</p>"""
+<h2>What to notice</h2>
+<p>Rituals or intrusive thoughts can cause significant distress even when they are not visible to others. Notice the time they take and how they affect daily life.</p>"""
 
 
 # ------------------------------------------------------------------ eating disorders
-@topic("eating-disorders", "eating", "Eating disorders", "Serious illnesses that affect every body type, age and gender.",
+@topic("eating-disorders", "eating", "When eating or body image causes distress", "Changes that can affect people of any size, age or gender.",
        "Eating disorders in plain words: anorexia, bulimia, binge-eating disorder and ARFID, signs, myths, stigma, what helps and research.",
        [("Eating disorders", "NIMH", NIMH + "eating-disorders"),
         ("Mortality rates in patients with anorexia nervosa and other eating disorders: a meta-analysis of 36 studies", "Arcelus et al., Archives of General Psychiatry, 2011", "https://pubmed.ncbi.nlm.nih.gov/21727255/"),
@@ -344,18 +334,18 @@ def eating(r):
  ("It's about vanity.", "Eating disorders are complex illnesses linked to genes, anxiety, trauma and brain biology."),
  ("It's a choice. Just eat.", "No one chooses an eating disorder. Recovery needs medical, nutritional and mental health care."),
 ])}
-<h2>Stigma that still lingers</h2>
+<h2>Language and assumptions</h2>
 <p>Boys and men, older adults and people in larger bodies are often missed because they don't fit the stereotype. Praise for weight loss can hide a dangerous illness. Shame keeps many people from speaking up.</p>
 <h2>What helps</h2>
 <ul><li>Care from a team: a licensed clinician, a mental health professional and a dietitian.{r(1)}</li>
 <li><b>Family-based treatment</b> for teens, where parents help with meals at home, has strong evidence.{r(3)}</li>
 <li>CBT for bulimia and binge-eating disorder.{r(3)}</li></ul>
-<h2>When to get help</h2>
-<p>See a licensed clinician soon if you notice these signs. Fainting, chest pain, a very slow heartbeat or confusion need emergency care: call 911.</p>"""
+<h2>What to notice</h2>
+<p>Fainting, chest pain, confusion or a very slow heartbeat can signal a medical emergency.</p>"""
 
 
 # ------------------------------------------------------------------ substance use
-@topic("substance-use", "substance", "Substance use and addiction", "A treatable condition, not a moral failing.",
+@topic("substance-use", "substance", "When substance use is hard to control", "Notice the effects without blaming or shaming the person.",
        "Substance use disorders in plain words: what addiction is, signs, myths, stigma, naloxone, treatment and research.",
        [("Drug misuse and addiction", "National Institute on Drug Abuse (NIDA)", "https://nida.nih.gov/publications/drugs-brains-behavior-science-addiction/drug-misuse-addiction"),
         ("Treatment and recovery", "NIDA", "https://nida.nih.gov/publications/drugs-brains-behavior-science-addiction/treatment-recovery"),
@@ -377,15 +367,15 @@ def substance(r):
  ("People have to hit rock bottom first.", "Earlier treatment works and prevents harm. No one needs to lose everything first."),
  ("Relapse means treatment failed.", "Relapse is common in many long-term illnesses. It's a signal to adjust care, not give up."),
 ])}
-<h2>Stigma that still lingers</h2>
+<h2>Language and assumptions</h2>
 <p>Words like "addict" or "junkie" and the idea that people deserve what happens to them keep many from seeking help and make families hide the problem. Person-first words, such as "a person with a substance use disorder," help.</p>
 <h2>What helps</h2>
 <ul><li><b>Medicines</b> for opioid and alcohol use disorders, prescribed by a licensed clinician.{r(2,3)}</li>
 <li><b>Behavioral therapies</b>, support groups and peer recovery support.{r(2)}</li>
 <li><b>Naloxone</b> reverses opioid overdoses. Since 2023 it has been sold over the counter in the US. Keep it at home if anyone uses opioids.{r(4)}</li>
 <li>Free, confidential treatment referrals any time: SAMHSA National Helpline, 1-800-662-4357.{r(5)}</li></ul>
-<h2>When to get help</h2>
-<p>Reach out to a licensed professional or the SAMHSA helpline if use is causing harm. For an overdose (very slow breathing, blue lips, can't be woken), give naloxone if you have it and <b>call 911</b>.</p>"""
+<h2>What to notice</h2>
+<p>Very slow breathing, blue or gray lips, or being unable to wake someone can be signs of an overdose. In an emergency, call <b>911</b>. If an opioid overdose is suspected and naloxone is available, use it.</p>"""
 
 
 # ------------------------------------------------------------------ suicide prevention
@@ -409,7 +399,7 @@ def suicide(r):
 <ul><li><b>Ask.</b> Ask directly: "Are you thinking about suicide?" Research shows asking does not put the idea in someone's head.{r(3)}</li>
 <li><b>Keep them safe.</b> Put time and distance between the person and any means, such as firearms or stockpiled medicines.</li>
 <li><b>Be there.</b> Listen without judging. You don't need the perfect words.</li>
-<li><b>Help them connect.</b> Call or text 988 together, or help them reach a licensed professional.</li>
+<li><b>Help them connect.</b> In the U.S., call or text <a href="tel:988">988</a> together. If someone is in immediate danger or has taken an overdose, call <a href="tel:911">911</a>.</li>
 <li><b>Follow up.</b> Check in over the next days and weeks.{r(1,2)}</li></ul>
 <h2>Common myths</h2>
 {table([
@@ -418,14 +408,13 @@ def suicide(r):
  ("Nothing can stop someone who has decided.", "Suicidal crises often pass. Most people who survive an attempt do not go on to die by suicide."),
  ("It only happens to people with a mental illness.", "Many factors play a part, including loss, money problems, pain and access to lethal means."),
 ])}
-<h2>Taboos that still linger</h2>
+<h2>What can be hard to talk about</h2>
 <p>In many families, faiths and cultures, suicide is still something people don't talk about, and survivors of loss often grieve in silence. Saying "died by suicide" rather than "committed suicide" treats it as a health crisis, not a crime.</p>
-<h2>Where to call</h2>
-<p>Call or text <b>988</b>, or chat at 988lifeline.org, any time. If someone is in immediate danger, call <b>911</b>.{r(2)}</p>"""
+"""
 
 
 # ------------------------------------------------------------------ myths and stigma
-@topic("myths-and-stigma", "stigma", "Myths, stigma and taboos", "What people still get wrong about mental illness, and why it matters.",
+@topic("myths-and-stigma", "stigma", "Talking about mental health without labels", "What people get wrong and how to respond with care.",
        "Common myths, stigma and taboos about mental illness, and what the research says, with sources.",
        [("Trends in public stigma of mental illness in the US, 1996-2018", "Pescosolido et al., JAMA Network Open, 2021", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8693212/"),
         ("Community violence perpetration and victimization among adults with mental illnesses", "Desmarais et al., American Journal of Public Health, 2014", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4133297/"),
@@ -433,30 +422,29 @@ def suicide(r):
         ("Mental illness statistics", "NIMH", "https://www.nimh.nih.gov/health/statistics/mental-illness"),
         ("Mental health fact sheet", "World Health Organization", WHO + "mental-health-strengthening-our-response")])
 def stigma(r):
-    return f"""<p class="lede">Mental health conditions are common. More than a billion people worldwide live with one, and about 1 in 5 US adults has a mental illness in a given year.{r(3,4)} Yet stigma, the shame and fear attached to them, still keeps many people from getting help.</p>
-<h2>Myths that won't go away</h2>
+    return f"""<p class="lede">Mental health conditions are common. Fear of being judged can make it harder to talk about what you’re experiencing, ask for support, or feel included at work or school.</p>
+<h2>What people get wrong</h2>
 {table([
- ("Mental illness is rare.", "It touches almost every family. About 1 in 5 US adults lives with one in a given year."),
- ("People with mental illness are dangerous.", "Most are not violent. They are much more likely to be victims of violence."),
- ("It's a personal weakness.", "Mental illnesses come from genes, biology, life events and environment, like other health conditions."),
- ("Kids don't get mental illness.", "Half of all lifelong mental illnesses start by age 14, and early help works."),
- ("Therapy is just talking. It doesn't really work.", "Talk therapies are tested in clinical trials and work as well as medicine for many conditions."),
- ("Once you have it, you'll never recover.", "Many people recover fully or manage well and lead full lives."),
-], ("Myth", "Fact"))}
-<h2>What the research says about stigma</h2>
-<p>A study tracking US attitudes over 22 years found that by 2018 stigma toward depression had dropped for the first time, but stigma toward schizophrenia and alcohol dependence had not, and the belief that people with schizophrenia are dangerous had grown.{r(1)} People with serious mental illness are, in fact, far more likely to be harmed by violence than to cause it.{r(2)}</p>
-<h2>Taboos people still carry</h2>
-<ul><li>Keeping it in the family and not telling anyone outside</li>
-<li>"Real men" or "strong" people don't need help</li>
-<li>Faith or prayer alone should be enough. Many faith leaders today encourage both spiritual support and medical care.</li>
-<li>Taking medicine for the mind is shameful, even though medicine for the body is not</li>
-<li>Not speaking of suicide, even after a loss</li></ul>
-<h2>How each of us can help</h2>
-<ul><li>Use person-first words: "a person with schizophrenia," not "a schizophrenic."</li>
-<li>Don't use diagnoses as jokes or insults ("so bipolar," "so OCD," "psycho").</li>
-<li>Talk openly about your own mental health if you feel safe to.</li>
-<li>Listen without fixing. Ask how you can help.</li>
-<li>Treat mental health checkups like any other checkup.</li></ul>"""
+ ("Mental illness is rare.", "Mental health conditions are common in adults and can affect children and teens, too."),
+ ("A diagnosis tells you whether a person is dangerous.", "It doesn’t. Most people with a mental health condition are not violent. People with serious mental illness can also face a heightened risk of being harmed."),
+ ("It’s a personal weakness.", "Mental health reflects many factors, including biology, life experiences and the conditions people live in."),
+ ("Children and teens don’t experience mental health conditions.", "They do. A lasting change in mood, sleep, school life or relationships is worth taking seriously rather than dismissing it as a phase."),
+ ("Talking about a mental health condition makes it worse.", "A respectful conversation can reduce isolation. Let the person decide what to share and with whom."),
+ ("A diagnosis means someone can’t recover.", "People can recover or learn to manage a condition and live well. What recovery looks like and how long it takes differ from person to person."),
+], ("Myth", "What we know"))}
+<h2>Why language matters</h2>
+<p>Research tracking U.S. attitudes over time found that acceptance improved for depression, but fear and blame persisted for some other conditions. Learning a name for a condition is not the same as treating the person who has it fairly.</p>
+<p>Judgment can show up as an insult, a decision to leave someone out, or a policy that assumes people are less capable without looking at their actual work, needs or choices.</p>
+<h2>What it looks like in everyday life</h2>
+<ul><li>At work: dismissing a colleague’s concern as “just anxiety” instead of listening to the concern itself.</li>
+<li>At home: treating a family member’s condition as a secret they must keep to protect everyone else.</li>
+<li>In conversation: treating an ordinary habit or mood change as a reason to label someone.</li></ul>
+<h2>What you can do</h2>
+<ul><li>Describe what happened rather than assigning someone a diagnosis.</li>
+<li>Use the words the person prefers. Respect what they want kept private.</li>
+<li>Ask, “Do you want me to listen, or would something practical help?” Check in again instead of expecting one conversation to fix it.</li>
+<li>Speak up when a label is being used to mock or exclude somebody. Keep the focus on the behavior, not the person’s worth.</li></ul>
+<p>Related reading: <a href="/mental-health/anxiety/">Worry, fear and panic</a>, <a href="/mental-health/depression/">Low mood and loss of interest</a> and <a href="/mental-health/schizophrenia/">Changes in perception and thinking</a>.</p>"""
 
 
 def sources_html(srcs):
@@ -464,8 +452,9 @@ def sources_html(srcs):
         f'<li id="s{i}"><a href="{esc(u)}" rel="noopener" target="_blank">{esc(t)}</a>. {esc(w)}.</li>' for i, (t, w, u) in enumerate(srcs, 1)) + '</ol>'
 
 
-def ref(*n):
-    return "<sup>" + ",".join(f'<a href="#s{i}">{i}</a>' for i in n) + "</sup>"
+def ref(*_n):
+    # Numbered citations stay in the source, not in public articles.
+    return ""
 
 
 def card(t):
@@ -486,26 +475,18 @@ HUB_SOURCES = [
 def hub_body():
     cards = ''.join(card(t) for t in TOPICS)
     return f"""{CSS}<section class="mh"><a class="crumb" href="/">&larr; Home</a>
-<p class="eyebrow" style="display:block;margin-top:18px">Mental health awareness</p><h1>Know the signs. Drop the shame.</h1>
+<p class="eyebrow" style="display:block;margin-top:18px">Mental health awareness</p><h1>Understanding what people experience.</h1>
 <div class="hero-img"><img src="/mental-health/img/hero.webp" width="1200" height="800" alt="Two friends on a park bench, one listening closely to the other" fetchpriority="high"></div>
 <p class="lede">Mental health is health. More than a billion people worldwide live with a mental health condition, and about 1 in 5 US adults has one in a given year.{ref(1,2)} Most can be helped, and the sooner the better.</p>
-{CRISIS}{AWARE}
-<p>On these pages we explain common conditions in plain words: what each one actually is, the signs to look out for, the myths and taboos people still believe, and what the latest research says. Every claim links to its source, such as the National Institute of Mental Health (NIMH), the World Health Organization (WHO) and peer-reviewed studies.</p>
-<h2>Conditions and topics</h2><div class="mhgrid">{cards}</div>
-<h2>What our clinics do, and don't do</h2>
-<ul><li><b>We do:</b> share awareness, talk openly about how you're doing, notice warning signs, and help you find licensed mental health care.</li>
-<li><b>We don't:</b> diagnose mental illness, prescribe psychiatric medicine or provide therapy. Our team are not licensed psychologists or psychiatrists.</li>
-<li><b>We never:</b> handle emergencies. For a crisis, call or text 988. For immediate danger, call 911.</li></ul>
-<h2>When to get professional help</h2>
-<ul><li>Changes in mood, sleep, appetite or thinking that last two weeks or more</li>
-<li>Trouble keeping up at work, school or home</li>
-<li>Hearing or seeing things others don't, or beliefs that worry family</li>
-<li>Using alcohol or drugs to cope</li>
-<li>Any thoughts of suicide or self-harm. <b>Get help now: call or text 988.</b></li></ul>
-<p>Good places to start: your primary care clinician, a licensed counselor, psychologist or psychiatrist, or FindTreatment.gov.{ref(4,5)}</p>
+<p>On these pages we explain changes in mood, thinking and behavior in plain words, with everyday examples.</p>
+<h2>Explore by experience</h2><div class="mhgrid">{cards}</div>
+<h2>Our approach</h2>
+<p>We pay attention to what people are experiencing instead of assigning mental-health diagnoses.</p><p>We favor community-based support today when it can meet someone’s needs safely. Our long-term goal is to replace stand-alone psychiatric institutions with support in people’s own communities.</p>
+<h2>Reflection and connection</h2>
+<p>For everyday reflection, explore <a href="https://faithwell.ai/">Faithwell</a> or <a href="https://glimmertoday.ai/">Glimmer</a>. These are not crisis services.</p>
+<p><a href="/mental-health/suicide-prevention/">Suicide prevention: warning signs and what to do</a></p>
 <h2>Everyday habits that protect your mind</h2>
 <p>Sleep, movement, daylight, time with people and less alcohol all support mental health. See our <a href="/prevention/mind/">mind and connection guide</a>.{ref(3)}</p>
-{sources_html(HUB_SOURCES)}
 {PD}</section>"""
 
 
@@ -514,9 +495,7 @@ def topic_body(t):
     return f"""{CSS}<article class="mh"><a class="crumb" href="/mental-health/">&larr; Mental health awareness</a>
 <h1>{t['title']}</h1>
 <div class="hero-img"><img src="/mental-health/img/{t['img']}.webp" width="1200" height="800" alt="" fetchpriority="high"></div>
-{CRISIS}{AWARE}
 {t['body'](ref)}
-{sources_html(t['sources'])}
 <h2>More topics</h2><div class="mhgrid">{nav}</div>
 {PD}</article>"""
 
@@ -524,7 +503,7 @@ def topic_body(t):
 def build_mind(s, page, write, join):
     out = s["_out"]
     write(join(out, "mental-health", "index.html"), page(s, "Mental health awareness | Clearmeadow",
-          "Plain, sourced mental health awareness: what depression, anxiety, bipolar disorder, schizophrenia, PTSD and more really are, signs to watch for, myths, stigma and the latest research. Crisis: call or text 988.",
+          "Clearmeadow’s mental health library: changes in mood, thinking and behavior, described without assigning labels to people.",
           hub_body(), "/mental-health/"))
     for t in TOPICS:
         write(join(out, "mental-health", t["slug"], "index.html"), page(s, f"{t['title']} | Clearmeadow", t["desc"], topic_body(t), f"/mental-health/{t['slug']}/"))

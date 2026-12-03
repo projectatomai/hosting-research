@@ -98,7 +98,7 @@ def clearmeadow_body(s):
 <section class="sec" id="prevention"><h2>Prevention comes first</h2><p class="sub">Most heart disease, type 2 diabetes and many cancers can be prevented or caught early. We've gathered the best public guidance into free, plain-language guides that anyone can read, print and share.</p>
 <div class="cards">{''.join(f'<a class="card" href="/prevention/{t[0]}/" style="text-decoration:none"><h3>{t[1]}</h3><p>{t[2]}</p></a>' for t in clearmeadow_prevention.TOPICS)}</div>
 <div class="btns" style="margin-top:22px"><a class="btn" href="/prevention/">See every guide</a><a class="btn ghost" href="/research/">The research</a></div></section>
-<section class="sec" id="mental-health"><h2>Mental health awareness</h2><p class="sub">Mental health is health. We explain depression, anxiety, bipolar disorder, schizophrenia, PTSD and more in plain words: what each really is, signs to watch for, myths and stigma, and the latest research, all sourced.</p><p class="sub">Clearmeadow does not recommend medications. Our partner <a href="https://cypressinbloom.com/">Cypress in Bloom</a> operates separately from Clearmeadow’s care.</p>
+<section class="sec" id="mental-health"><h2>Mental health awareness</h2><p class="sub">We look at changes in mood, sleep, thinking and behavior, and how they affect everyday life. We describe what people experience without assigning them a diagnosis.</p><p class="sub">Clearmeadow does not recommend medications. Our partner <a href="https://cypressinbloom.com/">Cypress in Bloom</a> is separate from Clearmeadow’s care.</p>
 <div class="cards">{''.join(f'<a class="card" href="/mental-health/{t["slug"]}/" style="text-decoration:none"><h3>{t["title"]}</h3><p>{t["card"]}</p></a>' for t in clearmeadow_mind.TOPICS)}</div>
 <div class="btns" style="margin-top:22px"><a class="btn" href="/mental-health/">Mental health awareness</a><a class="btn ghost" href="/mental-health/suicide-prevention/">Suicide prevention resources</a></div></section>
 
@@ -134,7 +134,7 @@ def clearmeadow_body(s):
 <div class="d">{img(s,'checkup','A nurse checking a man’s blood pressure in a bright exam room')}<div class="t"><h3>Checkups and screenings</h3><p>Yearly checkups, blood pressure, vision, cholesterol and the routine screenings that catch problems early.</p></div></div>
 <div class="d">{img(s,'family','A pediatric nurse listening to a young child’s heartbeat while the parent holds the child')}<div class="t"><h3>Kids and families</h3><p>Well-child visits, school and sports physicals, and a calm place for little ones.</p></div></div>
 <div class="d">{img(s,'ongoing','A doctor and a middle-aged woman reviewing a simple food and activity plan on paper at a table')}<div class="t"><h3>Ongoing conditions</h3><p>Steady help with diabetes, high blood pressure, asthma and other long-term conditions.</p></div></div>
-<div class="d">{img(s,'talk','Two people talking quietly in comfortable chairs in a softly lit counseling room')}<div class="t"><h3>Mind and mood</h3><p>Someone to talk to about stress, sleep, worry and low mood, and help finding licensed mental health care when you need it. We share awareness; we don't diagnose or treat mental illness. <a href="/mental-health/">Mental health awareness &rarr;</a></p></div></div>
+<div class="d">{img(s,'talk','Two people talking quietly in comfortable chairs in a softly lit counseling room')}<div class="t"><h3>Mind and mood</h3><p>Someone to talk to about stress, sleep, worry and low mood. <a href="/mental-health/">Mental health awareness &rarr;</a></p></div></div>
 <div class="d">{img(s,'eyes-desk','A tidy desk by a window with a monitor at eye level, a separate keyboard and a plant')}<div class="t"><h3>Eye care</h3><p>Vision checks, screen and outdoor habits, and a link to an eye doctor when you need glasses or treatment.</p></div></div>
 <div class="d">{img(s,'women','A woman doctor talking warmly with a young woman patient in a clinic room')}<div class="t"><h3>Women's health</h3><p>Routine women's care, prenatal check-ins and honest answers to the questions people often save up.</p></div></div>
 <div class="d">{img(s,'lab','A clean small clinic lab counter with a microscope, sample rack and daylight')}<div class="t"><h3>Labs on site</h3><p>Simple tests done during your visit, so results come back fast and you aren't sent somewhere else.</p></div></div>
@@ -239,7 +239,7 @@ def eye_guide(s):
 <li><strong>Still being studied:</strong> eye drops to slow nearsightedness in children. A large US trial found low-dose atropine was no better than placebo.{r(11)}</li></ul>
 <p>If you need glasses to drive safely, wear them.</p>
 
-<h2 id="sources">Sources</h2><ol class="src">{src}</ol>
+
 <p class="fine">This guide is public domain (<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener" target="_blank">CC0</a>): copy and share it freely. Each original source belongs to its authors. This guide is general health information, not medical advice. See an eye doctor for any vision problem.</p>
 </article>"""
 
@@ -299,7 +299,7 @@ def cannabis_guide(s):
 <li>Lower-THC products and less frequent use carry lower risk.{r(1,2)}</li>
 <li>Never use synthetic cannabinoids ("spice" or "K2"). They are far more dangerous.{r(1)}</li></ul>
 
-<h2 id="sources">Sources</h2><ol class="src">{src}</ol>
+
 <p class="fine">This guide is public domain (<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener" target="_blank">CC0</a>): copy and share it freely. Each original source belongs to its authors. This guide is general health information, not medical advice. Follow your local laws. In an emergency, call 911. Updated December 2026.</p>
 </article>"""
 
