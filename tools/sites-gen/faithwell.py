@@ -492,6 +492,8 @@ def choice_page():
               ("Laws are made by people.", "Governments, courts and churches are human institutions. They change, they make mistakes and they serve whoever holds power."),
               ("Don’t revere the institutions of man.", "Give your reverence to God, not to governments, churches or courts. Question them like you question everything else."),
               ("We must obey God rather than men.", "When man’s rules reach into your body and your conscience, they have gone where they don’t belong (Acts 5:29)."),
+              ("Not every law should exist.", "Question your laws. Some are outdated, some are unfair, and some only serve the powerful."),
+              ("It’s a free country.", "Live by your own conscience. Use every freedom you already have, fully, and work to change the laws that are wrong: speak up, vote and gather with others."),
               ("A call to think, not to break laws.", "We don’t ask anyone to break the law. We ask you to think about each law for yourself: who made it, why, and whether it is right."),
               ("Stay wise and safe.", "Know the laws where you live and what they could mean for you, so you can protect yourself and the people you love.")]),
            ("Why we believe this", "These are our reasons for trusting people to make their own decisions and live with their own actions.", [
