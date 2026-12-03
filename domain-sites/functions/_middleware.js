@@ -120,7 +120,7 @@ async function route({ request, env, next }) {
     return new Response(up.body, { status: up.status, headers });
   }
   // Faithwell groups: anyone posts, votes rank them, 3 downvotes remove one (D1 binding FAITHWELL_DB).
-  if (host === 'faithwell.ai' && url.pathname.startsWith('/api/groups')) return faithwellApi(request, env, url);
+  if (host === 'faithwell.ai' && (url.pathname.startsWith('/api/groups') || url.pathname.startsWith('/api/bio/'))) return faithwellApi(request, env, url);
   // Faithwell daily sermons: video, audio, posters and captions are stored in our media bucket.
   if (host === 'faithwell.ai' && /^\/media\/sermons\/\d{4}-\d{2}-\d{2}\/[A-Za-z0-9._-]+$/.test(url.pathname)) {
     if (request.method !== 'GET' && request.method !== 'HEAD') return new Response(null, { status: 405 });

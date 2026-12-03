@@ -6,14 +6,6 @@
   const msg = document.getElementById('add-msg');
   const find = document.getElementById('find');
   let all = [];
-  const key = 'faithwell-device';
-  let device = '';
-  try { device = localStorage.getItem(key) || ''; } catch (e) {}
-  if (!device) {
-    const b = crypto.getRandomValues(new Uint8Array(18));
-    device = btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-    try { localStorage.setItem(key, device); } catch (e) {}
-  }
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 
   function render() {
@@ -36,8 +28,9 @@
       const cast = async (dir) => {
         up.disabled = down.disabled = true;
         try {
-          const r = await fetch('/api/groups/' + g.id + '/vote', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ dir, device }) });
+          const r = await fetch('/api/groups/' + g.id + '/vote', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ dir }) });
           const j = await r.json();
+          if (r.status === 401) { location.href = '/unlock/?next=/groups/'; return; }
           if (!r.ok) { note.textContent = j.error || 'Could not vote.'; return; }
           g.up = j.up; g.down = j.down;
           if (j.removed) all = all.filter((x) => x.id !== g.id);

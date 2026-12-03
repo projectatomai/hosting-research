@@ -430,13 +430,28 @@ def love_page():
 
 
 GROUPS_JS = open(os.path.join(HERE, "faithwell_groups.js")).read()
+UNLOCK_JS = open(os.path.join(HERE, "faithwell_unlock.js")).read()
+
+
+def unlock_page():
+    body = """<section class="hero" style="grid-template-columns:1fr"><div><span class="eyebrow">BioLock</span><h1 class="sm">Unlock to vote</h1>
+<p class="lede">To keep voting fair, each person gets one vote per group. Sign in with BioLock, using your face or fingerprint, to vote. That is the only thing we use it for.</p>
+<div class="btns"><button class="btn" id="bio-unlock" type="button">Unlock</button><button class="btn ghost" id="bio-setup" type="button">Set up BioLock</button></div>
+<p id="bio-msg" role="status" style="margin-top:18px;color:var(--mut)"></p></div></section>
+<section class="sec prose"><h2>What BioLock does here</h2><p>Your face or fingerprint never leaves your device. Your phone or computer simply proves it is the same person each time. We don’t ask for a name, email, phone number or password, and we keep nothing about you except a random key, so we can count one vote per person.</p>
+<p>You don’t need BioLock to read anything, watch a sermon or add a group. Only voting needs it.</p></section>"""
+    out = pg(f"Unlock to vote | {NAME}", "Sign in with BioLock (face or fingerprint) so each person gets one vote per group.", body, "/unlock/")
+    out = out.replace("</body>", '<script src="/unlock/unlock.js" defer></script></body>', 1)
+    write(os.path.join(OUT, "unlock", "index.html"), out)
+    write(os.path.join(OUT, "unlock", "unlock.js"), UNLOCK_JS)
+
 
 
 def groups_page():
     body = f"""<section class="hero" style="grid-template-columns:1fr"><div><span class="eyebrow">Groups</span><h1 class="sm">Faithwell groups near you</h1>
 <p class="lede">Find a group that meets near you, or start your own. You don’t need anyone’s permission, and you don’t need a building. A park bench, a porch or a picnic table is enough.</p>
 <div class="btns"><a class="btn" href="#add">Add your group</a><a class="btn ghost" href="/prayer-groups/">How to start a group</a></div></div></section>
-<section class="sec"><h2>Find a group</h2><p class="sub">Anyone can list a group, and it goes up right away. Vote groups up when they are good and down when something is wrong. A group with 3 downvotes comes off the list.</p>
+<section class="sec"><h2>Find a group</h2><p class="sub">Anyone can list a group, and it goes up right away. Vote groups up when they are good and down when something is wrong. A group with 3 downvotes comes off the list. Voting needs a quick BioLock unlock so each person gets one vote.</p>
 <input id="find" type="search" placeholder="Search by town, place or day" aria-label="Search groups" class="fw-in" style="max-width:520px;margin:0 0 20px">
 <div id="groups" class="grps" aria-live="polite"><p class="empty">Loading groups…</p></div></section>
 <section class="sec" id="add"><h2>Add your group</h2><p class="sub">Say where and when you meet so people can find you. Please don’t include links, emails or phone numbers. Meet in a public place the first time.</p>
@@ -554,6 +569,8 @@ def research():
 def privacy():
     body = f"""<section class="priv"><h1 class="sm">Privacy</h1><p>This site is simple. No cookies, no ads, no accounts and no tracking scripts. We never sell information.</p>
 <h2>Visitor count</h2><p>The page shows a running count of visitors. We store only the total, nothing about you.</p>
+<h2>BioLock</h2><p>We use BioLock only to make sure each person gets one vote per group, and for nothing else. Your face or fingerprint never leaves your device. We keep only a random key and which groups that key voted on. No name, email, phone number or password.</p>
+<h2>Groups</h2><p>When you add a group, we publish what you type: the name, place, time and description. We keep a scrambled code made from your connection, never the address itself, to limit spam to 3 new groups a day.</p>
 <h2>Hosting</h2><p>This site is served by Cloudflare, which processes standard request data to deliver and protect it.</p></section>"""
     write(os.path.join(OUT, "privacy", "index.html"), pg(f"Privacy | {NAME}", "How this site handles privacy.", body, "/privacy/"))
     nf = '<section class="hero" style="grid-template-columns:1fr"><div><h1 class="sm">Page not found</h1><p class="lede">That page doesn’t exist.</p><a class="btn" href="/">Go home</a></div></section>'
@@ -572,5 +589,5 @@ def assets():
 
 
 if __name__ == "__main__":
-    assets(); home(); sermons_page(); groups(); groups_page(); giving(); your_church(); conservation(); animals(); body_page(); question_page(); love_page(); teachings(); stand(); start(); research(); privacy()
+    assets(); home(); sermons_page(); groups(); groups_page(); unlock_page(); giving(); your_church(); conservation(); animals(); body_page(); question_page(); love_page(); teachings(); stand(); start(); research(); privacy()
     print("built", OUT)

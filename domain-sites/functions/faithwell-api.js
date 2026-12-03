@@ -1,9 +1,12 @@
 // Faithwell groups API (faithwell.ai/api/groups). Cloudflare Pages Functions + D1 (binding FAITHWELL_DB).
 // Brad 2026-12-03: anyone can post a group, it goes up at once (no checks, no approvals). Upvotes move it up,
 // downvotes move it down, and 3 downvotes remove it.
-// Abuse protection: one vote per group per person (hashed IP + device id; either one counts as already voted),
+// Voting needs a BioLock unlock (faithwell-bio.ts): one vote per group per person. That is the only use of BioLock.
+// Abuse protection:
 // a daily cap on new posts and votes per person, no links/emails/phone numbers in posts, size limits, a honeypot.
 // We store no IP addresses, only salted hashes. Schema: see tools/sites-gen/faithwell.py (GROUPS_SQL).
+
+import { bioPerson, faithwellBio } from './faithwell-bio.ts';
 
 const DOWN_LIMIT = 3;
 const POSTS_PER_DAY = 3;
@@ -36,6 +39,7 @@ export async function faithwellApi(request, env, url) {
   if (!db) return json({ error: 'Groups are not available right now.' }, 503);
   const ip = request.headers.get('cf-connecting-ip') || '';
   const person = await hash('ip:' + ip);
+  if (url.pathname.startsWith('/api/bio/')) return faithwellBio(request, db, url);
 
   if (url.pathname === '/api/groups' && request.method === 'GET') {
     const { results } = await db.prepare(
@@ -64,18 +68,18 @@ export async function faithwellApi(request, env, url) {
     let b;
     try { b = await request.json(); } catch { b = {}; }
     const dir = b.dir === 1 ? 1 : b.dir === -1 ? -1 : 0;
-    const device = clean(b.device, 64);
-    if (!dir || !/^[A-Za-z0-9_-]{16,64}$/.test(device)) return json({ error: 'Bad vote.' }, 400);
+    if (!dir) return json({ error: 'Bad vote.' }, 400);
+    const pid = await bioPerson(request, db);
+    if (!pid) return json({ error: 'Unlock with BioLock to vote.', unlock: true }, 401);
+    const voter = await hash('bio:' + pid);
     const group = await db.prepare('SELECT id, up, down FROM groups WHERE id = ? AND down < ?').bind(m[1], DOWN_LIMIT).first();
     if (!group) return json({ error: 'That group is no longer listed.' }, 404);
-    const dev = await hash('dev:' + device);
-    const seen = await db.prepare('SELECT 1 FROM votes WHERE group_id = ? AND voter IN (?, ?)').bind(m[1], person, dev).first();
+    const seen = await db.prepare('SELECT 1 FROM votes WHERE group_id = ? AND voter = ?').bind(m[1], voter).first();
     if (seen) return json({ error: 'You already voted on this group.' }, 409);
     if (await overLimit(db, 'vote:' + person, VOTES_PER_DAY)) return json({ error: 'That’s enough votes for today. Thank you!' }, 429);
     const now = Date.now();
     await db.batch([
-      db.prepare('INSERT INTO votes (group_id, voter, dir, created) VALUES (?, ?, ?, ?)').bind(m[1], person, dir, now),
-      db.prepare('INSERT OR IGNORE INTO votes (group_id, voter, dir, created) VALUES (?, ?, ?, ?)').bind(m[1], dev, dir, now),
+      db.prepare('INSERT INTO votes (group_id, voter, dir, created) VALUES (?, ?, ?, ?)').bind(m[1], voter, dir, now),
       db.prepare(dir > 0 ? 'UPDATE groups SET up = up + 1 WHERE id = ?' : 'UPDATE groups SET down = down + 1 WHERE id = ?').bind(m[1]),
     ]);
     return json({ ok: true, up: group.up + (dir > 0 ? 1 : 0), down: group.down + (dir < 0 ? 1 : 0), removed: group.down + (dir < 0 ? 1 : 0) >= DOWN_LIMIT });
