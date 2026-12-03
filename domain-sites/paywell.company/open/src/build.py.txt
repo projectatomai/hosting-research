@@ -481,7 +481,7 @@ REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 os.makedirs(os.path.join(ROOT, "open", "src"), exist_ok=True)
 for rel, name, _ in SRC:
     shutil.copyfile(os.path.join(REPO, rel), os.path.join(ROOT, "open", "src", name + ".txt"))
-rows = "".join(f'<tr><td><b>{html.escape(n)}</b></td><td>{html.escape(d)}</td><td><a href="/open/src/{n}.txt">Read it here</a> · <a href="{GH}{r}">Source</a></td></tr>' for r, n, d in SRC)
+rows = "".join(f'<tr><td class="nw"><b>{html.escape(n)}</b></td><td>{html.escape(d)}</td><td class="nw"><a href="/open/src/{n}.txt">Read it here</a> · <a href="{GH}{r}">Source</a></td></tr>' for r, n, d in SRC)
 write("open/index.html", head("/open/", "Open code | Paywell", "All of Paywell is open: the team app, the server, the database, the wallet, the rating links, the logo and the pay model. Copy any of it, free, no permission needed.") + f'''<div class="wrap">
 <section class="hero">
 <div>
