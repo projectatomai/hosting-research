@@ -219,7 +219,12 @@ def export_sources():
     """Private list of every source URL (never served: lives in tools/, not domain-sites/). The update monitor reads it."""
     import json
     out = {}
-    for domain, site in SITES.items():
+    from apps import APPS
+    from extra import EXTRA
+    allsites = dict(SITES)
+    for domain, v in list(APPS.items()) + list(EXTRA.items()):
+        allsites.setdefault(domain, v[2] if isinstance(v, tuple) else v)
+    for domain, site in allsites.items():
         rows = list(site['items']) + [it for _, g in more_groups(domain, [it[3] for it in site['items']]) for it in g]
         out[domain] = [dict(title=t, source=s_, year=y, url=u) for t, s_, y, u, _ in rows]
     with open(os.path.join(HERE, 'sources.json'), 'w') as f:

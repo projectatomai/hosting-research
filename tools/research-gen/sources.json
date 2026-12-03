@@ -8582,5 +8582,1885 @@
    "year": "2024",
    "url": "https://flsenate.gov/Laws/Statutes/2024/489.113"
   }
+ ],
+ "bucksley.ai": [
+  {
+   "title": "Economic Well-Being of U.S. Households in 2024",
+   "source": "Federal Reserve Board",
+   "year": "2025",
+   "url": "https://www.federalreserve.gov/publications/2025-economic-well-being-of-us-households-in-2024-executive-summary.htm"
+  },
+  {
+   "title": "Personal Financial Data Rights rule",
+   "source": "Consumer Financial Protection Bureau, Federal Register",
+   "year": "2024",
+   "url": "https://www.federalregister.gov/documents/2024/11/18/2024-25079/required-rulemaking-on-personal-financial-data-rights"
+  },
+  {
+   "title": "Mobile apps and financial decision making",
+   "source": "Carlin, Olafsson and Pagel, Review of Finance (Rice summary)",
+   "year": "2023",
+   "url": "https://business.rice.edu/wisdom/can-mobile-banking-app-really-save-you-money"
+  },
+  {
+   "title": "Personal financial information presentation and consumer spending",
+   "source": "Levi, Journal of Financial and Quantitative Analysis",
+   "year": "2026",
+   "url": "https://www.cambridge.org/core/journals/journal-of-financial-and-quantitative-analysis/article/personal-financial-information-presentation-and-consumer-spending/FB3B05430DC8FFCEC2707C4161E83086"
+  },
+  {
+   "title": "Don't abandon your budget: it works",
+   "source": "Lukas and colleagues, University of St Andrews",
+   "year": "2022",
+   "url": "https://news.st-andrews.ac.uk/?p=22327"
+  },
+  {
+   "title": "Dynamic budget monitoring: when access to budget feedback leads to an increase in spending",
+   "source": "Pocheptsova Ghosh and Huang (technical report)",
+   "year": "2020",
+   "url": "https://cepr.org/system/files/2022-08/Dynamic%20Budget%20Monitoring%20-%20When%20Access%20to%20Budget%20Feedback%20Leads%20to%20Increase%20in%20Spending%20-%20Anastasiya%20Pocheptsova%20Ghosh%20&%20Liang%20Huang.pdf"
+  },
+  {
+   "title": "Consumer insights on managing spending",
+   "source": "Consumer Financial Protection Bureau",
+   "year": "2017",
+   "url": "https://consumerfinance.gov/data-research/research-reports/consumer-insights-managing-spending"
+  },
+  {
+   "title": "Getting to the top of mind: how reminders increase saving",
+   "source": "Karlan, McConnell, Mullainathan and Zinman, NBER",
+   "year": "2010",
+   "url": "https://www.nber.org/papers/w16205"
+  },
+  {
+   "title": "The ostrich effect: selective attention to information",
+   "source": "Karlsson, Loewenstein and Seppi, Journal of Risk and Uncertainty",
+   "year": "2009",
+   "url": "https://www.cmu.edu/dietrich/sds/docs/loewenstein/FinancialAttention.pdf"
+  },
+  {
+   "title": "The ostrich in us: selective attention to personal finances",
+   "source": "Sicherman, Loewenstein, Seppi and Utkus, Review of Financial Studies",
+   "year": "2016",
+   "url": "https://business.columbia.edu/sites/default/files-efs/pubfiles/25997/sicherman_financial_attention.pdf"
+  },
+  {
+   "title": "Mental accounting and consumer choice",
+   "source": "Thaler, Marketing Science",
+   "year": "1985",
+   "url": "https://econpapers.repec.org/RePEc:inm:ormksc:v:4:y:1985:i:3:p:199-214"
+  },
+  {
+   "title": "Poverty impedes cognitive function",
+   "source": "Mani, Mullainathan, Shafir and Zhao, Science (Princeton summary)",
+   "year": "2013",
+   "url": "https://princeton.edu/news/2013/08/29/poor-concentration-poverty-reduces-brainpower-needed-navigating-other-areas-life"
+  },
+  {
+   "title": "Financial literacy, financial education and downstream financial behaviors",
+   "source": "Fernandes, Lynch and Netemeyer, Management Science",
+   "year": "2014",
+   "url": "https://pubsonline.informs.org/doi/fpi/10.1287/mnsc.2013.1849"
+  },
+  {
+   "title": "Financial education affects financial knowledge and downstream behaviors",
+   "source": "Kaiser, Lusardi, Menkhoff and Urban, NBER",
+   "year": "2020",
+   "url": "https://www.nber.org/papers/w27057"
+  },
+  {
+   "title": "Financial stress and depression in adults: a systematic review",
+   "source": "Guan et al., PLOS ONE",
+   "year": "2022",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35192652/"
+  },
+  {
+   "title": "The relationship between personal unsecured debt and mental and physical health: a systematic review and meta-analysis",
+   "source": "Richardson, Elliott and Roberts, Clinical Psychology Review",
+   "year": "2013",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/24121465/"
+  },
+  {
+   "title": "The high price of debt: household financial debt and its impact on mental and physical health",
+   "source": "Sweet et al., Social Science and Medicine",
+   "year": "2013",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23849243/"
+  },
+  {
+   "title": "Measuring financial well-being: a guide to using the CFPB Financial Well-Being Scale",
+   "source": "Consumer Financial Protection Bureau",
+   "year": "2015",
+   "url": "https://consumerfinance.gov/data-research/research-reports/financial-well-being-scale/"
+  },
+  {
+   "title": "Financial well-being in America",
+   "source": "Consumer Financial Protection Bureau",
+   "year": "2017",
+   "url": "https://files.consumerfinance.gov/f/documents/201709_cfpb_financial-well-being-in-America.pdf"
+  },
+  {
+   "title": "Emergency savings: what resources do families have for financial emergencies?",
+   "source": "The Pew Charitable Trusts",
+   "year": "2015",
+   "url": "https://www.pew.org/en/research-and-analysis/issue-briefs/2015/11/emergency-savings-what-resources-do-families-have-for-financial-emergencies"
+  },
+  {
+   "title": "Local-first software: you own your data, in spite of the cloud",
+   "source": "Kleppmann, Wiggins, van Hardenberg and McGranaghan, Ink and Switch / Onward!",
+   "year": "2019",
+   "url": "https://inkandswitch.com/local-first/"
+  },
+  {
+   "title": "Advanced Data Protection for iCloud",
+   "source": "Apple Platform Security Guide",
+   "year": "",
+   "url": "https://support.apple.com/guide/security/sec973254c5f"
+  },
+  {
+   "title": "iCloud data security overview",
+   "source": "Apple Support",
+   "year": "",
+   "url": "https://support.apple.com/102651"
+  },
+  {
+   "title": "Data brokers: a call for transparency and accountability",
+   "source": "Federal Trade Commission",
+   "year": "2014",
+   "url": "https://www.ftc.gov/system/files/documents/reports/data-brokers-call-transparency-accountability-report-federal-trade-commission-may-2014/140527databrokerreport.pdf"
+  },
+  {
+   "title": "Bringing dark patterns to light",
+   "source": "Federal Trade Commission staff report",
+   "year": "2022",
+   "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/P214800%20Dark%20Patterns%20Report%209.14.2022%20-%20FINAL.pdf"
+  },
+  {
+   "title": "Dark patterns at scale: findings from a crawl of 11K shopping websites",
+   "source": "Mathur et al., Proceedings of the ACM on Human-Computer Interaction",
+   "year": "2019",
+   "url": "https://arxiv.org/abs/1907.07032v2"
+  }
+ ],
+ "textley.ai": [
+  {
+   "title": "Measuring the impact of early-2025 AI on experienced open-source developer productivity",
+   "source": "METR",
+   "year": "2025",
+   "url": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/"
+  },
+  {
+   "title": "The Impact of AI on Developer Productivity: Evidence from GitHub Copilot",
+   "source": "Peng et al., arXiv",
+   "year": "2023",
+   "url": "https://arxiv.org/abs/2302.06590"
+  },
+  {
+   "title": "Experimental evidence on the productivity effects of generative AI",
+   "source": "Noy and Zhang, Science (MIT summary)",
+   "year": "2023",
+   "url": "https://economics.mit.edu/news/study-finds-chatgpt-boosts-worker-productivity-some-writing-tasks"
+  },
+  {
+   "title": "Do users write more insecure code with AI assistants?",
+   "source": "Perry, Srivastava, Kumar and Boneh, ACM CCS (arXiv)",
+   "year": "2023",
+   "url": "https://arxiv.org/abs/2211.03622v1"
+  },
+  {
+   "title": "Asleep at the keyboard? Assessing the security of GitHub Copilot's code contributions",
+   "source": "Pearce et al., IEEE Symposium on Security and Privacy (arXiv)",
+   "year": "2021",
+   "url": "https://arxiv.org/abs/2108.09293"
+  },
+  {
+   "title": "SWE-bench: can language models resolve real-world GitHub issues?",
+   "source": "Jimenez et al., ICLR (arXiv)",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2310.06770"
+  },
+  {
+   "title": "Grounded Copilot: how programmers interact with code-generating models",
+   "source": "Barke, James and Polikarpova, OOPSLA (arXiv)",
+   "year": "2023",
+   "url": "https://arxiv.org/pdf/2206.15000"
+  },
+  {
+   "title": "Expectation vs. experience: evaluating the usability of code generation tools powered by large language models",
+   "source": "Vaithilingam, Zhang and Glassman, CHI Extended Abstracts",
+   "year": "2022",
+   "url": "https://par.nsf.gov/biblio/10366304"
+  },
+  {
+   "title": "Developers remain willing but reluctant to use AI: the 2025 Developer Survey results",
+   "source": "Stack Overflow",
+   "year": "2025",
+   "url": "https://stackoverflow.blog/2025/07/29/developers-remain-willing-but-reluctant-to-use-ai-the-2025-developer-survey-results-are-here"
+  },
+  {
+   "title": "DORA 2025 State of AI-assisted Software Development Report",
+   "source": "Google Cloud DORA research program",
+   "year": "2025",
+   "url": "https://research.google/pubs/dora-2025-state-of-ai-assisted-software-development-report/"
+  },
+  {
+   "title": "Claude Code: best practices for agentic coding",
+   "source": "Anthropic Engineering",
+   "year": "2025",
+   "url": "https://www.anthropic.com/engineering/claude-code-best-practices"
+  },
+  {
+   "title": "Model Context Protocol specification",
+   "source": "Model Context Protocol project",
+   "year": "",
+   "url": "https://modelcontextprotocol.io/specification/latest"
+  },
+  {
+   "title": "Not what you've signed up for: compromising real-world LLM-integrated applications with indirect prompt injection",
+   "source": "Greshake et al., ACM AISec (arXiv)",
+   "year": "2023",
+   "url": "https://arxiv.org/abs/2302.12173"
+  },
+  {
+   "title": "Expectations, outcomes, and challenges of modern code review",
+   "source": "Bacchelli and Bird, ICSE (Microsoft Research)",
+   "year": "2013",
+   "url": "https://microsoft.com/en-us/research/?p=164195"
+  },
+  {
+   "title": "The impact of syntax colouring on program comprehension",
+   "source": "Sarkar, Psychology of Programming Interest Group",
+   "year": "2015",
+   "url": "https://advait.org/files/sarkar_2015_syntax_colouring.pdf"
+  },
+  {
+   "title": "Does syntax highlighting help programming novices?",
+   "source": "Hannebauer, Hesenius and Gruhn, Empirical Software Engineering",
+   "year": "2018",
+   "url": "https://researchr.org/publication/HannebauerHG18"
+  },
+  {
+   "title": "Eye movements in code reading: relaxing the linear order",
+   "source": "Busjahn et al., International Conference on Program Comprehension",
+   "year": "2015",
+   "url": "https://huang.isis.vanderbilt.edu/cs8395-f23/paper/linear-order-eye.pdf"
+  },
+  {
+   "title": "Positive display polarity is advantageous for both younger and older adults",
+   "source": "Piepenbrock, Mayr, Mund and Buchner, Ergonomics",
+   "year": "2013",
+   "url": "https://informahealthcare.com/doi/abs/10.1080/00140139.2013.790485"
+  },
+  {
+   "title": "Smaller pupil size and better proofreading performance with positive than with negative polarity displays",
+   "source": "Piepenbrock, Mayr and Buchner, Ergonomics",
+   "year": "2014",
+   "url": "https://informahealthcare.com/doi/abs/10.1080/00140139.2014.948496"
+  },
+  {
+   "title": "On the design of text editors",
+   "source": "Rougier, arXiv",
+   "year": "2020",
+   "url": "https://arxiv.org/pdf/2008.06030"
+  },
+  {
+   "title": "Resumption strategies for interrupted programming tasks",
+   "source": "Parnin and Rugaber, Software Quality Journal",
+   "year": "2011",
+   "url": "https://sites.cc.gatech.edu/reverse/repository/resumptionstrategies.pdf"
+  },
+  {
+   "title": "The cost of interrupted work: more speed and stress",
+   "source": "Mark, Gudith and Klocke, CHI",
+   "year": "2008",
+   "url": "https://interruptions.net/literature/Mark-CHI08.pdf"
+  },
+  {
+   "title": "Task interruption in software development projects",
+   "source": "Abad, Karras, Schneider, Barker and Bauer, EASE (arXiv)",
+   "year": "2018",
+   "url": "https://ar5iv.arxiv.org/html/1805.05508"
+  },
+  {
+   "title": "CommonMark specification",
+   "source": "CommonMark project",
+   "year": "",
+   "url": "https://spec.commonmark.org/spec"
+  },
+  {
+   "title": "GitHub Flavored Markdown specification",
+   "source": "GitHub",
+   "year": "",
+   "url": "https://github.github.com/gfm"
+  },
+  {
+   "title": "A formal spec for GitHub Flavored Markdown",
+   "source": "GitHub Engineering blog",
+   "year": "2017",
+   "url": "https://github.blog/engineering/user-experience/a-formal-spec-for-github-markdown/"
+  }
+ ],
+ "jobley.ai": [
+  {
+   "title": "More than 75.7 million people volunteered in America",
+   "source": "AmeriCorps",
+   "year": "2024",
+   "url": "https://americorps.gov/newsroom/press-release/more-757-million-people-volunteered-america-americorps-reports"
+  },
+  {
+   "title": "Is volunteering a public health intervention? A systematic review",
+   "source": "Jenkinson et al., BMC Public Health",
+   "year": "2013",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3766013"
+  },
+  {
+   "title": "Volunteering by older adults and risk of mortality: a meta-analysis",
+   "source": "Okun, Yeung and Brown, Psychology and Aging (Arizona State University repository)",
+   "year": "2013",
+   "url": "https://keep.lib.asu.edu/items/129666"
+  },
+  {
+   "title": "The benefits associated with volunteering among seniors: a critical review",
+   "source": "Anderson et al., Psychological Bulletin (PubMed)",
+   "year": "2014",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/25150681/"
+  },
+  {
+   "title": "Volunteer work and well-being",
+   "source": "Thoits and Hewitt, Journal of Health and Social Behavior (PubMed)",
+   "year": "2001",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/11467248/"
+  },
+  {
+   "title": "Does volunteering make us happier, or are happier people more likely to volunteer?",
+   "source": "Lawton et al., Journal of Happiness Studies",
+   "year": "2021",
+   "url": "https://link.springer.com/content/pdf/10.1007/s10902-020-00242-8.pdf"
+  },
+  {
+   "title": "How volunteering can help your mental health",
+   "source": "Greater Good Science Center, UC Berkeley",
+   "year": "",
+   "url": "https://greatergood.berkeley.edu/article/item/how_volunteering_can_help_your_mental_health"
+  },
+  {
+   "title": "Understanding and assessing the motivations of volunteers: a functional approach",
+   "source": "Clary et al., Journal of Personality and Social Psychology (University of Minnesota)",
+   "year": "1998",
+   "url": "https://experts.umn.edu/en/publications/understanding-and-assessing-the-motivations-of-volunteers-a-funct/"
+  },
+  {
+   "title": "Volunteers' motivations: a functional strategy for the recruitment, placement and retention of volunteers",
+   "source": "Clary, Snyder and Ridge, Nonprofit Management and Leadership (University of Minnesota)",
+   "year": "1992",
+   "url": "https://experts.umn.edu/en/publications/volunteers-motivations-a-functional-strategy-for-the-recruitment-/"
+  },
+  {
+   "title": "Volunteer Functions Inventory",
+   "source": "Wikipedia",
+   "year": "",
+   "url": "https://en.wikipedia.org/wiki/Volunteer_Functions_Inventory"
+  },
+  {
+   "title": "Manual on the measurement of volunteer work",
+   "source": "International Labour Organization",
+   "year": "2011",
+   "url": "https://www.ilo.org/publications/manual-measurement-volunteer-work"
+  },
+  {
+   "title": "Volunteer work measurement guide",
+   "source": "International Labour Organization",
+   "year": "",
+   "url": "https://www.ilo.org/publications/volunteer-work-measurement-guide"
+  },
+  {
+   "title": "State of the World's Volunteerism Report 2022: building equal and inclusive societies",
+   "source": "United Nations Volunteers",
+   "year": "2022",
+   "url": "https://digitallibrary.un.org/record/4082931/files/UNV_SWVR_2022.pdf"
+  },
+  {
+   "title": "State of the World's Volunteerism Report 2026",
+   "source": "United Nations Volunteers",
+   "year": "2026",
+   "url": "https://knowledge.unv.org/system/files/2025-12/The%202026%20SWVR%20Web%20Version.pdf"
+  },
+  {
+   "title": "Key findings from Time Well Spent 2023",
+   "source": "NCVO (National Council for Voluntary Organisations)",
+   "year": "2023",
+   "url": "https://www.ncvo.org.uk/news-and-insights/news-index/key-findings-from-time-well-spent-2023/"
+  },
+  {
+   "title": "Time Well Spent: a national survey on the volunteer experience",
+   "source": "NCVO",
+   "year": "2019",
+   "url": "https://www.ncvo.org.uk/news-and-insights/news-index/time-well-spent-national-survey-volunteer-experience/concluding-reflections/"
+  },
+  {
+   "title": "Virtual volunteering",
+   "source": "Wikipedia",
+   "year": "",
+   "url": "https://en.wikipedia.org/wiki/Online_volunteering"
+  },
+  {
+   "title": "Micro-volunteering",
+   "source": "Wikipedia",
+   "year": "",
+   "url": "https://www.wikipedia.org/wiki/Micro-volunteering"
+  },
+  {
+   "title": "How can you enhance virtual volunteers' commitment?",
+   "source": "Northwestern University (NNSI)",
+   "year": "",
+   "url": "https://nnsi.northwestern.edu/how-can-you-enhance-virtual-volunteers-commitment"
+  }
+ ],
+ "voxley.si": [
+  {
+   "title": "Speech is 3x faster than typing for English and Mandarin text entry on mobile devices",
+   "source": "Ruan et al., Stanford University",
+   "year": "2016",
+   "url": "https://news.stanford.edu/stories/2016/08/stanford-study-speech-recognition-faster-texting"
+  },
+  {
+   "title": "The pen is mightier than the keyboard",
+   "source": "Mueller and Oppenheimer, Psychological Science",
+   "year": "2014",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/24760141/"
+  },
+  {
+   "title": "Streaming end-to-end speech recognition for mobile devices",
+   "source": "He et al., arXiv",
+   "year": "2018",
+   "url": "https://arxiv.org/abs/1811.06621v1"
+  },
+  {
+   "title": "Two-pass end-to-end speech recognition",
+   "source": "Sainath et al., arXiv",
+   "year": "2019",
+   "url": "https://arxiv.org/pdf/1908.10992"
+  },
+  {
+   "title": "Exploring architectures, data and units for streaming end-to-end speech recognition with RNN-Transducer",
+   "source": "Rao, Sak and Prabhavalkar, arXiv",
+   "year": "2017",
+   "url": "https://arxiv.org/pdf/1801.00841"
+  },
+  {
+   "title": "Advances in speech recognition (WWDC 2019)",
+   "source": "Apple Developer",
+   "year": "2019",
+   "url": "https://developer.apple.com/videos/play/wwdc2019/256"
+  },
+  {
+   "title": "requiresOnDeviceRecognition",
+   "source": "Apple Developer Documentation",
+   "year": "",
+   "url": "https://developer.apple.com/documentation/speech/sfspeechrecognitionrequest/requiresonDevicerecognition.md"
+  },
+  {
+   "title": "SFSpeechRecognizer",
+   "source": "Apple Developer Documentation",
+   "year": "",
+   "url": "https://developer.apple.com/documentation/speech/sfspeechrecognizer.md"
+  },
+  {
+   "title": "Automated speech recognition less accurate for Black speakers",
+   "source": "Stanford University News",
+   "year": "2020",
+   "url": "https://news.stanford.edu/stories/2020/03/automated-speech-recognition-less-accurate-blacks"
+  },
+  {
+   "title": "Robust speech recognition via large-scale weak supervision",
+   "source": "Radford et al., arXiv",
+   "year": "2022",
+   "url": "https://arxiv.org/pdf/2212.04356"
+  },
+  {
+   "title": "Automatic speech recognition in the modern era: architectures, training, and evaluation",
+   "source": "arXiv survey",
+   "year": "2025",
+   "url": "https://arxiv.org/pdf/2510.12827"
+  },
+  {
+   "title": "User performance with speech recognition: a literature review",
+   "source": "Assistive Technology (PubMed)",
+   "year": "2001",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/12530839/"
+  },
+  {
+   "title": "Are you talking to your computer again?",
+   "source": "University of Washington, DO-IT",
+   "year": "",
+   "url": "https://www.washington.edu/doit/book/export/html/2075"
+  },
+  {
+   "title": "Oral and written compositions of students with and without learning disabilities",
+   "source": "Penn State research portal",
+   "year": "",
+   "url": "https://pure.psu.edu/en/publications/oral-and-written-compositions-of-students-with-and-without-learni/"
+  },
+  {
+   "title": "FTC says a voice assistant maker did not protect users' or children's privacy",
+   "source": "Federal Trade Commission, consumer alert",
+   "year": "2023",
+   "url": "https://www.consumer.ftc.gov/consumer-alerts/2023/05/ftc-says-amazon-didnt-protect-alexa-users-or-childrens-privacy"
+  },
+  {
+   "title": "Voice assistant and camera privacy settlement",
+   "source": "NPR",
+   "year": "2023",
+   "url": "https://www.npr.org/2023/06/01/1179381126/amazon-alexa-ring-settlement"
+  }
+ ],
+ "pulsecanvas.ai": [
+  {
+   "title": "OBTAIN: Real-time beat tracking in audio signals",
+   "source": "Mottaghi et al., arXiv",
+   "year": "2017",
+   "url": "https://arxiv.org/pdf/1704.02216"
+  },
+  {
+   "title": "A Survey on Visualizations for Musical Data",
+   "source": "Khulusi et al., Computer Graphics Forum",
+   "year": "2020",
+   "url": "https://imada.sdu.dk/u/stjaenicke/data/papers/A_Survey_on_Visualizations_for_Musical_Data.pdf"
+  },
+  {
+   "title": "Beat tracking by dynamic programming",
+   "source": "Daniel P. W. Ellis, Journal of New Music Research (LabROSA, Columbia University)",
+   "year": "2007",
+   "url": "https://www.ee.columbia.edu/~dpwe/LabROSA/projects/beattrack/"
+  },
+  {
+   "title": "A tutorial on onset detection in music signals",
+   "source": "Bello et al., IEEE Transactions on Speech and Audio Processing",
+   "year": "2005",
+   "url": "https://www.cs.bu.edu/fac/snyder/cs583/Literature%20and%20Resources/bello_onset_tutorial.pdf"
+  },
+  {
+   "title": "librosa: audio and music signal analysis in Python",
+   "source": "McFee et al., Proceedings of the 14th Python in Science Conference",
+   "year": "2015",
+   "url": "https://proceedings.scipy.org/articles/Majora-7b98e3ed-003"
+  },
+  {
+   "title": "Don't look back: an online beat tracking method using RNN and enhanced particle filtering",
+   "source": "Heydari, Cwitkowitz and Duan, arXiv (ICASSP 2021)",
+   "year": "2021",
+   "url": "https://arxiv.org/pdf/2011.02619"
+  },
+  {
+   "title": "Modeling beats and downbeats with a time-frequency transformer",
+   "source": "Zhao, Xia and Wang, arXiv (ICASSP 2022)",
+   "year": "2022",
+   "url": "https://arxiv.org/pdf/2205.14701"
+  },
+  {
+   "title": "Beat this! Accurate beat tracking without DBN postprocessing",
+   "source": "Foscarin, Schluter and Widmer, arXiv (ISMIR 2024)",
+   "year": "2024",
+   "url": "https://arxiv.org/pdf/2407.21658"
+  },
+  {
+   "title": "Music tempo estimation: are we done yet?",
+   "source": "Schreiber, Urbano and Muller, Transactions of the International Society for Music Information Retrieval",
+   "year": "2020",
+   "url": "https://research.tudelft.nl/en/publications/music-tempo-estimation-are-we-done-yet/"
+  },
+  {
+   "title": "Crossmodal correspondences: a tutorial review",
+   "source": "Charles Spence, Attention, Perception and Psychophysics",
+   "year": "2011",
+   "url": "https://www.doi.org/10.3758/S13414-010-0073-7"
+  },
+  {
+   "title": "Music-color associations are mediated by emotion",
+   "source": "Palmer et al., PNAS",
+   "year": "2013",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3670360"
+  },
+  {
+   "title": "Coloured hearing, colour music, colour organs, and the search for perceptually meaningful correspondences between colour and sound",
+   "source": "Spence and Di Stefano, i-Perception",
+   "year": "2022",
+   "url": "https://iris.cnr.it/retrieve/9f6817c1-d363-4cdf-b945-4d2f8d192b1f/spence-di-stefano-2022-coloured-hearing-colour-music-colour-organs-and-the-search-for-perceptually-meaningful.pdf"
+  },
+  {
+   "title": "Perceived synchrony for realistic and dynamic audiovisual events",
+   "source": "Eg and Behne, Frontiers in Psychology",
+   "year": "2015",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4451240/"
+  },
+  {
+   "title": "Multisensory integration of drumming actions: musical expertise affects perceived audiovisual asynchrony",
+   "source": "Petrini et al., Experimental Brain Research",
+   "year": "2009",
+   "url": "https://vbn.aau.dk/ws/files/65338241/PetriniDahlRocchessoWaadelandAvanziniPucePollick09_ExpBrRes.pdf"
+  },
+  {
+   "title": "An audio-driven system for real-time music visualisation",
+   "source": "arXiv",
+   "year": "2021",
+   "url": "https://arxiv.org/pdf/2106.10134"
+  },
+  {
+   "title": "musicolors: bridging sound and visuals for synesthetic creative musical experience",
+   "source": "arXiv",
+   "year": "2025",
+   "url": "https://arxiv.org/abs/2503.14220v1"
+  },
+  {
+   "title": "MV-Crafter: an intelligent system for music-guided video generation",
+   "source": "arXiv",
+   "year": "2025",
+   "url": "https://arxiv.org/pdf/2504.17267"
+  },
+  {
+   "title": "Let your video listen to your music: beat-aligned, content-preserving video editing with arbitrary music",
+   "source": "arXiv",
+   "year": "2025",
+   "url": "https://arxiv.org/pdf/2506.18881"
+  },
+  {
+   "title": "Dance any beat: blending beats with visuals in dance video generation",
+   "source": "arXiv",
+   "year": "2024",
+   "url": "https://arxiv.org/pdf/2405.09266"
+  },
+  {
+   "title": "Understanding success criterion 2.3.1: three flashes or below threshold",
+   "source": "W3C Web Accessibility Initiative, WCAG 2.2",
+   "year": "",
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html"
+  },
+  {
+   "title": "International guidelines for photosensitive epilepsy: gap analysis and recommendations",
+   "source": "Review in PMC",
+   "year": "2025",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11872230/"
+  },
+  {
+   "title": "Xbox accessibility guideline 118: photosensitivity",
+   "source": "Microsoft Learn",
+   "year": "",
+   "url": "https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/118"
+  },
+  {
+   "title": "Photosensitive epilepsy",
+   "source": "Epilepsy Society (UK)",
+   "year": "2025",
+   "url": "https://epilepsysociety.org.uk/sites/default/files/2025-04/PhotosensitiveepilepsyApril2025.pdf"
+  },
+  {
+   "title": "Web accessibility for seizures and physical reactions",
+   "source": "MDN Web Docs, Mozilla",
+   "year": "",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/Guides/Seizure_disorders"
+  },
+  {
+   "title": "Web Audio API",
+   "source": "W3C",
+   "year": "",
+   "url": "https://www.w3.org/TR/WebAudio/"
+  }
+ ],
+ "jotley.ai": [
+  {
+   "title": "Replication and analysis of Ebbinghaus’ forgetting curve",
+   "source": "Murre and Dros, PLOS ONE",
+   "year": "2015",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4492928"
+  },
+  {
+   "title": "Note taking on trial",
+   "source": "Kenneth Kiewra, University of Nebraska–Lincoln",
+   "year": "",
+   "url": "https://kiewra.unl.edu/sites/unl.edu.cehs.kiewra/files/media/file/Note%20Taking%20on%20Trial.pdf"
+  },
+  {
+   "title": "The pen is mightier than the keyboard",
+   "source": "Mueller and Oppenheimer, Psychological Science",
+   "year": "2014",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/24760141/"
+  },
+  {
+   "title": "Speech is 3x faster than typing on mobile devices",
+   "source": "Ruan et al., Stanford University",
+   "year": "2016",
+   "url": "https://news.stanford.edu/stories/2016/08/stanford-study-speech-recognition-faster-texting"
+  },
+  {
+   "title": "Robust speech recognition via large-scale weak supervision",
+   "source": "Radford et al., OpenAI (arXiv, ICML 2023)",
+   "year": "2022",
+   "url": "https://arxiv.org/pdf/2212.04356"
+  },
+  {
+   "title": "Automatic speech recognition in the modern era: architectures, training, and evaluation",
+   "source": "arXiv survey",
+   "year": "2025",
+   "url": "https://arxiv.org/pdf/2510.12827"
+  },
+  {
+   "title": "A review of speaker diarization: recent advances with deep learning",
+   "source": "Park et al., Computer Speech and Language (arXiv)",
+   "year": "2021",
+   "url": "https://arxiv.org/abs/2101.09624"
+  },
+  {
+   "title": "An all-neural on-device speech recognizer",
+   "source": "Google Research blog",
+   "year": "2019",
+   "url": "https://research.google/blog/an-all-neural-on-device-speech-recognizer/"
+  },
+  {
+   "title": "Advances in speech recognition (WWDC 2019)",
+   "source": "Apple Developer",
+   "year": "2019",
+   "url": "https://developer.apple.com/videos/play/wwdc2019/256"
+  },
+  {
+   "title": "Careless Whisper: speech-to-text hallucination harms",
+   "source": "Koenecke et al., arXiv (ACM FAccT 2024)",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2402.08021"
+  },
+  {
+   "title": "Meeting summarization: a survey of the state of the art",
+   "source": "Rennard et al., arXiv",
+   "year": "2022",
+   "url": "https://arxiv.org/pdf/2212.08206"
+  },
+  {
+   "title": "What's under the hood: investigating automatic metrics on meeting summarization",
+   "source": "arXiv",
+   "year": "2024",
+   "url": "https://arxiv.org/html/2404.11124v1"
+  },
+  {
+   "title": "Survey of hallucination in natural language generation",
+   "source": "Ji et al., ACM Computing Surveys (arXiv)",
+   "year": "2022",
+   "url": "https://arxiv.org/pdf/2202.03629"
+  },
+  {
+   "title": "Cognitive offloading",
+   "source": "Risko and Gilbert, Trends in Cognitive Sciences",
+   "year": "2016",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/27542527/"
+  },
+  {
+   "title": "Test-enhanced learning: taking memory tests improves long-term retention",
+   "source": "Roediger and Karpicke, Psychological Science",
+   "year": "2006",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/16507066/"
+  },
+  {
+   "title": "Improving students' learning with effective learning techniques",
+   "source": "Dunlosky et al., Psychological Science in the Public Interest",
+   "year": "2013",
+   "url": "https://www.pubmed.gov/26173288/"
+  },
+  {
+   "title": "Distributed practice in verbal recall tasks: a review and quantitative synthesis",
+   "source": "Cepeda et al., Psychological Bulletin",
+   "year": "2006",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/16719566/"
+  },
+  {
+   "title": "How much mightier is the pen than the keyboard for note-taking? A replication and extension",
+   "source": "Morehead, Dunlosky and Rawson, Educational Psychology Review",
+   "year": "2019",
+   "url": "https://www.doi.org/10.1007/s10648-019-09468-2"
+  },
+  {
+   "title": "Ambient AI scribes in clinical practice: a randomized trial",
+   "source": "PubMed",
+   "year": "2025",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41497288/"
+  },
+  {
+   "title": "Use of ambient AI scribes to reduce administrative burden and professional burnout",
+   "source": "JAMA Network Open (PubMed)",
+   "year": "2025",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41037268/"
+  },
+  {
+   "title": "Evaluation of an ambient artificial intelligence documentation platform for clinicians",
+   "source": "JAMA Network Open (PubMed)",
+   "year": "2025",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40314951/"
+  },
+  {
+   "title": "AI notetakers: productivity tool or emerging legal risk?",
+   "source": "Mayer Brown",
+   "year": "2026",
+   "url": "https://www.mayerbrown.com/en/insights/publications/2026/06/ai-notetakers-productivity-tool-or-emerging-legal-risk"
+  },
+  {
+   "title": "AI notetakers in meetings: balancing efficiency with privacy and risk",
+   "source": "Fordham University privacy blog",
+   "year": "",
+   "url": "https://privacy.blog.fordham.edu/ai-notetakers-in-meetings-balancing-efficiency-with-privacy-and-risk/?amp=1"
+  }
+ ],
+ "inkspring.ai": [
+  {
+   "title": "What makes online content viral?",
+   "source": "Berger and Milkman, Journal of Marketing Research",
+   "year": "2012",
+   "url": "https://faculty.wharton.upenn.edu/wp-content/uploads/2011/11/Virality.pdf"
+  },
+  {
+   "title": "Americans’ social media use",
+   "source": "Pew Research Center",
+   "year": "2024",
+   "url": "https://www.pewresearch.org/internet/2024/01/31/americans-social-media-use/"
+  },
+  {
+   "title": "Social media fact sheet",
+   "source": "Pew Research Center",
+   "year": "",
+   "url": "https://www.pewresearch.org/internet/fact-sheet/social-media/"
+  },
+  {
+   "title": "When is the best time to post on social media? Analysis of 100 million posts suggests there is no single answer",
+   "source": "LSE Impact of Social Sciences blog",
+   "year": "2015",
+   "url": "https://blogs.lse.ac.uk/impactofsocialsciences/2015/07/31/when-is-the-best-time-to-post-on-social-media"
+  },
+  {
+   "title": "Algorithmic amplification of politics on Twitter",
+   "source": "Huszar et al., PNAS",
+   "year": "2022",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8740571"
+  },
+  {
+   "title": "What social media creators can't say about their job",
+   "source": "Cornell Chronicle",
+   "year": "2026",
+   "url": "https://news.cornell.edu/stories/2026/07/what-social-media-creators-cant-say-about-their-job"
+  },
+  {
+   "title": "AI suggestions homogenize writing toward Western styles and diminish cultural nuances",
+   "source": "Agarwal, Naaman and Vashistha, arXiv (CHI 2025)",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2409.11360"
+  },
+  {
+   "title": "Voice under revision: large language models and the normalization of personal narrative",
+   "source": "arXiv",
+   "year": "2026",
+   "url": "https://arxiv.org/pdf/2604.22142"
+  },
+  {
+   "title": "Catch me if you can? Not yet: LLMs still struggle to imitate the implicit writing styles of everyday authors",
+   "source": "arXiv",
+   "year": "2025",
+   "url": "https://arxiv.org/html/2509.14543v1"
+  },
+  {
+   "title": "Authorship attribution in the era of LLMs: problems, methodologies, and challenges",
+   "source": "Huang, Chen and Shu, arXiv",
+   "year": "2024",
+   "url": "https://arxiv.org/html/2408.08946"
+  },
+  {
+   "title": "Authorship identification under domain shift: a survey of stylistic measures and learned author representations",
+   "source": "arXiv",
+   "year": "2023",
+   "url": "https://arxiv.org/pdf/2310.00436"
+  },
+  {
+   "title": "AI-mediated communication: definition, research agenda, and ethical considerations",
+   "source": "Hancock, Naaman and Levy, Journal of Computer-Mediated Communication",
+   "year": "2020",
+   "url": "https://academic.oup.com/jcmc/article/25/1/89/5714020"
+  },
+  {
+   "title": "IMAGINE: an integrated model of artificial intelligence-mediated communication effects",
+   "source": "arXiv",
+   "year": "2022",
+   "url": "https://arxiv.org/pdf/2212.08658"
+  },
+  {
+   "title": "Human heuristics for AI-generated language are flawed",
+   "source": "Jakesch, Hancock and Naaman, PNAS",
+   "year": "2023",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10089155"
+  },
+  {
+   "title": "Understanding reader perception shifts upon disclosure of AI authorship",
+   "source": "arXiv",
+   "year": "2025",
+   "url": "https://arxiv.org/pdf/2510.24011"
+  },
+  {
+   "title": "Perceived trust and transparency in AI-altered vs. human-written LinkedIn posts",
+   "source": "arXiv",
+   "year": "2026",
+   "url": "https://arxiv.org/pdf/2611.06660"
+  },
+  {
+   "title": "AI disclosures and social media disengagement",
+   "source": "Stanford Social Innovation Review",
+   "year": "",
+   "url": "https://ssir.org/articles/entry/ai-disclosures-social-media-disengagement"
+  },
+  {
+   "title": "With most of it being pictures now, I rarely use it: understanding Twitter's evolving accessibility to blind users",
+   "source": "Morris et al., Microsoft Research (CHI 2016)",
+   "year": "2016",
+   "url": "https://www.microsoft.com/en-us/research/?p=215243"
+  },
+  {
+   "title": "It's almost like they're trying to hide it: how user-provided image descriptions have failed to make Twitter accessible",
+   "source": "Gleason et al., Microsoft Research (The Web Conference 2019)",
+   "year": "2019",
+   "url": "https://microsoft.com/en-us/research/uploads/prod/2019/02/SocialMediaAltText_WWW2019_access.pdf"
+  },
+  {
+   "title": "Person, shoes, tree. Is the person naked? What people with vision impairments want in image descriptions",
+   "source": "Stangl, Morris and Gurari, CHI 2020",
+   "year": "2020",
+   "url": "https://home.cs.colorado.edu/~DrG/publications/2020-CHI-StanglMorrisGurari.pdf"
+  },
+  {
+   "title": "Alt-text with context: improving accessibility for images on Twitter",
+   "source": "Srivatsan et al., arXiv",
+   "year": "2023",
+   "url": "https://arxiv.org/pdf/2305.14779"
+  }
+ ],
+ "skillfarm.ai": [
+  {
+   "title": "OWASP Top 10 for Large Language Model Applications",
+   "source": "OWASP Gen AI Security Project",
+   "year": "2025",
+   "url": "https://genai.owasp.org/llm-top-10/"
+  },
+  {
+   "title": "Equipping agents for the real world with Agent Skills",
+   "source": "Anthropic Engineering",
+   "year": "2025",
+   "url": "https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills"
+  },
+  {
+   "title": "The Impact of AI on Developer Productivity: Evidence from GitHub Copilot",
+   "source": "Peng et al., arXiv",
+   "year": "2023",
+   "url": "https://arxiv.org/abs/2302.06590"
+  },
+  {
+   "title": "Measuring the impact of early-2025 AI on experienced open-source developer productivity",
+   "source": "METR",
+   "year": "2025",
+   "url": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/"
+  },
+  {
+   "title": "Voyager: an open-ended embodied agent with large language models",
+   "source": "Wang et al., arXiv (NeurIPS workshop)",
+   "year": "2023",
+   "url": "https://arxiv.org/abs/2305.16291"
+  },
+  {
+   "title": "ReAct: synergizing reasoning and acting in language models",
+   "source": "Yao et al., ICLR",
+   "year": "2023",
+   "url": "https://arxiv.org/abs/2210.03629"
+  },
+  {
+   "title": "Gorilla: large language model connected with massive APIs",
+   "source": "Patil et al., NeurIPS (arXiv)",
+   "year": "2023",
+   "url": "https://arxiv.org/abs/2305.15334"
+  },
+  {
+   "title": "ToolLLM: facilitating large language models to master 16000+ real-world APIs",
+   "source": "Qin et al., ICLR (arXiv)",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2307.16789"
+  },
+  {
+   "title": "tau-bench: a benchmark for tool-agent-user interaction in real-world domains",
+   "source": "Yao et al., arXiv",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2406.12045"
+  },
+  {
+   "title": "Agent skills in the wild: an empirical study of security vulnerabilities at scale",
+   "source": "Liu et al., arXiv",
+   "year": "2026",
+   "url": "https://arxiv.org/abs/2601.10338"
+  },
+  {
+   "title": "\"Do not mention this to the user\": detecting and understanding malicious agent skills in the wild",
+   "source": "Liu et al., arXiv",
+   "year": "2026",
+   "url": "https://arxiv.org/abs/2602.06547"
+  },
+  {
+   "title": "Technical report: exploring the emerging threats of the agent skill ecosystem",
+   "source": "Beurer-Kellner et al., arXiv",
+   "year": "2026",
+   "url": "https://arxiv.org/abs/2605.28588"
+  },
+  {
+   "title": "AgentDojo: a dynamic environment to evaluate prompt injection attacks and defenses for LLM agents",
+   "source": "Debenedetti et al., NeurIPS Datasets and Benchmarks (arXiv)",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2406.13352"
+  },
+  {
+   "title": "Model Context Protocol (MCP): landscape, security threats and future research directions",
+   "source": "Hou et al., arXiv",
+   "year": "2025",
+   "url": "https://arxiv.org/abs/2503.23278"
+  },
+  {
+   "title": "A first look at the security issues in the Model Context Protocol ecosystem",
+   "source": "arXiv preprint",
+   "year": "2025",
+   "url": "https://arxiv.org/abs/2510.16558"
+  },
+  {
+   "title": "MCPGuard: automatically detecting vulnerabilities in MCP servers",
+   "source": "arXiv preprint",
+   "year": "2025",
+   "url": "https://arxiv.org/abs/2510.23673"
+  },
+  {
+   "title": "Towards measuring supply chain attacks on package managers for interpreted languages",
+   "source": "Duan et al., NDSS (arXiv)",
+   "year": "2021",
+   "url": "https://arxiv.org/abs/2002.01139"
+  },
+  {
+   "title": "Taxonomy of attacks on open-source software supply chains",
+   "source": "Ladisa et al., IEEE Symposium on Security and Privacy (arXiv)",
+   "year": "2023",
+   "url": "https://arxiv.org/abs/2108.09576"
+  },
+  {
+   "title": "ConfuGuard: detecting malicious and stealthy typosquatting threats in package registries",
+   "source": "arXiv preprint",
+   "year": "2025",
+   "url": "https://arxiv.org/abs/2502.20528"
+  },
+  {
+   "title": "SLSA: supply-chain levels for software artifacts",
+   "source": "Open Source Security Foundation",
+   "year": "",
+   "url": "https://slsa.dev/"
+  }
+ ],
+ "becomeapro.ai": [
+  {
+   "title": "The 2025 AI Index Report",
+   "source": "Stanford HAI",
+   "year": "2025",
+   "url": "https://hai.stanford.edu/ai-index/2025-ai-index-report"
+  },
+  {
+   "title": "Generative AI at Work",
+   "source": "Brynjolfsson, Li and Raymond, NBER",
+   "year": "2023",
+   "url": "https://www.nber.org/papers/w31161"
+  },
+  {
+   "title": "Experimental evidence on the productivity effects of generative AI",
+   "source": "Noy and Zhang, Science (MIT summary)",
+   "year": "2023",
+   "url": "https://economics.mit.edu/news/study-finds-chatgpt-boosts-worker-productivity-some-writing-tasks"
+  },
+  {
+   "title": "Navigating the jagged technological frontier",
+   "source": "Dell’Acqua et al., Harvard Business School working paper",
+   "year": "2023",
+   "url": "https://papers.ssrn.com/abstract=4573321"
+  },
+  {
+   "title": "How video production affects student engagement: an empirical study of MOOC videos",
+   "source": "Guo, Kim and Rubin, ACM Learning at Scale",
+   "year": "2014",
+   "url": "https://www.doi.org/10.1145/2556325.2566239"
+  },
+  {
+   "title": "Many turn to YouTube for children's content, news, how-to lessons",
+   "source": "Pew Research Center",
+   "year": "2018",
+   "url": "https://www.pewresearch.org/internet/2018/11/07/many-turn-to-youtube-for-childrens-content-news-how-to-lessons/"
+  },
+  {
+   "title": "Research-based principles for designing multimedia instruction",
+   "source": "Mayer, in Applying Science of Learning in Education (APA Division 2)",
+   "year": "2014",
+   "url": "https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf"
+  },
+  {
+   "title": "Worked examples principle in multimedia learning",
+   "source": "Renkl, Cambridge Handbook of Multimedia Learning",
+   "year": "2014",
+   "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/8753055D1FB47CF1E2BB897FD44FBEF8/9781139547369c16_p391-412_CBO.pdf/worked_examples_principle_in_multimedia_learning.pdf"
+  },
+  {
+   "title": "Improving students' learning with effective learning techniques",
+   "source": "Dunlosky et al., Psychological Science in the Public Interest",
+   "year": "2013",
+   "url": "https://www.psychologicalscience.org/publications/journals/pspi/learning-techniques.html"
+  },
+  {
+   "title": "Strengthening the student toolbox",
+   "source": "Dunlosky, American Educator",
+   "year": "2013",
+   "url": "https://www.aft.org/ae/fall2013/dunlosky"
+  },
+  {
+   "title": "The widening gap: the benefits and harms of generative AI for novice programmers",
+   "source": "Prather et al., ACM ICER (arXiv)",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2405.17739"
+  },
+  {
+   "title": "\"It's weird that it knows what I want\": usability and interactions with Copilot for novice programmers",
+   "source": "Prather et al., ACM Transactions on Computer-Human Interaction (arXiv)",
+   "year": "2023",
+   "url": "https://arxiv.org/abs/2304.02491"
+  },
+  {
+   "title": "How do programming students use generative AI?",
+   "source": "arXiv preprint",
+   "year": "2025",
+   "url": "https://arxiv.org/abs/2501.10091"
+  },
+  {
+   "title": "Your brain on ChatGPT: accumulation of cognitive debt when using an AI assistant for essay writing",
+   "source": "Kosmyna et al., MIT Media Lab (arXiv)",
+   "year": "2025",
+   "url": "https://arxiv.org/abs/2506.08872"
+  },
+  {
+   "title": "AI literacy in K-12 and higher education in the wake of generative AI: an integrative review",
+   "source": "arXiv preprint",
+   "year": "2025",
+   "url": "https://arxiv.org/abs/2503.00079"
+  },
+  {
+   "title": "Competency model approach to AI literacy: research-based path from initial framework to model",
+   "source": "arXiv preprint",
+   "year": "2021",
+   "url": "https://arxiv.org/abs/2108.05809"
+  },
+  {
+   "title": "AI and data competencies: scaffolding holistic AI literacy in higher education",
+   "source": "arXiv preprint",
+   "year": "2025",
+   "url": "https://arxiv.org/abs/2510.24783"
+  },
+  {
+   "title": "Critical AI literacy framework (version 0.2)",
+   "source": "The Open University",
+   "year": "2026",
+   "url": "https://www.open.ac.uk/blogs/learning-design/wp-content/uploads/2026/10/OU-Critical-AI-Literacy-Framework-v0.2-Sept-2026.pdf"
+  },
+  {
+   "title": "34% of U.S. adults have used ChatGPT, about double the share in 2023",
+   "source": "Pew Research Center",
+   "year": "2025",
+   "url": "https://www.pewresearch.org/short-reads/2025/06/25/34-of-us-adults-have-used-chatgpt-about-double-the-share-in-2023/"
+  },
+  {
+   "title": "U.S. workers are more worried than hopeful about future AI use in the workplace",
+   "source": "Pew Research Center",
+   "year": "2025",
+   "url": "https://pewresearch.org/wp-content/uploads/sites/20/2025/02/ST_2025.2.25_AI-Workers_REPORT.pdf"
+  }
+ ],
+ "lumengesso.com": [
+  {
+   "title": "What is the evidence on the role of the arts in improving health and well-being?",
+   "source": "Fancourt and Finn, World Health Organization",
+   "year": "2019",
+   "url": "https://iris.who.int/handle/10665/329834"
+  },
+  {
+   "title": "Reduction of cortisol levels and participants’ responses following art making",
+   "source": "Kaimal, Ray and Muniz, Art Therapy",
+   "year": "2016",
+   "url": "https://doi.org/10.1080/07421656.2016.1166832"
+  },
+  {
+   "title": "Evidence for the effects of viewing visual artworks on stress outcomes: a scoping review",
+   "source": "Law et al., BMJ Open (PubMed)",
+   "year": "2021",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34193477/"
+  },
+  {
+   "title": "Viewing art as a pathway to psychological well-being and physical health",
+   "source": "Review, PubMed Central",
+   "year": "",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12910538/"
+  },
+  {
+   "title": "Art and psychological well-being: linking the brain to the aesthetic emotion",
+   "source": "Mastandrea, Fagioli and Biasi, Frontiers in Psychology",
+   "year": "2019",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6458291/"
+  },
+  {
+   "title": "Adding art to our lives boosts well-being",
+   "source": "University of Vienna",
+   "year": "",
+   "url": "https://www.univie.ac.at/en/news/detail/adding-art-to-our-lives-boosts-well-being"
+  },
+  {
+   "title": "Gazing deeply into your dog's eyes unleashes chemical attraction",
+   "source": "Science News",
+   "year": "2015",
+   "url": "https://www.sciencenews.org/article/gazing-deeply-your-dog%E2%80%99s-eyes-unleashes-chemical-attraction"
+  },
+  {
+   "title": "Dogs hijack the human bonding pathway",
+   "source": "MacLean and Hare, Science (Duke University copy)",
+   "year": "2015",
+   "url": "https://evolutionaryanthropology.duke.edu/sites/evolutionaryanthropology.duke.edu/files/file-attachments/Dogs%20hijack%20the%20human%20bonding%20pathway%20-%20MacLean%20%26%20Hare.pdf"
+  },
+  {
+   "title": "Commentary: oxytocin-gaze positive loop and the coevolution of human-dog bonds",
+   "source": "Frontiers in Psychology (PubMed Central)",
+   "year": "2015",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4663257/"
+  },
+  {
+   "title": "Effects of human-animal interactions on health and well-being of older adults: an umbrella review",
+   "source": "Umbrella review, PubMed Central",
+   "year": "",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12857159/"
+  },
+  {
+   "title": "Pros and cons of pet ownership in sustaining independence in community-dwelling older adults: a scoping review",
+   "source": "Ageing and Society, Cambridge University Press",
+   "year": "",
+   "url": "https://www.cambridge.org/core/journals/ageing-and-society/article/pros-and-cons-of-pet-ownership-in-sustaining-independence-in-communitydwelling-older-adults-a-scoping-review/DCCAA01890B6FFC49C2449507BE93237"
+  },
+  {
+   "title": "The impact of continuing bonds between pet owners and their pets following the death of their pet",
+   "source": "Systematic narrative synthesis, PubMed Central",
+   "year": "",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11776356/"
+  },
+  {
+   "title": "Grief over death of animal companions needs to be taken more seriously",
+   "source": "University of Alberta, Folio",
+   "year": "2021",
+   "url": "https://www.ualberta.ca/en/folio/2021/12/grief-over-death-of-animal-companions-needs-to-be-taken-more-seriously-says-researcher.html"
+  },
+  {
+   "title": "Hidden heartache of losing an animal companion",
+   "source": "Flinders University",
+   "year": "2026",
+   "url": "https://news.flinders.edu.au/blog/2026/01/07/hidden-heartache-of-losing-an-animal-companion/"
+  },
+  {
+   "title": "The power of kawaii: viewing cute images promotes a careful behavior and narrows attentional focus",
+   "source": "Nittono et al., PLOS ONE",
+   "year": "2012",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3458879/"
+  },
+  {
+   "title": "The power of puppies: looking at cute images can improve focus",
+   "source": "Association for Psychological Science",
+   "year": "2012",
+   "url": "https://www.psychologicalscience.org/news/minds-business/the-power-of-puppies-looking-at-cute-images-can-improve-focus.html"
+  },
+  {
+   "title": "Mutts",
+   "source": "The Metropolitan Museum of Art, Connections",
+   "year": "",
+   "url": "https://www.metmuseum.org/connections/mutts"
+  },
+  {
+   "title": "Greyhounds",
+   "source": "The Metropolitan Museum of Art, Connections",
+   "year": "",
+   "url": "https://metmuseum.org/connections/greyhounds/"
+  },
+  {
+   "title": "Unleashed! Canine tales from the National Portrait Gallery",
+   "source": "Smithsonian National Portrait Gallery",
+   "year": "",
+   "url": "https://npg.si.edu/node/9588"
+  },
+  {
+   "title": "Art gone to the dogs: canine portraiture in modern Britain",
+   "source": "Art UK",
+   "year": "",
+   "url": "https://artuk.org/discover/stories/art-gone-to-the-dogs-canine-portraiture-in-modern-britain"
+  },
+  {
+   "title": "Tiny, furry friends: a short history of small dogs in European art",
+   "source": "Literary Hub",
+   "year": "",
+   "url": "https://lithub.com/tiny-furry-friends-a-short-history-of-small-dogs-in-european-art/"
+  },
+  {
+   "title": "A portrait of Duke and the long history of animal portraiture",
+   "source": "Rollins Museum of Art",
+   "year": "",
+   "url": "https://blogs.rollins.edu/rma/?p=588"
+  },
+  {
+   "title": "Pawtraits: our changing relationship with pets throughout history",
+   "source": "Google Arts and Culture",
+   "year": "",
+   "url": "https://artsandculture.google.com/story/8AWBlBOet9lwIw"
+  },
+  {
+   "title": "Gesso",
+   "source": "The National Gallery, London, glossary",
+   "year": "",
+   "url": "https://nationalgallery.org.uk/paintings/glossary/gesso"
+  },
+  {
+   "title": "Grounds and primers",
+   "source": "MITRA, University of Delaware",
+   "year": "",
+   "url": "https://www.artcons.udel.edu/mitra/Documents/Grounds-and-Primers.pdf"
+  }
+ ],
+ "hellolightwell.com": [
+  {
+   "title": "LED lighting",
+   "source": "U.S. Department of Energy, Energy Saver",
+   "year": "",
+   "url": "https://www.energy.gov/energysaver/led-lighting"
+  },
+  {
+   "title": "Blue light has a dark side",
+   "source": "Harvard Health Publishing",
+   "year": "",
+   "url": "https://www.health.harvard.edu/staying-healthy/blue-light-has-a-dark-side"
+  },
+  {
+   "title": "Evening use of light-emitting eReaders negatively affects sleep, circadian timing and next-morning alertness",
+   "source": "Chang et al., PNAS",
+   "year": "2015",
+   "url": "https://www.pnas.org/doi/10.1073/pnas.1418490112"
+  },
+  {
+   "title": "Recommendations for daytime, evening, and nighttime indoor light exposure to best support physiology, sleep, and wakefulness in healthy adults",
+   "source": "Brown et al., PLOS Biology",
+   "year": "2022",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8929548"
+  },
+  {
+   "title": "High sensitivity and interindividual variability in the response of the human circadian system to evening light",
+   "source": "Phillips et al., PNAS",
+   "year": "2019",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6575863"
+  },
+  {
+   "title": "Light the night? Some of us are hypersensitive to evening illumination",
+   "source": "Monash University, Turner Institute",
+   "year": "2019",
+   "url": "https://www.monash.edu/turner-institute/news-and-events/latest-news/2019-articles/light-the-night-monash-research-finds-that-some-of-us-are-hypersensitive-to-evening-illumination"
+  },
+  {
+   "title": "Exposure to room light before bedtime suppresses melatonin onset and shortens melatonin duration in humans",
+   "source": "Gooley et al., Journal of Clinical Endocrinology and Metabolism",
+   "year": "2011",
+   "url": "https://academic.oup.com/jcem/article/96/3/E463/2833657"
+  },
+  {
+   "title": "Exposure to artificial light during sleep may increase risk of heart disease and diabetes",
+   "source": "Northwestern Medicine News",
+   "year": "2022",
+   "url": "https://news.feinberg.northwestern.edu/2022/03/14/exposure-to-artificial-light-during-sleep-may-increase-risk-of-heart-disease-and-diabetes/"
+  },
+  {
+   "title": "Light exposure during sleep may increase insulin resistance",
+   "source": "American Academy of Sleep Medicine",
+   "year": "2022",
+   "url": "https://aasm.org/light-exposure-during-sleep-may-increase-insulin-resistance/"
+  },
+  {
+   "title": "Light disrupts sleep",
+   "source": "NPR, Shots",
+   "year": "2022",
+   "url": "https://npr.org/sections/health-shots/2022/04/01/1089997121/light-disrupts-sleep"
+  },
+  {
+   "title": "Non-visual effects of light on melatonin, alertness and cognitive performance: can blue-enriched light keep us alert?",
+   "source": "Chellappa et al., PLOS One (PubMed)",
+   "year": "2011",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/21298068/"
+  },
+  {
+   "title": "Effects of lights of different color temperature on the nocturnal changes in core temperature and melatonin in humans",
+   "source": "Morita and Tokura, Journal of Physiological Anthropology (PubMed)",
+   "year": "1996",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/8979406/"
+  },
+  {
+   "title": "Blue light, orange light",
+   "source": "Pacific Northwest National Laboratory",
+   "year": "2020",
+   "url": "https://www.pnnl.gov/news-media/blue-light-orange-light"
+  },
+  {
+   "title": "Home lighting, blue light filtering and their effects on melatonin suppression",
+   "source": "Beth Israel Deaconess Medical Center",
+   "year": "",
+   "url": "https://research.bidmc.org/oscar/publications/home-lighting-blue-light-filtering-and-their-effects-melatonin-suppression"
+  },
+  {
+   "title": "Bright light therapy for nonseasonal depressive disorders: a systematic review and meta-analysis",
+   "source": "JAMA Psychiatry (PubMed)",
+   "year": "2024",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39356500/"
+  },
+  {
+   "title": "Bright light therapy for nonseasonal depression: meta-analysis of clinical trials",
+   "source": "Journal of Affective Disorders (PubMed)",
+   "year": "2016",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/27011361/"
+  },
+  {
+   "title": "Light therapy for non-seasonal depression",
+   "source": "Tuunainen, Kripke and Endo, Cochrane Review (PubMed)",
+   "year": "2004",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/15106233/"
+  },
+  {
+   "title": "The efficacy of light therapy in the treatment of mood disorders: a review and meta-analysis of the evidence",
+   "source": "Golden et al., American Journal of Psychiatry",
+   "year": "2005",
+   "url": "https://ajp.psychiatryonline.org/doi/abs/10.1176/appi.ajp.162.4.656"
+  },
+  {
+   "title": "The effects of bright light treatment on affective symptoms in people with dementia: a 24-week cluster randomized controlled trial",
+   "source": "Cluster randomized trial (PMC)",
+   "year": "",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8317398/"
+  },
+  {
+   "title": "Light therapy for sleep disturbance of nursing facility residents with dementia: a systematic review",
+   "source": "Conference abstract (PMC)",
+   "year": "",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9767231/"
+  },
+  {
+   "title": "Flicker review: temporal light modulation stimulus, responses and measures",
+   "source": "Miller et al., Lighting Research and Technology, via U.S. Department of Energy",
+   "year": "2022",
+   "url": "https://www.energy.gov/eere/ssl/articles/flicker-review-temporal-light-modulation-stimulus-responses-and-measures"
+  },
+  {
+   "title": "Flicker: understanding the new IEEE recommended practice",
+   "source": "U.S. Department of Energy, Solid-State Lighting Program",
+   "year": "2015",
+   "url": "https://www.energy.gov/eere/ssl/articles/flicker-understanding-new-ieee-recommended-practice"
+  },
+  {
+   "title": "Lighting for older adults",
+   "source": "Lighting Research Center, Rensselaer Polytechnic Institute",
+   "year": "",
+   "url": "https://www.lrc.rpi.edu/programs/lightHealth/AARP/healthcare/lightingOlderAdults/index.asp"
+  },
+  {
+   "title": "Electric lighting, vision and aging eyes",
+   "source": "Oklahoma State University Extension",
+   "year": "",
+   "url": "https://extension.okstate.edu/fact-sheets/electric-lighting-vision-and-aging-eyes.html"
+  }
+ ],
+ "sunlaid.com": [
+  {
+   "title": "Tracking the Sun",
+   "source": "Lawrence Berkeley National Laboratory",
+   "year": "",
+   "url": "https://emp.lbl.gov/tracking-the-sun"
+  },
+  {
+   "title": "Homeowner's guide to going solar",
+   "source": "U.S. Department of Energy",
+   "year": "",
+   "url": "https://www.energy.gov/eere/solar/homeowners-guide-going-solar"
+  },
+  {
+   "title": "PVWatts Calculator",
+   "source": "National Renewable Energy Laboratory",
+   "year": "",
+   "url": "https://pvwatts.nrel.gov/"
+  },
+  {
+   "title": "ASTM D1970/D1970M: self-adhering polymer modified bituminous sheet underlayment",
+   "source": "ASTM International",
+   "year": "",
+   "url": "https://www.astm.org/d1970_d1970m-21.html"
+  },
+  {
+   "title": "Florida Building Code, Building, 8th edition (2023): Chapter 15, Roof assemblies and rooftop structures",
+   "source": "Florida Building Commission, ICC",
+   "year": "",
+   "url": "https://codes.iccsafe.org/content/FLBC2023P1/chapter-15-roof-assemblies-and-rooftop-structures"
+  },
+  {
+   "title": "Florida Building Code, Residential, 8th edition (2023): Chapter 9, Roof assemblies",
+   "source": "Florida Building Commission, ICC",
+   "year": "",
+   "url": "https://codes.iccsafe.org/content/FLRC2023P1/chapter-9-roof-assemblies"
+  },
+  {
+   "title": "Florida product approval",
+   "source": "Florida Building Commission",
+   "year": "",
+   "url": "https://www.floridabuilding.org/pr/pr_default.aspx"
+  },
+  {
+   "title": "Miami-Dade urges residents to use county-approved building materials",
+   "source": "Miami-Dade County",
+   "year": "",
+   "url": "https://www.miamidade.gov/global/release.page?Mduid_release=rel1745955263443649"
+  },
+  {
+   "title": "Photovoltaic degradation rates: an analytical review",
+   "source": "Jordan and Kurtz, National Renewable Energy Laboratory",
+   "year": "2011",
+   "url": "https://research-hub.nrel.gov/en/publications/photovoltaic-degradation-rates-an-analytical-review-2/"
+  },
+  {
+   "title": "PV Lifetime Project",
+   "source": "National Renewable Energy Laboratory",
+   "year": "",
+   "url": "https://www.nrel.gov/pv/lifetime.html"
+  },
+  {
+   "title": "Aging gracefully: how NREL is extending the lifetime of solar modules",
+   "source": "National Renewable Energy Laboratory",
+   "year": "2022",
+   "url": "https://www.nrel.gov/news/features/2022/aging-gracefully-how-nrel-is-extending-the-lifetime-of-solar-modules.html"
+  },
+  {
+   "title": "DuraMAT forecasts how new module technologies might perform over 20, 30 or 50 years",
+   "source": "National Renewable Energy Laboratory, DuraMAT",
+   "year": "2024",
+   "url": "https://nrel.gov/news/program/2024/how-new-pv-module-technologies-might-perform-over-time.html"
+  },
+  {
+   "title": "US consortium aims for solar PV with a 50-year lifetime",
+   "source": "pv magazine USA",
+   "year": "2022",
+   "url": "https://pv-magazine-usa.com/2022/03/15/us-consortium-aims-for-solar-pv-with-a-50-year-lifetime/"
+  },
+  {
+   "title": "Three decades, three climates: environmental and material impacts on the long-term reliability of photovoltaic modules",
+   "source": "EES Solar, Royal Society of Chemistry",
+   "year": "2025",
+   "url": "https://pubs.rsc.org/en/content/articlehtml/2025/el/d4el00040d"
+  },
+  {
+   "title": "Chemical and mechanical interfacial degradation in bifacial glass/glass and glass/transparent backsheet photovoltaic modules",
+   "source": "National Renewable Energy Laboratory, open access",
+   "year": "",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9796659"
+  },
+  {
+   "title": "New research identifies advantages of POE encapsulants in dual-glass solar modules",
+   "source": "pv magazine",
+   "year": "2023",
+   "url": "https://www.pv-magazine.com/2023/12/08/new-research-identifies-advantages-of-poe-encapsulants-in-dual-glass-solar-modules"
+  },
+  {
+   "title": "IEC TS 63209-1: extended-stress testing of photovoltaic modules",
+   "source": "International Electrotechnical Commission",
+   "year": "",
+   "url": "https://webstore.iec.ch/en/publication/63120"
+  },
+  {
+   "title": "UV-induced degradation in n-type TOPCon modules: exploring metastability and recovery pathways",
+   "source": "National Renewable Energy Laboratory, IEEE PVSC",
+   "year": "2025",
+   "url": "https://research-hub.nrel.gov/en/publications/uv-induced-degradation-in-n-type-topcon-modules-exploring-metasta/"
+  },
+  {
+   "title": "Solving the UV problem of n-type solar",
+   "source": "pv magazine",
+   "year": "2024",
+   "url": "https://www.pv-magazine.com/2024/10/18/solving-the-uv-problem-of-n-type-solar/"
+  },
+  {
+   "title": "PV survivability from hurricanes: lessons learned",
+   "source": "National Renewable Energy Laboratory",
+   "year": "",
+   "url": "https://nrel.gov/state-local-tribal/blog/posts/pv-survivability-from-hurricanes-lessons-learned.html"
+  },
+  {
+   "title": "Solar under storm part II: designing hurricane-resilient PV systems",
+   "source": "RMI",
+   "year": "2020",
+   "url": "https://rmi.org/insight/solar-under-storm-part-ii/"
+  },
+  {
+   "title": "Solar under storm hub",
+   "source": "RMI",
+   "year": "",
+   "url": "https://rmi.org/resources/solar-under-storm-hub/"
+  },
+  {
+   "title": "General Services Administration explores solar photovoltaic storm resilience after hurricane damage",
+   "source": "U.S. Department of Energy, Federal Energy Management Program",
+   "year": "",
+   "url": "https://www.energy.gov/node/4826174"
+  },
+  {
+   "title": "ASCE 7-16 fact sheet for the Florida Building Code, 7th edition",
+   "source": "Florida Building Commission",
+   "year": "2020",
+   "url": "https://floridabuilding.org/fbc/thecode/2020_7edition/ASCE_7-16_Fact_Sheet_final_2_column_format052820final.pdf"
+  },
+  {
+   "title": "Rooftop PV building and structural checklist",
+   "source": "Miami-Dade County Permitting",
+   "year": "",
+   "url": "https://wwwx.miamidade.gov/permits/library/checklists/rooftop-pv-bldg-struc.pdf"
+  },
+  {
+   "title": "Rooftop solar technical advisory",
+   "source": "Palm Beach County Building Code Advisory Board",
+   "year": "",
+   "url": "https://discover.pbcgov.org/pzb/building/BCAB/Rooftop_Solar_Technical_Advisory.pdf"
+  },
+  {
+   "title": "Rule 25-6.065: interconnection and metering of customer-owned renewable generation",
+   "source": "Florida Administrative Code (Cornell Legal Information Institute)",
+   "year": "",
+   "url": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-25-6-065"
+  },
+  {
+   "title": "Senate bill analysis: SB 1024, net metering",
+   "source": "Florida Senate",
+   "year": "2022",
+   "url": "https://flsenate.gov/Session/Bill/2022/1024/Analyses/2022s01024.rc.PDF"
+  },
+  {
+   "title": "Study provides first-of-its-kind nationwide look at backup power from solar plus storage",
+   "source": "Lawrence Berkeley National Laboratory",
+   "year": "",
+   "url": "https://emp.lbl.gov/news/study-provides-first-its-kind-nationwide"
+  },
+  {
+   "title": "Evaluating the potential of solar plus storage for backup power: narrative summary",
+   "source": "Lawrence Berkeley National Laboratory",
+   "year": "",
+   "url": "https://eta-publications.lbl.gov/sites/default/files/pvess_report_narrative_summary_0.pdf"
+  },
+  {
+   "title": "Study shows how required storage sizing changes as homes become more efficient, flexible and electrified",
+   "source": "Lawrence Berkeley National Laboratory",
+   "year": "",
+   "url": "https://emp.lbl.gov/news/study-shows-how-required-storage-sizing"
+  },
+  {
+   "title": "Residential energy storage system regulations",
+   "source": "National Fire Protection Association",
+   "year": "2021",
+   "url": "https://nfpa.org/news-blogs-and-articles/blogs/2021/10/01/residential-energy-storage-system-regulations"
+  },
+  {
+   "title": "Understanding UL 9540A and NFPA 855",
+   "source": "UL Solutions",
+   "year": "",
+   "url": "https://www.ul.com/thecodeauthority/knowledge/understanding-ul-9540a-nfpa-855"
+  },
+  {
+   "title": "Residential energy storage safety guide",
+   "source": "EPRI",
+   "year": "",
+   "url": "https://interactive.epri.com/ress-guide"
+  },
+  {
+   "title": "New UL testing shows how residential batteries react to fires",
+   "source": "Solar Power World",
+   "year": "2025",
+   "url": "https://www.solarpowerworldonline.com/2025/04/new-ul-testing-shows-how-residential-batteries-react-to-fires/"
+  },
+  {
+   "title": "Helpful information about installing a solar energy system",
+   "source": "Florida Solar Energy Center, University of Central Florida",
+   "year": "",
+   "url": "https://energyresearch.ucf.edu/consumer/solar-technologies/install-solar-electric/"
+  },
+  {
+   "title": "Photovoltaic degradation rates: an analytical review",
+   "source": "Jordan and Kurtz, National Renewable Energy Laboratory",
+   "year": "2012",
+   "url": "https://www.nrel.gov/docs/fy13osti/56690.pdf"
+  },
+  {
+   "title": "Failures in PV panels and degradation",
+   "source": "National Renewable Energy Laboratory",
+   "year": "2017",
+   "url": "https://www.nrel.gov/news/program/2017/failures-pv-panels-degradation"
+  },
+  {
+   "title": "Selling into the sun: price premium analysis of a multi-state dataset of solar homes",
+   "source": "Lawrence Berkeley National Laboratory, via U.S. Department of Energy",
+   "year": "2015",
+   "url": "https://www.energy.gov/eere/solar/downloads/selling-sun-price-premium-analysis-multi-state-dataset-solar-homes"
+  }
+ ],
+ "plainsearch.ai": [
+  {
+   "title": "Google effects on memory: cognitive consequences of having information at our fingertips",
+   "source": "Sparrow, Liu and Wegner, Science",
+   "year": "2011",
+   "url": "https://doi.org/10.1126/science.1207745"
+  },
+  {
+   "title": "In Google we trust: users' decisions on rank, position, and relevance",
+   "source": "Pan et al., Journal of Computer-Mediated Communication",
+   "year": "2007",
+   "url": "https://doi.org/10.1111/j.1083-6101.2007.00351.x"
+  },
+  {
+   "title": "The search engine manipulation effect (SEME) and its possible impact on the outcomes of elections",
+   "source": "Epstein and Robertson, PNAS",
+   "year": "2015",
+   "url": "https://doi.org/10.1073/pnas.1419828112"
+  },
+  {
+   "title": "Retrieval-augmented generation for knowledge-intensive NLP tasks",
+   "source": "Lewis et al., NeurIPS",
+   "year": "2020",
+   "url": "https://arxiv.org/abs/2005.11401"
+  },
+  {
+   "title": "Evaluating verifiability in generative search engines",
+   "source": "Liu, Zhang and Liang, Findings of EMNLP",
+   "year": "2023",
+   "url": "https://arxiv.org/abs/2304.09848"
+  },
+  {
+   "title": "Google users are less likely to click on links when an AI summary appears in the results",
+   "source": "Pew Research Center",
+   "year": "2025",
+   "url": "https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/"
+  },
+  {
+   "title": "Lateral reading and the nature of expertise: reading less and learning more when evaluating digital information",
+   "source": "Wineburg and McGrew, Teachers College Record",
+   "year": "2019",
+   "url": "https://doi.org/10.1177/016146811912101102"
+  },
+  {
+   "title": "The anatomy of a large-scale hypertextual web search engine",
+   "source": "Brin and Page, Computer Networks and ISDN Systems",
+   "year": "1998",
+   "url": "https://ethw.org/w/images/0/0a/Ref14b-BrinPage1998-AnatomySearchEngine.pdf"
+  },
+  {
+   "title": "The probabilistic relevance framework: BM25 and beyond",
+   "source": "Robertson and Zaragoza, Foundations and Trends in Information Retrieval",
+   "year": "2009",
+   "url": "https://staff.city.ac.uk/~sbrp622/papers/foundations_bm25_review.pdf"
+  },
+  {
+   "title": "Accurately interpreting clickthrough data as implicit feedback",
+   "source": "Joachims et al., ACM SIGIR",
+   "year": "2005",
+   "url": "https://www.doi.org/10.1145/1076034.1076063"
+  },
+  {
+   "title": "Common Crawl overview",
+   "source": "Common Crawl Foundation",
+   "year": "",
+   "url": "https://commoncrawl.org/overview"
+  },
+  {
+   "title": "Dense passage retrieval for open-domain question answering",
+   "source": "Karpukhin et al., EMNLP",
+   "year": "2020",
+   "url": "https://arxiv.org/abs/2004.04906"
+  },
+  {
+   "title": "ColBERTv2: effective and efficient retrieval via lightweight late interaction",
+   "source": "Santhanam et al., NAACL",
+   "year": "2022",
+   "url": "https://arxiv.org/abs/2112.01488"
+  },
+  {
+   "title": "BEIR: a heterogeneous benchmark for zero-shot evaluation of information retrieval models",
+   "source": "Thakur et al., NeurIPS Datasets and Benchmarks",
+   "year": "2021",
+   "url": "https://arxiv.org/abs/2104.08663"
+  },
+  {
+   "title": "Cumulated gain-based evaluation of IR techniques",
+   "source": "Järvelin and Kekäläinen, ACM Transactions on Information Systems",
+   "year": "2002",
+   "url": "https://trepo.tuni.fi/handle/10024/65718"
+  },
+  {
+   "title": "How are we searching the World Wide Web? A comparison of nine search engine transaction logs",
+   "source": "Jansen and Spink, Information Processing and Management",
+   "year": "2006",
+   "url": "https://pure.psu.edu/en/publications/how-are-we-searching-the-world-wide-web-a-comparison-of-nine-sear/"
+  },
+  {
+   "title": "We compared eight AI search engines. They're all bad at citing news",
+   "source": "Tow Center for Digital Journalism, Columbia Journalism Review",
+   "year": "2025",
+   "url": "https://www.cjr.org/tow_center/we-compared-eight-ai-search-engines-theyre-all-bad-at-citing-news.php"
+  },
+  {
+   "title": "Is Google getting worse? A longitudinal investigation of SEO spam in search engines",
+   "source": "Bevendorff et al., European Conference on Information Retrieval",
+   "year": "2024",
+   "url": "https://gwern.net/doc/technology/google/2024-bevendorff.pdf"
+  },
+  {
+   "title": "Letter to search engines on distinguishing advertisements from search results",
+   "source": "U.S. Federal Trade Commission",
+   "year": "2013",
+   "url": "https://www.ftc.gov/sites/default/files/attachments/press-releases/ftc-consumer-protection-staff-updates-agencys-guidance-search-engine-industryon-need-distinguish/130625searchenginespecializedletter.pdf"
+  },
+  {
+   "title": "Users' understanding of search engine advertisements",
+   "source": "Lewandowski, Journal of Information Science Theory and Practice",
+   "year": "2017",
+   "url": "https://www.doi.org/10.1633/JISTaP.2017.5.4.1"
+  },
+  {
+   "title": "An empirical investigation on search engine ad disclosure",
+   "source": "Lewandowski et al., Journal of the Association for Information Science and Technology",
+   "year": "2018",
+   "url": "https://econpapers.repec.org/RePEc:bla:jinfst:v:69:y:2018:i:3:p:420-437"
+  },
+  {
+   "title": "Measuring personalization of web search",
+   "source": "Hannak et al., The Web Conference (WWW)",
+   "year": "2013",
+   "url": "https://arxiv.org/abs/1706.05011"
+  },
+  {
+   "title": "Auditing partisan audience bias within Google search",
+   "source": "Robertson et al., Proceedings of the ACM on Human-Computer Interaction (CSCW)",
+   "year": "2018",
+   "url": "https://networkscienceinstitute.org/publications/auditing-partisan-audience-bias-within-google-search"
+  },
+  {
+   "title": "GhostCite: a large-scale analysis of citation validity in the age of large language models",
+   "source": "arXiv preprint",
+   "year": "2026",
+   "url": "https://arxiv.org/abs/2602.06718"
+  },
+  {
+   "title": "How LLMs cite and why it matters: a cross-model audit of reference fabrication in AI-assisted academic writing",
+   "source": "arXiv preprint",
+   "year": "2026",
+   "url": "https://arxiv.org/abs/2603.03299"
+  }
  ]
 }
