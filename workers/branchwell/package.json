@@ -12,7 +12,7 @@
   },
   "keywords": [],
   "author": "",
-  "license": "CC0-1.0",
+  "license": "Unlicense",
   "dependencies": {
     "@simplewebauthn/server": "^13.3.3",
     "pako": "^2.2.0"

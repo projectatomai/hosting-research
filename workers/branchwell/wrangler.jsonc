@@ -1,5 +1,6 @@
 {
-  // Branchwell (branchwell.ai): open Git hosting with passkey sign-in and voting.
+  // Branchwell (branchwell.ai): open Git hosting with BioLock sign-in and voting.
+  // Running your own? Change the routes to your domain and database_id to your own D1 id (see README).
   // Deploy: npm run deploy (builds src/static.ts, then wrangler deploy).
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "branchwell",
@@ -16,8 +17,6 @@
   ],
   "durable_objects": { "bindings": [{ "name": "REPO", "class_name": "RepoDO" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RepoDO"] }],
-  // Careers form posts to the shared careers-intake Worker.
-  "services": [{ "binding": "CAREERS", "service": "careers-intake" }],
   "limits": { "cpu_ms": 120000 },
   "observability": { "enabled": true }
 }
