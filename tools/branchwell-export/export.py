@@ -20,7 +20,7 @@ from build import more_groups  # noqa: E402
 
 
 # Never on Branchwell: Project ATOM itself, personal sites, and brands Brad asked to keep off (2026-12-02).
-KEEP_OFF = {'projectatom.ai', 'braddunlap.info', 'brightpatchstories.com', 'neverwastv.com', 'trendii.ai', 'quillflow.ai', 'otherworldvision.com', 'noctvrne.ai', 'jotkey.ai', 'champagnedamage.com'}
+KEEP_OFF = {'projectatom.ai', 'braddunlap.info', 'brightpatchstories.com', 'neverwastv.com', 'trendii.ai', 'quillflow.ai', 'otherworldvision.com', 'noctvrne.ai', 'jotkey.ai', 'champagnedamage.com', 'doctors.projectatom.ai'}
 
 
 def main(out, protomota):

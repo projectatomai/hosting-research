@@ -34,7 +34,7 @@ main.ct-main{max-width:1180px!important;width:100%;margin:0 auto!important;paddi
 .ct-facts b{display:block;font-size:17px;margin-bottom:2px}
 .ct-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
 .ct-cards div{border:1px solid rgba(127,127,127,.35);border-radius:20px;padding:20px 22px}
-.ct-cards h3{font-size:19px;margin:0 0 6px}.ct-cards p{font-size:16px;margin:0;opacity:.88}
+.ct-cards h3{font-size:19px;margin:0 0 6px}.ct-cards p{font-size:16px;margin:0;opacity:.88}.ct-perks .ct-small{margin-top:10px;opacity:1;font-weight:700}
 .ct-join{border:2px solid currentColor;border-radius:24px;padding:28px;max-width:760px}
 .ct-join label{display:block;font-weight:700;font-size:19px;margin:0 0 10px}
 .ct-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}.ct-join input{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px 16px;border-radius:14px;border:1.5px solid rgba(127,127,127,.5);background:transparent;color:inherit}
@@ -73,15 +73,22 @@ def roles_text(main):
         return " ".join(sents)
     return ""
 
-def careers_main(name, roles, has_fair_pay):
+def careers_main(name, roles, has_fair_pay, domain=""):
     n = esc(name)
     roles_p = f'<p class="ct-lede ct-roles">{esc(roles)}</p>' if roles else ""
     more = '<p><a href="/fair-pay/">Read our full fair pay policy</a></p>' if has_fair_pay else ""
+    PERKS = [("clearmeadow.ai", "Clearmeadow", "Health care", "Holistic clinics, eye care and a gym for every team member."),
+             ("commongrocer.ai", "Common Grocer", "Free groceries", "All your groceries are free."),
+             ("platewell.ai", "Platewell", "Free meal delivery", "Real food delivered to you, free and unlimited."),
+             ("paywell.company", "Paywell", "Pay and ratings", "Your hourly pay, your daily bonus and every rating, in one place you can see."),
+             ("freeshift.ai", "Freeshift", "Work anywhere we work", "Hired once, you can pick up shifts with our partner teams in any city we serve.")]
+    cards = "".join(f'<div><h3>{t}</h3><p>{d}</p><p class="ct-small"><a href="{"/" if dm == domain else "https://" + dm + "/"}">{nm}</a></p></div>' for dm, nm, t, d in PERKS)
+    perks = f'<section><h2>Taken care of</h2><p>Everyone on our team gets these, free, from the people we work with.</p><div class="ct-cards ct-perks">{cards}</div></section>'
     return f"""{CSS}
 <section><span class="ct-eyebrow">Careers</span><h1>Join our team</h1>
 <p class="ct-lede">We're looking for people to join our team at {n}. No résumé needed. Tell us your name, your email and what you'd like to do, and we'll get back to you.</p>
 {roles_p}
-<div class="ct-facts"><div><b>Your hours, your days off</b>Work as much or as little as you want, up to 39 hours a week, and take days off whenever you want</div><div><b>Paid hourly</b>A guaranteed hourly wage in U.S. dollars, on time, every time</div><div><b>Daily Bitcoin bonus</b>Paid out automatically, every day</div><div><b>Holistic health care</b>Through the holistic clinics we work with</div></div></section>
+<div class="ct-facts"><div><b>Your hours, your days off</b>Work as much or as little as you want, up to 39 hours a week, and take days off whenever you want</div><div><b>Paid hourly</b>A guaranteed hourly wage in U.S. dollars, on time, every time</div><div><b>Daily Bitcoin bonus</b>Paid out automatically, every day</div><div><b>Health care and food</b>Holistic clinics, plus free groceries and meal delivery</div></div></section>
 <section><form id="cr-form" class="ct-join" novalidate>
 <div class="ct-row"><div><label for="cr-name">Name</label><input id="cr-name" name="name" required maxlength="120" autocomplete="name"></div>
 <div><label for="cr-email">Email</label><input id="cr-email" name="email" type="email" required maxlength="200" autocomplete="email"></div></div>
@@ -104,8 +111,9 @@ def careers_main(name, roles, has_fair_pay):
 <div><h3>Daily Bitcoin bonuses</h3><p>On top of that wage, every team member gets a Bitcoin bonus every day, paid out automatically. It grows with how well they perform, and we fund it ourselves.</p></div>
 <div><h3>No tips, ever</h3><p>Our team does not ask for or accept tips. Customers thank great work with a free rating instead.</p></div>
 <div><h3>Fair ratings</h3><p>Every team member can see each rating that affects them and can dispute it. A real person reviews every dispute.</p></div>
-<div><h3>Holistic health care</h3><p>Team members get their health care through the holistic clinics we work with. Care outside those clinics is not covered.</p></div>
+<div><h3>Holistic health care</h3><p>Team members get their health care through Clearmeadow, the holistic clinics we work with. Care outside those clinics is not covered.</p></div>
 </div></section>
+{perks}
 <section><h2>How bonuses are worked out</h2><p>Everyone gets a bonus every day, paid out automatically. Its size comes from what customers and teammates say about someone's work, and from their tier. There are three tiers.</p>
 {DIAGRAM}
 {more}<p class="ct-small">Bitcoin bonuses are pay and are taxed like pay. Bonuses are always shown in U.S. dollars first.</p></section>"""
@@ -113,7 +121,7 @@ def careers_main(name, roles, has_fair_pay):
 HOME_BAND = ('<!--ct-home--><section class="ct-home" style="max-width:1180px;margin:48px auto;padding:0 20px;box-sizing:border-box">'
   '<div style="border:2px solid currentColor;border-radius:24px;padding:28px 28px 24px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between">'
   '<div style="max-width:720px"><h2 style="margin:0 0 8px;font-size:clamp(24px,3.4vw,34px);line-height:1.15">Join our team</h2>'
-  '<p style="margin:0;font-size:18px;line-height:1.55">We\'re looking for people to join our team. Part-time roles paid by the hour, work as much or as little as you want, take days off whenever you want, a bonus paid out automatically every day, and holistic health care.</p></div>'
+  '<p style="margin:0;font-size:18px;line-height:1.55">We\'re looking for people to join our team. Part-time roles paid by the hour, work as much or as little as you want, take days off whenever you want, a bonus paid out automatically every day, holistic health care, and free groceries and meal delivery.</p></div>'
   '<a href="/careers/" style="display:inline-block;padding:14px 28px;border-radius:999px;border:2px solid currentColor;font-weight:700;text-decoration:none;color:inherit;font-size:17px">See careers</a>'
   '</div></section><!--/ct-home-->')
 HOME_PAT = re.compile(r"<!--ct-home-->.*?<!--/ct-home-->", re.S)
@@ -182,7 +190,7 @@ def do_careers(path, domain):
     main = soup.find("main")
     name = site_name(soup, domain)
     roles = roles_text(main)
-    body = careers_main(name, roles, os.path.isfile(os.path.join(SITES, domain, "fair-pay", "index.html")))
+    body = careers_main(name, roles, os.path.isfile(os.path.join(SITES, domain, "fair-pay", "index.html")), domain)
     s = re.sub(r"<!--bonus-diagram-->.*?<!--/bonus-diagram-->", "", s, flags=re.S)
     mm = re.search(r"<main\b([^>]*)>(.*)</main>", s, re.S)
     if mm:
@@ -196,7 +204,7 @@ def do_careers(path, domain):
         if i == -1: i = s.rfind("</body>")
         s = s[:i] + f'<main id="main" class="ct-main">{body}</main>' + s[i:]
     s = re.sub(r"<title>[^<]*</title>", f"<title>Careers | {esc(name)}</title>", s, count=1)
-    s = re.sub(r'(<meta name="description" content=")[^"]*', r"\g<1>" + f"Join our team at {esc(name)}. Part-time roles paid by the hour, work as much or as little as you want, take days off whenever you want, a Bitcoin bonus paid out automatically every day, and holistic health care.", s, count=1)
+    s = re.sub(r'(<meta name="description" content=")[^"]*', r"\g<1>" + f"Join our team at {esc(name)}. Part-time roles paid by the hour, work as much or as little as you want, take days off whenever you want, a Bitcoin bonus paid out automatically every day, holistic health care, and free groceries and meal delivery.", s, count=1)
     return s
 
 NO_CAREERS = {l.strip() for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "no_careers.txt")) if l.strip() and not l.startswith("#")}
