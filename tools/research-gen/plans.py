@@ -581,6 +581,7 @@ PLANS['rollwell.ai'] = dict(
 
 # ---------------------------------------------------------------- how each one sustains itself (no prices)
 EARN = {
+    'lenswell.ai': 'Lenswell plans to earn from each camera, lens and camera module it makes and sells, and from parts and repairs over the long life of each one. One shared sensor, one lens system and shared parts across every camera keep them affordable.',
     'glintwell.ai': 'Glintwell sells nothing and runs no ads. Every model we finish, and everything we learn making it, is free for anyone to use.',
     'rollwell.ai': 'Rollwell plans to earn from each car it builds and sells, and from parts and service over the long life of each car. Sharing one platform and its parts across every car keeps costs down; charging is planned to stay free.',
     'lumengesso.com': 'Lumen & Gesso earns from each portrait commission. Artists are paid for every portrait they finish.',
@@ -674,6 +675,19 @@ PLANS['stormwell.ai'] = dict(
     org=N('Stormwell', N('Install crews'), N('Survey and estimates'), N('Service and storm response'), N('Trucks, tools and materials')),
     decided=['Protect every opening, including the garage door.', 'Only impact-tested products with Florida Product Approval.', 'Install exactly as the product was tested.', 'Fall protection and two-person lifts on every job.', 'Based in Bradenton, Florida.', 'All methods public domain.'],
     next=['Form the company in Florida.', 'Bring a Florida-licensed contractor onto the team as qualifier.', 'Insurance and workers\' compensation.', 'Finish our own shutter, window and door designs.', 'First homes in Bradenton.'])
+
+PLANS['lenswell.ai'] = dict(
+    status='Just starting. No Lenswell camera, lens or sensor is built yet.',
+    about=['Lenswell designs and builds cameras, lenses and image sensors in Taylor, Texas: a home camera that keeps video at home, custom camera modules built into other products, and a 4K camera for film-makers.',
+           'Every camera records 4K at exactly two frame rates, 24 and 60 frames a second. We design our own lenses and sensors, use open file formats and an open lens mount, and publish every design and measurement.'],
+    how=[('Design', 'Lenses and sensors are designed and simulated on the computer first.'),
+         ('Prototype', 'Sample glass and sample sensors prove each design on our test benches.'),
+         ('Make glass', 'Grind, polish, mold, coat and center lenses in our own optics shop.'),
+         ('Build', 'Bond sensors and align lenses in a clean room, then assemble cameras.'),
+         ('Test', 'Every lens and camera is measured and calibrated before it ships.'),
+         ('Serve', 'Open repair guides, parts and calibration tools for years.')],
+    decided=['4K at exactly 24 and 60 frames a second.', 'Our own lenses and our own image sensor.', 'Home video stays on the camera; no account or cloud needed.', 'A physical lens cover and a hard-wired recording light.', 'Open formats, open lens mount, open repair.', 'Based in Taylor, Texas.', 'All designs public domain.'],
+    next=['Form the organization in Texas.', 'Design and test the first prime lens.', 'Set up the first polishing and measuring cell.', 'Characterize sample sensors and design our own.', 'Build the first home camera prototypes.'])
 
 PLANS['glintwell.ai'] = dict(
     status='Just starting. Glintwell has not released a model yet; this site holds the public research we build on.',
