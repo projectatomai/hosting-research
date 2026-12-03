@@ -137,7 +137,7 @@ add('lenswell.ai', ['Lens design and test benches.', 'An optics shop: grinding, 
 
 add('vinewell.ai', ['Land for vines, or grapes bought from nearby growers.', 'A crush pad, press, small tanks, barrels and a bottling and canning line.', 'Federal and state winery permits and label approvals.', 'Part-time pay and bonuses.'],
     [('Plant the right grapes', 'Grapes that resist local diseases, like muscadines in the South.'), ('Get permits', 'A federal winery permit, a state license and approved labels.'), ('Start small', 'Two or three wines, made well.'), ('Sell legally', 'Check ages and ship only where the law allows.')])
-add('foldwell.ai', ['A small studio.', 'A printer, a cutting and scoring machine and folding tables.', 'Recycled card stock, plant-based inks and paper envelopes.', 'Part-time pay and bonuses.'],
+add('popwell.ai', ['A small studio.', 'A printer, a cutting and scoring machine and folding tables.', 'Recycled card stock, plant-based inks and paper envelopes.', 'Part-time pay and bonuses.'],
     [('Learn the folds', 'V-folds and parallel folds make almost everything.'), ('Draw your own', 'Never copy another card maker\'s art.'), ('Test in plain paper', 'Make sure it closes flat.'), ('Mail it flat', 'Design so it fits a regular envelope.')])
 add('teawell.ai', ['A small field for herbs, or herbs bought from local growers.', 'A drying room and a blending and packing room.', 'Tea bought direct from farms.', 'Part-time pay and bonuses.'],
     [('Grow what thrives', 'Herbs suited to your climate.'), ('Buy direct', 'From farms you know, tested for pesticides.'), ('Write recipes', 'Every blend in grams.'), ('Register', 'A food facility registration and a written food safety plan.')])

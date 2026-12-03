@@ -1,10 +1,10 @@
-"""Builds foldwell.ai. Run `python3 tools/sites-gen/foldwell.py`, then `python3 tools/research-gen/build.py foldwell.ai`,
-`python3 tools/careers-template/apply.py foldwell.ai`, `python3 tools/no-brands/sweep.py foldwell.ai`, push main.
+"""Builds popwell.ai. Run `python3 tools/sites-gen/popwell.py`, then `python3 tools/research-gen/build.py popwell.ai`,
+`python3 tools/careers-template/apply.py popwell.ai`, `python3 tools/no-brands/sweep.py popwell.ai`, push main.
 
-Foldwell (Brad 2026-12-03): our own pop-up greeting cards, shipped cheap, with a card designer. Every design is our own,
+Popwell (Brad 2026-12-03): our own pop-up greeting cards, shipped cheap, with a card designer. Every design is our own,
 never copied from another brand. Made in Bradenton, Florida (manufacturing = Bradenton). No prices on the site
 ("ships flat in a regular envelope" instead of a dollar figure). Honest status: designer works now, ordering opens later.
-The designer (/design/) is foldwell_designer.js: preview, save in the browser, free print-cut-fold template."""
+The designer (/design/) is popwell_designer.js: preview, save in the browser, free print-cut-fold template."""
 import os, sys, shutil
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from wellkit import *  # noqa
@@ -12,16 +12,16 @@ from wellkit import *  # noqa
 ICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#e2574c"/>'
         '<path d="M8 34l16-6 16 6" fill="none" stroke="#fff6ea" stroke-width="2.8" stroke-linejoin="round"/>'
         '<path d="M24 28V12M24 12c-4-5-11-2-9 4 1 4 6 6 9 10 3-4 8-6 9-10 2-6-5-9-9-4z" fill="#fff6ea"/></svg>')
-S = dict(domain="foldwell.ai", name="Foldwell", icon=ICON,
+S = dict(domain="popwell.ai", name="Popwell", icon=ICON,
     c=dict(bg="#fdf8f1", fg="#24201c", mut="#655c53", card="#ffffff", line="#ede3d6", a="#c4423a", aT="#ffffff", soft="#f8ebe0",
            dbg="#13100e", dfg="#f7efe6", dmut="#bcae9f", dcard="#1d1916", dline="#352d27", da="#f08a7e", daT="#13100e", dsoft="#261f1b"),
     nav=[("/cards/", "Our cards"), ("/design/", "Design a card"), ("/how-pop-ups-work/", "How pop-ups work"), ("/made-here/", "Made here"), ("/model/", "Organization model")],
-    desc="Foldwell makes pop-up greeting cards in Bradenton, Florida. Every design is our own. Design your own card in your browser. Cards ship flat in a regular envelope.",
-    careers=("We're looking for builders, or those aspiring to become one. At Foldwell a builder is a maker: artists who draw our cards, "
+    desc="Popwell makes pop-up greeting cards in Bradenton, Florida. Every design is our own. Design your own card in your browser. Cards ship flat in a regular envelope.",
+    careers=("We're looking for builders, or those aspiring to become one. At Popwell a builder is a maker: artists who draw our cards, "
              "paper engineers who make them pop, and the people who cut, fold, pack and mail every card. Our studio is coming to Bradenton, Florida."))
 PRE = ('<p class="notice"><b>Getting ready.</b> Our card studio is coming to Bradenton, Florida. Ordering isn\'t open yet, '
        'but the card designer works today, and you can print your own card for free.</p>')
-site = Site(S, "foldwell", PRE)
+site = Site(S, "popwell", PRE)
 
 
 def card_art(kind, label):
@@ -47,8 +47,8 @@ def env_art(label):
                  f'<path d="M260 380h140M260 405h100" stroke="{A}" stroke-width="6" opacity=".5"/>')
 
 
-home = f"""<section class="hero"><div><div class="visitor-welcome" data-visitor-odometer data-visitor-site="foldwell"></div><span class="eyebrow">Pop-up cards</span><h1>Open it. Watch it&nbsp;pop.</h1>
-<p class="lede">Foldwell makes pop-up greeting cards that stand up when you open them. Every design is drawn and engineered by our own team. Each card folds flat and mails in a regular envelope.</p>
+home = f"""<section class="hero"><div><div class="visitor-welcome" data-visitor-odometer data-visitor-site="popwell"></div><span class="eyebrow">Pop-up cards</span><h1>Open it. Watch it&nbsp;pop.</h1>
+<p class="lede">Popwell makes pop-up greeting cards that stand up when you open them. Every design is drawn and engineered by our own team. Each card folds flat and mails in a regular envelope.</p>
 {PRE}<div class="btns"><a class="btn" href="/design/">Design a card</a><a class="btn ghost" href="/cards/">See our cards</a></div></div>
 {card_art("cake", "A drawing of an open pop-up card with a birthday cake standing up")}</section>
 <section class="sec"><h2>Cards for every moment</h2><p class="sub">A few of our first designs. All drawn by us, never copied from anyone else.</p><div class="tiles">
@@ -56,7 +56,7 @@ home = f"""<section class="hero"><div><div class="visitor-welcome" data-visitor-
 <a class="d" href="/cards/#love">{card_art("heart", "A pop-up card with a heart")}<div class="t"><h3>Love and thanks</h3><p>Hearts and flowers for the people who matter.</p></div></a>
 <a class="d" href="/cards/#holiday">{card_art("tree", "A pop-up card with a tree")}<div class="t"><h3>Holidays</h3><p>Trees, stars and homes for every season.</p></div></a>
 </div></section>
-<section class="sec"><h2>Why Foldwell</h2>{cards([
+<section class="sec"><h2>Why Popwell</h2>{cards([
     ("Our own designs", "Every card is drawn and engineered by our team. We never copy another card maker's work."),
     ("Design your own", "Pick a pop-up, write your words and choose your colors right in your browser."),
     ("Mails like a normal card", "Every card folds flat and fits a regular envelope, so it costs little to send."),
@@ -67,8 +67,8 @@ home = f"""<section class="hero"><div><div class="visitor-welcome" data-visitor-
 <section class="sec split"><div>{env_art("A drawing of a card in a stamped envelope")}</div><div><h2>Folds flat, mails cheap</h2>
 <p>A good pop-up should be a surprise, not a package. Ours lie flat when closed, so they go in a regular envelope with a regular stamp. When we open for orders, we'll mail them for you, too.</p>
 <a class="btn ghost" href="/how-pop-ups-work/">How we make them fold flat</a></div></section>
-<section class="sec"><div class="band"><div><h2>Fair pay. No tipping.</h2><p>Everyone at Foldwell works part-time and is paid by the hour, with a Bitcoin bonus every day, funded by us.</p><a class="btn" href="/fair-pay/">How our pay works</a></div>{team_art("A drawing of three card makers")}</div></section>"""
-site.W("/", "Foldwell | Pop-up greeting cards you can design yourself", S["desc"], home)
+<section class="sec"><div class="band"><div><h2>Fair pay. No tipping.</h2><p>Everyone at Popwell works part-time and is paid by the hour, with a Bitcoin bonus every day, funded by us.</p><a class="btn" href="/fair-pay/">How our pay works</a></div>{team_art("A drawing of three card makers")}</div></section>"""
+site.W("/", "Popwell | Pop-up greeting cards you can design yourself", S["desc"], home)
 
 CARDS = [
     ("birthday", "Birthday", "balloon", [("Balloon bunch", "Three balloons rise as the card opens."), ("Big cake", "A layered cake with candles stands up in the middle."), ("Confetti burst", "Layers of paper confetti spring forward.")]),
@@ -78,7 +78,7 @@ CARDS = [
 ]
 cards_pg = hero("Our cards", "Our first designs", "Every card is drawn and engineered by our own team in Bradenton. We don't list prices here.", PRE + jump(CARDS)) + menu_sections(CARDS, card_art)
 cards_pg += sec("own", "Our promise", "Only our own designs", "<p>We draw every card ourselves. We don't copy, trace or imitate another card maker's art, characters or pop-up designs. Pop-up folds like the V-fold are centuries old and belong to everyone; the art on our cards belongs to us, and we share our templates freely.</p>")
-site.W("/cards/", "Our cards | Foldwell", "Foldwell's first pop-up card designs: birthday, love and thanks, holidays and life's big moments.", cards_pg)
+site.W("/cards/", "Our cards | Popwell", "Popwell's first pop-up card designs: birthday, love and thanks, holidays and life's big moments.", cards_pg)
 
 designer = hero("Design a card", "Make your own pop-up card",
                 "Pick a pop-up, write your words and choose your colors. Open the card to see it stand up. Save it in this browser, or download a free template to print, cut and fold at home.", PRE)
@@ -111,9 +111,9 @@ DESIGN_CSS = """<style>
 .df-msg{color:var(--mut);min-height:1.6em;margin:0}
 @media (max-width:860px){.df{grid-template-columns:1fr}.df-preview{position:static;grid-template-columns:1fr}}
 </style>"""
-site.W("/design/", "Design a card | Foldwell", "Design your own pop-up greeting card in your browser: pick a pop-up, write your words, choose colors, and download a free print-and-fold template.",
+site.W("/design/", "Design a card | Popwell", "Design your own pop-up greeting card in your browser: pick a pop-up, write your words, choose colors, and download a free print-and-fold template.",
        designer + '<script src="/design/designer.js" defer></script>', head=DESIGN_CSS)
-shutil.copy(os.path.join(HERE, "foldwell_designer.js"), os.path.join(site.out, "design", "designer.js"))
+shutil.copy(os.path.join(HERE, "popwell_designer.js"), os.path.join(site.out, "design", "designer.js"))
 
 how = hero("How pop-ups work", "The paper engineering behind a pop-up",
            "Pop-up cards use a few simple folds. Once you know them, you can make almost anything stand up. Here they are, free for anyone to use.")
@@ -129,7 +129,7 @@ how += sec("rules", "Rules of thumb", "What makes a pop-up work", ul([
     "Test with a plain paper version before you cut the good paper.",
 ]))
 how += sec("make", "Make one", "Make one now", '<p>Our <a href="/design/">card designer</a> gives you a free template: print it on card stock, cut the solid lines, fold the dashed ones and glue the two tabs to the inside of the card, one each side of the center fold.</p>')
-site.W("/how-pop-ups-work/", "How pop-ups work | Foldwell", "How pop-up cards work: V-folds, parallel folds, layers and the rules that make a card fold flat. Free for anyone.", how)
+site.W("/how-pop-ups-work/", "How pop-ups work | Popwell", "How pop-up cards work: V-folds, parallel folds, layers and the rules that make a card fold flat. Free for anyone.", how)
 
 made = hero("Made here", "Drawn, cut and folded in Bradenton",
             "Our studio will draw, print, cut, fold and pack every card in Bradenton, Florida. Here is how a card gets made.", PRE)
@@ -148,16 +148,16 @@ made += split(env_art("A drawing of a card in a stamped envelope"), "Materials",
     "Water-based glue.",
     "Paper envelopes. No plastic sleeves, glitter, foil or batteries, so every card can be recycled.",
 ]))
-site.W("/made-here/", "Made here | Foldwell", "How Foldwell draws, prints, cuts, folds and mails every pop-up card in Bradenton, Florida.", made)
+site.W("/made-here/", "Made here | Popwell", "How Popwell draws, prints, cuts, folds and mails every pop-up card in Bradenton, Florida.", made)
 
-model = hero("Organization model", "How Foldwell is organized",
-             "Foldwell is one card studio in Bradenton, Florida, run by the artists and makers who create the cards. Here is how it works, so anyone can copy it.", PRE)
+model = hero("Organization model", "How Popwell is organized",
+             "Popwell is one card studio in Bradenton, Florida, run by the artists and makers who create the cards. Here is how it works, so anyone can copy it.", PRE)
 model += sec("studio", "The studio", "A small studio", "<p>A drawing room, a printer, a cutting and scoring machine, folding tables and a packing station. The same team draws, makes and mails. Ordering, pay and scheduling run on shared tools.</p>")
 model += sec("team", "The team", "Run by the people who make the cards", ul(TEAM_POINTS + ["Artists choose what to draw; every design is our own."]))
 model += sec("sell", "Selling", "How people buy", ul(["Online, from our designs or one you made in the designer.", "Mailed flat in a regular envelope, which keeps sending cheap.", "In shops that want to carry them.", "No prices online. They're shown at checkout when we open."]))
-model += sec("services", "Shared services", "The services we use", services("Foldwell"))
-model += sec("grow", "Growing", "How Foldwell grows", "<p>One studio first. Anyone can start their own card studio on this model, using our <a href=\"/start/\">start-your-own guide</a>.</p>")
-site.W("/model/", "Organization model | Foldwell", "How Foldwell is organized: one pop-up card studio in Bradenton, Florida, run by its makers.", model)
+model += sec("services", "Shared services", "The services we use", services("Popwell"))
+model += sec("grow", "Growing", "How Popwell grows", "<p>One studio first. Anyone can start their own card studio on this model, using our <a href=\"/start/\">start-your-own guide</a>.</p>")
+site.W("/model/", "Organization model | Popwell", "How Popwell is organized: one pop-up card studio in Bradenton, Florida, run by its makers.", model)
 
-site.finish("Join Foldwell in Bradenton, Florida: card artists, paper engineers, printers, folders and packers. We look for builders, or those aspiring to become one.",
+site.finish("Join Popwell in Bradenton, Florida: card artists, paper engineers, printers, folders and packers. We look for builders, or those aspiring to become one.",
             ("The card designer", "Your designs stay in your own browser. We never see them unless you send one to us when ordering opens. Downloaded templates are made on your device."))

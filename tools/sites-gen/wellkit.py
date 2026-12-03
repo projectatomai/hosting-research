@@ -1,4 +1,4 @@
-"""Shared helpers for the small "-well" product brand sites (vinewell, foldwell, teawell, crumbwell, sipwell).
+"""Shared helpers for the small "-well" product brand sites (vinewell, popwell, teawell, crumbwell, sipwell).
 Each site file defines S, SITE_ID, PRE and its pages, then calls finish(). Same look as brewwell.py
 (grove.py base CSS + drawn inline-SVG art), so nothing can break and no photos are needed.
 Rules: no outside brand names, no credits/outbound links, no prices, no SEO, "organization model" wording,

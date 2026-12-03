@@ -1,11 +1,11 @@
-// Foldwell card designer. Pick a pop-up, write your words, choose colors, then preview it opening,
+// Popwell card designer. Pick a pop-up, write your words, choose colors, then preview it opening,
 // save it in this browser, or download a free print-cut-fold template. No account, nothing sent anywhere.
 (function () {
   'use strict';
   var root = document.getElementById('designer');
   if (!root) return;
   var $ = function (s) { return root.querySelector(s); };
-  var KEY = 'foldwell-design-v1';
+  var KEY = 'popwell-design-v1';
   var POPS = {
     heart: { name: 'Heart', d: 'M0 -20C-20 -60 -80 -40 -70 10C-60 50 -20 70 0 100C20 70 60 50 70 10C80 -40 20 -60 0 -20Z' },
     cake: { name: 'Cake', d: 'M-80 100V30H80V100ZM-60 30V-20H60V30ZM-40 -20V-50M0 -20V-60M40 -20V-50' },
@@ -86,7 +86,7 @@
     var p = POPS[state.pop];
     // Letter-size template, units in tenths of a millimeter-ish px. Solid = cut, dashed = fold.
     var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="850" viewBox="0 0 1100 850"><rect width="1100" height="850" fill="#fff"/>' +
-      '<text x="40" y="40" font-family="sans-serif" font-size="18" fill="#444">Foldwell print-and-fold template. Solid lines: cut. Dashed lines: fold. Glue the tabs of the pop-up to the inside, one each side of the center fold.</text>' +
+      '<text x="40" y="40" font-family="sans-serif" font-size="18" fill="#444">Popwell print-and-fold template. Solid lines: cut. Dashed lines: fold. Glue the tabs of the pop-up to the inside, one each side of the center fold.</text>' +
       '<g transform="translate(40 70)"><rect width="600" height="400" fill="' + state.card + '" stroke="#000"/><path d="M300 0V400" stroke="#000" stroke-dasharray="8 6"/>' +
       '<g transform="translate(300 0)">' + frontSVG().replace(/^<svg[^>]*>/, '').replace('</svg>', '') + '</g>' +
       '<text x="150" y="215" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#888">(back of card)</text></g>' +
@@ -97,7 +97,7 @@
       '<text x="0" y="160" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#888">pop-up: fold in half on the center line, fold tabs back</text></g></svg>';
     var a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
-    a.download = 'foldwell-card-template.svg';
+    a.download = 'popwell-card-template.svg';
     document.body.appendChild(a); a.click(); a.remove();
     $('#df-msg').textContent = 'Template downloaded. Print it on card stock, cut the solid lines and fold the dashed ones.';
   });

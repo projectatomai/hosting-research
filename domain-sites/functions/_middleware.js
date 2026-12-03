@@ -12,7 +12,7 @@ import { NO_ORPHANS } from './_no-orphans.js';
 // Branch previews (<branch>.atom-domain-sites.pages.dev) for sites whose domain isn't attached yet.
 const PREVIEWS = { sidestreet: 'sidestreetmakers.com', freeshift: 'freeshift.ai',
   // Open tools waiting on their domains (Brad buys them): tillwell.atom-domain-sites.pages.dev and so on.
-  tillwell: 'tillwell.ai', stockley: 'stockley.ai', rosterley: 'rosterley.ai', bookley: 'bookley.ai', crewwell: 'crewwell.ai', storewell: 'storewell.ai', glintwell: 'glintwell.ai', lenswell: 'lenswell.ai', reformwell: 'reformwell.ai', brewwell: 'brewwell.ai', vinewell: 'vinewell.ai', foldwell: 'foldwell.ai', teawell: 'teawell.ai', crumbwell: 'crumbwell.ai', sipwell: 'sipwell.ai' };
+  tillwell: 'tillwell.ai', stockley: 'stockley.ai', rosterley: 'rosterley.ai', bookley: 'bookley.ai', crewwell: 'crewwell.ai', storewell: 'storewell.ai', glintwell: 'glintwell.ai', lenswell: 'lenswell.ai', reformwell: 'reformwell.ai', brewwell: 'brewwell.ai', vinewell: 'vinewell.ai', popwell: 'popwell.ai', teawell: 'teawell.ai', crumbwell: 'crumbwell.ai', sipwell: 'sipwell.ai' };
 
 const ALIASES = {
   'inkspring.si': 'inkspring.ai',
@@ -36,7 +36,7 @@ const SOURCE = {
   'jobley.ai': 'jobley', 'kindpaw.ai': 'kindpaw', 'laceless.ai': 'laceless',
   'makeaclip.ai': 'makeaclip', 'moontrace.ai': 'moontrace',
   'paywell.site': 'paywell', 'petgrove.ai': 'petgrove', 'platewell.ai': 'platewell', 'pulsecanvas.ai': 'pulsecanvas',
-  'pureloo.ai': 'pureloo', 'rollwell.ai': 'rollwell', 'roofwell.ai': 'roofwell', 'stormwell.ai': 'stormwell', 'glintwell.ai': 'glintwell', 'lenswell.ai': 'lenswell', 'reformwell.ai': 'reformwell', 'brewwell.ai': 'brewwell', 'vinewell.ai': 'vinewell', 'foldwell.ai': 'foldwell', 'teawell.ai': 'teawell', 'crumbwell.ai': 'crumbwell', 'sipwell.ai': 'sipwell', 'rootwardgardens.ai': 'rootwardgardens',
+  'pureloo.ai': 'pureloo', 'rollwell.ai': 'rollwell', 'roofwell.ai': 'roofwell', 'stormwell.ai': 'stormwell', 'glintwell.ai': 'glintwell', 'lenswell.ai': 'lenswell', 'reformwell.ai': 'reformwell', 'brewwell.ai': 'brewwell', 'vinewell.ai': 'vinewell', 'popwell.ai': 'popwell', 'teawell.ai': 'teawell', 'crumbwell.ai': 'crumbwell', 'sipwell.ai': 'sipwell', 'rootwardgardens.ai': 'rootwardgardens',
   'stridewell.ai': 'stridewell', 'sunlaid.com': 'sunlaid', 'swapwell.ai': 'swapwell', 'textley.ai': 'textley',
   'tradenook.ai': 'tradenook', 'vexley.ai': 'vexley', 'voxley.si': 'voxley',
   'watchencyclopedia.org': 'watchencyclopedia',

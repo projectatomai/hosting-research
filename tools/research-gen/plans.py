@@ -582,7 +582,7 @@ PLANS['rollwell.ai'] = dict(
 # ---------------------------------------------------------------- how each one sustains itself (no prices)
 EARN = {
     'vinewell.ai': 'Vinewell plans to earn from the wine and wine coolers it makes and sells, online where the law allows and through licensed shops and restaurants. Growing our own grapes and making everything under one roof keep costs down.',
-    'foldwell.ai': 'Foldwell plans to earn from each pop-up card it makes and mails, from our designs or ones people make in our designer. Cards that fold flat keep mailing cheap. The template to print your own stays free.',
+    'popwell.ai': 'Popwell plans to earn from each pop-up card it makes and mails, from our designs or ones people make in our designer. Cards that fold flat keep mailing cheap. The template to print your own stays free.',
     'teawell.ai': 'Teawell plans to earn from the tea it blends, packs and sells online and in stores. Growing our own herbs and buying tea direct keep costs down and pay farms fairly.',
     'crumbwell.ai': 'Crumbwell plans to earn from the baked goods people order online. Baking only what is ordered keeps waste and cost low.',
     'sipwell.ai': 'Sipwell plans to earn from the drinks it makes and sells through grocery stores, shops and cafes.',
@@ -742,9 +742,9 @@ PLANS['vinewell.ai'] = dict(
     how=[('Grow', 'Disease-resistant grapes and Florida fruit.'), ('Make', 'Crush the day of picking, ferment cool in small tanks.'), ('Age', 'Tanks and barrels, tasted weekly.'), ('Can', 'Wine coolers from our own wine, sparkling water and real fruit.'), ('Sell', 'Online where legal with an adult signature, and through licensed shops.')],
     decided=['Wine and wine coolers only; never beer.', 'Made in Bradenton, Florida.', 'Every label shows standard drinks, calories and sugar.', 'Ship only where the law allows; 21+ signature.', 'Part-time, hourly, daily bonuses, no tipping.', 'Methods and research public domain.'],
     next=['Form the company in Florida.', 'Federal winery permit and state license.', 'Find land and plant vines.', 'Make first small batches.', 'Label approvals.'])
-PLANS['foldwell.ai'] = dict(
+PLANS['popwell.ai'] = dict(
     status='Getting ready. The card designer works today; our studio in Bradenton, Florida and ordering come next.',
-    about=['Foldwell makes pop-up greeting cards. Every design is our own, never copied.', 'Cards fold flat and mail in a regular envelope; anyone can design one in the browser and print a free template.'],
+    about=['Popwell makes pop-up greeting cards. Every design is our own, never copied.', 'Cards fold flat and mail in a regular envelope; anyone can design one in the browser and print a free template.'],
     how=[('Draw', 'Our artists draw every card.'), ('Engineer', 'Paper engineers make it pop and close flat.'), ('Cut', 'Machine cut and scored.'), ('Fold', 'Folded and glued by hand.'), ('Mail', 'Flat, in a paper envelope.')],
     decided=['Only our own designs.', 'Ships flat in a regular envelope.', 'Recycled card stock, plant-based inks, no glitter or plastic.', 'Free designer and print template.', 'Made in Bradenton, Florida.', 'Part-time, hourly, daily bonuses, no tipping.'],
     next=['Form the company in Florida.', 'Set up the studio.', 'Finish the first designs.', 'Open ordering.'])

@@ -944,8 +944,8 @@ SITES['vinewell.ai'] = dict(
      "A free, confidential, round-the-clock helpline for people and families facing alcohol or drug problems, giving referrals to treatment and support groups."),
   ])
 
-SITES['foldwell.ai'] = dict(
-  intro="Foldwell makes pop-up greeting cards in Bradenton, Florida. Here is the public research behind how we work: the geometry of pop-ups, paper and recycling, and safe, low-waste making, all in our own words.",
+SITES['popwell.ai'] = dict(
+  intro="Popwell makes pop-up greeting cards in Bradenton, Florida. Here is the public research behind how we work: the geometry of pop-ups, paper and recycling, and safe, low-waste making, all in our own words.",
   items=[
     ("Pop-Up Geometry: The Mathematics Behind Pop-Up Cards", "Cambridge University Press", "2022", "https://www.cambridge.org/core/books/abs/popup-geometry/parallel-folds/47EC149622BF66F3A762B62FF53066A4",
      "A book that works out the math of pop-ups: why parallel folds open into boxes, how V-folds rise and turn, and the rules that let a pop-up close perfectly flat. It shows that a few folds, combined, can make almost any shape."),

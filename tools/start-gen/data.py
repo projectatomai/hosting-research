@@ -263,7 +263,7 @@ G('vinewell.ai', name='Vinewell', kind='place',
   equip=['A crusher and a press', 'Small fermentation tanks with temperature control', 'Barrels', 'A small bottling and canning line', 'A lab bench to test sugar, acid and alcohol'],
   make='We grow grapes that suit our climate, make wine and wine coolers from them, and bottle everything ourselves. Every method is written down and shared.',
   first='Start with two or three wines and one wine cooler, made well.')
-G('foldwell.ai', name='Foldwell', kind='place',
+G('popwell.ai', name='Popwell', kind='place',
   place='A small studio is enough: room for a printer, a cutting machine and folding tables.',
   rules=['A business license where you work', 'Only your own art: never copy another card maker', 'Mailing rules for envelope size and thickness'],
   equip=['A good printer for card stock', 'A cutting and scoring machine', 'Bone folders and water-based glue', 'Recycled card stock and paper envelopes'],
