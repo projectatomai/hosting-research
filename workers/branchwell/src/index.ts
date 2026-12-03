@@ -39,7 +39,7 @@ async function canCreateUnder(env: Env, owner: string, by: Account) {
 async function createRepo(env: Env, owner: string, project: string, description: string, by: Account): Promise<string | null> {
   owner = owner.toLowerCase(); project = project.toLowerCase().replace(/\.git$/, '');
   if (!PROJ_RE.test(project) || VIEWS.has(project)) return 'Use 1 to 63 lowercase letters, numbers, dots, dashes or underscores.';
-  if (!(await canCreateUnder(env, owner, by))) return `You can start projects under your own name, or under a company you belong to. ${owner} isn't one of those.`;
+  if (!(await canCreateUnder(env, owner, by))) return `You can start projects under your own name, or under a program you belong to. ${owner} isn't one of those.`;
   const name = owner + '/' + project;
   if (await repoRow(env, name)) return 'That name is taken.';
   if (owner === by.handle.toLowerCase()) {
@@ -81,7 +81,7 @@ export default {
       if (path === '/api/vote' && req.method === 'POST') return await vote(req, env);
       if (path === '/api/repos' && req.method === 'POST') return await apiCreateRepo(req, env);
       if (path === '/api/repos' && req.method === 'GET') return await apiListRepos(env, url);
-      if (path === '/api/companies' && req.method === 'GET') return await apiCompanies(env);
+      if ((path === '/api/programs' || path === '/api/companies') && req.method === 'GET') return await apiCompanies(env);
       if (path === '/api/keys/request' && req.method === 'POST') return await keyRequest(req, env);
       if (path === '/api/keys/approve' && req.method === 'POST') return await keyApprove(req, env);
       if (path === '/api/keys/poll' && req.method === 'POST') return await keyPoll(req, env);
@@ -110,7 +110,8 @@ export default {
         case '/privacy': return P('Privacy', C.privacy, { description: 'What Branchwell keeps and what it never does.' });
         case '/source': return Response.redirect(SITE + '/branchwell/source', 302);
         case '/repos': return reposPage(env, P);
-        case '/companies': return companiesPage(env, P);
+        case '/programs': return companiesPage(env, P);
+        case '/companies': return Response.redirect(SITE + '/programs', 301);
         case '/research': return researchPage(env, P);
         case '/signin': return P('Sign in', signinBody(me), { noindex: true });
         case '/approve-key': return approveKeyPage(env, url, me, P);
@@ -203,7 +204,8 @@ async function apiListRepos(env: Env, url: URL): Promise<Response> {
 }
 async function apiCompanies(env: Env): Promise<Response> {
   const rows = (await env.DB.prepare('SELECT handle, name, domain FROM orgs ORDER BY name COLLATE NOCASE').all<{ handle: string; name: string; domain: string }>()).results;
-  return json({ companies: rows.map((o) => ({ ...o, web_url: `${SITE}/${o.handle}` })) }, 200, cors);
+  const list = rows.map((o) => ({ ...o, web_url: `${SITE}/${o.handle}` }));
+  return json({ programs: list, companies: list }, 200, cors);
 }
 // Desktop apps get a push key without a browser session: the app asks, the person approves on a signed-in
 // device (BioLock), and the app picks up a new push key once. Requests last 10 minutes.
@@ -282,7 +284,7 @@ async function reposPage(env: Env, P: PFn) {
   const list = rows.length ? `<table class="list"><thead><tr><th>Repository</th><th class="hide">About</th><th class="r">Updated</th></tr></thead><tbody>${rows.map((r) =>
     `<tr><td><a href="/${esc(r.name)}">${esc(r.name)}</a></td><td class="m hide">${esc(r.description || '')}</td><td class="r m">${ago(r.updated_at || r.created_at)}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">No repositories yet.</p>';
   return P('Repositories', `<section class="hero" style="grid-template-columns:1fr;padding-bottom:20px"><div><span class="eyebrow">Repositories</span><h1 class="sm">Everything here is open</h1>
-<p class="lede">Pull any of these with plain Git. Sign in to push, vote, or start your own.</p><div class="btns"><a class="btn" href="/new">New project</a><a class="btn ghost" href="/companies">Companies</a></div></div></section>${list}`, { current: '/repos', description: 'Every repository on Branchwell. All public, all open to pull.' });
+<p class="lede">Pull any of these with plain Git. Sign in to push, vote, or start your own.</p><div class="btns"><a class="btn" href="/new">New project</a><a class="btn ghost" href="/programs">Programs</a></div></div></section>${list}`, { current: '/repos', description: 'Every repository on Branchwell. All public, all open to pull.' });
 }
 
 function signinBody(me: Account | null) {
@@ -314,7 +316,7 @@ ${keys.length ? `<table class="list" style="margin-top:14px"><tbody>${keys.map((
 <h2 style="font-size:28px">Your devices</h2><p class="muted">BioLock is on ${pks.length} device${pks.length === 1 ? '' : 's'} for this account. To add another phone or computer, make a one-time link here and open it there.</p>
 <p><button class="btn ghost" id="make-link" type="button">Make a one-time link</button></p><p id="link-msg" role="status" aria-live="polite"></p>
 <div id="link-box" class="card" hidden style="margin:10px 0"><div class="copy"><code id="link-value"></code><button class="btn sm" type="button" data-copy="link-value">Copy</button></div></div>
-${orgs.length ? `<h2 style="font-size:28px;margin-top:30px">Your companies</h2><p>${orgs.map((o) => `<a href="/${esc(o.handle)}">${esc(o.name)}</a>`).join(' · ')}</p>` : ''}
+${orgs.length ? `<h2 style="font-size:28px;margin-top:30px">Your programs</h2><p>${orgs.map((o) => `<a href="/${esc(o.handle)}">${esc(o.name)}</a>`).join(' · ')}</p>` : ''}
 <h2 style="font-size:28px;margin-top:30px">Get started</h2><pre><code>git clone https://branchwell.ai/sunlaid/research.git</code></pre>
 <p><a href="/how-to-contribute">How to contribute</a> · <a href="/new">New repository</a></p>
 <p><button class="btn ghost sm" id="signout" type="button">Sign out</button></p></div></div>`, { noindex: true });
@@ -358,7 +360,7 @@ async function ownerPage(env: Env, handle: string, me: Account | null, P: PFn): 
   const member = !!(me && (await canCreateUnder(env, handle, me)));
   const title = org ? org.name : handle;
   const site = org?.domain ? `<p class="small"><a href="https://${esc(org.domain)}" rel="noopener">${esc(org.domain)}</a></p>` : '';
-  return P(title, `<section class="hero" style="grid-template-columns:1fr;padding-bottom:20px"><div><span class="eyebrow">${org ? 'Company' : 'Person'}</span><h1 class="sm">${esc(title)}</h1>
+  return P(title, `<section class="hero" style="grid-template-columns:1fr;padding-bottom:20px"><div><span class="eyebrow">${org ? 'Program' : 'Person'}</span><h1 class="sm">${esc(title)}</h1>
 ${org?.about ? `<p class="lede">${esc(org.about)}</p>` : ''}${site}<p class="small muted">${rows.length} project${rows.length === 1 ? '' : 's'}. Every one is public: pull it with plain Git, push to it once you sign in.</p>
 ${member ? '<div class="btns"><a class="btn" href="/new">New project</a></div>' : ''}</div></section>
 <h2 style="font-size:28px">Projects</h2>${projTable(rows)}`, { description: org ? `${org.name} on Branchwell: every project, open to pull and to push.` : `${handle} on Branchwell.` });
@@ -367,17 +369,17 @@ ${member ? '<div class="btns"><a class="btn" href="/new">New project</a></div>' 
 async function companiesPage(env: Env, P: PFn) {
   const orgs = (await env.DB.prepare('SELECT o.handle, o.name, o.domain, o.about, (SELECT COUNT(*) FROM repos r WHERE r.owner = o.handle) AS n FROM orgs o ORDER BY o.name COLLATE NOCASE').all<Org & { n: number }>()).results;
   const cards = orgs.map((o) => `<a class="card" href="/${esc(o.handle)}" style="text-decoration:none;color:inherit;display:block"><h3 style="font-size:20px;margin:0 0 4px">${esc(o.name)}</h3><p class="small muted" style="margin:0">${o.domain ? esc(o.domain) + ' · ' : ''}${o.n} project${o.n === 1 ? '' : 's'}</p></a>`).join('');
-  return P('Companies', `<section class="hero" style="grid-template-columns:1fr;padding-bottom:20px"><div><span class="eyebrow">Companies</span><h1 class="sm">Every company, in the open</h1>
-<p class="lede">Each company has its own account here, and its projects live inside it. Everything is public: pull any project, or sign in and push.</p></div></section>
-<div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">${cards}</div>`, { current: '/companies', description: 'Every company on Branchwell, each with its own account and open projects.' });
+  return P('Programs', `<section class="hero" style="grid-template-columns:1fr;padding-bottom:20px"><div><span class="eyebrow">Programs</span><h1 class="sm">Every program, in the open</h1>
+<p class="lede">Each program has its own account here, and its projects live inside it. Everything is public: pull any project, or sign in and push.</p></div></section>
+<div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">${cards}</div>`, { current: '/programs', description: 'Every program on Branchwell, each with its own account and open projects.' });
 }
 
 async function researchPage(env: Env, P: PFn) {
   const rows = (await env.DB.prepare("SELECT r.name, o.name AS org, o.domain, r.updated_at, r.created_at FROM repos r JOIN orgs o ON o.handle = r.owner WHERE r.name LIKE '%/research' ORDER BY o.name COLLATE NOCASE").all<{ name: string; org: string; domain: string; updated_at: number; created_at: number }>()).results;
-  const list = `<table class="list"><thead><tr><th>Company</th><th>Clone</th></tr></thead><tbody>${rows.map((r) => `<tr><td><a href="/${esc(r.name)}">${esc(r.org)}</a>${r.domain ? `<br><span class="small muted">${esc(r.domain)}</span>` : ''}</td><td class="m"><code style="word-break:break-all">git clone https://branchwell.ai/${esc(r.name)}.git</code></td></tr>`).join('')}</tbody></table>`;
-  return P('Research', `<section class="hero" style="grid-template-columns:1fr;padding-bottom:20px"><div><span class="eyebrow">Research</span><h1 class="sm">Every company's research</h1>
-<p class="lede">Each company keeps its research in its own project: the full plan behind it, and every public source summarized in plain words with a link to the original. It is all public domain. Pull it, read it, add to it.</p></div></section>${list}`,
-    { current: '/research', description: 'The research behind every company on Branchwell, one open project each. Public domain.' });
+  const list = `<table class="list"><thead><tr><th>Program</th><th>Clone</th></tr></thead><tbody>${rows.map((r) => `<tr><td><a href="/${esc(r.name)}">${esc(r.org)}</a>${r.domain ? `<br><span class="small muted">${esc(r.domain)}</span>` : ''}</td><td class="m"><code style="word-break:break-all">git clone https://branchwell.ai/${esc(r.name)}.git</code></td></tr>`).join('')}</tbody></table>`;
+  return P('Research', `<section class="hero" style="grid-template-columns:1fr;padding-bottom:20px"><div><span class="eyebrow">Research</span><h1 class="sm">Every program's research</h1>
+<p class="lede">Each program keeps its research in its own project: the full plan behind it, and every public source summarized in plain words with a link to the original. It is all public domain. Pull it, read it, add to it.</p></div></section>${list}`,
+    { current: '/research', description: 'The research behind every program on Branchwell, one open project each. Public domain.' });
 }
 
 // ---------------- repository views ----------------

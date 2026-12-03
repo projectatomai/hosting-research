@@ -71,7 +71,7 @@ export async function handleAuth(req: Request, env: Env, path: string): Promise<
       if (!HANDLE_RE.test(handle)) return json({ error: 'Pick a name of 3 to 30 letters, numbers or dashes.' }, 400);
       if (RESERVED.has(handle)) return json({ error: 'That name is taken. Try another.' }, 400);
       if (await env.DB.prepare('SELECT 1 FROM accounts WHERE handle = ?').bind(handle).first()) return json({ error: 'That name is taken. Try another.' }, 400);
-      if (await env.DB.prepare('SELECT 1 FROM orgs WHERE handle = ?').bind(handle).first()) return json({ error: 'That name belongs to a company here. Try another.' }, 400);
+      if (await env.DB.prepare('SELECT 1 FROM orgs WHERE handle = ?').bind(handle).first()) return json({ error: 'That name belongs to a program here. Try another.' }, 400);
       const ipHash = await sha256((req.headers.get('cf-connecting-ip') || '') + (env.IP_SALT || ''));
       const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM accounts WHERE ip_hash = ? AND created_at > ?').bind(ipHash, Date.now() - 864e5).first<number>('n');
       if ((n || 0) >= 3) return json({ error: 'Too many new accounts from this network today. Try again tomorrow.' }, 429);
@@ -210,4 +210,4 @@ async function useLink(env: Env, token: string, accountId: string) {
 
 export const RESERVED = new Set(['api', 'assets', 'widget', 'signin', 'signout', 'account', 'new', 'repos', 'how-to-pull', 'how-to-contribute', 'rules',
   'features', 'feature-vote', 'careers', 'privacy', 'source', 'robots.txt', 'sitemap.xml', 'llms.txt', 'favicon.svg', 'admin', 'branchwell-votes',
-  'about', 'help', 'login', 'logout', 'settings', 'u', 'static', 'www', 'git', 'root', 'system', 'votes', 'search', 'explore', 'add-device', 'approve-key', 'companies', 'research', 'projects', 'orgs']);
+  'about', 'help', 'login', 'logout', 'settings', 'u', 'static', 'www', 'git', 'root', 'system', 'votes', 'search', 'explore', 'add-device', 'approve-key', 'companies', 'programs', 'research', 'projects', 'orgs']);

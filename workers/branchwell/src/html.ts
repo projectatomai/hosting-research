@@ -63,7 +63,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mut);fon
 
 export interface PageOpts { title: string; description?: string; path: string; body: string; me?: { handle: string } | null; head?: string; noindex?: boolean; current?: string; scripts?: string[] }
 
-const NAV: [string, string][] = [['/companies', 'Companies'], ['/repos', 'Projects'], ['/how-to-pull', 'How to pull'], ['/how-to-contribute', 'How to contribute'], ['/rules', 'How votes work'], ['/features', 'For apps'], ['/careers', 'Careers']];
+const NAV: [string, string][] = [['/programs', 'Programs'], ['/repos', 'Projects'], ['/how-to-pull', 'How to pull'], ['/how-to-contribute', 'How to contribute'], ['/rules', 'How votes work'], ['/features', 'For apps'], ['/careers', 'Careers']];
 
 export function page(o: PageOpts): Response {
   const title = o.path === '/' ? o.title : `${o.title} | Branchwell`;
@@ -80,7 +80,7 @@ ${o.noindex ? '<meta name="robots" content="noindex">' : ''}<meta name="theme-co
 <body><a class="skip" href="#main">Skip to content</a><div class="wrap">
 <header><a class="brand" href="/" aria-label="Branchwell home">${LOGO}Branchwell</a><nav aria-label="Main">${nav}</nav></header>
 <main id="main">${o.body}</main>
-<footer><span>Branchwell</span><a href="/companies">Companies</a><a href="/branchwell/source">Source</a><a href="/research">Research</a><a href="/careers">Careers</a><a href="/privacy">Privacy</a></footer>
+<footer><span>Branchwell</span><a href="/programs">Programs</a><a href="/branchwell/source">Source</a><a href="/research">Research</a><a href="/careers">Careers</a><a href="/privacy">Privacy</a></footer>
 </div>${(o.scripts || []).map((s) => `<script src="${s}" defer></script>`).join('')}</body></html>`;
   return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': o.me ? 'private, no-store' : 'no-cache', ...SECURITY } });
 }

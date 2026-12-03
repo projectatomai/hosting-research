@@ -31,10 +31,10 @@ export function home(stats: { repos: number; companies: number }) {
 <li><b>Checks</b><span>Every push is checked first: no secrets, no huge files, valid data. If it passes, it lands.</span></li>
 <li><b>Vote</b><span>Each new commit is open to votes. 3 up keeps it for good. 3 down takes it back out.</span></li>
 </ol></section>
-<section class="sec grid2"><div><h2>Every company, in the open</h2>
-<p class="sub">${stats.companies ? stats.companies + ' companies' : 'Each company'} ha${stats.companies === 1 ? 's' : 've'} an account here, with projects inside. Every one starts with its research: the full plan, and every public source summarized in plain words with a link to the original. It is all public domain. Pull it, read it, add to it.</p>
+<section class="sec grid2"><div><h2>Every program, in the open</h2>
+<p class="sub">${stats.companies ? stats.companies + ' programs' : 'Each program'} ha${stats.companies === 1 ? 's' : 've'} an account here, with projects inside. Every one starts with its research: the full plan, and every public source summarized in plain words with a link to the original. It is all public domain. Pull it, read it, add to it.</p>
 <div class="copy"><code id="clone-research">git clone https://branchwell.ai/sunlaid/research.git</code><button class="btn sm" type="button" data-copy="clone-research">Copy</button></div>
-<p><a href="/companies">See every company</a> · <a href="/research">All the research</a></p></div>
+<p><a href="/programs">See every program</a> · <a href="/research">All the research</a></p></div>
 <div class="cards"><div class="card"><h3>No pull requests</h3><p>Your commit goes in as soon as it passes the checks. The people who use a branch decide what stays.</p></div>
 <div class="card"><h3>BioLock only</h3><p>Sign in with the fingerprint or face reader on your own device. No passwords to steal or forget, and no codes to scan.</p></div>
 <div class="card"><h3>History stays honest</h3><p>Nothing is rewritten. A voted-down commit is taken back out with a new commit anyone can see.</p></div></div></section>
@@ -52,7 +52,7 @@ export const howToPull = `<section class="hero" style="grid-template-columns:1fr
 <h2>2. Clone</h2>
 <pre><code>git clone https://branchwell.ai/sunlaid/research.git
 cd research</code></pre>
-<p>Every project lives inside its owner, so the address is <code>branchwell.ai/owner/project.git</code>. Swap in any one you like. You'll find them all on the <a href="/companies">companies page</a> and the <a href="/repos">projects page</a>.</p>
+<p>Every project lives inside its owner, so the address is <code>branchwell.ai/owner/project.git</code>. Swap in any one you like. You'll find them all on the <a href="/programs">programs page</a> and the <a href="/repos">projects page</a>.</p>
 <h2>3. Stay up to date</h2>
 <pre><code>git pull</code></pre>
 <p>Run it any time to get the newest commits, including any that votes have taken back out.</p>
@@ -91,7 +91,7 @@ git push</code></pre>
 git push -u origin your-idea</code></pre>
 <p>Anyone can open a branch, under any name. Branches follow the same voting rule as commits.</p>
 <h2>Start a new project</h2>
-<p>Make one on the <a href="/new">new project page</a>, under your own name or a company you belong to. Or just push to a new name and it is made for you:</p>
+<p>Make one on the <a href="/new">new project page</a>, under your own name or a program you belong to. Or just push to a new name and it is made for you:</p>
 <pre><code>git remote add origin https://branchwell.ai/your-name/my-project.git
 git push -u origin main</code></pre>
 <h2>What every push is checked for</h2>
