@@ -623,7 +623,7 @@ DEFAULT_EARN = 'It is free, with no ads and no selling of anyone\'s data. It bel
 
 def copy_steps(name, plan):
     """Step-by-step: how anyone could start their own version. Everything here is public domain."""
-    steps = [('Read this page', f'Everything about how {name} works is here and in the public sources below. Our designs, specs and plans are public domain.'),
+    steps = [('Read this page', f'Everything about how {name} works is here and in the research below. Our designs, specs and plans are public domain.'),
              ('Pick your name and place', f'Choose your own name and where you will start. You do not need to ask us, and you do not need to call it {name}.')]
     org = plan.get('org')
     if org:

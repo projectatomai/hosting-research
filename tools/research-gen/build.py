@@ -146,7 +146,7 @@ def research_main(domain, name, site, imgs=None):
         out.append('<div class="rs-glance">' + ''.join(f'<div><b>{a}</b><span>{b}</span></div>' for g in glance if g for a, b in [g]) + '</div>')
     out.append(plan_html(domain, name, imgs))
     out.append('<p class="rs-note">Everything below is public research we have read and put in our own words. It is free to copy and share. Nothing here is medical, legal or financial advice.</p>')
-    groups = [('Key sources', site['items'])] + more_groups(domain, [it[3] for it in site['items']])
+    groups = [('Main findings', site['items'])] + more_groups(domain, [it[3] for it in site['items']])
     if len(groups) > 1:
         out.append('<nav class="rs-jump rs-topics" aria-label="Research topics">' + ''.join(f'<a href="#t{k}">{e(h)} <small>{len(g)}</small></a>' for k, (h, g) in enumerate(groups)) + '</nav>')
     i = 0

@@ -33,7 +33,7 @@ GROUPS = [
         ("Racial disparities in automated speech recognition", "Koenecke et al., PNAS", "2020", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7149386",
          "Five major commercial speech recognizers made roughly twice as many errors for Black speakers as for white speakers in the same interviews. Any voice product needs to test accuracy across the people who will actually use it."),
         ("New ways we're making speech recognition work for everyone", "Google (The Keyword)", "2022", "https://blog.google/outreach-initiatives/accessibility/speech-accessibility-project/",
-         "Google joined a University of Illinois project collecting speech from people with conditions such as ALS and Parkinson's to improve recognition of impaired speech. Its earlier Project Euphonia found that adapting speech recognition with such recordings cut errors sharply for participants."),
+         "A university project is collecting speech from people with conditions such as ALS and Parkinson's to improve recognition of impaired speech. Earlier work found that adapting speech recognition with such recordings cut errors sharply for participants."),
         ("Internet Protocol (IP) Captioned Telephone Service", "U.S. Federal Communications Commission", "", "https://www.fcc.gov/ipcts",
          "The FCC explains a free service that shows live captions of what the other person says on a call, for people with hearing loss. A device with a small screen and live transcripts can serve some of the same needs."),
     ]),

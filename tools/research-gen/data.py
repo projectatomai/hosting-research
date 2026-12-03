@@ -594,7 +594,7 @@ SITES['watchencyclopedia.org'] = dict(
   ])
 
 SITES['moontrace.ai'] = dict(
-  intro="Moontrace is developing the Communicator, a desk setup and early civilian space research. Here is the public research we study, in our own words, with links to every original source.",
+  intro="Moontrace is developing the Communicator, a desk setup and early civilian space research. Here is the public research we study, in our own words.",
   items=[
     ("The attentional cost of receiving a cell phone notification", "Stothart, Mitchum and Yehnert, Journal of Experimental Psychology", "2015", "https://www.sciencedaily.com/releases/2015/07/150709133044.htm",
      "Simply receiving a phone notification, without answering it, hurt people's performance on an attention task about as much as using the phone. A device with no notification stream is a design choice backed by research."),

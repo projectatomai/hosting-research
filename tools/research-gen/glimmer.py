@@ -91,7 +91,7 @@ def sql(sites):
         pt = plan_text(d, name)
         if pt:
             body += [pt, '']
-        groups = [('Key sources', items)] + more_groups(d, [it[3] for it in items])
+        groups = [('Main findings', items)] + more_groups(d, [it[3] for it in items])
         for head, group in groups:
             if len(groups) > 1:
                 body += [f'### {head}', '']
