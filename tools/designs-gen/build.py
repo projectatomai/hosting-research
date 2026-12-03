@@ -139,7 +139,6 @@ BANK = {
      '**Months 3 to 6: Write the plan.** A three-year plan, a market study of our Seattle neighborhoods, vendors and the office site chosen, and pre-filing meetings with Washington DFI and the FDIC.',
      '**Months 6 to 7: File.** The state charter application and the FDIC deposit insurance application, with background forms for every director and officer.',
      '**Months 7 to 13: Regulator review.** Questions, interviews and background checks, ending in conditional approval.',
-     '**Months 12 to 20: Raise our starting capital** from investors, held in escrow until final approval.',
      '**Months 16 to 22: Get ready.** Contracts signed, office built out, staff hired, systems tested.',
      '**Months 20 to 24: Pre-opening exam, then open.** Regulators inspect, the charter is issued, the doors open.',
      '**Years 1 to 3:** extra oversight and more frequent exams while we grow.']),
