@@ -27,7 +27,7 @@ GROUPS = [
         ("FMVSS 127: automatic emergency braking", "National Highway Traffic Safety Administration", "2024", "https://www.nhtsa.gov/press-releases/nhtsa-fmvss-127-automatic-emergency-braking-reduce-crashes",
          "A federal rule requiring automatic emergency braking, including for pedestrians, on new cars. Every Rollwell will have it."),
         ("Automated vehicles for safety", "National Highway Traffic Safety Administration", "", "https://www.nhtsa.gov/vehicle-safety/automated-vehicles-safety",
-         "NHTSA's explainer on the levels of driving automation and what today's driver assistance can and cannot do. It is why we keep the driver in charge and make no self-driving claims."),
+         "NHTSA's explainer on the levels of driving automation and what today's driver assistance can and cannot do. It is why every Rollwell keeps a steering wheel and turns on self-driving features only step by step, as each is proven."),
         ("ISO 26262: road vehicles, functional safety", "International Organization for Standardization", "2018", "https://www.iso.org/standard/68383.html",
          "The international standard for making car electronics and software safe, from hazard analysis to testing. Our battery, motor and driver-assistance software are planned to follow it."),
         ("UN Regulation No. 155: cyber security", "United Nations Economic Commission for Europe", "2021", "https://unece.org/transport/documents/2021/03/standards/un-regulation-no-155-cyber-security-and-cyber-security",
