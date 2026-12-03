@@ -1,0 +1,4 @@
+.bk-two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:16px}
+.bk-sort{display:grid;grid-template-columns:1.4fr 1fr auto auto;gap:12px;align-items:center;margin:0 0 10px}
+.bk-always{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut)}
+@media (max-width:860px){.bk-two,.bk-sort{grid-template-columns:1fr}}

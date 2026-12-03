@@ -3,6 +3,9 @@
 (function () {
   'use strict';
   const K = {};
+  // append() skips empty parts, so optional pieces (cond ? node : null) never show up as the word null
+  const nativeAppend = Element.prototype.append;
+  Element.prototype.append = function (...parts) { return nativeAppend.apply(this, parts.filter((x) => x != null && x !== false)); };
 
   // ---------- tiny DOM helper ----------
   K.h = function h(tag, attrs, ...kids) {

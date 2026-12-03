@@ -7,7 +7,9 @@ import { tradenookApi } from './tradenook-api.ts';
 import { NO_ORPHANS } from './_no-orphans.js';
 
 // Branch previews (<branch>.atom-domain-sites.pages.dev) for sites whose domain isn't attached yet.
-const PREVIEWS = { sidestreet: 'sidestreetmakers.com', freeshift: 'freeshift.ai' };
+const PREVIEWS = { sidestreet: 'sidestreetmakers.com', freeshift: 'freeshift.ai',
+  // Open tools waiting on their domains (Brad buys them): tillwell.atom-domain-sites.pages.dev and so on.
+  tillwell: 'tillwell.ai', stockley: 'stockley.ai', shiftley: 'shiftley.ai', bookley: 'bookley.ai', crewley: 'crewley.ai', shopwell: 'shopwell.ai' };
 
 const ALIASES = {
   'inkspring.si': 'inkspring.ai',

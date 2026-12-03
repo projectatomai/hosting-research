@@ -16,7 +16,7 @@ E = html.escape
 TOOLS = [
   dict(slug='calendarley', domain='calendarley.ai', name='Calendarley', accent='#3b6fb6', keep_pages=True,
        title='A calm calendar with booking pages', lede='Plan your days and let people book open times with one link. Free, private, and it works in your browser.',
-       open='Open Calendarley', what='a calendar',
+       open='Open Calendarley', note='Booking requests arrive by email with a code you paste in. Instant booking comes with shared data.', what='a calendar',
        cards=[('Month and agenda', 'See the month at a glance or the next 60 days as a list. Repeat events daily, weekly, monthly or yearly.'),
               ('Booking pages', 'Set your open hours and what people can book. Share one link; people pick a time and send you a request.'),
               ('Your data, your files', 'Everything stays in your browser. Save and open standard calendar files, or export everything any time.'),
@@ -28,7 +28,7 @@ TOOLS = [
                  ('Plain files last', 'Standard calendar files open almost anywhere, so nobody is locked in.')]),
   dict(slug='tillwell', domain='tillwell.ai', name='Tillwell', accent='#1f7a3d',
        title='Counter and checkout for any shop', lede='Ring up sales at the counter, take cash, card, Bitcoin or gold, and see the day at a glance. Free, and it works in your browser.',
-       open='Open Tillwell', what='a counter and checkout',
+       open='Open Tillwell', note='Today Tillwell records how each sale was paid. Card readers and Bitcoin payments connect through Paywell next.', what='a counter and checkout',
        cards=[('Fast counter screen', 'Tap items or scan a code, change amounts, and finish a sale in seconds.'),
               ('Every way to pay', 'Cash with change due, card, Bitcoin and gold, recorded on every sale. No tip screens.'),
               ('No printed receipts', 'The receipt shows on screen. Nothing to print, nothing to throw away.'),
@@ -83,7 +83,7 @@ TOOLS = [
                  ('One board', 'Seeing every job on one board keeps crews from double booking.')]),
   dict(slug='shopwell', domain='shopwell.ai', name='Shopwell', accent='#c2410c',
        title='Build your own store website', lede='Add your products, pick a color, and download a ready store site you can put online anywhere. Free, and it works in your browser.',
-       open='Open Shopwell', what='a store builder',
+       open='Open Shopwell', note='Orders arrive by email today. Paying online through Paywell comes next.', what='a store builder',
        cards=[('Products and photos', 'Names, prices, photos and short descriptions.'),
               ('Live preview', 'See your store as you build it, on a phone or a computer.'),
               ('A cart that works', 'Shoppers fill a cart and send their order to you.'),
@@ -160,7 +160,7 @@ def start(t):
 <p class="lede">Anyone, anywhere, can start their own {E(t["name"])}. You don't need to ask us, and you can give it a different name. Our organization model is open: our designs, research and code are public domain.</p>
 <p class="lede" style="font-size:16px">Where we are today: the first version works in your browser, and your data stays on your own device.</p>
 <h2>1. Learn how it works</h2><p>Read <a href="/research/">our research page</a> and try <a href="/app/">{E(t["name"])}</a> yourself.</p>
-<h2>2. Get the code</h2><p>All of our code is public domain: free to use, copy and change, with no sign-up. It is plain HTML, CSS and JavaScript with nothing to install. <a href="https://branchwell.ai/{o}/website" rel="noopener">The code</a>.</p>
+<h2>2. Get the code</h2><p>All of our code is public domain: free to use, copy and change, with no sign-up. It is plain HTML, CSS and JavaScript with nothing to install: <a href="/app/app.js">app.js</a>, <a href="/app/kit.js">kit.js</a> and <a href="/app/kit.css">kit.css</a>. Save those with the app page and you have the whole tool.</p>
 <h2>3. Run it</h2><p>Open the app folder on any web host, or on your own computer. There is no server to set up.</p>
 <h2>4. Pick your name and put it online</h2><p>Host it anywhere, on any domain, in any country. Change anything you like.</p>
 <h2>5. Keep it honest</h2><p>Keep it free of ads and tracking, keep people's data private, and say plainly what works and what doesn't yet.</p></main>'''
@@ -173,7 +173,7 @@ def research(t):
     body = f'''<main class="page"><h1>Research</h1>
 <p class="lede">How {E(t["name"])} works, what we decided, and what we learned while building {E(t["what"])} that anyone can use free. All of it is public domain.</p>
 <h2>How it works</h2><ol style="font-size:18px">{steps}</ol>
-<h2>What we decided</h2><p>It runs in your browser with no account. Your data stays on your device, and you can save it to a file any time. It is free, with no ads and no tracking. Sign-in with BioLock and shared team data come next.</p>
+<h2>What we decided</h2><p>It runs in your browser with no account. Your data stays on your device, and you can save it to a file any time. It is free, with no ads and no tracking. Sign-in with BioLock and shared team data come next.{(' ' + E(t['note'])) if t.get('note') else ''}</p>
 {f}</main>'''
     return shell(t, f'Research | {t["name"]}', f'How {t["name"]} works and the research behind it.', body)
 
