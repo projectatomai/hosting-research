@@ -367,17 +367,17 @@ PLANS['hellolightwell.com'] = dict(
     next=['First prototype fixtures.'])
 
 PLANS['carryspan.ai'] = dict(
-    status='Starting in Bradenton, Florida: home moving with our own movers, and shipping through an existing cargo operator.',
+    status='Starting in Bradenton, Florida: home moving and door-to-door delivery with our own movers and trucks.',
     about=['Carryspan is a moving, shipping and logistics company: full home and furniture moving with our own movers (packing, moving, unpacking and furnishing), door-to-door pickup and delivery, ocean freight, air cargo and travel logistics.',
-           'We start in Bradenton, Florida, by working with an established cargo operator rather than buying ships or planes, so we can learn the routes and serve people well from day one.'],
+           'We start in Bradenton, Florida, with our own movers and trucks. Ocean freight and air cargo come later, on ships and aircraft of our own. We never hand a shipment to another company.'],
     how=[('Move', 'Our movers pack, move, unpack and set up whole homes or single items.'),
          ('Pick up', 'We collect at your door.'),
          ('Consolidate', 'Shipments are grouped to move efficiently by sea or air.'),
          ('Clear', 'We handle customs paperwork.'),
          ('Deliver', 'Door-to-door delivery, tracked the whole way.')],
-    org=N('Carryspan', N('Moving', N('Packing'), N('Moving crews'), N('Unpacking and furnishing')), N('Operations', N('Pickup and delivery'), N('Ocean freight'), N('Air cargo')), N('Customs'), N('Travel logistics'), N('Carrier partners')),
-    decided=['Bradenton, Florida first.', 'Movers on our own staff, end to end: pack, move, unpack, furnish.', 'Contract an existing operator, do not buy a ship.'],
-    next=['Register as a Florida household mover.', 'Choose the first carrier partner.'])
+    org=N('Carryspan', N('Moving', N('Packing'), N('Moving crews'), N('Unpacking and furnishing')), N('Operations', N('Pickup and delivery'), N('Ocean freight'), N('Air cargo')), N('Customs'), N('Travel logistics')),
+    decided=['Bradenton, Florida first.', 'Movers on our own staff, end to end: pack, move, unpack, furnish.', 'Do everything ourselves: no outside carriers or partners.'],
+    next=['Register as a Florida household mover.', 'Buy our first moving trucks.'])
 
 PLANS['commonwakemarine.org'] = dict(
     status='In design. Nothing is on the water and we offer no trips or rentals.',
@@ -609,7 +609,7 @@ EARN = {
     'cypressinbloom.com': 'The store earns from selling licensed cannabis products and our own Cypress One battery, under Washington rules. Team members earn steady pay plus performance bonuses.',
     'sunlaid.com': 'Sunlaid is in design and earns nothing yet. Homeowners will pay for each roof, battery array or carport we install, and for service afterward.',
     'hellolightwell.com': 'Lightwell plans to sell its own fixtures directly. It is still a concept.',
-    'carryspan.ai': 'Customers pay for each shipment. In the start-up phase we contract space from an established cargo operator and earn the difference between that contract and what customers pay for door-to-door service.',
+    'carryspan.ai': 'Customers pay for each move or shipment. We start with our own movers and trucks, and each new lane, then our own ships and aircraft, is added only when the work already running pays for it.',
     'commonwakemarine.org': 'Commonwake Marine is in design and earns nothing yet. Electric boats and underwater robots are planned to be sold or chartered first; the cruise ship is the long-term project.',
     'tradenook.ai': 'Trades between neighbors are free. Items left at a nook on consignment are split between the person who brought them and the nook: 50-50 to start, rising to 55% and then 60% for the seller as their trust tier grows. The nook share keeps the nooks open.',
     'fieldofwhy.ai': 'Learning is free for every learner. The centers are planned to be funded by community support. The exact plan is still being decided.',

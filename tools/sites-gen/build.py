@@ -378,12 +378,12 @@ def carryspan_body(s):
 <div class="btns" style="margin-top:18px"><a class="btn" href="/moving/">See how moving works</a></div></div>
 {img(s,'moving-hero','Two movers carrying a wrapped sofa up a ramp into a clean white moving truck outside a family home')}</div></section>
 
-<section class="sec" id="services"><h2>What we carry</h2><p class="sub">One partner for the whole trip, whether it's a single box, a full container or a family's move.</p>
+<section class="sec" id="services"><h2>What we carry</h2><p class="sub">One team for the whole trip, whether it's a single box, a full container or a family's move.</p>
 <div class="tiles">
 <div class="d">{img(s,'moving-house','Movers carrying furniture and boxes out of a house to a moving truck')}<div class="t"><h3>Home and furniture moving</h3><p>Whole homes, single rooms, furniture or one item, packed, moved and unpacked by our own movers.</p></div></div>
 <div class="d">{img(s,'pickup','A delivery driver picking up neatly packed boxes from the front door of a house, a clean white van behind')}<div class="t"><h3>Door-to-door pickup and delivery</h3><p>We collect from your door, handle every step in between, and deliver to theirs.</p></div></div>
-<div class="d">{img(s,'ocean','A large container ship sailing on calm blue ocean water, seen from above')}<div class="t"><h3>Ocean freight</h3><p>Full containers and shared space on ships, for goods that need to travel far.</p></div></div>
-<div class="d">{img(s,'air','Cargo pallets being loaded into the nose of a freight airplane on an airport apron at dusk')}<div class="t"><h3>Air cargo</h3><p>Fast air shipping for urgent, fragile and high-value goods.</p></div></div>
+<div class="d">{img(s,'ocean','A large container ship sailing on calm blue ocean water, seen from above')}<div class="t"><h3>Ocean freight</h3><p>Full containers on ships of our own, for goods that need to travel far. Coming after our first road lanes.</p></div></div>
+<div class="d">{img(s,'air','Cargo pallets being loaded into the nose of a freight airplane on an airport apron at dusk')}<div class="t"><h3>Air cargo</h3><p>Fast air shipping for urgent, fragile and high-value goods, once we fly aircraft of our own.</p></div></div>
 <div class="d">{img(s,'travel','A family at an airport with their luggage being handled by a friendly porter, bright terminal')}<div class="t"><h3>Travel logistics</h3><p>Moving people and their things together: luggage, equipment and household goods, timed to the trip.</p></div></div>
 <div class="d">{img(s,'warehouse','A clean, organized warehouse with labeled shelves of pallets and workers moving boxes')}<div class="t"><h3>Storage and handling</h3><p>Safe, short-term storage and careful packing while your goods wait for the next leg.</p></div></div>
 <div class="d">{img(s,'tracking','A person checking a simple shipment tracking map on a phone, a cargo port blurred in the background')}<div class="t"><h3>Tracking you can follow</h3><p>Clear updates from pickup to delivery, so you always know where things stand.</p></div></div>
@@ -396,9 +396,9 @@ def carryspan_body(s):
 <div class="step"><h3>It arrives</h3><p>Delivered to the door on the other end, with updates the whole way.</p></div></div></section>
 
 <section class="sec" id="bradenton"><div class="split"><div><h2>Starting in Bradenton, Florida</h2>
-<p>We're starting where we can do the most good, fast. Instead of buying a ship on day one, Carryspan is partnering with an established cargo operator that already runs the routes, close to Port Manatee and Tampa Bay.</p>
-<p>That lets us focus on what we do best: the pickup, the paperwork, the tracking and the delivery, and getting every shipment there on time.</p>
-<div class="pills"><span class="pill">Proven ships and crews</span><span class="pill">Existing routes</span><span class="pill">Door-to-door on both ends</span></div></div>
+<p>We're starting where we can do the most good, fast: moving homes and delivering door to door around Bradenton, Port Manatee and Tampa Bay, with our own movers and our own trucks.</p>
+<p>Ocean freight and air cargo come next, on ships and aircraft of our own. We never hand a shipment to another company.</p>
+<div class="pills"><span class="pill">Our own movers</span><span class="pill">Our own trucks</span><span class="pill">Door to door</span></div></div>
 {img(s,'bradenton','Shipping containers stacked at a flat, sunny Gulf Coast port with palm trees')}</div></section>
 
 <section class="sec" id="customs"><div class="split flip"><div><h2>Paperwork handled</h2>
@@ -406,7 +406,7 @@ def carryspan_body(s):
 <p>If something changes along the way, we tell you right away and fix it.</p></div>
 {img(s,'customs','A logistics coordinator reviewing shipping documents at a desk beside a window overlooking a port')}</div></section>
 
-<section class="sec"><div class="band"><div><h2>Built to grow</h2><p>Bradenton is where we start. As we grow, we'll add more routes, more partners and, one day, our own ships and aircraft.</p><p>Every new lane will work the same way: one team, one door-to-door promise.</p></div>
+<section class="sec"><div class="band"><div><h2>Built to grow</h2><p>Bradenton is where we start. As we grow, we'll add more routes, then our own ships and aircraft.</p><p>Every new lane will work the same way: one team, one door-to-door promise.</p></div>
 {img(s,'horizon','A container ship on the open ocean at golden hour heading toward the horizon')}</div></section>
 
 <section class="sec" id="promise"><h2>Our promise</h2><div class="cards">
@@ -439,7 +439,7 @@ def moving_page(s):
 <section class="sec" id="what"><h2>What we move</h2><div class="tiles">
 <div class="d">{img(s,'moving-house','Movers carrying furniture and boxes out of a house to a moving truck')}<div class="t"><h3>Whole homes</h3><p>Houses and apartments, every room, packed and unpacked.</p></div></div>
 <div class="d">{img(s,'moving-tv','Two movers carrying a large TV wrapped in a padded blanket')}<div class="t"><h3>Single items</h3><p>A TV, a couch, a dresser or a piano, picked up and taken where you want it.</p></div></div>
-<div class="d">{img(s,'moving-truck','A clean white moving truck on a sunny coastal road with palm trees')}<div class="t"><h3>Anywhere</h3><p>Across the street, across the state or across the country, with ocean and air freight for moves overseas.</p></div></div>
+<div class="d">{img(s,'moving-truck','A clean white moving truck on a sunny coastal road with palm trees')}<div class="t"><h3>Anywhere</h3><p>Across the street, across the state or across the country, and overseas once our own ships sail.</p></div></div>
 </div></section>
 
 <section class="sec"><div class="split flip"><div><h2>Unpacked and furnished</h2>
@@ -464,7 +464,7 @@ def moving_page(s):
 CARRY = dict(domain="carryspan.ai", name="Carryspan",
     title="Carryspan | Shipping and logistics, door to door",
     desc="Carryspan moves homes and furniture end to end, and handles door-to-door pickup and delivery, ocean freight, air cargo and travel logistics, starting in Bradenton, Florida.",
-    llms="Carryspan is a moving, shipping and logistics company: full home and furniture moving with movers on staff (packing, moving, unpacking and furnishing), door-to-door pickup and delivery, ocean freight, air cargo, storage and travel logistics. It is starting in Bradenton, Florida, by partnering with an established cargo operator instead of buying a ship, and is getting ready to launch its first lanes.",
+    llms="Carryspan is a moving, shipping and logistics company: full home and furniture moving with movers on staff (packing, moving, unpacking and furnishing), door-to-door pickup and delivery, ocean freight, air cargo, storage and travel logistics. It is starting in Bradenton, Florida, with its own movers and trucks, adding its own ships and aircraft later, and is getting ready to launch its first lanes.",
     nav=[("moving", "Moving"), ("services", "Services"), ("how", "How it works"), ("bradenton", "Bradenton"), ("promise", "Promise")],
     foot='<a href="/moving/">Moving</a> <span aria-hidden="true">·</span> ',
     extra=[("moving", "Moving | Carryspan", "Carryspan movers pack, move, unpack and furnish: whole homes, furniture or a single TV, anywhere you want it to go.", moving_page)],
