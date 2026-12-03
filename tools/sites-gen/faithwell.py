@@ -685,6 +685,12 @@ def money_page():
      ("Use the accounts made for you.", "Retirement and health savings accounts can lower what you owe. Learn what fits you."),
      ("Keep every receipt.", "If you can’t prove it, you can’t deduct it."),
      ("Ask a tax preparer once.", "One honest conversation can save you money for years.")])}</section>
+<section class="sec"><h2>A home of your own</h2><p class="sub">A roof over your head is worth owning. If you can afford it, buy your home, and keep the monthly payment as low as you can.</p>
+{ul([("Buy if you can afford it.", "Make sure the payment fits easily inside what you earn, with room left for life."),
+     ("Take the longest loan you can get.", "A 30-year mortgage, or 50 years where it’s offered, keeps each monthly payment as small as possible."),
+     ("Lower the payment the honest way.", "A bigger down payment, a better rate, shopping several lenders and refinancing when rates drop can all shrink it. Skip any trick that costs you more later."),
+     ("Know the trade-off.", "A longer loan means you pay more interest in total over the years. You’re trading a bigger total for a smaller monthly payment."),
+     ("Read every line.", "Watch for balloon payments, rates that jump later and hidden fees before you sign.")])}</section>
 <section class="sec"><h2>Stepping away, slowly</h2><p class="sub">No big leaps. Small, steady steps.</p>
 {ul([("Buy less.", "Before you buy, ask whether you need it. Repair, borrow and share instead."),
      ("Get out of debt.", "Pay off the highest-interest debt first. Avoid credit card balances and buy-now-pay-later."),
