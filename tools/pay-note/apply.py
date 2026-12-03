@@ -19,6 +19,8 @@ PHRASES = [('Hourly, in U.S. dollars, through regular payroll with normal tax wi
             'Hourly, in U.S. dollars, mailed in cash in $100 bills and rounded up to the next $100, with normal tax withholding and a pay record.'),
            (', at least the minimum wage where they work, through normal payroll.',
             ', at least the minimum wage where they work, mailed in cash and rounded up to the next $100.')]
+# Sites with nobody on staff (no team, no pay): never add the pay note; strip it if present.
+NO_STAFF = {'faithwell.ai'}
 RX = re.compile(r'<section data-pay-cash="1".*?</section>', re.S)
 
 
@@ -27,6 +29,13 @@ def main():
     targets = []
     for d in sorted(os.listdir(ROOT)):
         if only and d not in only: continue
+        if d in NO_STAFF:
+            for sub in ('start', 'research'):
+                f = os.path.join(ROOT, d, sub, 'index.html')
+                if os.path.exists(f):
+                    t = open(f, encoding='utf-8').read(); u = RX.sub('', t)
+                    if u != t: open(f, 'w', encoding='utf-8').write(u)
+            continue
         f = os.path.join(ROOT, d, 'fair-pay', 'index.html')
         if os.path.exists(f): targets.append(f)
         # every site's guide and how-we-work page must say it too: add the block where a generator didn't
