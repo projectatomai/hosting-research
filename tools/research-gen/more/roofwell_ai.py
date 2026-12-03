@@ -23,18 +23,6 @@ GROUPS = [
         ("Reducing falls during residential construction: roof repair", "OSHA", "", "https://obis.osha.gov/Publications/reducing-falls-roof-repair-factsheet.html",
          "Even a short repair job needs fall protection. This fact sheet shows the simple setups that work for small roof jobs."),
     ]),
-    ("Solar roofs and home batteries", [
-        ("Find a Tesla Certified Installer", "Tesla", "", "https://www.tesla.com/support/certified-installers",
-         "Tesla's public list of certified installers. A company is only a Tesla Certified Installer once it appears here, which is why we wait for it before saying so."),
-        ("Energy training information", "Tesla Energy Library", "", "https://energylibrary.tesla.com/docs/Public/Directory/en-us/GUID-FE8456DA-DF78-42F2-BF19-EA8BD7F5728E.html",
-         "Tesla's own list of installer qualification requirements, training formats and course schedule, including the Powerwall 3 exam."),
-        ("How Powerwall works", "Tesla", "", "https://tesla.com/support/energy/powerwall/learn/how-powerwall-works",
-         "How a home battery stores solar or grid power, switches the home to backup in an outage, and how a backup gateway isolates the house from the grid."),
-        ("26 U.S. Code 25D: residential clean energy credit", "U.S. House Office of the Law Revision Counsel", "", "https://uscode.house.gov/us/usc/t26/s25D/",
-         "The federal tax credit for home solar and batteries. A 2025 law ended it for expenditures made after December 31, 2025."),
-        ("Board Eligible PV Installation Professional", "NABCEP", "", "https://www.nabcep.org/certifications/board-eligible-pv-installation-professional/",
-         "The industry's main skill credential for solar installers, and the route that lets an installer pass the exam first and finish the required projects later."),
-    ]),
     ("Old roofs, recycled", [
         ("Florida shingle recyclers", "ShingleRecycling.org", "", "https://shinglerecycling.org/content/florida-shingle-recyclers",
          "A list of places in Florida that take torn-off asphalt shingles for recycling into paving."),

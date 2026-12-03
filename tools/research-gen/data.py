@@ -746,7 +746,7 @@ SITES['rollwell.ai'] = dict(
      "A free, widely used model for the full life-cycle emissions of vehicles and fuels, from mining and manufacturing to driving and recycling. We use tools like it to judge design choices honestly."),
   ])
 SITES['roofwell.ai'] = dict(
-  intro="We build roofs in Bradenton, Florida, to the strongest storm standards, and we are working toward installing Tesla Solar Roof and Powerwall. Here is the public research behind how we work. This is not legal or insurance advice.",
+  intro="We build roofs in Bradenton, Florida, to the strongest storm standards. Here is the public research behind how we work. This is not legal or insurance advice.",
   items=[
     ("FORTIFIED Roof", "IBHS FORTIFIED program", "", "https://fortifiedhome.org/roof/",
      "FORTIFIED is a voluntary building method from the insurance industry's storm research lab. Its roof level adds a sealed roof deck, ring-shank nails, stronger edges and tested shingles, so a roof keeps out water even when its covering is damaged."),
@@ -763,21 +763,11 @@ SITES['roofwell.ai'] = dict(
     ("My Safe Florida Home program (s. 215.5586, F.S.)", "Florida Legislature", "2025", "https://www.flsenate.gov/Laws/Statutes/2025/215.5586",
      "The state program that pays for home hurricane inspections and offers matching grants for upgrades like roof hardening and opening protection, for eligible homeowners."),
     ("Florida Statutes, Chapter 489: contracting", "Florida Legislature", "2025", "https://flsenate.gov/Laws/Statutes/2025/Chapter489/All",
-     "The law behind contractor licensing in Florida. Roofing and electrical work need a state-certified or registered contractor, and a company is licensed through a qualifying agent who holds the license."),
+     "The law behind contractor licensing in Florida. Roofing work needs a state-certified or registered contractor, and a company is licensed through a qualifying agent who holds the license."),
     ("Fall protection in residential construction", "U.S. Occupational Safety and Health Administration", "", "https://www.osha.gov/residential-fall-protection",
      "Falls are the leading cause of death in construction. OSHA's residential rules require guardrails, safety nets or personal fall arrest on roofs six feet or more above the ground, with written plans only where those truly can't be used."),
     ("Heat exposure", "U.S. Occupational Safety and Health Administration", "", "https://www.osha.gov/heat-exposure",
      "Roofers work in some of the hottest conditions there are. OSHA's guidance: water, rest and shade, easing new workers in over their first days, and knowing the signs of heat illness."),
-    ("How Solar Roof works", "Tesla", "", "https://www.tesla.com/support/energy/solar-roof/learn/how-solar-roof-works",
-     "Tesla's own explanation of Solar Roof: glass solar tiles and matching non-solar tiles installed together as a complete roof, connected to an inverter and, optionally, a Powerwall."),
-    ("Solar Roof Design and Construction Guide", "Tesla Energy Library", "", "https://energylibrary.tesla.com/docs/Public/Solar/Roof/DesignAndConstructionGuide/Solar_Roof_Design_and_Construction_Guide.pdf",
-     "The public guide to how Solar Roof is designed and built: roof requirements, layers, flashing and details. It shows why a Solar Roof is roofing work first."),
-    ("Powerwall 3 datasheet", "Tesla", "", "https://digitalassets.tesla.com/tesla-contents/image/upload/powerwall-3-datasheet-na-en.pdf",
-     "Specifications for Powerwall 3: a home battery with a built-in solar inverter that can back up a whole home and be expanded with more units."),
-    ("Partner with Tesla", "Tesla", "", "https://www.tesla.com/partner-with-tesla",
-     "Tesla's page for companies that want to become Tesla Certified Installers, and the link to apply."),
-    ("Rule 25-6.065, Florida Administrative Code", "Florida Public Service Commission", "", "https://www.flrules.org/gateway/ruleNo.asp?id=25-6.065",
-     "Florida's net metering rule for the big investor-owned utilities: how customer solar is connected, and how power sent to the grid is credited on the bill."),
     ("Asphalt shingle recycling", "Asphalt Roofing Manufacturers Association", "", "https://www.asphaltroofing.org/asphalt-shingle-recycling-2/",
      "Torn-off asphalt shingles can be ground up and used in road paving instead of going to a landfill, when they are kept clean of wood, metal and trash."),
   ])
