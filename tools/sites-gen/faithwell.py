@@ -220,7 +220,7 @@ def groups():
 <h3>Keep what is shared private</h3><p>What someone shares in prayer stays in the group unless they say otherwise.</p>
 <h3>Settle problems face to face</h3><p>If someone hurts you, talk to them alone first, kindly. If that doesn’t work, bring one or two others along (Matthew 18:15-16). Never gossip.</p>
 <h3>Keep children safe</h3><p>Two adults with children at all times, and never one adult alone with a child who isn’t their own.</p>
-<h3>Point people to real help</h3><p>Pray for each other, and also help people reach a doctor, a counselor or emergency help when they need it. In the United States, call or text 988 for a mental health crisis, and 911 for an emergency.</p>
+<h3>Point people to real help</h3><p>Pray for each other, and also help people reach a doctor, a counselor or emergency help when they need it. If someone is in immediate danger, help them reach local emergency services. For a mental health crisis, help them connect with local crisis support.</p>
 <h3>Write nothing down that you don’t need</h3><p>A first-name list and a way to reach each other is enough. No sign-up forms and no records of who gave what.</p></section>"""
     write(os.path.join(OUT, "prayer-groups", "index.html"), pg(f"Start a prayer group | {NAME}", "How to start and self-organize your own prayer group: a few people, a set time, a simple order and nobody in charge.", body, "/prayer-groups/"))
 
@@ -569,7 +569,7 @@ def love_page():
               ("Love your child out loud.", "Tell them you love them, and keep saying it."),
               ("Never send them away", "or force them to try to change who they are. That causes deep harm."),
               ("Welcome their friends", "and the people they love."),
-              ("Get help in a crisis.", "In the United States, call or text 988 any time, day or night.")]),
+              ("Get help in a crisis.", "Reach out to local crisis support. If you or someone else is in immediate danger, contact local emergency services.")]),
            ("In your prayer group", "Make sure everyone feels safe and at home.", [
               ("Say it plainly.", "Tell new people that everyone is welcome here."),
               ("Pray with, not about.", "Pray for people’s real needs, never for them to stop being who they are."),
