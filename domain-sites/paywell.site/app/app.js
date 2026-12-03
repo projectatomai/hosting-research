@@ -41,8 +41,10 @@ async function prfIn() { if (!PRF_IN) PRF_IN = new Uint8Array(await crypto.subtl
 const bioLockOk = () => !!(window.PublicKeyCredential && navigator.credentials && navigator.credentials.create);
 
 async function createBioLock(name) {
-  const { challenge, rpId } = await api('/api/app/challenge', {});
+  const { challenge, rpId, barred } = await api('/api/app/challenge', {});
   const cred = await navigator.credentials.create({ publicKey: {
+    // A device that holds the key of someone barred after 3 strikes can't make a new account (for one year).
+    excludeCredentials: (barred || []).map((id) => ({ type: 'public-key', id: unb64u(id) })),
     challenge: unb64u(challenge), rp: { id: rpId, name: 'Paywell' },
     user: { id: crypto.getRandomValues(new Uint8Array(16)), name: name + ' (Paywell)', displayName: name },
     pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
@@ -71,7 +73,7 @@ async function getBioLock(allowId) {
 }
 function bioLockError(e) {
   if (e && e.name === 'NotAllowedError') return 'The BioLock key step was cancelled or timed out. Try again.';
-  if (e && e.name === 'InvalidStateError') return 'This device already has a Paywell BioLock key. Use “Sign in” instead.';
+  if (e && e.name === 'InvalidStateError') return 'This device belongs to someone who left a Paywell team after 3 strikes. They can join a Paywell team again one year after leaving.';
   return (e && e.message) || 'Something went wrong. Try again.';
 }
 
@@ -150,7 +152,19 @@ function payoutScreen(note) {
 function tierChip(t) { return '<span class="pill">' + esc(S.tiers[t].name) + '</span>'; }
 function scoreBar(n) { return '<div class="bar" role="img" aria-label="Score ' + n + ' of 100"><i style="width:' + n + '%"></i></div>'; }
 
+const day10 = (t) => new Date(t).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+function strikeList(list) {
+  return list.map((k) => '<div class="row"><div class="l"><b>' + (k.status === 'counted' ? 'Strike' : k.status === 'pending' ? 'Waiting for a teammate to confirm' : 'Turned down, doesn’t count') + '</b><span>“' + esc(k.reason) + '”</span><span>From ' + esc(k.by_name) + (k.confirmed_name ? (k.status === 'counted' ? ', confirmed by ' : ', turned down by ') + esc(k.confirmed_name) : '') + ' · ' + when(k.created) + '</span></div></div>').join('');
+}
 const views = {
+  separated() {
+    const x = S.separated, counted = S.strikes.filter((k) => k.status === 'counted');
+    return '<div class="pg"><div><h2>You’re no longer on ' + esc(S.org.name) + '</h2><p class="small">You reached ' + S.strikesOut + ' strikes, so you left the team on ' + day10(x.at) + '.</p></div>' +
+      '<div class="tile"><h3>Your final pay</h3><p>Everything you earned, wages and bonuses, is paid in full and on time, as the law requires. It was due on ' + day10(x.finalPayDue) + ' and is mailed to you in cash, with a pay record.</p></div>' +
+      '<div class="tile"><h3>Your strikes</h3>' + strikeList(counted) + '</div>' +
+      '<div class="tile"><h3>Coming back</h3><p>You can join this team, or any team that uses Paywell, again after ' + day10(x.rehireAfter) + '.</p></div>' +
+      '<p><button class="btn o" data-act="signout">Sign out</button></p></div>';
+  },
   home() {
     const s = S.score;
     const paidTo = S.me.payout === 'own' ? 'your own wallet' : 'your Paywell wallet';
@@ -159,6 +173,7 @@ const views = {
       '<div class="tile"><h3>Your score: ' + s.score + '</h3>' + scoreBar(s.score) + '<p>Customers ' + (s.customerN ? s.customerAvg + ' ★ (' + s.customerN + ')' : 'no ratings yet') + ' · 60%<br>Teammates ' + (s.peerN ? s.peerAvg + ' ★ (' + s.peerN + ')' : 'no reviews yet') + ' · 40%' + (!s.customerN && !s.peerN ? '<br>Everyone starts at 70 until reviews come in.' : '') + '</p></div></div>' +
       '<div class="tile"><h3>How today’s bonus is worked out</h3><p class="calc">Score ' + s.score + ' × ' + S.me.shares + ' share' + (S.me.shares === 1 ? '' : 's') + ' (' + esc(S.me.tierName) + ') × ' + usd(S.org.shareCents) + ' per share = <b>' + usd(S.todayCents) + '</b></p><p>Your wage is separate: at least the minimum wage where you work, and reviews never lower it.</p></div>' +
       '<div class="tile"><h3>Daily bonuses</h3>' + (S.days.length ? S.days.map((d) => '<div class="row"><div class="l"><b>' + dayName(d.day) + '</b><span>Score ' + d.score + ' · ' + esc(S.tiers[d.tier].name) + '</span></div><div class="r"><b>' + usd(d.cents) + '</b><div class="small">test</div></div></div>').join('') : '<p>Your first daily bonus shows here tomorrow.</p>') + '</div>' +
+      (S.strikes.length ? '<div class="tile"><h3>Your strikes: ' + S.strikes.filter((k) => k.status === 'counted').length + ' of ' + S.strikesOut + '</h3><p>At ' + S.strikesOut + ' strikes you leave the team and can’t join any Paywell team for a year. <a href="/how-it-works/#strikes">How strikes work</a></p>' + strikeList(S.strikes) + '</div>' : '') +
       '<div class="acts"><button class="btn" data-go="take">Get paid</button><button class="btn o" data-go="checkin">Daily check-in</button><button class="btn o" data-go="wallet">Wallet</button></div></div>';
   },
   checkin() {
@@ -209,9 +224,12 @@ const views = {
   },
   team() {
     let h = '<div class="pg"><div><h2>' + esc(S.org.name) + '</h2><p class="small">Three tiers: Explorer (1 share), Builder (1½), Guide (2). Tiers are reviewed every three months.</p></div><div class="tile">' +
-      S.team.map((m) => '<div class="row"><div class="l"><b>' + esc(m.name) + (m.id === S.me.id ? ' (you)' : '') + '</b><span>' + esc(S.tiers[m.tier].name) + '</span></div><div class="r">' +
-        (S.me.admin && m.id !== S.me.id ? '<select data-tier="' + esc(m.id) + '" aria-label="Tier for ' + esc(m.name) + '">' + [1, 2, 3].map((t) => '<option value="' + t + '"' + (t === m.tier ? ' selected' : '') + '>' + S.tiers[t].name + '</option>').join('') + '</select>' : tierChip(m.tier)) + '</div></div>').join('') + '</div>';
-    if (S.me.admin) h += '<form class="tile fm" id="invitef"><h3>Add a teammate</h3><p>Makes a one-time setup link (good for 24 hours). Send it only to them, by text or email. Opening it lets them set up BioLock and join.</p><label for="iname">Their first name</label><input id="iname" required maxlength="40"><label for="itier">Tier</label><select id="itier"><option value="1">Explorer</option><option value="2">Builder</option><option value="3">Guide</option></select><button class="btn" type="submit">Make setup link</button><div id="iout"></div></form>';
+      S.team.map((m) => { const k = (S.teamStrikes.find((x) => x.person === m.id) || {}).n || 0; return '<div class="row"><div class="l"><b>' + esc(m.name) + (m.id === S.me.id ? ' (you)' : '') + '</b><span>' + esc(S.tiers[m.tier].name) + (k ? ' · ' + k + ' of ' + S.strikesOut + ' strikes' : '') + '</span></div><div class="r">' +
+        (m.id !== S.me.id ? '<button class="btn o sm" data-act="strike" data-person="' + esc(m.id) + '" data-name="' + esc(m.name) + '">Strike</button> ' : '') +
+        (S.me.admin && m.id !== S.me.id ? '<select data-tier="' + esc(m.id) + '" aria-label="Tier for ' + esc(m.name) + '">' + [1, 2, 3].map((t) => '<option value="' + t + '"' + (t === m.tier ? ' selected' : '') + '>' + S.tiers[t].name + '</option>').join('') + '</select>' : tierChip(m.tier)) + '</div></div>'; }).join('') + '</div><div id="strikebox"></div>';
+    if (S.toConfirm.length) h += '<div class="tile"><h3>Strikes waiting for you</h3><p>A strike counts only when a second teammate agrees. Read the reason. Confirm it if it’s fair, or turn it down if it isn’t.</p>' + S.toConfirm.map((k) => '<div class="row"><div class="l"><b>' + esc(k.person_name) + '</b><span>“' + esc(k.reason) + '”</span><span>From ' + esc(k.by_name) + ' · ' + when(k.created) + '</span></div><div class="r"><button class="btn sm" data-act="kconfirm" data-id="' + esc(k.id) + '">Confirm</button> <button class="btn o sm" data-act="kdecline" data-id="' + esc(k.id) + '">Turn down</button></div></div>').join('') + '</div>';
+    h += '<div class="tile"><h3>Builder standard: three strikes</h3><p>We manage ourselves, so anyone on the team can give a strike, with a written reason the person will read. It counts when a second teammate confirms it. At ' + S.strikesOut + ' strikes, the person leaves the team right away, gets their final pay in full and on time, and can’t join any Paywell team for a year. <a href="/how-it-works/#strikes">The full rules</a></p></div>';
+    if (S.me.admin) h += '<form class="tile fm" id="invitef"><h3>Add a teammate</h3><p>Makes a one-time setup link (good for 24 hours). Send it only to them, by text or email. Opening it lets them set up BioLock and join.</p><label for="iname">Their first name</label><input id="iname" required maxlength="40"><label class="small"><input type="checkbox" id="inotthem"> This is someone else (not a past teammate with the same name)</label><label for="itier">Tier</label><select id="itier"><option value="1">Explorer</option><option value="2">Builder</option><option value="3">Guide</option></select><button class="btn" type="submit">Make setup link</button><div id="iout"></div></form>';
     return h + '</div>';
   },
   security() {
@@ -227,6 +245,7 @@ const views = {
 function render() {
   if (!S) return;
   shell(true);
+  if (S.separated) { panel().innerHTML = views.separated(); return; }
   panel().innerHTML = views[cur] ? views[cur]() : views.home();
   if (cur === 'chat') { lastMsg = 0; chatMsgs = []; pollChat(); chatTimer = setInterval(pollChat, 4000); }
   if (cur === 'wallet' && wallet && !chainState) refreshWallet();
@@ -304,6 +323,17 @@ document.addEventListener('click', async (e) => {
     if (act === 'receive') { if (chainState) receiveBox(); return; }
     if (act === 'send') { sendBox(); return; }
     if (act === 'payout') { payoutScreen(); return; }
+    if (act === 'strike') {
+      $('#strikebox').innerHTML = '<form class="tile fm" id="strikef" data-person="' + esc(t.dataset.person) + '"><h3>Give ' + esc(t.dataset.name) + ' a strike</h3><p>Say plainly what happened and when. ' + esc(t.dataset.name) + ' will read it, along with your name. It counts once another teammate confirms it.</p><label for="kreason">What happened</label><textarea id="kreason" required minlength="20" maxlength="1000" rows="3"></textarea><button class="btn" type="submit">Give strike</button></form>';
+      $('#kreason').focus(); return;
+    }
+    if (act === 'kconfirm' || act === 'kdecline') {
+      t.disabled = true;
+      const j = await api('/api/app/strike/' + (act === 'kconfirm' ? 'confirm' : 'decline'), { id: t.dataset.id });
+      await refresh();
+      if (j.separated) alertBox('That was their third strike. They have left the team, and their final pay goes out on time.');
+      return;
+    }
     if (act === 'signout') { await api('/api/app/logout', {}); S = null; wallet = null; chainState = null; gate(); return; }
   } catch (x) {
     const msg = bioLockError(x);
@@ -406,8 +436,16 @@ document.addEventListener('submit', async (e) => {
       $('#wbox').innerHTML = '<div class="tile center"><div class="big-ok">✓</div><h3>Sent</h3><p class="mono small">' + esc(r.txid) + '</p></div>';
       setTimeout(refreshWallet, 3000); return;
     }
+    if (f.id === 'strikef') {
+      const reason = $('#kreason').value.trim();
+      if (reason.length < 20) return fail('Write the reason in a full sentence or two. They will read it.');
+      const j = await api('/api/app/strike', { person: f.dataset.person, reason });
+      await refresh();
+      alertBox(j.separated ? 'That was their third strike. They have left the team, and their final pay goes out on time.' : j.counted ? 'Strike given. It counts now.' : 'Strike given. It counts once another teammate confirms it.');
+      return;
+    }
     if (f.id === 'invitef') {
-      const j = await api('/api/app/invite', { name: $('#iname').value, tier: Number($('#itier').value) });
+      const j = await api('/api/app/invite', { name: $('#iname').value, tier: Number($('#itier').value), notThem: $('#inotthem').checked });
       $('#iout').innerHTML = '<p class="mono small">' + esc(j.url) + '</p><p><button class="btn o sm" type="button" data-copy="' + esc(j.url) + '">Copy setup link</button></p><p class="small">Good for 24 hours, works once.</p>';
       btn.disabled = false; await refresh(); return;
     }

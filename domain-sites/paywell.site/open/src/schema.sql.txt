@@ -23,3 +23,14 @@ CREATE INDEX IF NOT EXISTS peer_target ON peer(target, created);
 -- Team chat.
 CREATE TABLE IF NOT EXISTS messages (id INTEGER PRIMARY KEY AUTOINCREMENT, org TEXT NOT NULL, channel TEXT NOT NULL, person TEXT NOT NULL, body TEXT NOT NULL, created INTEGER NOT NULL);
 CREATE INDEX IF NOT EXISTS messages_org ON messages(org, channel, id);
+-- Strikes (Builder standard). A teammate gives one with a written reason; it counts once another teammate confirms
+-- (right away on teams of two). 3 counted strikes: separated at once, final pay due now, barred for a year.
+ALTER TABLE people ADD COLUMN separated INTEGER;
+ALTER TABLE people ADD COLUMN rehire_after INTEGER;
+ALTER TABLE people ADD COLUMN final_pay_due INTEGER;
+CREATE TABLE IF NOT EXISTS strikes (id TEXT PRIMARY KEY, org TEXT NOT NULL, person TEXT NOT NULL, by_person TEXT NOT NULL, reason TEXT NOT NULL, status TEXT NOT NULL, confirmed_by TEXT, created INTEGER NOT NULL, counted_at INTEGER);
+CREATE INDEX IF NOT EXISTS strikes_person ON strikes(person, status);
+CREATE INDEX IF NOT EXISTS strikes_org ON strikes(org, status);
+-- One-year bar across every Paywell team: each BioLock key of a person who left after 3 strikes.
+CREATE TABLE IF NOT EXISTS bars (cred TEXT PRIMARY KEY, person TEXT NOT NULL, name TEXT NOT NULL, until INTEGER NOT NULL, created INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS bars_until ON bars(until);

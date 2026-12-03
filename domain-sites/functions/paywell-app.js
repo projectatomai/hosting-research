@@ -153,14 +153,20 @@ async function summary(db, person) {
     const sc = (await scoreAt(db, person.id, end)).score;
     days.push({ day: day(end - 1), score: sc, tier: person.tier, cents: bonusCents(org.share_cents, person.tier, sc) });
   }
-  const team = (await db.prepare('SELECT id, name, tier, admin FROM people WHERE org=? ORDER BY created').bind(person.org).all()).results;
+  const team = (await db.prepare('SELECT id, name, tier, admin FROM people WHERE org=? AND separated IS NULL ORDER BY created').bind(person.org).all()).results;
   const today = day(now);
   const reviewed = (await db.prepare('SELECT target FROM peer WHERE author=? AND day=?').bind(person.id, today).all()).results.map((r) => r.target);
   const ratings = (await db.prepare('SELECT visit, brand, stars, note, status, created FROM ratings WHERE person=? ORDER BY created DESC LIMIT 30').bind(person.id).all()).results;
   const peers = (await db.prepare('SELECT stars, note, day FROM peer WHERE target=? ORDER BY created DESC LIMIT 30').bind(person.id).all()).results;
+  // Strikes are never anonymous to the person: they see each written reason, who gave it and who confirmed it.
+  const myStrikes = (await db.prepare('SELECT s.id, s.reason, s.status, s.created, s.counted_at, a.name by_name, c.name confirmed_name FROM strikes s JOIN people a ON a.id=s.by_person LEFT JOIN people c ON c.id=s.confirmed_by WHERE s.person=? ORDER BY s.created').bind(person.id).all()).results;
+  const toConfirm = person.separated ? [] : (await db.prepare("SELECT s.id, s.reason, s.created, t.name person_name, a.name by_name FROM strikes s JOIN people t ON t.id=s.person JOIN people a ON a.id=s.by_person WHERE s.org=? AND s.status='pending' AND s.person<>? AND s.by_person<>? AND t.separated IS NULL ORDER BY s.created").bind(person.org, person.id, person.id).all()).results;
+  const teamStrikes = (await db.prepare("SELECT s.person, COUNT(*) n FROM strikes s WHERE s.org=? AND s.status='counted' GROUP BY s.person").bind(person.org).all()).results;
   return {
     me: { id: person.id, name: person.name, tier: person.tier, tierName: TIERS[person.tier].name, shares: TIERS[person.tier].shares, admin: !!person.admin, payout: person.payout_mode, payoutAddr: person.payout_addr, joined: person.created },
     org: { name: org.name, shareCents: org.share_cents, test: true },
+    strikes: myStrikes, strikesOut: STRIKES_OUT, toConfirm, teamStrikes,
+    separated: person.separated ? { at: person.separated, rehireAfter: person.rehire_after, finalPayDue: person.final_pay_due } : null,
     score: s, todayCents: bonusCents(org.share_cents, person.tier, s.score), days, team, reviewedToday: reviewed, ratings, peers,
     tiers: TIERS,
   };
@@ -195,6 +201,27 @@ async function chain(request, path) {
   return new Response(await r.text(), { status: r.status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 }
 
+// ---------- Strikes (Builder standard): 3 strikes and you leave, barred from every Paywell team for a year ----------
+const STRIKES_OUT = 3;
+const BAR_MS = 365 * 864e5;
+const barText = (until) => 'This device belongs to someone who left a Paywell team after 3 strikes. They can join any Paywell team again after ' + new Date(until).toISOString().slice(0, 10) + '.';
+const active = (db, id, org) => db.prepare('SELECT id, name FROM people WHERE id=? AND org=? AND separated IS NULL').bind(id, org).first();
+// After every counted strike: at 3, the person is separated right away, every BioLock key they hold is barred on all
+// Paywell teams for a year, and their final pay is due now (sent on time, as the law requires).
+async function checkStrikes(db, person) {
+  const n = await db.prepare("SELECT COUNT(*) n FROM strikes WHERE person=? AND status='counted'").bind(person).first();
+  if (n.n < STRIKES_OUT) return false;
+  const who = await db.prepare('SELECT id, name, separated FROM people WHERE id=?').bind(person).first();
+  if (!who || who.separated) return false;
+  const now = Date.now(), until = now + BAR_MS;
+  const creds = (await db.prepare('SELECT id FROM creds WHERE person=?').bind(person).all()).results;
+  await db.batch([
+    db.prepare('UPDATE people SET separated=?, rehire_after=?, final_pay_due=? WHERE id=?').bind(now, until, now, person),
+    ...creds.map((c) => db.prepare('INSERT OR REPLACE INTO bars (cred, person, name, until, created) VALUES (?,?,?,?,?)').bind(c.id, person, who.name, until, now)),
+  ]);
+  return true;
+}
+
 // ---------- Routes ----------
 export async function appApi(request, env, path) {
   if (path.startsWith('/api/chain/')) return chain(request, path);
@@ -209,7 +236,10 @@ export async function appApi(request, env, path) {
       if (await limited(db, request, 'chal', 60, 6e5)) return json({ error: 'Too many tries. Wait a few minutes.' }, 429);
       const id = rid(32);
       await db.prepare('INSERT INTO chal (id, exp) VALUES (?,?)').bind(id, Date.now() + 3e5).run();
-      return json({ challenge: id, rpId: RP_ID });
+      // Keys of people under a one-year bar (3 strikes) on any Paywell team. The browser refuses to make a new
+      // account on a device that holds one of them (WebAuthn excludeCredentials).
+      const barred = (await db.prepare('SELECT cred FROM bars WHERE until>? ORDER BY created DESC LIMIT 500').bind(Date.now()).all()).results.map((r) => r.cred);
+      return json({ challenge: id, rpId: RP_ID, barred });
     }
     // What a setup link is for (team name, the person's name).
     if (path === '/api/app/setup' && method === 'POST') {
@@ -228,6 +258,8 @@ export async function appApi(request, env, path) {
       if (!a.up || !a.uv) throw new Error('Face, fingerprint or screen lock is needed.');
       const jwk = coseToJwk(a.cose);
       const credId = b64u(a.credId);
+      const bar = await db.prepare('SELECT until FROM bars WHERE cred=? AND until>?').bind(credId, Date.now()).first();
+      if (bar) throw new Error(barText(bar.until));
       let org, name, tier = 1, admin = 0, setupToken = null;
       if (b.setup) {
         setupToken = clean(b.setup, 64);
@@ -266,6 +298,7 @@ export async function appApi(request, env, path) {
     if (!p) return json({ error: 'signed out' }, 401);
 
     if (path === '/api/app/me' && method === 'GET') return json(await summary(db, p));
+    if (p.separated && path !== '/api/app/payout') return json({ error: 'You’re no longer on this team. Your final pay is still sent on time.' }, 403);
 
     // Where the daily bonus goes. Changing it needs a fresh BioLock key check.
     if (path === '/api/app/payout' && method === 'POST') {
@@ -292,6 +325,8 @@ export async function appApi(request, env, path) {
       if (!p.admin) throw new Error('Only the person who started the team can add people.');
       const name = clean(b.name, 40); const tier = [1, 2, 3].includes(Number(b.tier)) ? Number(b.tier) : 1;
       if (!name) throw new Error('Add their first name.');
+      const here = await db.prepare('SELECT rehire_after FROM people WHERE org=? AND lower(name)=lower(?) AND rehire_after>? LIMIT 1').bind(p.org, name, Date.now()).first();
+      if (here && !b.notThem) throw new Error('Someone named ' + name + ' left this team after 3 strikes and can rejoin after ' + new Date(here.rehire_after).toISOString().slice(0, 10) + '. If this is a different person, check “This is someone else” and try again.');
       const n = await db.prepare('SELECT COUNT(*) n FROM people WHERE org=?').bind(p.org).first();
       if (n.n >= 50) throw new Error('Test teams can have up to 50 people.');
       const token = rid(18);
@@ -318,10 +353,43 @@ export async function appApi(request, env, path) {
       const target = clean(b.person, 20), stars = Number(b.stars);
       if (target === p.id) throw new Error('You can’t review yourself.');
       if (!Number.isInteger(stars) || stars < 1 || stars > 5) throw new Error('Pick 1 to 5 stars.');
-      const t = await db.prepare('SELECT id FROM people WHERE id=? AND org=?').bind(target, p.org).first();
+      const t = await active(db, target, p.org);
       if (!t) throw new Error('They’re not on your team.');
       const r = await db.prepare('INSERT OR IGNORE INTO peer (author, target, day, stars, note, created) VALUES (?,?,?,?,?,?)').bind(p.id, target, day(Date.now()), stars, clean(b.note, 500), Date.now()).run();
       if (!r.meta.changes) throw new Error('You already reviewed them today.');
+      return json({ ok: true });
+    }
+    // Give a strike: any teammate, with a written reason the person will read. It counts once another teammate
+    // (not the person, not the one who gave it) confirms it. On teams of two, it counts right away.
+    if (path === '/api/app/strike' && method === 'POST') {
+      const target = clean(b.person, 20), reason = clean(b.reason, 1000);
+      if (target === p.id) throw new Error('You can’t give yourself a strike.');
+      if (reason.length < 20) throw new Error('Write the reason in a full sentence or two. They will read it.');
+      if (await limited(db, request, 'strike:' + p.id, 10, 864e5)) throw new Error('That’s a lot of strikes for one day. Try again tomorrow.');
+      const t = await active(db, target, p.org);
+      if (!t) throw new Error('They’re not on your team.');
+      const dup = await db.prepare("SELECT id FROM strikes WHERE person=? AND by_person=? AND status='pending'").bind(target, p.id).first();
+      if (dup) throw new Error('You already have a strike for them waiting to be confirmed.');
+      const n = await db.prepare('SELECT COUNT(*) n FROM people WHERE org=? AND separated IS NULL').bind(p.org).first();
+      const now = Date.now(), now2 = n.n < 3;
+      await db.prepare('INSERT INTO strikes (id, org, person, by_person, reason, status, confirmed_by, created, counted_at) VALUES (?,?,?,?,?,?,?,?,?)').bind('k-' + rid(9), p.org, target, p.id, reason, now2 ? 'counted' : 'pending', null, now, now2 ? now : null).run();
+      const out = now2 ? await checkStrikes(db, target) : false;
+      return json({ ok: true, counted: now2, separated: out });
+    }
+    if (path === '/api/app/strike/confirm' && method === 'POST') {
+      const k = await db.prepare("SELECT * FROM strikes WHERE id=? AND org=? AND status='pending'").bind(clean(b.id, 20), p.org).first();
+      if (!k) throw new Error('That strike was already handled.');
+      if (k.person === p.id || k.by_person === p.id) throw new Error('Another teammate has to confirm this one.');
+      if (!(await active(db, k.person, p.org))) throw new Error('They’re no longer on the team.');
+      await db.prepare("UPDATE strikes SET status='counted', confirmed_by=?, counted_at=? WHERE id=?").bind(p.id, Date.now(), k.id).run();
+      return json({ ok: true, separated: await checkStrikes(db, k.person) });
+    }
+    // Turn down a strike you don't agree with: it's removed and never counts.
+    if (path === '/api/app/strike/decline' && method === 'POST') {
+      const k = await db.prepare("SELECT * FROM strikes WHERE id=? AND org=? AND status='pending'").bind(clean(b.id, 20), p.org).first();
+      if (!k) throw new Error('That strike was already handled.');
+      if (k.person === p.id || k.by_person === p.id) throw new Error('Another teammate has to decide this one.');
+      await db.prepare("UPDATE strikes SET status='declined', confirmed_by=?, counted_at=? WHERE id=?").bind(p.id, Date.now(), k.id).run();
       return json({ ok: true });
     }
     // Team chat: channels per team, newest 100 messages, polled by the app.
