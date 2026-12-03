@@ -296,7 +296,7 @@ SITES['cyclical.systems'] = dict(
   ])
 
 SITES['cypressinbloom.com'] = dict(
-  intro="Cypress is a planned Seattle storefront built around medical patients. It is not open. Here is the public research and law we are studying. This is not medical advice; talk with your doctor.",
+  intro="Cypress is a planned Seattle storefront built around medical patients. It is not open. Here is the public research and law we are studying.",
   items=[
     ("The health effects of cannabis and cannabinoids", "National Academies of Sciences, Engineering, and Medicine", "2017", "https://www.nationalacademies.org/news/2017/01/health-effects-of-marijuana-and-cannabis-derived-products-presented-in-new-report",
      "A review of more than 10,000 studies found good evidence that cannabis or cannabinoids can help with chronic pain in adults, nausea from chemotherapy and muscle spasms in multiple sclerosis. It also found evidence of real risks, including car crashes and psychosis in some people."),
