@@ -1,5 +1,6 @@
 """Builds sipwell.ai. Run `python3 tools/sites-gen/sipwell.py`, then `python3 tools/research-gen/build.py sipwell.ai`,
-`python3 tools/careers-template/apply.py sipwell.ai`, `python3 tools/no-brands/sweep.py sipwell.ai`, push main.
+`python3 tools/careers-template/apply.py sipwell.ai`, `python3 tools/no-brands/sweep.py sipwell.ai`,
+then `python3 tools/sites-gen/sipwell-catalog.py` before pushing main.
 
 Sipwell (Brad 2026-12-03): healthy drinks, sold at our grocery store and anywhere. Made in Bradenton, Florida
 (manufacturing = Bradenton). Site says "grocery stores, shops and cafes" (independent-brand rule: no other brand named).
