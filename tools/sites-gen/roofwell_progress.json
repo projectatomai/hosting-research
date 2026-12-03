@@ -10,8 +10,8 @@
   [
    "done",
    "Dec 2, 2026",
-   "Research Florida's roofing rules and the FORTIFIED Roof standard",
-   "We read Florida's contractor rules, the FORTIFIED Home standard, and Washington's contractor rules. Sources are linked at the bottom."
+   "Research Florida's roofing, electrical and solar rules",
+   "We read Florida's contractor rules, the FORTIFIED Home standard, the state's net metering rule, and Washington's contractor rules. Sources are linked at the bottom."
   ],
   [
    "now",
@@ -22,8 +22,8 @@
   [
    "now",
    "Started Dec 2, 2026",
-   "Bring a state-licensed qualifier onto the team",
-   "In Florida, a state-certified contractor must qualify the company, so we qualify through a Certified Roofing Contractor. Getting your own license takes about four years of trade experience (at least one as a foreman, with college credit able to replace some), two state exams (trade knowledge, plus finance and law), a credit check or a finance course, fingerprints, and proof of insurance."
+   "Bring state-licensed qualifiers onto the team",
+   "A solar roof is both a roof and an electrical system, so Roofwell qualifies through two state-certified contractors: a Certified Roofing Contractor and a Certified Electrical Contractor. Getting either license yourself takes years of trade experience, state exams, a credit check or finance course, fingerprints, and proof of insurance."
   ],
   [
    "todo",
@@ -35,22 +35,22 @@
    "todo",
    "",
    "Train the crew",
-   "Every roofer completes OSHA 10 for construction and our fall-protection training, and crew leads take OSHA 30. Our lead roofers complete FORTIFIED Roof training, so every new roof we build can earn a FORTIFIED designation."
+   "Every installer completes OSHA 10 for construction and our fall-protection training, and crew leads take OSHA 30. Crews train on our solar roof and battery methods, and our lead roofers complete FORTIFIED Roof training, so the deck under every solar roof can earn a FORTIFIED designation."
   ],
   [
    "todo",
    "",
-   "First roof, inspected",
-   "Pull the permit, build the roof to our hurricane method, pass the local inspections, and send the photos for the home's FORTIFIED evaluation."
+   "First solar roof, inspected",
+   "Pull the building and electrical permits, install the roof to our methods, pass the local inspections, and get the utility's approval to turn it on."
   ],
   [
    "todo",
    "",
    "Open for jobs",
-   "Start booking roofs and repairs in Bradenton. We'll say so here and on our home page the day we do."
+   "Start booking solar roof installs in Bradenton. We'll say so here and on our home page the day we do."
   ]
  ],
- "timeline": "Our rough estimate, from today: forming the company takes one to two weeks. Licensing through an existing licensed qualifier takes one to three months in Florida. Training runs alongside. A realistic total is two to four months. Getting a license from scratch, without an experienced qualifier, takes years.",
+ "timeline": "Our rough estimate, from today: forming the company takes one to two weeks. Licensing through existing licensed qualifiers takes one to three months in Florida. Training runs alongside. A realistic total is two to four months. Getting a license from scratch, without experienced qualifiers, takes years.",
  "washington": "If we open in the Seattle area, the state steps change. Register as a contractor with the Department of Labor and Industries (L&I), which needs a state tax account (UBI), a surety bond and liability insurance.",
  "sources": [
   [
@@ -60,10 +60,22 @@
    "Florida's construction licensing home, including the Certified Roofing Contractor license."
   ],
   [
+   "Certified Electrical Contractor",
+   "Florida DBPR",
+   "https://www2.myfloridalicense.com/electrical-contractors-licensing-board/",
+   "Florida's licensing board for electrical contractors, who must qualify the electrical side of every solar install."
+  ],
+  [
    "Florida Statutes, Chapter 489",
    "Florida Legislature",
    "https://flsenate.gov/Laws/Statutes/2025/Chapter489/All",
    "The law that defines contractor license types, including roofing."
+  ],
+  [
+   "Rule 25-6.065, Florida Administrative Code",
+   "Florida Public Service Commission",
+   "https://www.flrules.org/gateway/ruleNo.asp?id=25-6.065",
+   "Florida's net metering rule: how customer solar connects to the big utilities and how power sent to the grid is credited."
   ],
   [
    "Register as a contractor",

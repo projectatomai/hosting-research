@@ -5,9 +5,10 @@ Images: domain-sites/roofwell.ai/img/*.webp from tools/sites-gen/gen.py roofwell
 Opening path: tools/sites-gen/roofwell_progress.json -> /progress/ (edit the JSON, re-run).
 Shell, CSS, fair pay and careers come from grove.py (the shared multi-page template).
 
-Roofwell: our roofing company in Bradenton, Florida. Regular roofs (shingle, metal, tile),
-repairs and storm hardening. Roofs only: no outside products or partner programs (Brad 2026-12-03).
-Honest: not booking yet. /solar-roof/ and /powerwall/ are redirect stubs to /roofing/."""
+Roofwell (Brad 2026-12-03): installs Sunlaid solar roof systems in Bradenton, Florida, and nothing else.
+No general roofing, no other products, no Tesla. Repairs only on roofs Roofwell installed.
+Honest: not booking yet; Sunlaid designs are in testing (50-year goal is a design target).
+/roofing/ and /powerwall/ are redirect stubs to /solar-roof/."""
 import html as _html, json, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -34,15 +35,17 @@ def img(name, alt, prio=False):
 S = dict(domain="roofwell.ai", name="Roofwell", icon=ICON,
     c=dict(bg="#f7f5f0", fg="#17212b", mut="#55606b", card="#ffffff", line="#e3ded3", a="#23364a", aT="#ffffff", soft="#ece7dc",
            dbg="#0f151c", dfg="#eef0f2", dmut="#a7b0ba", dcard="#17202a", dline="#26313d", da="#f0a23b", daT="#10161d", dsoft="#1c2631"),
-    nav=[("/roofing/", "Roofing"), ("/progress/", "Progress"), ("/designs/", "Open methods")],
-    desc="Roofwell is a roofing company in Bradenton, Florida: new roofs, repairs and storm hardening, built to the strongest standards.",
-    careers=("We're building a roofing team in Bradenton, Florida: roofers and crew leads, roof repair technicians, "
-             "roof inspectors, estimators, schedulers, and people who keep trucks, tools and materials moving. "
-             "We're looking for sharp roofers who want to do more than roof. We roof October through May; in the four hottest months, June through September, the same crew works indoors on sales, estimates, planning, training and growing Roofwell, with the same pay. "
-             "Open now: a Florida Certified Roofing Contractor to qualify our company with the state. "
+    nav=[("/solar-roof/", "Solar roof"), ("/progress/", "Progress"), ("/designs/", "Open methods")],
+    desc="Roofwell installs Sunlaid solar roofs in Bradenton, Florida: the whole roof system, solar shingles and battery array, and cares for every roof it installs.",
+    careers=("We're building a solar roof install team in Bradenton, Florida: roofers and crew leads, electricians, battery installers, "
+             "site surveyors, schedulers, and people who keep trucks, tools and materials moving. "
+             "We're looking for sharp roofers who want to do more than roof. We install October through May; in the four hottest months, June through September, the same crew works indoors on sales, site surveys, planning, training and growing Roofwell, with the same pay. "
+             "Open now: a Florida Certified Roofing Contractor and a Florida Certified Electrical Contractor to qualify our company with the state. "
              "Tell us what you do and how we can reach you."))
 
-PRE = ('<p class="notice"><b>Getting ready.</b> Roofwell is forming in Bradenton, Florida, and is not booking jobs yet. '
+SUNLAID = '<a href="https://sunlaid.com/" rel="noopener">Sunlaid</a>'
+
+PRE = ('<p class="notice"><b>Getting ready.</b> Roofwell is forming in Bradenton, Florida, and is not booking installs yet. '
        '</p>')
 TM = ''
 
@@ -78,85 +81,84 @@ OUT = os.path.join(ROOT, S["domain"])
 
 # ---------------------------------------------------------------- home
 FEATS = [
-    ("Roofs built for hurricanes", "We build every new roof to the FORTIFIED Roof method: a sealed roof deck, ring-shank nails, stronger edges. It is the extra work that keeps water out when shingles blow off."),
-    ("Every kind of roof", "Shingle, standing-seam metal, concrete and clay tile, and low-slope roofs, installed by our own crews."),
-    ("Off the roof in summer", "We roof October through May. In the four hottest months our crews work indoors on sales, planning and training, with the same pay."),
-    ("Repairs that last", "Leaks, flashing, vents, soft decking and storm damage, fixed at the cause, with photos of what we found."),
+    ("One product, done right", "We install Sunlaid solar roofs and nothing else: the whole roof system, from the deck up, plus the battery array."),
+    ("Built for hurricanes", "Under every solar roof the deck is sealed and re-nailed to the FORTIFIED Roof method, so water stays out even in a storm."),
+    ("Solar is the roof", "Glass solar shingles sit on a custom waterproof underlayment. No racks bolted through an old roof."),
+    ("Power when the grid is down", "A battery array of stackable modules keeps the house running through outages. Add as many bays as the home needs."),
+    ("Off the roof in summer", "We install October through May. In the four hottest months our crews work indoors on sales, planning and training, with the same pay."),
+    ("We care for what we build", "We check and repair every roof we install, for its whole life. We don't repair roofs we didn't build."),
     ("Old roofs don't go to the landfill", "We send torn-off shingles and metal to recyclers wherever one is in reach."),
-    ("Open, all of it", "Our install methods, checklists and research are public domain. Any roofer can use them."),
+    ("Open, all of it", "Our install methods, checklists and research are public domain. Anyone can use them."),
 ]
 
 
 def home():
     fc = "".join(f'<div class="card"><h3>{esc(a)}</h3><p>{esc(b)}</p></div>' for a, b in FEATS)
-    body = f"""<section class="hero"><div><span class="eyebrow">Roofwell · Bradenton, Florida</span><h1>A roof that stays on.</h1>
-<p class="lede">We build new roofs, fix old ones and harden homes against storms. One crew, one roof, done right.</p>
-{PRE}<div class="btns"><a class="btn" href="/roofing/">Roofing</a><a class="btn ghost" href="/progress/">Our progress</a></div></div>
-{img("hero", "A roofing crew in safety harnesses finishing a new shingle roof on a Florida home at sunrise", True)}</section>
-<section class="sec"><h2>What we do</h2><p class="sub">A roof is the one part of a house that takes every storm head-on. We do two things, and we do them carefully.</p>
+    body = f"""<section class="hero"><div><span class="eyebrow">Roofwell · Bradenton, Florida</span><h1>A solar roof, installed right.</h1>
+<p class="lede">We install {SUNLAID} solar roofs in and around Bradenton: the whole roof system, solar shingles and battery array. It is the only thing we install, and we care for every roof we build.</p>
+{PRE}<div class="btns"><a class="btn" href="/solar-roof/">The solar roof</a><a class="btn ghost" href="/progress/">Our progress</a></div></div>
+{img("hero", "A roofing crew in safety harnesses finishing a new roof on a Florida home at sunrise", True)}</section>
+<section class="sec"><h2>What we do</h2><p class="sub">One product, installed carefully, and looked after for the life of the home.</p>
 <div class="tiles">
-<a class="d" href="/roofing/">{img("reroof", "Roofers laying underlayment over a sealed roof deck")}<div class="t"><h3>New roofs</h3><p>Shingle, metal and tile, built to the FORTIFIED Roof method.</p></div></a>
-<a class="d" href="/roofing/#repair">{img("repair", "A roofer replacing flashing around a vent on a shingle roof")}<div class="t"><h3>Repairs and storm hardening</h3><p>Leaks, storm damage, inspections and upgrades.</p></div></a>
+<a class="d" href="/solar-roof/">{img("solar-roof", "A Florida home with a sleek dark glass solar roof")}<div class="t"><h3>The whole roof system</h3><p>Sealed deck, our waterproof underlayment and glass solar shingles.</p></div></a>
+<a class="d" href="/solar-roof/#battery">{img("electrician", "An electrician wiring a battery system next to a home's main panel")}<div class="t"><h3>Battery array</h3><p>Stackable modules in bays, wired by licensed electricians.</p></div></a>
+<a class="d" href="/solar-roof/#care">{img("repair", "A roofer checking flashing on a roof")}<div class="t"><h3>Care for our roofs</h3><p>Checks and repairs for every roof we install, for life.</p></div></a>
 </div></section>
-<section class="sec"><h2>Why we exist</h2><p class="sub">Florida gets more hurricanes than any other state, and most storm damage to homes starts at the roof. Research by IBHS, the insurance industry's storm lab, shows that a few extra steps when a roof goes on, like sealing the deck, make a big difference to what is left after the storm.</p>
+<section class="sec"><h2>Why we exist</h2><p class="sub">Florida has more sun and more hurricanes than almost anywhere, and most storm damage to homes starts at the roof. A solar roof has to be a great roof first. Research by IBHS, the insurance industry's storm lab, shows that a few extra steps when a roof goes on, like sealing the deck, make a big difference to what is left after the storm.</p>
 <div class="cards">{fc}</div>
 {src(("FORTIFIED Roof", "https://fortifiedhome.org/roof/"), ("Sealed roof decks and storm damage (JLC)", "https://www.jlconline.com/how-to/how-fortified-roof-sealed-roof-decks-may-help-reduce-storm-damage/"))}</section>
-<section class="sec split"><div>{img("inspection", "A roof inspector photographing shingles and flashing on a Florida roof")}</div><div><h2>Photos first, then a plan</h2><p>Every job starts on the roof, not on the phone. We walk it, photograph every problem, check the deck from the attic and show you exactly what we saw. Then we tell you plainly whether you need a repair or a new roof.</p><a class="btn ghost" href="/roofing/">How we roof</a></div></section>
-<section class="sec split flip"><div>{img("training", "A roofing crew in a training session at a workbench with roofing materials")}</div><div><h2>Our path to opening, in public</h2><p>We post every step we take toward opening: forming the company, bringing a licensed qualifier onto the team, insurance, training and our first roof. Anyone can follow the same path.</p><a class="btn" href="/progress/">See our progress</a></div></section>
+<section class="sec split"><div>{img("inspection", "A roof inspector photographing shingles and flashing on a Florida roof")}</div><div><h2>A site survey first</h2><p>Every install starts on the roof, not on the phone. We walk it, check the deck from the attic, look at shade, pitch and the electrical panel, and show you exactly what we found before we plan your solar roof.</p><a class="btn ghost" href="/solar-roof/">How we install</a></div></section>
+<section class="sec split flip"><div>{img("training", "A roofing crew in a training session at a workbench with roofing materials")}</div><div><h2>Our path to opening, in public</h2><p>We post every step we take toward opening: forming the company, bringing licensed roofing and electrical qualifiers onto the team, insurance, training and our first solar roof. Anyone can follow the same path.</p><a class="btn" href="/progress/">See our progress</a></div></section>
 <section class="sec split" id="seasons"><div><h2>We take the hottest months off the roof</h2>
-<p>Florida roofs are dangerous in high summer: roof surfaces get far hotter than the air, and heat illness is a real risk for roofers. So we don't put crews on roofs during the four hottest months, June through September. We roof from October through May.</p>
-<p>Nobody is laid off. Our roofers aren't only roofers: in those months the same crew works indoors on everything else that grows Roofwell, like meeting homeowners, estimates and sales, planning next season's jobs, training and improving our methods, with the same hourly pay and daily bonus.</p>
-<p>Before June we check every roof we have built and finish open jobs, so homes go into summer ready.</p>
+<p>Florida roofs are dangerous in high summer: roof surfaces get far hotter than the air, and heat illness is a real risk for roofers. So we don't put crews on roofs during the four hottest months, June through September. We install from October through May.</p>
+<p>Nobody is laid off. Our installers aren't only installers: in those months the same crew works indoors on everything else that grows Roofwell, like meeting homeowners, estimates and sales, planning next season's installs, training and improving our methods, with the same hourly pay and daily bonus.</p>
+<p>Before June we check every roof we have installed and finish open jobs, so homes go into summer ready.</p>
 {src(("OSHA: heat exposure", "https://www.osha.gov/heat-exposure"))}</div>{img("team", "A roofing crew taking a shaded water break beside their truck")}</section>
 <section class="sec"><div class="band"><div><h2>Fair pay. No tipping.</h2><p>Everyone at Roofwell works part-time and is paid by the hour, with a Bitcoin bonus every day for great work, funded by us.</p><a class="btn" href="/fair-pay/">How our pay works</a></div>{img("crew", "A roofing crew working safely with harnesses and roof anchors")}</div></section>"""
-    write(os.path.join(OUT, "index.html"), pg("Roofwell | Roofing in Bradenton, Florida", S["desc"], body, "/"))
+    write(os.path.join(OUT, "index.html"), pg("Roofwell | Solar roofs in Bradenton, Florida", S["desc"], body, "/"))
 
 
-# ---------------------------------------------------------------- roofing
-def roofing():
-    body = f"""<section class="hero"><div><span class="eyebrow">Roofing</span><h1 class="sm">New roofs, repairs and storm hardening</h1>
-<p class="lede">Shingle, metal, tile and low-slope roofs for homes in and around Bradenton. Every new roof is built to the FORTIFIED Roof method, with permits and inspections every time.</p>{PRE}
-<div class="jump"><a href="#new">New roofs</a><a href="#types">Roof types</a><a href="#repair">Repairs</a><a href="#storm">Storm hardening</a><a href="#rules">Florida rules</a></div></div>
-{img("reroof", "Roofers laying underlayment over a sealed roof deck", True)}</section>
-<section class="sec split" id="new"><div>{img("deck", "Close-up of taped seams on plywood roof sheathing and ring-shank nails")}</div><div><h2>How we build a new roof</h2>
-<p>A roof fails at its weakest point, usually the edges, the seams in the deck, or the nails. So that is where we spend the extra time.</p>
-<ul class="ticks" style="grid-template-columns:1fr"><li>Tear off to the deck and replace any soft or rotten wood</li><li>Re-nail the deck with ring-shank nails at a tight spacing</li><li>Seal every deck seam, so water stays out even if the roof covering blows off</li><li>Drip edge and starter strips sealed at every edge</li><li>Underlayment and flashing installed to the maker's high-wind instructions</li><li>Permit, inspections and photos of every layer before it is covered</li></ul>
-{src(("2025 FORTIFIED Home Standard", "https://fortifiedhome.org/wp-content/uploads/2025-FORTIFIED-Home-Standard.pdf"), ("IBHS: Florida codes and FORTIFIED", "https://ibhs.org/wp-content/uploads/member_docs/fl-codes-and-fortified.pdf"))}</div></section>
-<section class="sec" id="types"><h2>Roof types we install</h2><div class="tiles">
-<div class="d">{img("shingle", "A new architectural shingle roof on a Florida ranch home")}<div class="t"><h3>Shingle</h3><p>High-wind rated architectural shingles. Quick to install and easy to repair.</p></div></div>
-<div class="d">{img("metal", "A standing-seam metal roof on a coastal Florida home")}<div class="t"><h3>Standing-seam metal</h3><p>Hidden fasteners and a long life.</p></div></div>
-<div class="d">{img("tile", "A concrete tile roof on a Florida home with palm trees")}<div class="t"><h3>Concrete and clay tile</h3><p>Heavy and long-lived, set with foam or fasteners to the maker's wind rules.</p></div></div>
-</div></section>
-<section class="sec split flip" id="repair"><div>{img("repair", "A roofer replacing flashing around a vent on a shingle roof")}</div><div><h2>Repairs</h2>
-<p>Most leaks start at flashing, vents, valleys or a few lifted shingles, not in the middle of the roof. We find the cause, show you a photo of it, and fix that, not just the stain on the ceiling.</p>
-<ul class="ticks" style="grid-template-columns:1fr"><li>Leaks, flashing, valleys, vents and skylights</li><li>Missing or lifted shingles and cracked tiles</li><li>Soft deck sections</li><li>After-storm checks with photos you can send your insurer</li><li>Emergency tarping after a storm, October through May</li></ul></div></section>
-<section class="sec" id="storm"><h2>Storm hardening</h2><p class="sub">The upgrades that do the most for a roof in a hurricane, and that Florida insurers ask about.</p><div class="cards">
-<div class="card"><h3>Sealed roof deck</h3><p>A secondary water barrier that keeps rain out if the roof covering is torn away.</p></div>
-<div class="card"><h3>Stronger roof-to-wall ties</h3><p>Hurricane clips and straps that hold the roof onto the walls.</p></div>
-<div class="card"><h3>Edges that stay put</h3><p>Sealed drip edge and starter strips, where wind lifts a roof first.</p></div>
-<div class="card"><h3>Wind mitigation paperwork</h3><p>We document every upgrade so an inspector can fill out Florida's wind mitigation form, which insurers use for discounts.</p></div>
-</div>
-{src(("Florida OIR wind mitigation resources", "https://floir.gov/consumers/wind-mitigation-resources"), ("My Safe Florida Home (s. 215.5586, F.S.)", "https://www.flsenate.gov/Laws/Statutes/2025/215.5586"), ("Premium discounts for hurricane loss mitigation (Florida CFO)", "https://www.myfloridacfo.com/docs-sf/consumer-services-libraries/consumerservices-documents/understanding-coverage/consumer-guides/premium-discounts-for-hurricane-loss-mitigation.pdf?sfvrsn=cf7d1fb8_15"))}</section>
-<section class="sec split" id="rules"><div><h2>Florida rules, plainly</h2>
-<p>Roofing in Florida takes a state roofing license and a permit for each re-roof. Since 2022, if a roof built to the 2007 Florida Building Code or later is damaged, only the damaged part has to be brought up to today's code, not the whole roof.</p>
-<p>Florida also asks for some storm upgrades during a re-roof, like a secondary water barrier on many homes. We handle the permit, the upgrades and the inspections.</p>
-{src(("Florida Statutes, Chapter 489", "https://flsenate.gov/Laws/Statutes/2025/Chapter489/All"), ("s. 553.844, F.S.", "https://www.flsenate.gov/Laws/Statutes/2025/553.844"), ("Re-roof inspections (Hillsborough County)", "https://hcfl.gov/businesses/hillsgovhub/submittal-requirements-and-checklists/miscellaneous-checklists-and-submittal-requirements/re-roof-inspection-information"))}</div>{img("crew", "A roofing crew working safely with harnesses and roof anchors")}</section>
-<section class="sec"><h2>Questions</h2>
-<details><summary>Can I book a roof today?</summary><p>Not yet. We are forming the company and bringing a state-certified roofing contractor onto the team. We will open for jobs once we are licensed and insured.</p></details>
-<details><summary>Do you roof in the summer?</summary><p>No. We don't put crews on roofs in June, July, August or September, the four hottest months. In those months our roofers work indoors on sales, planning and training instead. We roof October through May.</p></details>
-<details><summary>Repair or replace?</summary><p>If the deck is sound and the damage is limited, a repair is usually right. We show you photos and tell you plainly which one we would choose for our own home.</p></details>
-<details><summary>What happens to my old roof?</summary><p>Where a shingle recycler is within reach, torn-off shingles go there to be made into paving instead of a landfill. Metal always goes to scrap recycling.</p></details></section>"""
-    write(os.path.join(OUT, "roofing", "index.html"), pg("Roofing | Roofwell", "Roofwell builds new shingle, metal and tile roofs to the FORTIFIED Roof method, fixes leaks and storm damage, and hardens Florida homes against hurricanes.", body, "/roofing/"))
-
-
-# ---------------------------------------------------------------- old solar pages (redirects)
-def stub(path):
-    to = "/roofing/"
-    write(os.path.join(OUT, path, "index.html"), f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Roofing | Roofwell</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="https://roofwell.ai{to}"></head><body><p><a href="{to}">Roofing</a></p></body></html>\n')
-
-
+# ---------------------------------------------------------------- solar roof (the one product)
 def solar_roof():
-    stub("solar-roof")
+    body = f"""<section class="hero"><div><span class="eyebrow">Solar roof</span><h1 class="sm">The whole roof, and it makes power</h1>
+<p class="lede">We install {SUNLAID} solar roofs: a complete new roof in which glass solar shingles sit on a custom waterproof underlayment, with a battery array to keep the house running. It is the only thing we install.</p>{PRE}
+<div class="jump"><a href="#layers">The layers</a><a href="#install">How we install</a><a href="#battery">Battery array</a><a href="#care">Care</a><a href="#rules">Florida rules</a></div></div>
+{img("solar-roof", "A Florida home with a sleek dark glass solar roof at golden hour", True)}</section>
+<section class="sec" id="layers"><h2>Three layers, one roof</h2><p class="sub">A solar roof is a roof first. It has to keep out the same Florida rain and wind as any other roof.</p><div class="cards">
+<div class="card"><h3>1. A sealed, re-nailed deck</h3><p>We tear off to the deck, replace soft wood, re-nail with ring-shank nails and seal every seam, following the FORTIFIED Roof method.</p></div>
+<div class="card"><h3>2. Custom waterproof underlayment</h3><p>A full waterproof layer made for this roof system, so water stays out even if a shingle is ever damaged.</p></div>
+<div class="card"><h3>3. Glass solar shingles</h3><p>Solar shingles make power across the roof. Matching shingles without solar cover the rest, so it looks like one surface.</p></div>
+</div><p class="src">Both layers are designed to last 50 years. That is a design goal, not yet proven; long-term aging tests come first.</p>
+{src(("2025 FORTIFIED Home Standard", "https://fortifiedhome.org/wp-content/uploads/2025-FORTIFIED-Home-Standard.pdf"), ("FORTIFIED Roof", "https://fortifiedhome.org/roof/"))}</section>
+<section class="sec split" id="install"><div>{img("solar-install", "Roofers installing glass solar roof shingles on a sloped roof")}</div><div><h2>How we install</h2>
+<ul class="ticks" style="grid-template-columns:1fr"><li>Site survey: roof shape, pitch, shade, deck and the main electrical panel</li><li>Design and permits for the roof and the electrical work</li><li>Tear-off and a hurricane-ready deck, photographed layer by layer</li><li>Underlayment, then solar and matching shingles, with flashing at every edge and opening</li><li>Wiring and battery array installed by licensed electricians</li><li>Building and electrical inspections, then the utility connection</li></ul>
+{src(("Florida Statutes, Chapter 489", "https://flsenate.gov/Laws/Statutes/2025/Chapter489/All"), ("s. 553.844, F.S.", "https://www.flsenate.gov/Laws/Statutes/2025/553.844"))}</div></section>
+<section class="sec split flip" id="battery"><div>{img("electrician", "An electrician wiring a battery system next to a home's main panel")}</div><div><h2>Battery array</h2>
+<p>The battery is an array, not a single box: bays that each hold four battery modules. Homes add as many bays as they need. It stores what the roof makes at noon for the evening, and keeps the lights, fridge and fans on when the grid goes down.</p>
+<p>A battery ties into the main electrical panel, so in Florida it needs a state-licensed electrical contractor, a permit and an inspection. We place it away from flood level, direct sun and car paths.</p></div></section>
+<section class="sec split" id="care"><div>{img("repair", "A roofer checking flashing on a roof")}</div><div><h2>Care, for the life of the roof</h2>
+<p>We check and repair every roof we install, for as long as it is on the house: after big storms, when a shingle or module needs replacing, or when something leaks. Every visit starts with photos of what we found.</p>
+<p>We only repair roofs we installed. We don't do other roofing or other repairs.</p></div></section>
+<section class="sec split flip" id="rules"><div>{img("meter", "An electrician checking a home's electrical panel and utility meter")}</div><div><h2>Selling power back</h2>
+<p>In Florida, the big utilities connect home solar under the state's net metering rule. Power you send to the grid is credited on your bill, and the utility checks the system before it is turned on.</p>
+<p>The federal tax credit for home solar and batteries ended for systems paid for after December 31, 2025, so we never count on it.</p>
+{src(("Rule 25-6.065, F.A.C.", "https://www.flrules.org/gateway/ruleNo.asp?id=25-6.065"), ("26 U.S.C. 25D", "https://uscode.house.gov/us/usc/t26/s25D/"))}</div></section>
+<section class="sec"><h2>Questions</h2>
+<details><summary>Can I book a solar roof today?</summary><p>Not yet. We are forming the company and bringing state-certified roofing and electrical contractors onto the team. We will open once we are licensed and insured.</p></details>
+<details><summary>Do you do regular roofs or repairs?</summary><p>No. We only install solar roofs, and we only repair the roofs we installed.</p></details>
+<details><summary>Do you install in the summer?</summary><p>No. We don't put crews on roofs in June, July, August or September, the four hottest months. In those months our crew works indoors on sales, site surveys, planning and training. We install October through May.</p></details>
+<details><summary>Can my roof take a solar roof?</summary><p>It depends on the roof's shape, pitch, shade and structure. A site survey answers that.</p></details>
+<details><summary>What happens to my old roof?</summary><p>Where a shingle recycler is within reach, torn-off shingles go there to be made into paving instead of a landfill. Metal always goes to scrap recycling.</p></details></section>"""
+    write(os.path.join(OUT, "solar-roof", "index.html"), pg("Solar roof | Roofwell", "How Roofwell installs Sunlaid solar roofs in Bradenton, Florida: a hurricane-ready deck, waterproof underlayment, glass solar shingles and a battery array, cared for for life.", body, "/solar-roof/"))
+
+
+# ---------------------------------------------------------------- old pages (redirects)
+def stub(path, to="/solar-roof/"):
+    write(os.path.join(OUT, path, "index.html"), f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Solar roof | Roofwell</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={to}"></head><body><p><a href="{to}">Solar roof</a></p></body></html>\n')
+
+
+def roofing():
+    stub("roofing")
 
 
 def powerwall():
@@ -180,7 +182,7 @@ def progress():
 <p class="lede">Roofwell is getting ready to open in Bradenton, Florida. We post every step here as it happens, and the whole plan is open so anyone can follow it.</p>
 <div class="pg-sum"><p><b>{done} of {len(steps)} steps done.</b>{(" Next up: " + esc(cur[2]) + ".") if cur else ""}</p><p>Updated {esc(D["updated"])}.</p></div></div></section>
 <section class="sec"><h2>The steps</h2><ol class="pg-list">{"".join(items)}</ol></section>
-<section class="sec"><div class="band"><div><h2>We're hiring a qualifier</h2><p>A Florida Certified Roofing Contractor, to qualify Roofwell with the state. Part-time, paid by the hour, with a daily Bitcoin bonus.</p><a class="btn" href="/careers/">Join our team</a></div>{img("crew", "A roofing crew working safely with harnesses and roof anchors")}</div></section>
+<section class="sec"><div class="band"><div><h2>We're hiring two qualifiers</h2><p>A Florida Certified Roofing Contractor and a Florida Certified Electrical Contractor, to qualify Roofwell with the state. Part-time, paid by the hour, with a daily Bitcoin bonus.</p><a class="btn" href="/careers/">Join our team</a></div>{img("crew", "A roofing crew working safely with harnesses and roof anchors")}</div></section>
 <section class="sec"><div class="prose"><h2>Timeline</h2><p>{esc(D["timeline"])}</p><h2>If we open in Washington</h2><p>{esc(D["washington"])}</p></div></section>
 <section class="sec"><h2>Sources</h2><p class="sub">Our summaries are public domain (<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0</a>): copy and share them freely. Each original source belongs to its authors. Nothing here is legal advice; rules change, so check each source before you act.</p>
 <ul class="rs">{srcs}</ul>{TM}</section>"""
@@ -190,25 +192,35 @@ def progress():
 # ---------------------------------------------------------------- open methods
 DESIGNS = [
     ("year", "team", "Our year: two seasons", "How we plan every year", [
-        "October through May: roofing season. Crews build and repair roofs, starting early on warm days.",
+        "October through May: install season. Crews install solar roofs and care for the roofs we installed, starting early on warm days.",
         "June through September, the four hottest months: no one works on a roof. Roof surfaces get far hotter than the air, heat illness is a top danger for roofers, afternoon storms stop work almost daily, and hot shingles scuff and tear underfoot.",
         "In May, before the break, we check every roof we built that year and finish every open job, so no house goes into summer half done.",
-        "In the summer months the same crew works indoors: meeting homeowners, booking fall inspections, estimates and sales, permits and scheduling, training and certifications (FORTIFIED, safety), truck and tool upkeep, and improving these methods.",
+        "In the summer months the same crew works indoors: meeting homeowners, site surveys and estimates, sales, permits and scheduling, training and certifications (FORTIFIED, safety), truck and tool upkeep, and improving these methods.",
         "Pay does not change: the same hourly wage and the same daily bonus all year. Nobody is laid off or sent home.",
         "Why it works: jobs booked in summer fill the roofing season from day one, crews come back rested and trained, and people who sell and plan the work understand it better than anyone.",
-        "Who we hire: sharp roofers who want to do more than roof. Everyone installs, sells, plans and learns."],
+        "Who we hire: sharp roofers and electricians who want to do more than one job. Everyone installs, sells, plans and learns."],
      "Check: a written plan each May for the summer work, and a booked schedule for October before the break ends.",
      [("OSHA: heat exposure", "https://www.osha.gov/heat-exposure"), ("OSHA: heat illness prevention", "https://www.osha.gov/heat/heat-index/heat-emergencies")]),
-    ("roof", "deck", "Our hurricane roof", "Every new roof", [
+    ("roof", "deck", "Our hurricane roof deck", "Under every solar roof", [
         "Tear off to the deck. Replace damaged sheathing with plywood or OSB of matching thickness.",
         "Re-nail the deck with 8d ring-shank nails at 6 inches on center, edges and field, per the FORTIFIED Roof method.",
         "Seal the deck: self-adhered tape over every sheathing joint with synthetic underlayment over it, or a full self-adhered membrane.",
         "Drip edge at eaves and rakes, fastened at tight spacing; starter strip with sealant at every edge.",
-        "Roof covering installed to the maker's high-wind instructions, with the nail count and placement it calls for.",
+        "Solar shingles, flashing and ridge installed to our high-wind instructions, with the fastener count and placement they call for.",
         "Photos of the deck, nailing, seal and edges before each layer is covered, kept with the home's records."],
      "Check: permit inspections at dry-in and final, plus our own photo checklist signed by the crew lead.",
      [("2025 FORTIFIED Home Standard", "https://fortifiedhome.org/wp-content/uploads/2025-FORTIFIED-Home-Standard.pdf"), ("FORTIFIED re-roofing checklist", "https://fortifiedhome.org/wp-content/uploads/re-roofing-checklist_high-wind-hail-2020.pdf")]),
-    ("repair", "repair", "Leak repair, cause first", "Every repair", [
+    ("install", "solar-install", "Solar roof and battery install", "Every solar roof", [
+        "Design first: roof plan, shade check, wire paths and the battery location, drawn and permitted before any work starts.",
+        "Build the sealed hurricane deck below, then the underlayment, then the solar shingles in rows from the eaves up.",
+        "Wire each row as it goes on; test every string before the next row covers it.",
+        "Rapid shutdown on every circuit, so firefighters can make the roof safe from the ground.",
+        "Battery array mounted in its bays, in a shaded, ventilated spot, with clearances from the electrical code and the battery maker.",
+        "Inspection by the local building department, then the utility's interconnection approval before the system turns on.",
+        "Walk the homeowner through the app, the shutoff and what to do in a storm."],
+     "Check: electrical and building inspections passed, the utility's permission to operate on file, and a full photo record of every layer.",
+     [("Rule 25-6.065, F.A.C.: net metering", "https://www.flrules.org/gateway/ruleNo.asp?id=25-6.065"), ("Florida Statutes, Chapter 489", "https://flsenate.gov/Laws/Statutes/2025/Chapter489/All")]),
+    ("repair", "repair", "Leak repair, cause first", "Only on roofs we installed", [
         "Find the water path from the attic before going on the roof; mark stains, wet wood and daylight.",
         "On the roof, check flashing, pipe boots, valleys, skylights and fastener heads near the path.",
         "Photograph the cause before and after the fix.",
@@ -216,10 +228,10 @@ DESIGNS = [
         "Match materials, and seal laps to the maker's instructions."],
      "Check: a water test on the repaired area when it is safe to do one, and a follow-up after the next heavy rain.",
      [("OSHA: reducing falls during roof repair", "https://obis.osha.gov/Publications/reducing-falls-roof-repair-factsheet.html")]),
-    ("storm", "storm", "Storm prep and after-storm visits", "Hurricane season", [
-        "Before the season: check edges, flashing and loose tiles or shingles; clear gutters and debris.",
+    ("storm", "storm", "Storm prep and after-storm visits", "Our roofs, every hurricane season", [
+        "Before the season: check edges, flashing, shingle clips and wiring paths; clear gutters and debris.",
         "Before a storm: secure open work, never leave a deck unsealed overnight, tie down materials.",
-        "After a storm: check from the ground and the attic first, then the roof once it is safe.",
+        "After a storm: check the battery array and the app readings, then from the ground and the attic, then the roof once it is safe.",
         "Tarp openings the same day, fastened with battens, not just weights.",
         "Photos and notes the homeowner can send to their insurer."],
      "Check: every tarp logged with a date and a return visit.",
@@ -250,12 +262,12 @@ def designs():
         parts.append(f"""<section class="dz" id="{k}"><div class="split{flip}"><div>{img(im, title)}</div><div><span class="tag">{esc(who)}</span><h2>{esc(title)}</h2>
 <ul class="ticks">{lis}</ul><p>{esc(test)}</p>{src(*links)}</div></div></section>""")
     body = f"""<section class="hero" style="grid-template-columns:1fr"><div><span class="eyebrow">Open methods</span><h1 class="sm">How we build, in the open</h1>
-<p class="lede">These are the methods and checklists our crews follow, written so any roofer anywhere can use them. They are public domain: no license, no permission, no fee.</p>
-<p class="notice"><b>Methods, not advice.</b> Building codes, maker's instructions and your local building department always come first. Roofing work needs licenses and permits.</p>
+<p class="lede">These are the methods and checklists our crews follow, written so any installer anywhere can use them. They are public domain: no license, no permission, no fee.</p>
+<p class="notice"><b>Methods, not advice.</b> Building codes, maker's instructions and your local building department always come first. Roofing and electrical work need licenses and permits.</p>
 <div class="jump">{jump}</div></div></section>
 {''.join(parts)}
 <section class="sec"><h2>Build on it</h2><p class="sub">Use these, change them and share what you learn. Our methods and summaries are public domain (<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0</a>).</p><a class="btn" href="/research/">See the research</a></section>"""
-    write(os.path.join(OUT, "designs", "index.html"), pg("Open methods | Roofwell", "Roofwell's open roofing methods: our hurricane roof, leak repair, storm visits, crew safety and recycling old roofs. Public domain.", body, "/designs/"))
+    write(os.path.join(OUT, "designs", "index.html"), pg("Open methods | Roofwell", "Roofwell's open methods: the hurricane roof deck under every solar roof, solar roof and battery install, leak repair on our roofs, storm visits, crew safety and recycling old roofs. Public domain.", body, "/designs/"))
 
 
 # ---------------------------------------------------------------- shared pages

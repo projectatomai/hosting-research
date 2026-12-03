@@ -594,7 +594,7 @@ EARN = {
     'everbuilt.ai': 'Families buy an Everbuilt home the way they would any house. Because we make every part ourselves in one factory, with no middle layers and almost no waste, more of what they pay goes into the house. Parts and modules can be swapped or remade later, so a home keeps its value for a very long time.',
     'platewell.ai': 'Guests pay on our website, from their own phone, for meals in the dining room, drive-through pickups and delivery. No cash or cards change hands at the restaurant. Because one kitchen cooks for all three, and we grow our own food instead of buying through layers of distributors and apps, more of what guests pay goes to the food and to the people who make it.',
     'freeshift.ai': 'Each company we staff pays Freeshift an hourly rate for the hours our team works there. That rate covers wages, payroll taxes, workers\' compensation, the daily bonuses and health care, with a small margin to run the company. Team members never pay anything to join.',
-    'roofwell.ai': 'Homeowners pay for each new roof or repair. Roofs bring repeat work for the life of the home: checks and repairs. The summer months pay for themselves: the crew spends them booking and planning the jobs for October through May, so the roofing season starts full and nobody sits idle or gets laid off.',
+    'roofwell.ai': 'Homeowners pay for each solar roof we install. Every roof we install brings care work for the life of the home: checks and repairs on that roof. The summer months pay for themselves: the crew spends them booking and planning the installs for October through May, so the install season starts full and nobody sits idle or gets laid off.',
     'stormwell.ai': 'Homeowners pay for each shutter, window, door or garage door job. Protected openings bring repeat work: storm-season checks, shutter service and more openings over time.',
     'stridewell.ai': 'Stridewell plans to earn from each leg it builds and fits, and from service and parts over the life of the leg. Public and private health plans usually pay for prosthetic legs when a clinician shows they are needed.',
     'clothworks.ai': 'Clothworks sells its own clothes directly. Take-back returns become yarn for new clothes, which lowers what new material costs over time.',
@@ -642,20 +642,20 @@ for _d in PLANS:
 
 PLANS['roofwell.ai'] = dict(
     status='Getting ready. Roofwell is forming in Bradenton, Florida, and is not booking jobs yet.',
-    about=['Roofwell builds and repairs roofs in and around Bradenton, Florida: shingle, standing-seam metal, tile and low-slope roofs, plus storm hardening and after-storm repairs.',
-           'Every new roof is built to the FORTIFIED Roof method: a sealed roof deck, ring-shank nails and stronger edges. We post every step toward opening in the open.',
-           'Our year has two seasons. From October through May we roof. In June, July, August and September, the four hottest months, nobody goes on a roof. Why: roof surfaces in a Florida summer get far hotter than the air, heat illness is one of the biggest dangers roofers face, afternoon storms stop work almost daily, and hot shingles scuff and tear under boots. Rushed, overheated work makes worse roofs.',
-           'In those four months the same people work indoors on everything else that keeps Roofwell going: meeting homeowners, inspections booked for the fall, estimates and sales, permits and scheduling for next season, training (including FORTIFIED and safety courses), fixing up trucks and tools, and improving our open methods. Pay and daily bonuses do not change. That is why we hire sharp roofers who want to do more than roof: everyone sells, plans and learns, not just installs.'],
-    how=[('Inspect', 'Walk the roof and the attic, and photograph every problem.'),
-         ('Plan', 'Repair or replace, explained plainly with the photos.'),
-         ('Permit', 'Pull the permit and plan the storm upgrades Florida asks for.'),
-         ('Build', 'Tear off, seal the deck and install to our hurricane method.'),
-         ('Inspect again', 'Building inspections, plus our own photo checklist.'),
-         ('Care', 'Checks and repairs for the life of the roof, October through May.'),
+    about=['Roofwell installs Sunlaid solar roofs in and around Bradenton, Florida: the whole roof system, solar shingles and battery array. That is the only thing we install. We don\'t do other roofing, and we only repair roofs we installed.',
+           'Under every solar roof is a deck built to the FORTIFIED Roof method: sealed, ring-shank nailed, with stronger edges. We post every step toward opening in the open.',
+           'Our year has two seasons. From October through May we install. In June, July, August and September, the four hottest months, nobody goes on a roof. Why: roof surfaces in a Florida summer get far hotter than the air, heat illness is one of the biggest dangers roofers face, afternoon storms stop work almost daily, and hot shingles scuff and tear under boots. Rushed, overheated work makes worse roofs.',
+           'In those four months the same people work indoors on everything else that keeps Roofwell going: meeting homeowners, site surveys and estimates, sales, permits and scheduling for next season, training (including FORTIFIED and safety courses), fixing up trucks and tools, and improving our open methods. Pay and daily bonuses do not change. That is why we hire sharp roofers and electricians who want to do more than one job: everyone sells, plans and learns, not just installs.'],
+    how=[('Survey', 'Walk the roof and the attic, check shade and the electrical panel, and photograph everything.'),
+         ('Plan', 'Design the solar roof and battery array, explained plainly with the photos.'),
+         ('Permit', 'Pull the building and electrical permits, and apply to the utility to connect.'),
+         ('Install', 'Tear off, seal the deck, then lay the solar shingles and set the battery array.'),
+         ('Inspect', 'Building and electrical inspections, our own photo checklist, then the utility turns it on.'),
+         ('Care', 'Checks and repairs for the life of every roof we installed, October through May.'),
          ('Summer', 'June to September: off the roof; the crew sells, plans and trains for the next season.')],
-    org=N('Roofwell', N('Roofing crews'), N('Repairs and storm response'), N('Inspections and estimates'), N('Trucks, tools and materials')),
-    decided=['Roofs only: we build and repair roofs ourselves, with no outside products or partner programs.', 'Every new roof built to the FORTIFIED Roof method.', 'Fall protection on every roof, every day.', 'No roofing in the four hottest months (June to September); the crew works indoors on sales, planning and training, with the same pay.', 'Recycle torn-off shingles and metal where a recycler is in reach.', 'Based in Bradenton, Florida.', 'All methods public domain.'],
-    next=['Form the company in Florida.', 'Bring a Florida Certified Roofing Contractor onto the team as qualifier.', 'Insurance and workers\' compensation.', 'Train the crew: OSHA 10 and 30, fall protection and FORTIFIED Roof.', 'First roofs in Bradenton.'])
+    org=N('Roofwell', N('Solar roof install crews'), N('Electrical and battery'), N('Care for our roofs'), N('Site surveys and estimates'), N('Trucks, tools and materials')),
+    decided=['Sunlaid solar roofs only: we install the whole roof system and battery array, and nothing else.', 'Repairs only on roofs we installed.', 'Every deck under our roofs built to the FORTIFIED Roof method.', 'Fall protection on every roof, every day.', 'No roofing in the four hottest months (June to September); the crew works indoors on sales, planning and training, with the same pay.', 'Recycle torn-off shingles and metal where a recycler is in reach.', 'Based in Bradenton, Florida.', 'All methods public domain.'],
+    next=['Form the company in Florida.', 'Bring a Florida Certified Roofing Contractor and a Florida Certified Electrical Contractor onto the team as qualifiers.', 'Insurance and workers\' compensation.', 'Train the crew: OSHA 10 and 30, fall protection, FORTIFIED Roof, and our solar roof and battery methods.', 'First solar roofs in Bradenton.'])
 
 PLANS['stormwell.ai'] = dict(
     status='Getting ready. Stormwell is forming in Bradenton, Florida, and is not booking jobs yet.',

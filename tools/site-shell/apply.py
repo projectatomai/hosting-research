@@ -19,7 +19,7 @@ from bs4 import BeautifulSoup, NavigableString, Comment
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'domain-sites')
 GENERIC = re.compile(r'^(careers|privacy|research)(/.*)?$')
 # Full-screen tools or immersive films that are meant to fill the window on their own.
-SKIP = {('clearwake.ai', 'app'), ('roofwell.ai', 'solar-roof'), ('roofwell.ai', 'powerwall')}  # roofwell ones are redirect stubs
+SKIP = {('clearwake.ai', 'app'), ('roofwell.ai', 'roofing'), ('roofwell.ai', 'powerwall')}  # roofwell ones are redirect stubs
 SKIP_PREFIX = {('watchencyclopedia.org', 'x/')}  # full-window interactive experiences (globe, atlas)
 MARK = 'data-site-shell'
 
