@@ -6,6 +6,7 @@ import { paywellApi } from './paywell-api.js';
 import { tradenookApi } from './tradenook-api.ts';
 import { calendarleyApi } from './calendarley-api.js';
 import { faithwellApi } from './faithwell-api.js';
+import { moneyLive } from './money-live.js';
 import { NO_ORPHANS } from './_no-orphans.js';
 
 // Branch previews (<branch>.atom-domain-sites.pages.dev) for sites whose domain isn't attached yet.
@@ -106,6 +107,8 @@ async function route({ request, env, next }) {
     url.pathname = url.pathname.startsWith('/toilet') ? '/bidet/' : '/setup/';
     return Response.redirect(url.toString(), 301);
   }
+  // Live money widget (U.S. debt, Bitcoin, dollar buying power) for any of our sites that shows it.
+  if (url.pathname === '/api/money-live') return moneyLive(request, url);
   if (host === 'paywell.site') {
     if (/^\/api\/(rate|vault|app|chain)\//.test(url.pathname)) return paywellApi(request, env, url.pathname);
     if (/^\/r\/[A-Za-z0-9_.-]+\/?$/.test(url.pathname)) url.pathname = '/rate/';

@@ -127,6 +127,7 @@ MANTRA = [
     ("Give away what you don’t need.", "Give the things you own but don’t need to the poor, as much as you can."),
     ("Give to the work, not to overhead.", "Give straight to people in need, never to keep up a building."),
     ("A church should give only good.", "No politics, no money pressure, no fear or shame."),
+    ("Face your fears.", "Name what you are truly afraid of, ask if it is rational, and test your first answer, because it is usually wrong."),
     ("Step away from money’s grip.", "Own less, owe nothing, keep simple books. We prefer Bitcoin to the debt-backed dollar."),
     ("Remember the seven deadly sins:", "pride, greed, lust, envy, gluttony, wrath and sloth. Practice humility, generosity, self-control, gratitude, moderation, patience and diligence."),
     ("Never party politics. Never asking for money.", ""),
@@ -441,6 +442,34 @@ def question_page():
           "/question-everything/", "Don’t believe something just because you were taught it. Ask questions, look for yourself and test everything, including how you read your holy book.")
 
 
+def fear_page():
+    teach("Face your fears", "Face your fears",
+          "Fear steers more of our lives than we admit. Our faith asks you to look inside yourself, name what you are truly afraid of, and ask whether that fear is real. Don’t take the first answer that pops into your head. It is usually the wrong one. Try again, try another reason, and test your answer until it holds.",
+          [("There is no fear in love; but perfect love casts out fear.", "1 John 4:18"),
+           ("Search me, God, and know my heart. Try me, and know my thoughts.", "Psalm 139:23")],
+          [("Name what you are truly afraid of", "Most fears hide behind other ones. Be quiet, be honest, and dig.", [
+              ("Sit somewhere quiet", "and ask yourself: what am I really afraid of in my life?"),
+              ("Write it down.", "A fear on paper is smaller than a fear in your head."),
+              ("Ask why, again and again.", "Afraid of losing your job? Why? Afraid of not paying the bills? Why? Keep asking until you reach the real fear underneath."),
+              ("Be gentle with yourself.", "Everyone is afraid of something. Naming it takes courage.")]),
+           ("Don’t trust your first answer", "The first answer that pops into your head is usually the wrong one. It is often a habit, an excuse or something someone told you long ago.", [
+              ("Try again.", "Set the first answer aside and ask the question one more time."),
+              ("Try another reason.", "List two or three other reasons you might feel this way."),
+              ("Think it through.", "Take your time and wrap your head around the whole problem before you decide what it means.")]),
+           ("Pressure-test your answer", "Treat each answer like a claim that has to prove itself.", [
+              ("Is it rational?", "How likely is the thing you fear, really? What has actually happened before?"),
+              ("What is the evidence?", "What do you know for sure, and what are you only guessing?"),
+              ("What is the worst that could happen,", "and could you live through it? Most of the time you could."),
+              ("Would you say this to a friend?", "If a friend told you this fear, what would you tell them?"),
+              ("Keep the answer that holds.", "If an answer falls apart when you test it, it was not the truth.")]),
+           ("Then act", "A fear you understand loses its grip.", [
+              ("If the fear is not rational,", "let it go, and notice when it tries to come back."),
+              ("If the fear is real,", "make a small plan and take the first step."),
+              ("Pray about it,", "and talk it over with someone you trust or with your prayer group."),
+              ("Do it again.", "This is a lifelong habit, not a one-time fix.")])],
+          "/fear/", "Look inside, name what you are truly afraid of, ask whether that fear is rational, and pressure-test your first answer, because it is usually wrong.")
+
+
 def love_page():
     teach("Love for everyone", "Love for everyone",
           "Jesus gave us one commandment above the rest: love one another as He loved us. That means everyone, with no exceptions. Gay, lesbian, bisexual, transgender and queer people are God’s children, made in His image, and fully welcome here, just as they are.",
@@ -572,6 +601,10 @@ MONEY_SUPPLY = """<div class="diagram" role="img" aria-label="Illustration, not 
 </svg></div>"""
 
 
+def with_head(ml, html):
+    return html.replace("</head>", ml, 1)
+
+
 def money_page():
     def ul(items):
         return '<ul class="ticks" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">' + "".join(f"<li><b>{esc(a)}</b> {esc(b)}</li>" for a, b in items) + "</ul>"
@@ -579,6 +612,8 @@ def money_page():
 <p class="lede">Jesus said no one can serve two masters. Much of modern life pushes us to buy more, borrow more and chase more. Our faith asks us to step away from that, slowly and gently: own less, owe nothing, give more, and keep money in its place. This is our faith’s view, not financial advice.</p></div></section>
 <section class="sec">{verse("No one can serve two masters, for either he will hate the one and love the other; or else he will be devoted to one and despise the other. You can’t serve both God and Mammon.", "Matthew 6:24")}
 {verse("The rich rule over the poor. The borrower is servant to the lender.", "Proverbs 22:7")}</section>
+<section class="sec"><h2>Live: the debt, Bitcoin and the dollar</h2><p class="sub">Side by side, right now. The U.S. debt grows every second. Bitcoin’s price moves all day. And the dollar slowly buys less, year after year.</p>
+<div data-money-live></div></section>
 <section class="sec"><h2>What a dollar really is</h2><p class="sub">A dollar is an idea we all agree on. It isn’t backed by gold or silver anymore. It is worth something because people trust it, the law requires it for taxes and debts, and everyone else accepts it. Most new dollars are created as loans, so the whole system runs on debt.</p>
 {MONEY_FLOW}
 <p class="sub" style="margin-top:24px">Because more dollars keep being made, each one slowly buys less. A dollar from 1970 buys only about an eighth as much today.</p></section>
@@ -607,7 +642,8 @@ def money_page():
 </div></section>
 <section class="sec">{verse("Don’t lay up treasures for yourselves on the earth, where moth and rust consume, and where thieves break through and steal; but lay up for yourselves treasures in heaven.", "Matthew 6:19-20")}
 <p class="sub">This page shares our faith’s view of money. It is not personal financial, tax or investment advice. Every choice about your money is yours.</p></section>"""
-    write(os.path.join(OUT, "money", "index.html"), pg(f"Money | {NAME}", "Our faith’s view of money: step away from debt and buying more, how the dollar works, why we prefer Bitcoin (and its risks), the stock market and simple bookkeeping.", body, "/money/"))
+    ml = '<link rel="stylesheet" href="/assets/money-live.v1.css"><script defer src="/assets/money-live.v1.js"></script></head>'
+    write(os.path.join(OUT, "money", "index.html"), with_head(ml, pg(f"Money | {NAME}", "Our faith’s view of money: step away from debt and buying more, how the dollar works, why we prefer Bitcoin (and its risks), the stock market and simple bookkeeping.", body, "/money/")))
 
 
 def teachings():
@@ -618,6 +654,7 @@ def teachings():
              ("/animals/", "How we treat animals", "Pets, farm animals, working animals and wildlife: what they need from us."),
              ("/body/", "Listen to your body", "Body odor is a natural signal. Wash when your body tells you to, and always wash your hands."),
              ("/question-everything/", "Question everything", "Test what you were taught, including how you read your holy book."),
+             ("/fear/", "Face your fears", "Name what you are truly afraid of, ask if it is rational, and don’t trust your first answer."),
              ("/your-church/", "Is your church good for you?", "Signs of a good church, and when it is time to leave."),
              ("/giving/", "Give to God’s work", "Why we recommend giving straight to vetted, volunteer-run causes."),
              ("/what-we-stand-for/", "What we stand for", "Peace and an end to nuclear weapons, and every good thing we stand for.")]
@@ -722,8 +759,10 @@ def assets():
     if f"'{SITE_ID}'" not in js:
         js = js.replace("'plainsearch']", f"'plainsearch', '{SITE_ID}']", 1)
     open(os.path.join(OUT, "assets", "visitor-odometer.v1.js"), "w").write(js)
+    for f in ("money-live.v1.js", "money-live.v1.css"):  # shared live money widget (tools/money-live)
+        shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "money-live", f), os.path.join(OUT, "assets"))
 
 
 if __name__ == "__main__":
-    assets(); home(); sermons_page(); groups(); groups_page(); unlock_page(); giving(); your_church(); conservation(); animals(); body_page(); question_page(); love_page(); sins_page(); money_page(); teachings(); stand(); start(); research(); privacy()
+    assets(); home(); sermons_page(); groups(); groups_page(); unlock_page(); giving(); your_church(); conservation(); animals(); body_page(); question_page(); love_page(); fear_page(); sins_page(); money_page(); teachings(); stand(); start(); research(); privacy()
     print("built", OUT)
