@@ -703,6 +703,12 @@ def money_page():
      ("Cut out the middlemen.", "Every middleman takes a cut and adds nothing you can’t do yourself."),
      ("Do the work yourself.", "Learn the skills, share them with your neighbors and keep the work, and the money, close to home."),
      ("Lift each other up.", "The farm feeds the store, the store feeds the town, the town supports the farm. That’s a community.")])}</section>
+<section class="sec"><h2>Don’t wait. Start today.</h2><p class="sub">Nobody has to pay you before you can work. You can do anything you want, starting right now.</p>
+{ul([("Why are you sitting around?", "Don’t you have work to do? Something to build, fix, grow or make?"),
+     ("Learn something today.", "A skill, a trade, a language, how to read your own books. Every day you learn, your life gets bigger."),
+     ("Make your life better, on purpose.", "Nobody is coming to do it for you. Pick one thing and do it today."),
+     ("Or don’t.", "Sit on the couch and play video games all day if that’s what you want. Nobody cares. Just don’t turn around and cry that your life sucks.")])}
+{verse("Go to the ant, you sluggard. Consider her ways, and be wise.", "Proverbs 6:6")}</section>
 <section class="sec"><h2>Stepping away, slowly</h2><p class="sub">No big leaps. Small, steady steps.</p>
 {ul([("Buy less.", "Before you buy, ask whether you need it. Repair, borrow and share instead."),
      ("Get out of debt.", "Pay off the highest-interest debt first. Avoid credit card balances and buy-now-pay-later."),
