@@ -255,7 +255,7 @@ def cannabis_guide(s):
 <ul><li>Store all cannabis in its child-resistant package, in a locked box, out of sight and reach.</li>
 <li>Never use or store edibles where children might find them, and never call them candy.</li>
 <li>Accidental ingestion can be dangerous for children. Trouble breathing or being difficult to wake are signs of a medical emergency.</li>
-<li>Pets get sick from cannabis too. Call your vet right away if a pet eats some.</li></ul>
+</ul>
 
 <h2 id="basics">A few more basics</h2>
 <ul><li>Don't drive or run machinery after using cannabis. The guidelines say to wait at least 6 hours, and longer after edibles or a strong dose.{r(1,2)}</li>
