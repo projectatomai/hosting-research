@@ -1,0 +1,13 @@
+/* Keep the existing layout, focus indicators and original media files. */
+html:root {
+  filter: grayscale(1);
+  scrollbar-color: #aaa #222;
+}
+
+html:root::-webkit-scrollbar-thumb {
+  background-color: #aaa;
+}
+
+html:root::-webkit-scrollbar-track {
+  background-color: #222;
+}

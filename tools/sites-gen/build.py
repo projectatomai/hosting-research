@@ -50,10 +50,14 @@ def img(site, name, alt, w=840, h=560, prio=False):
 def page(s, title, desc, body, path="/"):
     d = s["domain"]
     care_style = '<link rel="stylesheet" href="/img/care-gallery.css">' if d == "clearmeadow.ai" and path == "/" else ""
+    if d == "clearmeadow.ai":
+        care_style += '<link rel="stylesheet" href="/assets/site-monochrome.css">'
     icon_uri = "data:image/svg+xml," + s["icon"].replace("<", "%3C").replace(">", "%3E").replace("#", "%23").replace('"', "'")
+    if d == "clearmeadow.ai":
+        icon_uri = icon_uri.replace("%232e6b5e", "%23585858").replace("%23cfe8d8", "%23e0e0e0")
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="{esc(s['name'])}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="https://{d}{path}"><meta property="og:image" content="https://{d}/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="{s['c']['bg']}"><link rel="icon" href="{icon_uri}">
+<meta name="theme-color" content="{'#f5f5f5' if d == 'clearmeadow.ai' else s['c']['bg']}"><link rel="icon" href="{icon_uri}">
 <style>{CSS % s['c']}</style>{care_style}</head><body><div class="wrap">
 <header><a class="brand" href="/">{s['icon'].replace('<svg ', '<svg aria-hidden="true" ', 1)}{esc(s['name'])}</a><nav>{''.join(f'<a href="/#{a}">{esc(t)}</a>' for a, t in s['nav'])}</nav></header>
 {body}
@@ -139,7 +143,7 @@ def clearmeadow_body(s):
 
 <section class="sec" id="team"><div class="split flip"><div><h2>A team you know by name</h2>
 <p>We'll keep our clinics small on purpose. You'll see the same licensed doctors and nurses, who will remember your story and your family.</p>
-<p>Our team will also help with the things around care that matter just as much: getting your medicines, finding a specialist, and following up after a hospital stay.</p>
+<p>Our team will explain what happened at your visit and follow up on the questions you still have.</p>
 <p>We're looking for people with a lot of knowledge about health, especially preventive health. You don't need a PhD. <a href="/careers/">Join our team</a>.</p></div>
 {img(s,'team','A small group of doctors and nurses in a clinic hallway, relaxed and talking together')}</div></section>
 
@@ -250,7 +254,7 @@ def cannabis_guide(s):
 <p>Many edibles look just like candy. Edible cannabis poisonings in young children rose sharply from 2017 to 2021, and many of those children needed hospital care.{r(12)}</p>
 <ul><li>Store all cannabis in its child-resistant package, in a locked box, out of sight and reach.</li>
 <li>Never use or store edibles where children might find them, and never call them candy.</li>
-<li>If a child eats cannabis, call Poison Help at 1-800-222-1222. If they are very sleepy, hard to wake or having trouble breathing, those are signs of a medical emergency.</li>
+<li>Accidental ingestion can be dangerous for children. Trouble breathing or being difficult to wake are signs of a medical emergency.</li>
 <li>Pets get sick from cannabis too. Call your vet right away if a pet eats some.</li></ul>
 
 <h2 id="basics">A few more basics</h2>
