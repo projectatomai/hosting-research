@@ -22,7 +22,7 @@ const ALIASES = {
 // Kept off Branchwell: Bright Patch Stories, Neverwas TV (Brad); Cyclical, Side Street Makers wait on Brad.
 const SOURCE = {
   'brightiris.ai': 'brightiris', 'bucksley.ai': 'bucksley', 'calendarley.ai': 'calendarley', 'carryspan.ai': 'carryspan',
-  'champagnedamage.com': 'champagnedamage', 'chewandrinse.com': 'chewandrinse', 'clearmeadow.ai': 'clearmeadow',
+ 'chewandrinse.com': 'chewandrinse', 'clearmeadow.ai': 'clearmeadow',
   'clearwake.ai': 'clearwake', 'clothworks.ai': 'clothworks', 'commongrocer.ai': 'commongrocer',
   'commonwakemarine.org': 'commonwakemarine', 'cypressinbloom.com': 'cypressinbloom', 'evenharbor.ai': 'evenharbor',
   'everbuilt.ai': 'everbuilt', 'fieldofwhy.ai': 'fieldofwhy', 'freeshift.ai': 'freeshift', 'groundroom.ai': 'groundroom',
