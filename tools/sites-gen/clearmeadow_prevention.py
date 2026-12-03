@@ -210,7 +210,7 @@ f"""<p class="lede">Whole-person care means your mind and your relationships cou
 <li>Try slow breathing, stretching or quiet time to lower stress.</li>
 <li>Limit alcohol, which worsens anxiety and sleep.</li>
 <li>Notice changes that last more than two weeks: sadness, loss of interest, trouble sleeping, hopelessness. Ask for a screening.</li></ul>
-<div class="tip"><p>If you or someone you know is in crisis or thinking about suicide, call or text 988 to reach the 988 Suicide &amp; Crisis Lifeline, any time.</p></div>
+<div class="tip"><p>The <a href="/mental-health/suicide-prevention/">suicide prevention guide</a> covers warning signs and immediate-risk information.</p></div>
 {src(("US Surgeon General: our epidemic of loneliness and isolation (2023)", "https://www.hhs.gov/sites/default/files/surgeon-general-social-connection-advisory.pdf"), ("NIMH: caring for your mental health", "https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health"), ("CDC: about mental health", "https://www.cdc.gov/mental-health/about/index.html"), ("988 Lifeline", "https://988lifeline.org/"))}"""))
 
 # ------------------------------------------------------------------ vaccines

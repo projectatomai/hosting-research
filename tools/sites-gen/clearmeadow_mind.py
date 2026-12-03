@@ -125,7 +125,7 @@ def anxiety(r):
 <li>Trouble sleeping or focusing</li>
 <li>Sudden panic attacks: racing heart, sweating, shaking, feeling of doom</li>
 <li>Avoiding places, people or situations because of fear</li></ul>
-<p>Chest pain and shortness of breath can also be a heart attack. If you're not sure, call 911.</p>
+<p>Chest pain and shortness of breath can also be signs of a medical emergency such as a heart attack. Those symptoms alone don’t establish that someone is having a panic attack.</p>
 <h2>Common myths</h2>
 {table([
  ("It's just stress. Everyone has it.", "Normal stress fits the situation and passes. An anxiety disorder lasts, is out of proportion, and gets in the way of life."),
@@ -375,7 +375,7 @@ def substance(r):
 <li><b>Naloxone</b> reverses opioid overdoses. Since 2023 it has been sold over the counter in the US. Keep it at home if anyone uses opioids.{r(4)}</li>
 <li>Free, confidential treatment referrals any time: SAMHSA National Helpline, 1-800-662-4357.{r(5)}</li></ul>
 <h2>What to notice</h2>
-<p>Very slow breathing, blue or gray lips, or being unable to wake someone can be signs of an overdose. In an emergency, call <b>911</b>. If an opioid overdose is suspected and naloxone is available, use it.</p>"""
+<p>Very slow breathing, blue or gray lips, or being unable to wake someone can be signs of an overdose. An overdose is a medical emergency. Naloxone can reverse an opioid overdose.</p>"""
 
 
 # ------------------------------------------------------------------ suicide prevention
