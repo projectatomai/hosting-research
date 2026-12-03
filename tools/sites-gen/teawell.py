@@ -148,7 +148,6 @@ model = hero("Organization model", "How Teawell is organized", "Teawell is one s
 model += sec("house", "The tea house", "Fields and a small packing room", "<p>Herb fields, a drying room, a blending and packing room and a tasting table. The same team grows, blends, packs and ships. Ordering, pay and scheduling run on shared tools.</p>")
 model += sec("team", "The team", "Run by the people who make the tea", ul(TEAM_POINTS + ["The team chooses the blends and how the fields are planted."]))
 model += sec("sell", "Selling", "How people buy", ul(["Online, shipped in small, light packages.", "In grocery stores, shops and cafes.", "No prices online. They're shown at checkout when we open."]))
-model += sec("services", "Shared services", "The services we use", services("Teawell"))
 model += sec("grow", "Growing", "How Teawell grows", "<p>One tea house first. Anyone can start their own on this model, using our <a href=\"/start/\">start-your-own guide</a>.</p>")
 site.W("/model/", "Organization model | Teawell", "How Teawell is organized: herb fields and a small tea house in Bradenton, Florida, run by its makers.", model)
 

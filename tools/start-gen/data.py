@@ -79,7 +79,7 @@ G('fieldofwhy.ai', name='Field of Why', kind='place',
 G('freeshift.ai', name='Freeshift', kind='place',
   place='Start in a city where the organizations you staff are opening. A small office is enough; most work happens on the shift board.',
   rules=['Staffing agency registration where you operate', 'Payroll and tax registration', 'Workers\' compensation insurance', 'Work-eligibility checks for every team member'],
-  equip=['A shift board (Freeshift uses Paywell)', 'A simple sign-up and onboarding flow', 'Payroll set up for daily bonuses'],
+  equip=['A shift board', 'A simple sign-up and onboarding flow', 'Payroll set up for daily bonuses'],
   make='We hire people once and let them work at any organization we staff, whenever they want. Team health care comes through Clearmeadow.',
   first='Start with one city and the organizations already open there. Add cities as new places open.')
 

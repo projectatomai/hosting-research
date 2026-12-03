@@ -11,7 +11,6 @@ PRINCIPLES = [
     ('The people doing the work decide', 'Decisions are made by the people closest to the work. Anyone affected is asked first, and if nobody has a serious objection, it goes ahead.'),
     ('Open roles', 'Every role is posted where the whole team can see it. Anyone ready for it can pick it up, and people move between circles whenever they want.'),
     ('Everything in the open', 'Plans, decisions, numbers and every circle\'s work are written down where everyone can read them.'),
-    ('Peer review, not performance reviews', 'After each shift, teammates rate each other and customers rate the work. '),
     ('Fair when people disagree', 'The people involved talk it through first. If they cannot settle it, a trained reviewer from outside the team helps.'),
 ]
 VOLUNTEER_PRINCIPLE = ('Recognized openly', 'Good work is thanked in the open by the people it helped, and anyone can see who built what.')
@@ -154,10 +153,7 @@ def plan_html(domain, name, imgs=None):
     if om:
         out.append('<div class="rs-card"><h3 class="rs-h3" id="setup">How to set one up</h3><ol class="rs-bullets rs-num">'
                    + ''.join(f'<li><b>{e(a)}.</b> {e(b)}</li>' for a, b in om['setup']) + '</ol></div>')
-        if om['services']:
-            out.append('<h3 class="rs-h3" id="services">Shared services we use</h3><ul class="rs-services">'
-                       + ''.join(f'<li><a href="{SERVICES[k][1]}" rel="noopener">{e(SERVICES[k][0])}</a> <span>{e(SERVICES[k][2])}.</span></li>' for k in om['services'] if k != 'paywell')
-                       + '</ul><p class="rs-small">Anyone starting their own can use these services too, or set up their own.</p>')
+
     cols = []
     if p.get('decided'):
         cols.append('<div class="rs-card"><h3 class="rs-h3">What we\'ve decided</h3><ul class="rs-bullets rs-checks">' + ''.join(f'<li>{e(x)}</li>' for x in p['decided']) + '</ul></div>')

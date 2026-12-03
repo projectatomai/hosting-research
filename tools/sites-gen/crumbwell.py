@@ -172,7 +172,6 @@ model = hero("Organization model", "How Crumbwell is organized", "Crumbwell is o
 model += sec("bakery", "The bakery", "One kitchen, no storefront", "<p>Ovens, mixers, cooling racks and a packing table. The same team bakes, packs and ships. Ordering, pay and scheduling run on shared tools.</p>")
 model += sec("team", "The team", "Run by the people who bake", ul(TEAM_POINTS + ["The team chooses the bakes and the seasonal specials."]))
 model += sec("sell", "Selling", "How people buy", ul(["Online, baked to order and shipped the same day.", "No tips, ever.", "No prices online. They're shown at checkout when we open."]))
-model += sec("services", "Shared services", "The services we use", services("Crumbwell"))
 model += sec("grow", "Growing", "How Crumbwell grows", "<p>One bakery first. Anyone can start their own on this model, using our <a href=\"/start/\">start-your-own guide</a>.</p>")
 site.W("/model/", "Organization model | Crumbwell", "How Crumbwell is organized: one online bakery in Bradenton, Florida, run by its bakers.", model)
 

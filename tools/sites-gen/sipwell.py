@@ -136,7 +136,6 @@ model = hero("Organization model", "How Sipwell is organized", "Sipwell is one s
 model += sec("works", "The drink works", "A small drink works", "<p>A press, a tea kettle, mixing tanks, a small bottling and canning line and a test bench. The same team makes, bottles, tests and ships. Ordering, pay and scheduling run on shared tools.</p>")
 model += sec("team", "The team", "Run by the people who make the drinks", ul(TEAM_POINTS + ["The team chooses new drinks and retires the ones people don't love."]))
 model += sec("sell", "Selling", "Where people buy", ul(["Grocery stores, shops and cafes.", "Cases delivered by our own team close to home.", "No prices online."]))
-model += sec("services", "Shared services", "The services we use", services("Sipwell"))
 model += sec("grow", "Growing", "How Sipwell grows", "<p>One drink works first. Anyone can start their own on this model, using our <a href=\"/start/\">start-your-own guide</a>.</p>")
 site.W("/model/", "Organization model | Sipwell", "How Sipwell is organized: a small drink works in Bradenton, Florida, run by its makers.", model)
 

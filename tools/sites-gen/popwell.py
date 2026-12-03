@@ -155,7 +155,6 @@ model = hero("Organization model", "How Popwell is organized",
 model += sec("studio", "The studio", "A small studio", "<p>A drawing room, a printer, a cutting and scoring machine, folding tables and a packing station. The same team draws, makes and mails. Ordering, pay and scheduling run on shared tools.</p>")
 model += sec("team", "The team", "Run by the people who make the cards", ul(TEAM_POINTS + ["Artists choose what to draw; every design is our own."]))
 model += sec("sell", "Selling", "How people buy", ul(["Online, from our designs or one you made in the designer.", "Mailed flat in a regular envelope, which keeps sending cheap.", "In shops that want to carry them.", "No prices online. They're shown at checkout when we open."]))
-model += sec("services", "Shared services", "The services we use", services("Popwell"))
 model += sec("grow", "Growing", "How Popwell grows", "<p>One studio first. Anyone can start their own card studio on this model, using our <a href=\"/start/\">start-your-own guide</a>.</p>")
 site.W("/model/", "Organization model | Popwell", "How Popwell is organized: one pop-up card studio in Bradenton, Florida, run by its makers.", model)
 

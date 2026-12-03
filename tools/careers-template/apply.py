@@ -78,14 +78,6 @@ BUILDER_HERE = {'stockley.ai': 'At Stockley, a builder keeps a robotic warehouse
 def careers_main(name, roles, has_fair_pay, domain=""):
     n = esc(name)
     roles_p = f'<p class="ct-lede ct-roles">{esc(roles)}</p>' if roles else ""
-    more = '<p><a href="/fair-pay/">Read our full fair pay policy</a></p>' if has_fair_pay else ""
-    PERKS = [("clearmeadow.ai", "Clearmeadow", "Health care", "Holistic clinics, eye care and a gym for every team member."),
-             ("commongrocer.ai", "Common Grocer", "Free groceries", "All your groceries are free."),
-             ("platewell.ai", "Platewell", "Free meal delivery", "Real food delivered to you, free and unlimited."),
-             ("paywell.site", "Paywell", "Pay and ratings", "A place for team feedback."),
-             ("freeshift.ai", "Freeshift", "Work anywhere we work", "Hired once, you can pick up shifts on any of our teams in any city we serve.")]
-    cards = "".join(f'<div><h3>{t}</h3><p>{d}</p><p class="ct-small"><a href="{"/" if dm == domain else "https://" + dm + "/"}">{nm}</a></p></div>' for dm, nm, t, d in PERKS)
-    perks = f'<section><h2>Taken care of</h2><p>Our benefits plan includes free food while you work here. Free lodging, a car and electronics are planned for later, for the duration of employment.</p><div class="ct-cards ct-perks">{cards}</div></section>'
     return f"""{CSS}
 <section><span class="ct-eyebrow">Careers</span><h1>Join our team</h1>
 <p class="ct-lede">We're looking for builders, or those aspiring to become one, to join our team at {n}. No résumé needed. Tell us your name, your email and what you'd like to do, and we'll get back to you.</p>
@@ -108,7 +100,7 @@ def careers_main(name, roles, has_fair_pay, domain=""):
 <button type="submit"><span>Join our team</span></button>
 <p id="cr-msg" class="cr-msg" role="status" aria-live="polite"></p>
 </form></section>
-<section><h2>No managers, no bosses</h2><p>We're self-organized. The people doing the work decide how it gets done, together. Work is shared out in open circles, not departments: anyone can join a circle, pick up an open role or start something new. Teammates and customers give feedback on the work. Tiers show experience, not rank.</p></section>
+<section><h2>No managers, no bosses</h2><p>We're self-organized. The people doing the work decide how it gets done, together. Work is shared out in open circles, not departments: anyone can join a circle, pick up an open role or start something new.</p></section>
 
 <section class="ct-builder-sec"><h2>What makes a builder</h2>
 <p>Builders think for themselves and manage themselves. Nobody here tells you what to do next. You see what needs doing and you do it.</p>

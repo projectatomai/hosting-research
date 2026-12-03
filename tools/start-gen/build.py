@@ -86,12 +86,8 @@ def code_links(domain):
 
 
 PAY = ''
-SELF = ('No managers. The people doing the work decide together, rate each other openly, and grow through three levels: '
+SELF = ('No managers. The people doing the work decide together, grow through three levels: '
         'Explorer, Builder and Guide. Levels show experience, not rank. Everyone jumps in wherever the work is.')
-SHARED = ('Shared services you can use, or replace with your own: <a href="https://paywell.site" rel="noopener">Paywell</a> '
-          'for team feedback, <a href="https://freeshift.ai" rel="noopener">Freeshift</a> to find '
-          'people, <a href="https://clearmeadow.ai" rel="noopener">Clearmeadow</a> for team health care, and '
-          '<a href="https://biolock.dev" rel="noopener">BioLock</a> for fingerprint or face sign-in.')
 
 
 def steps_place(d, g, p):
@@ -125,7 +121,7 @@ def steps_place(d, g, p):
     s.append(('Set up your space and equipment', ul([e(x) for x in g['equip']])))
     s.append(('Make it yourselves', f'<p>{e(g["make"])}</p><p>Make or do what you sell yourselves instead of reselling other brands. '
               'That keeps quality in your own hands and every step open to improve.</p>'))
-    s.append(('Build your team', f'<p>{e(SELF)}</p><p class="note">{SHARED}</p>'))
+    s.append(('Build your team', f'<p>{e(SELF)}</p>'))
     how = p.get('how') or []
     if how:
         s.append(('Run it day to day', '<p>Here is how we run it. Start here, then improve on it:</p>'

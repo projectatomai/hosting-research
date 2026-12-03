@@ -229,7 +229,6 @@ model += sec("sell", "Selling", "How people buy", ul([
     "Through licensed shops and restaurants.",
     "No prices online. They're shown at checkout when we open.",
 ]))
-model += sec("services", "Shared services", "The services we use", services("Vinewell"))
 model += sec("grow", "Growing", "How Vinewell grows", "<p>One winery first. Anyone can start their own winery on this model, with our name or their own, using our <a href=\"/start/\">start-your-own guide</a>.</p>")
 site.W("/model/", "Organization model | Vinewell", "How Vinewell is organized: a small winery in Bradenton, Florida, run by its makers, with part-time hourly pay and daily bonuses.", model)
 
