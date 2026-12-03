@@ -254,7 +254,7 @@ def cannabis_guide(s):
 <p>Many edibles look just like candy. Edible cannabis poisonings in young children rose sharply from 2017 to 2021, and many of those children needed hospital care.{r(12)}</p>
 <ul><li>Store all cannabis in its child-resistant package, in a locked box, out of sight and reach.</li>
 <li>Never use or store edibles where children might find them, and never call them candy.</li>
-<li>Accidental ingestion can be dangerous for children. Trouble breathing or being difficult to wake are signs of a medical emergency.</li>
+
 </ul>
 
 <h2 id="basics">A few more basics</h2>
