@@ -142,6 +142,8 @@ async function route({ request, env, next, waitUntil }) {
     headers.set('cache-control', up.ok ? 'public, max-age=86400' : 'no-store');
     return new Response(up.body, { status: up.status, headers });
   }
+  // Faithwell never uses the word church (Brad 2026-12-03): the old page moved.
+  if (host === 'faithwell.ai' && /^\/your-church\/?$/.test(url.pathname)) { url.pathname = '/your-congregation/'; return Response.redirect(url.toString(), 301); }
   // Faithwell groups: anyone posts, votes rank them, 3 downvotes remove one (D1 binding FAITHWELL_DB).
   if (host === 'faithwell.ai' && (url.pathname.startsWith('/api/groups') || url.pathname.startsWith('/api/bio/'))) return faithwellApi(request, env, url);
   // Faithwell daily sermons: video, audio, posters and captions are stored in our media bucket.

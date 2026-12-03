@@ -1,4 +1,4 @@
-"""Builds faithwell.ai: an online church. Daily 15-minute sermon, start your own prayer group,
+"""Builds faithwell.ai: an online faith community. Daily 15-minute sermon, start your own prayer group,
 give straight to vetted causes. Run `python3 tools/sites-gen/faithwell.py`, then `python3 tools/site-shell/apply.py`.
 
 Sermons: tools/faithwell-sermons/ makes one sermon a day and appends it to sermons.json there;
@@ -23,8 +23,8 @@ ICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width
 S = dict(domain=DOMAIN, name=NAME, icon=ICON,
     c=dict(bg="#fbf7f0", fg="#2a1d12", mut="#6b5a4a", card="#ffffff", line="#ecdfcd", a="#8a4f1d", aT="#ffffff", soft="#f4e9d9",
            dbg="#17110b", dfg="#f4ece2", dmut="#bba996", dcard="#211910", dline="#3a2c1d", da="#f0b56a", daT="#17110b", dsoft="#2a2015"),
-    nav=[("/sermons/", "Daily sermon"), ("/groups/", "Groups"), ("/teachings/", "Teachings"), ("/giving/", "Giving"), ("/your-church/", "Your church")],
-    desc="Church wherever you are. A new 15-minute sermon every day, a simple guide to starting your own prayer group, and giving that goes straight to the work.")
+    nav=[("/sermons/", "Daily sermon"), ("/groups/", "Groups"), ("/teachings/", "Teachings"), ("/giving/", "Giving"), ("/your-congregation/", "Your congregation")],
+    desc="Faith wherever you are. A new 15-minute sermon every day, a simple guide to starting your own prayer group, and giving that goes straight to the work.")
 
 EXTRA_CSS = """<style>
 .verse{border-left:4px solid var(--a);padding:6px 0 6px 20px;margin:0 0 24px;max-width:680px;font-size:20px;line-height:1.55}
@@ -110,6 +110,7 @@ CAUSES = []
 
 MANTRA = [
     ("Love God", "with all your heart, soul, mind and strength."),
+    ("Your relationship with God is one to one.", "Nobody else gets to tell you what it should be. Not a preacher, not a book, not even this website. Do your own research."),
     ("Love everyone, no exceptions.", "Every race, every faith, LGBTQ and trans people, strangers and even enemies."),
     ("Life is a gift.", "Be grateful for it, enjoy it and rest."),
     ("Conservation in everything.", "Waste nothing. Protect the land, water, soil, air and wild places."),
@@ -122,13 +123,13 @@ MANTRA = [
     ("Tell the truth", "and share what you know freely."),
     ("Question everything,", "including what you were taught and how you read your holy book."),
     ("Listen to your body.", "It tells you what it needs."),
-    ("The church is people, not a building.", "Gather anywhere. No one’s permission needed."),
+    ("Faith is people, not a building.", "Gather anywhere. No one’s permission needed."),
     ("Value life, and respect choice.", "Man’s laws don’t own your body, and you may break any law that makes no sense, peacefully. People decide for themselves and live with the consequences. Help them choose well with birth control and honest teaching from an early age."),
     ("Possessions are a lie.", "Things never fill the heart and you can’t take them with you. Your worth is not what you own."),
     ("Never hoard wealth or possessions.", "Keep what you need and share the rest."),
     ("Give away what you don’t need.", "Give the things you own but don’t need to the poor, as much as you can."),
     ("Give to the work, not to overhead.", "Give straight to people in need, never to keep up a building."),
-    ("A church should give only good.", "No politics, no money pressure, no fear or shame."),
+    ("A congregation should give only good.", "No politics, no money pressure, no fear or shame."),
     ("Face your fears.", "Name what you are truly afraid of, ask if it is rational, and test your first answer, because it is usually wrong."),
     ("Step away from money’s grip.", "Own less, owe nothing, keep simple books. We prefer Bitcoin to the debt-backed dollar."),
     ("Remember the seven deadly sins:", "pride, greed, lust, envy, gluttony, wrath and sloth. Practice humility, generosity, self-control, gratitude, moderation, patience and diligence."),
@@ -155,13 +156,14 @@ def home():
 </ul></div></section>
 <section class="sec"><h2>Everything we believe</h2><p class="sub">Our whole creed, in plain words.</p>
 <ol class="mantra">{"".join(f"<li><b>{esc(a)}</b> <span>{esc(b)}</span></li>" for a, b in MANTRA)}</ol>
+<div class="notice" style="margin-top:24px"><b>You and God, one to one.</b> You’re meant to have your own relationship with God. Don’t let anybody else tell you how it should be, and that includes this website. Read, pray, ask questions and do your own research.</div>
 <p style="margin-top:20px"><a class="btn ghost" href="/teachings/">Read our teachings</a></p></section>
-<section class="sec"><h2>Church, wherever you are</h2>
+<section class="sec"><h2>Faith, wherever you are</h2>
 <p class="sub">A new 15-minute sermon every day. A simple way to pray together with the people around you. Giving that goes straight to the work. No building, no drive, no collection plate.</p>
 <div class="btns"><a class="btn" href="/sermons/">Today’s sermon</a><a class="btn ghost" href="/groups/">Find a group</a></div></section>
 <section class="sec"><h2>Today’s sermon</h2><p class="sub">Every morning: one passage of the Bible, explained plainly, with a short prayer at the end. Watch or listen anywhere.</p>
 {today}</section>
-<section class="sec"><h2>For anyone far from a church</h2><p class="sub">If the nearest church is a long drive away, you don’t need to make it. Worship at home, on the porch or on the tractor, then pray with your neighbors. That is all the early church had.</p>
+<section class="sec"><h2>For anyone far from a congregation</h2><p class="sub">If the nearest congregation is a long drive away, you don’t need to make it. Worship at home, on the porch or on the tractor, then pray with your neighbors. That is all the first Christians had.</p>
 {verse("For where two or three are gathered together in my name, there I am in the middle of them.", "Matthew 18:20")}
 <div class="cards">
 <div class="card"><h3>Listen every day</h3><p>A fresh 15-minute sermon each morning. Short enough for a coffee, a commute or a lunch break.</p></div>
@@ -175,11 +177,11 @@ def home():
 <a class="card" href="/love-for-all/" style="text-decoration:none"><h3>Love for everyone</h3><p>LGBTQ and trans people are God’s children and fully welcome here. Love one another, no exceptions.</p></a>
 <a class="card" href="/question-everything/" style="text-decoration:none"><h3>Question everything</h3><p>Don’t believe something just because you were taught it. Test everything, including how you read your holy book.</p></a>
 </div><p style="margin-top:20px"><a class="btn ghost" href="/teachings/">All our teachings</a></p></section>
-<section class="sec split"><div><h2>What we believe</h2><p>We follow Jesus Christ. We read the whole Bible and we stand on what Christians everywhere have shared for centuries, summed up in the Apostles’ Creed. Everyone is welcome here, whatever church you grew up in, whoever you are and whoever you love.</p><p>Our sermons stay on the Gospel and on how to live it: love God, love your neighbor, care for the poor, care for creation and every creature in it. Never party politics. Never money.</p><a class="btn ghost" href="/what-we-stand-for/">What we stand for</a></div>
-<div>{verse("Pure religion and undefiled before our God and Father is this: to visit the fatherless and widows in their affliction, and to keep oneself unstained by the world.", "James 1:27")}</div></section>
-<section class="sec"><h2>Is your church good for you?</h2><p class="sub">A good church gives you only good things: the Gospel, prayer, comfort and real help. If yours does, stay and be thankful. If it pushes politics, presses you about money or teaches anything beyond the Gospel, we gently recommend you leave and worship with us.</p>
-<a class="btn ghost" href="/your-church/">How to tell</a></section>
-<section class="sec"><div class="start"><div><h2>Start your own</h2><p>Everything here is open: the sermon process, the prayer group guide and the way we check causes. Anyone can start an online church like this one.</p></div><a class="btn" href="/start/">How to start one</a></div></section>"""
+<section class="sec split"><div><h2>What we believe</h2><p>We follow Jesus Christ. We read the whole Bible and we stand on what Christians everywhere have shared for centuries, summed up in the Apostles’ Creed. Everyone is welcome here, whatever congregation you grew up in, whoever you are and whoever you love.</p><p>Our sermons stay on the Gospel and on how to live it: love God, love your neighbor, care for the poor, care for creation and every creature in it. Never party politics. Never money.</p><a class="btn ghost" href="/what-we-stand-for/">What we stand for</a></div>
+<div>{verse("He has shown you, O man, what is good. What does Yahweh require of you, but to act justly, to love mercy, and to walk humbly with your God?", "Micah 6:8")}</div></section>
+<section class="sec"><h2>Is your congregation good for you?</h2><p class="sub">A good congregation gives you only good things: the Gospel, prayer, comfort and real help. If yours does, stay and be thankful. If it pushes politics, presses you about money or teaches anything beyond the Gospel, we gently recommend you leave and worship with us.</p>
+<a class="btn ghost" href="/your-congregation/">How to tell</a></section>
+<section class="sec"><div class="start"><div><h2>Start your own</h2><p>Everything here is open: the sermon process, the prayer group guide and the way we check causes. Anyone can start an online faith community like this one.</p></div><a class="btn" href="/start/">How to start one</a></div></section>"""
     write(os.path.join(OUT, "index.html"), pg(f"{NAME} | The meaning of life is love", S["desc"], body, "/"))
 
 
@@ -210,9 +212,9 @@ def groups():
     ]
     st = "".join(f'<div class="step"><h3>{esc(a)}</h3><p>{esc(b)}</p></div>' for a, b in steps)
     body = f"""<section class="hero" style="grid-template-columns:1fr"><div><span class="eyebrow">Prayer groups</span><h1 class="sm">Start your own prayer group</h1>
-<p class="lede">You don’t need a pastor, a building or permission. A few people who meet to read the Bible and pray for each other is a church in the oldest sense. Here is how to start one and keep it going on its own.</p></div></section>
+<p class="lede">You don’t need a pastor, a building or permission. A few people who meet to read the Bible and pray for each other is a gathering of believers in the oldest sense. Here is how to start one and keep it going on its own.</p></div></section>
 <section class="sec"><div class="steps">{st}</div><p style="margin-top:24px"><a class="btn" href="/groups/#add">List your group</a> <a class="btn ghost" href="/groups/">Find a group near you</a></p></section>
-<section class="sec split"><div><h2>How the first Christians did it</h2><p>The first churches met in homes. They read the Scriptures, shared meals, prayed and took care of anyone in need. They organized themselves, and the faith spread one small group at a time.</p></div>
+<section class="sec split"><div><h2>How the first Christians did it</h2><p>The first Christians met in homes. They read the Scriptures, shared meals, prayed and took care of anyone in need. They organized themselves, and the faith spread one small group at a time.</p></div>
 <div>{verse("Day by day, continuing steadfastly with one accord in the temple, and breaking bread at home, they took their food with gladness and singleness of heart.", "Acts 2:46")}</div></section>
 <section class="sec prose"><h2>Good habits for a healthy group</h2>
 <h3>Keep what is shared private</h3><p>What someone shares in prayer stays in the group unless they say otherwise.</p>
@@ -235,8 +237,8 @@ def giving():
         listed = ('<div class="empty"><b>We are researching causes now.</b> A cause appears here only after it passes every check above, '
                   'with our sources listed next to it. Until then, give to people you know who are in need: a neighbor, a family, a widow down the road.</div>')
     body = f"""<section class="hero" style="grid-template-columns:1fr"><div><span class="eyebrow">Giving</span><h1 class="sm">Give to God’s work, not to overhead</h1>
-<p class="lede">We recommend you stop tithing to a church. Much of what goes in the plate pays for salaries, staff and buildings. If your heart is to give to God’s work, give straight to people in need through causes where nobody takes a cut.</p></div></section>
-<section class="sec split"><div><h2>Where a tithe usually goes</h2><p>Surveys of church budgets find that staff pay is usually the biggest cost, often around half of everything given, with buildings and upkeep next. That leaves a small share for helping people outside the church walls.</p>
+<p class="lede">We recommend you stop tithing to a congregation. Much of what goes in the plate pays for salaries, staff and buildings. If your heart is to give to God’s work, give straight to people in need through causes where nobody takes a cut.</p></div></section>
+<section class="sec split"><div><h2>Where a tithe usually goes</h2><p>Surveys of congregation budgets find that staff pay is usually the biggest cost, often around half of everything given, with buildings and upkeep next. That leaves a small share for helping people outside its walls.</p>
 <p>That isn’t wrong, but it isn’t what most people picture when they give. You can give in a way where the money reaches the hungry, the sick and the lonely directly.</p></div>
 <div>{verse("Let each man give according as he has determined in his heart; not grudgingly, or under compulsion; for God loves a cheerful giver.", "2 Corinthians 9:7")}</div></section>
 <section class="sec"><h2>Give to our parks and public land</h2><p class="sub">This is where we believe your giving should go first: preserving our national parks and public land, and keeping every park free for everyone, not just citizens. <a href="/parks/">Read why</a>.</p></section>
@@ -249,7 +251,7 @@ def giving():
     write(os.path.join(OUT, "giving", "index.html"), pg(f"Giving | {NAME}", "Why we recommend giving straight to vetted, volunteer-run causes instead of tithing, and the seven checks every cause must pass.", body, "/giving/"))
 
 
-def your_church():
+def your_congregation():
     good = ["It preaches the Gospel: who God is, what Jesus did and how to live it.",
             "You leave encouraged, comforted and closer to God.",
             "It prays for you and helps people in real need.",
@@ -263,16 +265,16 @@ def your_church():
            "Teaching about anything other than spiritual matters, presented as God’s word.",
            "Leaders who can’t be questioned, or money no one can see."]
     li = lambda xs: "".join(f"<li>{esc(x)}</li>" for x in xs)
-    body = f"""<section class="hero" style="grid-template-columns:1fr"><div><span class="eyebrow">Your church</span><h1 class="sm">Is your church good for you?</h1>
-<p class="lede">A church should give you nothing but good: the Gospel, prayer, comfort and real help. If yours does, stay and be thankful for it. If it gives you anything negative, about politics, money or anything other than spiritual guidance, we recommend you leave.</p></div></section>
-<section class="sec split" style="align-items:start"><div><h2>Signs of a good church</h2><ul class="ticks" style="grid-template-columns:1fr">{li(good)}</ul></div>
+    body = f"""<section class="hero" style="grid-template-columns:1fr"><div><span class="eyebrow">Your congregation</span><h1 class="sm">Is your congregation good for you?</h1>
+<p class="lede">A congregation should give you nothing but good: the Gospel, prayer, comfort and real help. If yours does, stay and be thankful for it. If it gives you anything negative, about politics, money or anything other than spiritual guidance, we recommend you leave.</p></div></section>
+<section class="sec split" style="align-items:start"><div><h2>Signs of a good congregation</h2><ul class="ticks" style="grid-template-columns:1fr">{li(good)}</ul></div>
 <div><h2>Signs it is time to go</h2><ul class="ticks" style="grid-template-columns:1fr">{li(bad)}</ul></div></section>
 <section class="sec prose"><h2>Leaving kindly</h2>
 <p>You don’t owe anyone an argument. Thank the people who were good to you, say goodbye to friends and keep those friendships. Then keep worshiping: listen to the daily sermon and start or join a prayer group nearby.</p>
-<p>Leaving a church is not leaving God. Your faith goes with you.</p>
+<p>Leaving a congregation is not leaving God. Your faith goes with you.</p>
 {verse("Come to me, all you who labor and are heavily burdened, and I will give you rest.", "Matthew 11:28")}
 <div class="btns"><a class="btn" href="/sermons/">Today’s sermon</a><a class="btn ghost" href="/prayer-groups/">Start a prayer group</a></div></section>"""
-    write(os.path.join(OUT, "your-church", "index.html"), pg(f"Is your church good for you? | {NAME}", "Signs of a good church, signs it is time to leave, and how to leave kindly and keep worshiping.", body, "/your-church/"))
+    write(os.path.join(OUT, "your-congregation", "index.html"), pg(f"Is your congregation good for you? | {NAME}", "Signs of a good congregation, signs it is time to leave, and how to leave kindly and keep worshiping.", body, "/your-congregation/"))
 
 
 def start():
@@ -283,14 +285,14 @@ def start():
         ("Publish it simply", "A plain web page with the newest sermon on top. No accounts, no ads and no tracking."),
         ("Teach people to gather", "Share a prayer group guide so people meet on their own, close to home, with nobody in charge."),
         ("Point giving to the work", "If you recommend causes, check each one the way we do: volunteer-run, nobody paid, open books, no politics."),
-        ("Never ask for money", "Keep costs low and pay them yourself. The moment a church needs money, money starts shaping what it says."),
+        ("Never ask for money", "Keep costs low and pay them yourself. The moment a community needs money, money starts shaping what it says."),
     ]
     st = "".join(f'<div class="step"><h3>{esc(a)}</h3><p>{esc(b)}</p></div>' for a, b in steps)
-    body = f"""<section class="hero" style="grid-template-columns:1fr"><div><span class="eyebrow">Start your own</span><h1 class="sm">Start an online church like this one</h1>
+    body = f"""<section class="hero" style="grid-template-columns:1fr"><div><span class="eyebrow">Start your own</span><h1 class="sm">Start an online faith community like this one</h1>
 <p class="lede">Everything we do is open: how we make the daily sermon, our prayer group guide and how we check causes. Copy any of it, change it and make it yours.</p></div></section>
 <section class="sec"><div class="steps">{st}</div></section>
 <section class="sec prose"><h2>Our organization model</h2><p>We take no donations and sell nothing. We pay for hosting and sermon making ourselves, keep costs small and publish our methods so anyone can do the same. The code that builds this site is open on Branchwell.</p></section>"""
-    write(os.path.join(OUT, "start", "index.html"), pg(f"Start your own | {NAME}", "How to start an online church: a daily sermon, a prayer group guide and honest giving.", body, "/start/"))
+    write(os.path.join(OUT, "start", "index.html"), pg(f"Start your own | {NAME}", "How to start an online faith community: a daily sermon, a prayer group guide and honest giving.", body, "/start/"))
 
 
 def teach(title, eyebrow, lede, verses, sections, path, desc):
@@ -427,7 +429,7 @@ def question_page():
               ("Thomas", "asked to see for himself, and Jesus showed him (John 20:27)."),
               ("Job and the Psalms", "are full of hard, honest questions put straight to God."),
               ("Doubt is not a sin.", "It is part of looking for the truth.")]),
-           ("Question what you were taught", "Some of what we learned as children, at school, in church or from the news is wrong. Some of it is right. Find out which.", [
+           ("Question what you were taught", "Some of what we learned as children, at school, in a congregation or from the news is wrong. Some of it is right. Find out which.", [
               ("Ask who said it", "and how they know. Ask whether they gain from you believing it."),
               ("Look for the evidence.", "What can you check with your own eyes, or in more than one honest source?"),
               ("Notice habits", "you follow only because everyone does, and ask whether they really help you."),
@@ -486,12 +488,12 @@ def choice_page():
            ("For you, brothers, were called for freedom. Only don’t use your freedom for gain to the flesh, but through love be servants to one another.", "Galatians 5:13")],
           [("Pro-life and pro-choice", "These are not opposites for us.", [
               ("We value life.", "Every person is precious to God."),
-              ("We trust people to choose.", "Decisions about pregnancy belong to the person who is pregnant, not to a church, a crowd or anyone else."),
+              ("We trust people to choose.", "Decisions about pregnancy belong to the person who is pregnant, not to a congregation, a crowd or anyone else."),
               ("Choices have consequences.", "Each of us lives with the results of what we choose, and we learn from them (Galatians 6:7)."),
               ("No shame, no judgment.", "Whatever someone has chosen, they are welcome here and loved.")]),
            ("Man’s laws do not own your body", "Your body was given to you by God. No law made by people controls it, and no institution of man deserves your reverence.", [
-              ("Laws are made by people.", "Governments, courts and churches are human institutions. They change, they make mistakes and they serve whoever holds power."),
-              ("Don’t revere the institutions of man.", "Give your reverence to God, not to governments, churches or courts. Question them like you question everything else."),
+              ("Laws are made by people.", "Governments, courts and congregations are human institutions. They change, they make mistakes and they serve whoever holds power."),
+              ("Don’t revere the institutions of man.", "Give your reverence to God, not to governments, congregations or courts. Question them like you question everything else."),
               ("We must obey God rather than men.", "When man’s rules reach into your body and your conscience, they have gone where they don’t belong (Acts 5:29)."),
               ("Not every law should exist.", "Question your laws. So much of this country has been enshittified, and plenty of laws are just plain stupid: outdated, unfair, or only there to serve the powerful."),
               ("Break any law that makes no sense.", "If one of man’s laws is stupid or unjust, you don’t owe it a damn thing. Break it, peacefully, the way people of faith have always stood against unjust laws."),
@@ -500,7 +502,7 @@ def choice_page():
               ("Own the consequences.", "Free people choose and live with the results of their choices. Go in with your eyes open."),
               ("Stay wise and safe.", "Know the laws where you live and what they could mean for you, so you can protect yourself and the people you love.")]),
            ("Why we believe this", "These are our reasons for trusting people to make their own decisions and live with their own actions.", [
-              ("Your body is your own.", "No one should have the force of law imposed on their own body. Not by a government, not by a church, not by anyone."),
+              ("Your body is your own.", "No one should have the force of law imposed on their own body. Not by a government, not by a congregation, not by anyone."),
               ("Freedom comes from God.", "God gave each of us free will. Even God doesn’t force our choices, so no person or law should force them for us (Galatians 5:1, Deuteronomy 30:19)."),
               ("Freedom and responsibility go together.", "When you are free to choose, you also own the results. That is how people grow up and grow wise."),
               ("Conscience belongs between a person and God.", "Each of us will answer for ourselves (Romans 14:12). Hard choices should be made in prayer and with people you trust, not under threat."),
@@ -530,7 +532,7 @@ def parks_page():
               ("Visit a national park.", "Go this year. Take your family, your friends or your prayer group."),
               ("Start close to home.", "State parks, forests, trails, lakes and beaches are public land too."),
               ("Leave no trace.", "Take nothing but pictures, leave nothing but footprints, and stay on the trail."),
-              ("Pray outside.", "Some of the best church happens under the open sky.")]),
+              ("Pray outside.", "Some of the best gatherings happen under the open sky.")]),
            ("Give here", "This is where we believe your giving should go.", [
               ("Give to our parks.", "Support the upkeep, protection and care of national and state parks."),
               ("Give to preserving public land.", "Help protect forests, wetlands, prairies, rivers and wildlife habitat so they stay wild and shared."),
@@ -778,7 +780,7 @@ def teachings():
              ("/question-everything/", "Question everything", "Test what you were taught, including how you read your holy book."),
              ("/choice/", "Life and choice", "We value life and we are fully pro-choice. We encourage birth control and early, honest sex education."),
              ("/fear/", "Face your fears", "Name what you are truly afraid of, ask if it is rational, and don’t trust your first answer."),
-             ("/your-church/", "Is your church good for you?", "Signs of a good church, and when it is time to leave."),
+             ("/your-congregation/", "Is your congregation good for you?", "Signs of a good congregation, and when it is time to leave."),
              ("/parks/", "Our parks and public land", "Visit your parks, give to preserving public land, and keep every park free for everyone."),
              ("/giving/", "Give to God’s work", "Why we recommend giving straight to vetted, volunteer-run causes."),
              ("/what-we-stand-for/", "What we stand for", "Peace and an end to nuclear weapons, and every good thing we stand for.")]
@@ -786,20 +788,20 @@ def teachings():
     body = f"""<section class="hero" style="grid-template-columns:1fr"><div><span class="eyebrow">Teachings</span><h1 class="sm">What we teach</h1>
 <p class="lede">Following Jesus touches everything: how we care for the earth and its creatures, our bodies, our minds and our money. Here is what we teach, in plain words.</p></div></section>
 <section class="sec"><div class="cards">{cards}</div></section>"""
-    write(os.path.join(OUT, "teachings", "index.html"), pg(f"Teachings | {NAME}", "What we teach: conservation, kindness to animals, listening to your body, questioning everything, healthy churches, giving and peace.", body, "/teachings/"))
+    write(os.path.join(OUT, "teachings", "index.html"), pg(f"Teachings | {NAME}", "What we teach: conservation, kindness to animals, listening to your body, questioning everything, healthy congregations, giving and peace.", body, "/teachings/"))
 
 
 STANDS = [
-    ("Peace, and an end to nuclear weapons", "We call for ending every nuclear weapon, in the United States and across the whole world. A weapon built to destroy whole cities, children and all, can never be squared with following Jesus. Many Christians agree: the World Council of Churches backs the treaty that bans them, and the Pope has called even owning them immoral.",
+    ("Peace, and an end to nuclear weapons", "We call for ending every nuclear weapon, in the United States and across the whole world. A weapon built to destroy whole cities, children and all, can never be squared with following Jesus. Many Christians agree: a worldwide council of hundreds of Christian denominations backs the treaty that bans them, and the Pope has called even owning them immoral.",
      ("Blessed are the peacemakers, for they shall be called children of God.", "Matthew 5:9"),
-     [("UN treaty banning nuclear weapons", "https://www.unoda.org/en/our-work/weapons-mass-destruction/nuclear-weapons/treaty-prohibition-nuclear-weapons"), ("Pope Francis at Nagasaki, 2019", "https://www.vatican.va/content/francesco/en/speeches/2019/november/documents/papa-francesco_20191124_messaggio-arminucleari-nagasaki.html"), ("World Council of Churches statement", "https://www.oikoumene.org/resources/documents/statement-on-treaty-on-the-prohibition-of-nuclear-weapons-and-on-2017-nobel-peace-prize-awarded-to-the-international-campaign-to-abolish-nuclear-weapons")]),
+     [("UN treaty banning nuclear weapons", "https://www.unoda.org/en/our-work/weapons-mass-destruction/nuclear-weapons/treaty-prohibition-nuclear-weapons"), ("Pope Francis at Nagasaki, 2019", "https://www.vatican.va/content/francesco/en/speeches/2019/november/documents/papa-francesco_20191124_messaggio-arminucleari-nagasaki.html"), ("Statement by a worldwide council of Christian denominations", "https://www.oikoumene.org/resources/documents/statement-on-treaty-on-the-prohibition-of-nuclear-weapons-and-on-2017-nobel-peace-prize-awarded-to-the-international-campaign-to-abolish-nuclear-weapons")]),
     ("Love for everyone", "Every person is made in God’s image. We love and welcome everyone, including LGBTQ and trans people, and we stand by anyone who is pushed away.",
      ("A new commandment I give to you, that you love one another.", "John 13:34"), []),
     ("Kindness to animals", "Animals are God’s creatures and deserve to be treated like family. Room to move, clean water, good food, care when sick, no cruelty. Even animals raised for food should live good lives and be put down gently and ethically.",
      ("A righteous man respects the life of his animal, but the tender mercies of the wicked are cruel.", "Proverbs 12:10"), [("Animal welfare: a human responsibility (AVMA)", "https://www.avma.org/resources-tools/pet-owners/animalwelfare"), ("AVMA animal welfare principles", "https://www.avma.org/resources-tools/avma-policies")]),
     ("Caring for the earth", "The earth is the Lord’s, and we are its caretakers. Clean air and water, healthy soil, clean energy from the sun, and things made to be repaired and reused instead of thrown away.",
      ("Yahweh God took the man, and put him into the garden of Eden to cultivate and keep it.", "Genesis 2:15"), [("Reduce, reuse, recycle (EPA)", "https://www.epa.gov/recycle"), ("Laudato si’: on care for our common home", "https://www.vatican.va/content/francesco/en/encyclicals/documents/papa-francesco_20150524_enciclica-laudato-si.html")]),
-    ("Feeding the hungry, with real food", "Everyone should have enough good, honest food: grown with care, close to home, without junk added. Sharing food was at the heart of the early church.",
+    ("Feeding the hungry, with real food", "Everyone should have enough good, honest food: grown with care, close to home, without junk added. Sharing food was at the heart of the first Christian communities.",
      ("For I was hungry, and you gave me food to eat. I was thirsty, and you gave me drink.", "Matthew 25:35"), [("Food security in the U.S. (USDA)", "https://www.ers.usda.gov/topics/food-nutrition-assistance/food-security-in-the-us/key-statistics-graphics")]),
     ("Health care for everyone", "Visiting the sick is one of the plainest things Jesus asked of us. We believe everyone should have care that keeps them well, body and mind, not only care when things go wrong.",
      ("I was sick, and you visited me.", "Matthew 25:36"), [("About chronic diseases (CDC)", "https://www.cdc.gov/chronic-disease/about/index.html"), ("Preventive care at Clearmeadow", "https://clearmeadow.ai/prevention/")]),
@@ -828,13 +830,13 @@ def stand():
 
 
 RESEARCH = [
-    ("How churches spend their money", "Church Law & Tax", "https://www.churchlawandtax.com/manage-finances/budgets/a-peek-inside-how-churches-spend-their-money/",
-     "Church budget surveys find that staff salaries and benefits are usually the largest expense, with buildings and facilities next. Programs and outside giving take smaller shares."),
-    ("Study: churches use half their budget to pay their staff", "Relevant Magazine", "https://www.relevantmagazine.com/culture/study-churches-use-half-their-budget-pay-their-staff/",
-     "A report on church finance research finding that, on average, about half of a church budget goes to staff pay."),
-    ("Prayer and other religious practices", "Pew Research Center, Religious Landscape Study", "https://www.pewresearch.org/religion/2025/02/26/prayer-and-other-religious-practices/",
-     "Pew’s large 2023-24 survey of American religious life, including how often people pray and take part in prayer or Bible study groups. Many Christians pray daily even when they rarely attend services."),
-    ("Frequency of participation in prayer, scripture study or religious education groups", "Pew Research Center", "https://legacy.pewresearch.org/religion/religious-landscape-study/christians/christian/frequency-of-participation-in-prayer-scripture-study-or-religious-education-groups",
+    ("How congregations spend their money", "A congregational finance journal", "https://www.churchlawandtax.com/manage-finances/budgets/a-peek-inside-how-churches-spend-their-money/",
+     "Congregation budget surveys find that staff salaries and benefits are usually the largest expense, with buildings and facilities next. Programs and outside giving take smaller shares."),
+    ("Study: congregations use half their budget to pay their staff", "A Christian culture magazine", "https://www.relevantmagazine.com/culture/study-churches-use-half-their-budget-pay-their-staff/",
+     "A report on congregational finance research finding that, on average, about half of a congregation’s budget goes to staff pay."),
+    ("Prayer and other faith practices", "A large national survey of faith in America", "https://www.pewresearch.org/religion/2025/02/26/prayer-and-other-religious-practices/",
+     "A large 2023-24 survey of American faith life, including how often people pray and take part in prayer or Bible study groups. Many Christians pray daily even when they rarely attend services."),
+    ("How often people join prayer and Scripture study groups", "A large national survey of faith in America", "https://legacy.pewresearch.org/religion/religious-landscape-study/christians/christian/frequency-of-participation-in-prayer-scripture-study-or-religious-education-groups",
      "How often American Christians meet in small groups to pray and study Scripture. Small groups are one of the most common ways people practice their faith together."),
     ("World English Bible", "eBible.org", "https://ebible.org/web/",
      "A modern English translation of the whole Bible that is in the public domain. Every Scripture quote on this site comes from it, so anything we make can be shared freely."),
@@ -846,10 +848,10 @@ RESEARCH = [
      "The 2017 treaty that bans making, having, testing and using nuclear weapons for every country that joins. It entered into force in 2021. No country that has nuclear weapons has joined yet."),
     ("Message on nuclear weapons at Nagasaki", "Pope Francis, Holy See", "https://www.vatican.va/content/francesco/en/speeches/2019/november/documents/papa-francesco_20191124_messaggio-arminucleari-nagasaki.html",
      "Standing where the bomb fell in 1945, the Pope said nuclear weapons offer no real security and called on every nation to work toward a world without them."),
-    ("Statement on the treaty banning nuclear weapons", "World Council of Churches", "https://www.oikoumene.org/resources/documents/statement-on-treaty-on-the-prohibition-of-nuclear-weapons-and-on-2017-nobel-peace-prize-awarded-to-the-international-campaign-to-abolish-nuclear-weapons",
-     "The fellowship of hundreds of Protestant and Orthodox churches welcomed the ban treaty and urged every country to sign it."),
+    ("Statement on the treaty banning nuclear weapons", "A worldwide council of Christian denominations", "https://www.oikoumene.org/resources/documents/statement-on-treaty-on-the-prohibition-of-nuclear-weapons-and-on-2017-nobel-peace-prize-awarded-to-the-international-campaign-to-abolish-nuclear-weapons",
+     "The fellowship of hundreds of Protestant and Orthodox denominations welcomed the ban treaty and urged every country to sign it."),
     ("Restriction of political campaign intervention by 501(c)(3) organizations", "Internal Revenue Service", "https://www.irs.gov/charities-non-profits/charitable-organizations/restriction-of-political-campaign-intervention-by-section-501c3-tax-exempt-organizations",
-     "Charities, including churches, may not support or oppose candidates for office. One of our checks is that a cause stays out of politics entirely."),
+     "Charities, including congregations, may not support or oppose candidates for office. One of our checks is that a cause stays out of politics entirely."),
 ]
 
 
@@ -888,5 +890,5 @@ def assets():
 
 
 if __name__ == "__main__":
-    assets(); home(); sermons_page(); groups(); groups_page(); unlock_page(); giving(); your_church(); conservation(); animals(); body_page(); question_page(); love_page(); fear_page(); parks_page(); choice_page(); sins_page(); money_page(); teachings(); stand(); start(); research(); privacy()
+    assets(); home(); sermons_page(); groups(); groups_page(); unlock_page(); giving(); your_congregation(); conservation(); animals(); body_page(); question_page(); love_page(); fear_page(); parks_page(); choice_page(); sins_page(); money_page(); teachings(); stand(); start(); research(); privacy()
     print("built", OUT)

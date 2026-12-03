@@ -110,9 +110,9 @@ def chapter_text(book, ch):
 
 
 # ---------------------------------------------------------------- sermon script
-RULES = f"""You write the daily sermon for an online church for Christians of every background.
+RULES = f"""You write the daily sermon for an online faith community for Christians of every background.
 Write a spoken sermon of about {WORDS} words (15 minutes read calmly) on the chapter given.
-- Plain, warm, simple English. Short sentences. Speak to one listener, often someone rural, alone or far from a church.
+- Plain, warm, simple English. Short sentences. Speak to one listener, often someone rural, alone or far from a congregation.
 - Start with a one-line welcome, then read the key verses aloud word for word from the text given (World English Bible), explain what they meant then and what they mean for daily life now, with one or two simple everyday examples.
 - Stay on the Gospel and the text: who God is, what Jesus did, how to love God and neighbor, care for the poor, the sick, animals and the earth, and peace.
 - Conservation and kindness to animals are core teachings. Whenever the passage allows, connect it to caring for creation (waste nothing; care for water, soil, land and wild places) or to treating animals with care, and give one simple, practical step the listener can take today.
