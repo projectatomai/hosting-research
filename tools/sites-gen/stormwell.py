@@ -34,7 +34,7 @@ def img(name, alt, prio=False):
 S = dict(domain=D, name="Stormwell", icon=ICON,
     c=dict(bg="#f5f4ef", fg="#16222b", mut="#56616a", card="#ffffff", line="#e0ddd3", a="#1e3a4c", aT="#ffffff", soft="#e6ebec",
            dbg="#0e1419", dfg="#edf1f3", dmut="#a5b0b8", dcard="#162029", dline="#25313b", da="#f2b441", daT="#10161c", dsoft="#1b2730"),
-    nav=[("/shutters/", "Shutters"), ("/impact-windows/", "Impact windows and doors"), ("/garage-doors/", "Garage doors"), ("/designs/", "Open methods")],
+    nav=[("/shutters/", "Shutters"), ("/impact-windows/", "Impact windows and doors"), ("/garage-doors/", "Garage doors"), ("/codes/", "Hurricane codes"), ("/designs/", "Open methods")],
     desc="Stormwell protects homes in Bradenton, Florida from hurricanes: hurricane shutters, impact windows and doors, and wind-rated garage doors, installed to Florida's building code.",
     careers=("Join our team in Bradenton, Florida. We're building a crew of shutter and window installers, crew leads, measure technicians, "
              "service technicians, estimators, schedulers, and people who keep trucks, tools and materials moving. "
@@ -51,7 +51,7 @@ EXTRA_CSS = """<style>
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}.jump a{padding:8px 16px;border-radius:999px;background:var(--soft);text-decoration:none;font-weight:600;font-size:15px}
 </style>"""
 
-FOOT = ('<footer><span>Stormwell · Bradenton,&nbsp;Florida</span><a href="/designs/">Open methods</a><a href="/research/">Research</a><a href="/fair-pay/">Fair pay</a>'
+FOOT = ('<footer><span>Stormwell · Bradenton,&nbsp;Florida</span><a href="/codes/">Hurricane codes</a><a href="/designs/">Open methods</a><a href="/research/">Research</a><a href="/fair-pay/">Fair pay</a>'
         '<a href="/careers/">Careers</a><a href="/privacy/">Privacy</a></footer>')
 
 
@@ -253,6 +253,51 @@ def designs():
     write(os.path.join(OUT, "designs", "index.html"), pg("Open methods | Stormwell", "Stormwell's open methods for hurricane shutters, impact windows and doors, garage door hardening and crew safety. Public domain.", body, "/designs/"))
 
 
+L_HRG = ("Debris impact standards (Florida Division of Emergency Management)", "https://apps.floridadisaster.org/hrg/content/openings/debris_impact_standards.asp")
+L_FEMA = ("FEMA P-2181 Fact Sheet 3.2: wall openings", "https://www.fema.gov/sites/default/files/documents/fema_p-2181-fact-sheet-3-2-wall-openings.pdf")
+L_NOA = ("Miami-Dade product control: shutters", "https://www.miamidade.gov/building/library/checklists/shutters.pdf")
+L_FPA = ("Rule 61G20-3, Florida Product Approval", "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-61G20-3-007")
+L_MAN = ("Manatee County door, window and shutter disclosure", "https://www.mymanatee.org/media/docs/default-source/development-services-department-documents/permitting/door-window-shutter-disclosure-2025.pdf")
+L_MSFH = ("My Safe Florida Home (s. 215.5586, F.S.)", "https://www.flsenate.gov/Laws/Statutes/2025/215.5586")
+L_1802 = ("Opening protection ratings on Form 1802", "https://mysafeflhome.freshdesk.com/en/support/solutions/articles/156000024225-understanding-opening-protection-ratings-on-the-uniform-mitigation-verification-inspection-form-1802")
+L_489 = ("Florida Statutes, Chapter 489", "https://flsenate.gov/Laws/Statutes/2025/Chapter489/All")
+L_FBC9 = ("New Florida Building Code edition takes effect Dec. 31, 2026 (Greenberg Traurig)", "https://www.gtlaw.com/ar/insights/2026/11/new-florida-building-code-edition-takes-effect-dec-31-2026-permitting-implications-and-key-changes")
+L_OIR = ("Florida OIR wind mitigation resources", "https://floir.gov/consumers/wind-mitigation-resources")
+
+# ---------------------------------------------------------------- hurricane codes
+CODES = [
+    ("Florida Building Code", "Florida has one statewide building code. The 8th Edition (2023) is in force now, and the 9th Edition (2026) takes effect on December 31, 2026: permit applications submitted on or after that day must follow it. Wind design follows ASCE 7, the national standard for wind loads.",
+     [L_FBC9, ("ASCE 7-22 wind loads fact sheet (Florida Building Commission)", "https://www.floridabuilding.org/fbc/thecode/2023_Code_Development/2023_Code_Resources/ASCE-7-22_Wind_Loads_Fact_Sheet.pdf")]),
+    ("Wind-borne debris regions", "In wind-borne debris regions, glazed openings on new homes must be impact resistant or protected by tested shutters. These regions cover areas within one mile of the coast where the design wind speed is 130 mph or more, and anywhere the design wind speed is 140 mph or more. Much of coastal Southwest Florida falls in them. Your county's wind map and building department give the exact answer for an address.",
+     [L_HRG, ("Manatee County wind map (Florida Building Commission)", "https://floridabuilding.org/FBC/WindMaps/manatee2007.pdf")]),
+    ("Impact tests", "Outside Miami-Dade and Broward, products are tested to ASTM E1886 and ASTM E1996. The large missile test fires a 9-pound 2x4 board end-first at the product, about 34 mph, then puts it through thousands of cycles of wind pressure, pushing and pulling, to see if it stays closed.",
+     [L_HRG, ("ASTM E1996", "https://store.astm.org/e1996-23.html")]),
+    ("High-Velocity Hurricane Zone", "Miami-Dade and Broward counties are the High-Velocity Hurricane Zone. Products used there must pass Florida's own TAS 201, 202 and 203 tests and hold a Miami-Dade Notice of Acceptance (NOA). Many installers outside South Florida choose NOA products anyway, because they passed the toughest tests.",
+     [L_HRG, L_NOA]),
+    ("Product approval", "Every shutter, window and door used on a Florida permit needs a Florida Product Approval (an FL number) or a Miami-Dade NOA. The approval lists the sizes, design pressures and anchoring that were tested. Installing outside those limits voids the approval.",
+     [L_FPA, ("Florida Product Approval (Florida Building Commission)", "https://www.floridabuilding.org/fbc/committees/product_approval/8_product_approval.htm")]),
+    ("Permits in Manatee County", "Manatee County asks for each door, window, shutter and garage door on the permit, whether it is impact rated, and its FL or NOA number, with a licensed contractor of record.",
+     [L_MAN]),
+    ("Who may install", "In Florida, installing permanent shutters, windows and doors is contracting under Chapter 489 of the Florida Statutes, done by a state-certified or county-registered contractor with a permit. A company works through a licensed qualifier. Homeowners can put up removable panels on tracks already installed.",
+     [L_489, ("DBPR: services requiring a license", "https://www2.myfloridalicense.com/services-requiring-a-dbpr-license/")]),
+    ("Insurance discounts", "Florida insurers must offer discounts for hurricane mitigation, including opening protection, shown on the state's Uniform Mitigation Verification Inspection Form (OIR-B1-1802). The best rating needs every opening protected for large missile impact, including entry and garage doors.",
+     [L_OIR, L_1802, ("FORTIFIED: completing the Florida OIR form", "https://fortifiedhome.org/wp-content/uploads/FH-2026-02-Completing-FL-OIR-Form.pdf")]),
+    ("State help", "My Safe Florida Home offers free hurricane inspections and, when funded, matching grants for opening protection: exterior doors, garage doors, windows and skylights. Work must be permitted and done by licensed contractors.",
+     [L_MSFH]),
+]
+
+
+def codes():
+    parts = "".join(f'<div class="card"><h3>{esc(t)}</h3><p>{esc(d)}</p>{src(*l)}</div>' for t, d, l in CODES)
+    body = f"""<section class="hero"><div><span class="eyebrow">Hurricane codes</span><h1 class="sm">Florida's hurricane rules, in plain words</h1>
+<p class="lede">What the building code asks of windows, doors and shutters, how products are tested, and what it means for a home near the Gulf. Every point links to its source.</p>
+<p class="notice"><b>Not legal advice.</b> Codes change and every address is different. Your building department and the product's approval always have the final word.</p></div>
+{img("window-close", "Close-up of an impact-rated window frame and glass on a Florida home", True)}</section>
+<section class="sec"><div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">{parts}</div></section>
+<section class="sec"><h2>Read more</h2><p class="sub">The full list of what we read, summarized in our own words, is on our research page. Our summaries are public domain (<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0</a>).</p><a class="btn" href="/research/">See the research</a></section>"""
+    write(os.path.join(OUT, "codes", "index.html"), pg("Hurricane codes | Stormwell", "Florida's hurricane rules for windows, doors and shutters in plain words: the Florida Building Code, wind-borne debris regions, impact tests, Miami-Dade NOA, product approval, permits and insurance discounts.", body, "/codes/"))
+
+
 # ---------------------------------------------------------------- shared pages
 def shared():
     write(os.path.join(OUT, "fair-pay", "index.html"), pg("Fair pay and Bitcoin bonuses | Stormwell", "How Stormwell pays its team: part-time roles paid by the hour, a guaranteed wage, daily Bitcoin bonuses, no tipping, and plain-language Bitcoin education.", fair_pay(S), "/fair-pay/"))
@@ -270,7 +315,7 @@ def shared():
 
 
 if __name__ == "__main__":
-    home(); shutters(); windows(); garage(); designs(); shared()
+    home(); shutters(); windows(); garage(); codes(); designs(); shared()
     print("built stormwell.ai")
     import subprocess as _sp, sys as _sys, pathlib as _pl
     _sp.run([_sys.executable, str(_pl.Path(__file__).resolve().parents[2] / "tools/visitor-welcome/apply.py")], check=True)

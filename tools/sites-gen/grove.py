@@ -170,9 +170,6 @@ HG_DIV = [
  ("lanais","Lanais and screen enclosures","lanai","Custom panoramic lanais in crisp white or straight black.",
   "In Florida, the lanai is where life happens. We build custom panoramic lanais in two finishes: crisp white aluminum with solar screen, or straight black, with a black frame and black screen. Both come with wide panoramic panels, so nothing stands between you and the view. Our construction team builds it, and our maintenance team keeps it clean, tight and storm-ready.",
   ["Custom panoramic lanais and pool enclosures","Two finishes: crisp white or straight black","White: white aluminum frame with solar screen","Black: black aluminum frame with black screen","Wide panoramic panels with no bars at eye level","Rescreening to match your finish","Frame repair and repainting in white or black","Screen doors and hardware","Hurricane-rated enclosure upgrades","Pressure washing","Yearly check-ups"]),
- ("storm-shutters","Storm shutters","shutters","Shutter repair, parts and installs, ready before storm season.",
-  "Our maintenance team repairs every common type of storm shutter and sources the parts to fix them, so a stuck track or a missing wing nut never leaves a window unprotected when a storm is coming.",
-  ["Accordion shutter repair","Roll-down shutter motors, slats and manual overrides","Storm panel repair and replacement","Colonial and Bahama shutters","Hard-to-find parts sourced and replaced","Tracks, wheels, locks and hardware","Anchors, bolts and wing nuts","Pre-season test runs and lubrication","Storm-day shutter closing service","New shutter installation"]),
  ("garage-doors","Garage doors","garage-doors","New doors, openers, springs, tracks and repairs.",
   "From a snapped spring to a brand-new insulated door, our technicians get your garage opening smoothly and safely again.",
   ["New garage door installation","Insulated and wind-rated doors","Openers and smart openers","Spring replacement","Cable, roller and track repair","Safety sensor alignment","Weather seals","Keypads and remotes","Noise reduction tune-ups","Storm bracing"]),
@@ -196,7 +193,7 @@ HG_DIV = [
   ["Interior walls and ceilings","Trim, doors and cabinets","Exterior painting","Deck and fence staining","Drywall and plaster repair","Wallpaper removal","Color consultation","Low-odor paints","Pressure washing before painting","Touch-up and refresh visits"]),
  ("windows-doors","Windows and doors","windows-doors","Energy-efficient windows, entry doors and sliders.",
   "New windows and doors make a home quieter, safer and cheaper to heat and cool. We install them square, sealed and weather-tight.",
-  ["Window replacement","Impact and storm-rated windows","Entry doors","Sliding and French patio doors","Storm doors","Skylights","Screens","Weatherstripping and sealing","Locks and smart locks","Window and door repair"]),
+  ["Window replacement","Entry doors","Sliding and French patio doors","Storm doors","Skylights","Screens","Weatherstripping and sealing","Locks and smart locks","Window and door repair"]),
  ("appliances","Appliances","appliances","Installation and repair for every major appliance.",
   "We install new appliances properly, hooked up and tested, and repair the ones you already have when a fix makes more sense.",
   ["Refrigerators and ice makers","Dishwashers","Ranges, cooktops and wall ovens","Range hoods and vent runs","Microwaves","Washers and dryers","Dryer vent cleaning","Gas appliance hookups","Water lines for fridges","Old appliance haul-away"]),
@@ -227,15 +224,15 @@ def homegrove():
       nav=[("/services/", "Services"), ("/how-we-work/", "How we work"), ("/products/", "Products we install"), ("/fair-pay/", "Fair pay")],
       desc="Homegrove: one company for everything your home needs. Electrical, plumbing, HVAC, remodeling, landscaping, cleaning and more, from our own team.",
       careers="We're building a team of skilled electricians, plumbers, HVAC technicians, carpenters, painters, cleaners, project coordinators and more. Tell us what you do and how we can reach you.",
-      llms="Homegrove is a home services company getting ready to open: one company for electrical, plumbing, HVAC, lanais and screen enclosures in Florida, storm shutter repair and parts, garage doors, handyman work, construction, kitchen and bath remodeling, carpentry, flooring, painting, windows and doors, appliances, landscaping and irrigation, pool and spa, water filtration, smart home and networking, pest control and cleaning. No roofing. Own employed tradespeople, central scheduling, upfront written quotes, emergency service, maintenance plans and workmanship warranties. Sets up and services Pureloo battery bidet attachments. Not yet booking jobs.")
+      llms="Homegrove is a home services company getting ready to open: one company for electrical, plumbing, HVAC, lanais and screen enclosures in Florida, garage doors, handyman work, construction, kitchen and bath remodeling, carpentry, flooring, painting, windows and doors, appliances, landscaping and irrigation, pool and spa, water filtration, smart home and networking, pest control and cleaning. No roofing. Own employed tradespeople, central scheduling, upfront written quotes, emergency service, maintenance plans and workmanship warranties. Sets up and services Pureloo battery bidet attachments. Not yet booking jobs.")
     out = os.path.join(ROOT, s["domain"])
     prelaunch = '<p class="notice"><b>Opening soon.</b> We’re hiring our team and getting licensed and insured in every trade. We aren’t booking jobs yet.</p>'
     tiles = "".join(f'<a class="d" href="/services/{sl}/">{img(im, n)}<div class="t"><h3>{esc(n)}</h3><p>{esc(sh)}</p></div></a>' for sl, n, im, sh, _, _ in HG_DIV)
     home = f"""<section class="hero"><div><span class="eyebrow">Homegrove</span><h1>One company. Everything your home needs.</h1>
 <p class="lede">Electricians, plumbers, HVAC technicians, carpenters, painters, landscapers, cleaners and more, all on one team. One call, one schedule and one project coordinator, instead of a dozen different contractors.</p>
-{prelaunch}<div class="btns"><a class="btn" href="/services/">See all 20 services</a><a class="btn ghost" href="/how-we-work/">How we work</a></div></div>
+{prelaunch}<div class="btns"><a class="btn" href="/services/">See all 19 services</a><a class="btn ghost" href="/how-we-work/">How we work</a></div></div>
 {img("hero", "A Homegrove team of tradespeople in front of a home", True)}</section>
-<section class="sec" id="services"><h2>20 trades. One team.</h2><p class="sub">Every service below is done by our own trained, employed tradespeople, never handed off to strangers. Roofing is the one thing we don't do.</p>
+<section class="sec" id="services"><h2>19 trades. One team.</h2><p class="sub">Every service below is done by our own trained, employed tradespeople, never handed off to strangers. Roofing is the one thing we don't do.</p>
 <div class="tiles">{tiles}</div></section>
 <section class="sec split flip"><div>{img("lanai-view", "Inside a custom white Florida lanai with a panoramic water view")}</div><div><span class="eyebrow">Florida lanais</span><h2>Custom panoramic lanais in white or black</h2>
 <p>We build panoramic lanais in two finishes: crisp white with solar screen, or straight black with a black frame and black screen. Both have wide panoramic panels that keep the sun and bugs out and the view wide open. Our construction team builds it, and our maintenance team keeps it bright, tight and storm-ready for years.</p>
@@ -260,9 +257,9 @@ def homegrove():
     write(os.path.join(out, "index.html"), page(s, "Homegrove | One company. Everything your home needs.", s["desc"], home, "/", ld))
     # services index
     sidx = f"""<section class="hero" style="grid-template-columns:1fr"><div><span class="eyebrow">Services</span><h1 class="sm">Everything around the home, from one team</h1>
-<p class="lede">Twenty trades, one company. Pick a service to see what we do. Need several at once? That's what we're built for.</p>{prelaunch}</div></section>
+<p class="lede">Nineteen trades, one company. Pick a service to see what we do. Need several at once? That's what we're built for.</p>{prelaunch}</div></section>
 <section class="sec"><div class="tiles">{tiles}</div></section>"""
-    write(os.path.join(out, "services", "index.html"), page(s, "Services | Homegrove", "All 20 Homegrove home services: electrical, plumbing, HVAC, lanais and screen enclosures, storm shutters, garage doors, handyman, construction, remodeling, carpentry, flooring, painting, windows, appliances, landscaping, pools, water, smart home, pest control and cleaning.", sidx, "/services/"))
+    write(os.path.join(out, "services", "index.html"), page(s, "Services | Homegrove", "All 19 Homegrove home services: electrical, plumbing, HVAC, lanais and screen enclosures, garage doors, handyman, construction, remodeling, carpentry, flooring, painting, windows, appliances, landscaping, pools, water, smart home, pest control and cleaning.", sidx, "/services/"))
     paths = ["/", "/services/", "/how-we-work/", "/products/"]
     for i, (sl, n, im, sh, lede, items) in enumerate(HG_DIV):
         others = [HG_DIV[(i + k) % len(HG_DIV)] for k in (1, 2, 3)]

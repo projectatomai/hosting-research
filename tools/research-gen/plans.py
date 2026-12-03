@@ -98,7 +98,7 @@ PLANS['homegrove.ai'] = dict(
          ('Check', 'Your project coordinator walks through the finished job with you.'),
          ('Keep up', 'Maintenance visits keep the home in good shape after the job.')],
     org=N('Homegrove', N('Trade circles', N('Electrical'), N('Plumbing'), N('Heating and cooling'), N('Carpentry and remodeling'), N('Painting'), N('Lanais and screens'), N('Landscaping'), N('Cleaning')), N('Project coordinators'), N('Scheduling'), N('Licensing and safety')),
-    decided=['20 services, all by our own team.', 'No roofing.', 'Lanais in white or black only, panoramic panels.'],
+    decided=['19 services, all by our own team.', 'No roofing.', 'Lanais in white or black only, panoramic panels.'],
     next=['Finish licensing and insurance in every trade.', 'Hire the first project coordinators.'])
 
 PLANS['swapwell.ai'] = dict(
