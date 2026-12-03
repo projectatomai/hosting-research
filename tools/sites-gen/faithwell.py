@@ -530,7 +530,7 @@ def parks_page():
               ("Visit a national park.", "Go this year. Take your family, your friends or your prayer group."),
               ("Start close to home.", "State parks, forests, trails, lakes and beaches are public land too."),
               ("Leave no trace.", "Take nothing but pictures, leave nothing but footprints, and stay on the trail."),
-              ("Pray outside.", "Some of the best church there is happens under the open sky.")]),
+              ("Pray outside.", "Some of the best church happens under the open sky.")]),
            ("Give here", "This is where we believe your giving should go.", [
               ("Give to our parks.", "Support the upkeep, protection and care of national and state parks."),
               ("Give to preserving public land.", "Help protect forests, wetlands, prairies, rivers and wildlife habitat so they stay wild and shared."),
