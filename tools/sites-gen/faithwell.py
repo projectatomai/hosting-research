@@ -488,6 +488,15 @@ def choice_page():
               ("We trust people to choose.", "Decisions about pregnancy belong to the person who is pregnant, not to a church, a crowd or anyone else."),
               ("Choices have consequences.", "Each of us lives with the results of what we choose, and we learn from them (Galatians 6:7)."),
               ("No shame, no judgment.", "Whatever someone has chosen, they are welcome here and loved.")]),
+           ("Why we believe this", "These are our reasons for trusting people to make their own decisions and live with their own actions.", [
+              ("Your body is your own.", "No one should have the force of law imposed on their own body. Not by a government, not by a church, not by anyone."),
+              ("Freedom comes from God.", "God gave each of us free will. Even God doesn’t force our choices, so no person or law should force them for us (Galatians 5:1, Deuteronomy 30:19)."),
+              ("Freedom and responsibility go together.", "When you are free to choose, you also own the results. That is how people grow up and grow wise."),
+              ("Conscience belongs between a person and God.", "Each of us will answer for ourselves (Romans 14:12). Hard choices should be made in prayer and with people you trust, not under threat."),
+              ("Only the person knows their whole life.", "Their health, their family, their money, their safety. Strangers and lawmakers don’t, and can’t."),
+              ("Force doesn’t make people good.", "Laws over a person’s body don’t change hearts. They push people into danger, secrecy and shame. Love and good teaching do more."),
+              ("Judging is not our job.", "Jesus told us not to judge (Matthew 7:1) and met people with mercy, not punishment."),
+              ("Prevention works best.", "Birth control, awareness and early, honest teaching mean fewer unplanned pregnancies, and so far fewer hard choices. That is the best way to honor life.")]),
            ("Help people choose well", "The best way to honor life is to help people make good choices before they ever face a hard one.", [
               ("Birth control.", "We encourage it. Learn the options, how well each works, and talk with a health worker you trust."),
               ("Awareness.", "Know your body, your cycle and how pregnancy happens."),
