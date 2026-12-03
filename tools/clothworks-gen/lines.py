@@ -110,11 +110,11 @@ page('custom/', 'Custom printing', 'Custom printed Clothworks stretch tees for t
 
 BONUS_DIAGRAM = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "paywell-gen", "bonus_diagram.html")).read()
 # ---- Fair pay
-page('fair-pay/', 'Fair pay and Bitcoin basics', 'How Clothworks pays its team: part-time roles, a guaranteed wage, daily Bitcoin bonuses and no tipping. Plus Bitcoin basics: fees, price changes, taxes and wallet safety.', '''
+page('fair-pay/', 'Fair pay and Bitcoin basics', 'How Clothworks pays its team: part-time roles, $100 an hour with taxes included, daily Bitcoin bonuses and no tipping. Plus Bitcoin basics: fees, price changes, taxes and wallet safety.', '''
 <section class="hero" style="grid-template-columns:1fr"><div><h1>Fair pay. No tipping.</h1><p class="lede" style="max-width:720px">How we pay the people who make and deliver our clothes, and what everyone on our team should know about Bitcoin.</p></div></section>
 <section class="sec prose"><h2 style="margin-top:0">Our pay policy</h2><ul class="ticks">
 <li>All our roles are part-time and paid by the hour. Work as much or as little as you want, up to 39 hours a week, and take days off whenever you want.</li>
-<li>Every team member earns a guaranteed wage that meets or beats every wage law where they work.</li>
+<li>Every team member earns $100 an hour with taxes included that meets or beats every wage law where they work.</li>
 <li>On top of that, every team member gets a Bitcoin bonus every day, paid out automatically, based on performance.</li>
 <li>Team members get their health care through the holistic clinics we work with. Care outside those clinics is not covered.</li>
 <li>We don't ask for tips and our team doesn't accept them. You'll never see a tipping prompt from us.</li>

@@ -115,7 +115,7 @@ def home():
 <section class="sec split flip"><div>{img("repair", "An independent mechanic replacing one battery module in an electric car on a lift in a small neighborhood garage")}</div><div><h2>Fix it anywhere</h2><p>Routine service should never need a dealer. Every manual, diagram, part number and diagnostic code is public, for owners and every independent shop.</p><a class="btn ghost" href="/repair/">How repair works</a></div></section>
 <section class="sec split"><div>{img("factory", "A clean, bright electric car assembly line in Texas with workers fitting doors to car bodies")}</div><div><h2>Made in Taylor, Texas</h2><p>We are planning to design, build and test our cars in Taylor, Texas, northeast of Austin, with American-made parts wherever we can find or make them.</p><a class="btn ghost" href="/factory/">Our factory plan</a></div></section>
 <section class="sec split flip"><div>{img("future-hero", "Future electric vehicle concepts on one platform in a bright design studio")}</div><div><h2>Where this goes next</h2><p>A two-seat city pod, a self-driving shuttle, a camper, a ranch hauler and robots that plug cars in by themselves: our future concepts, all on the same platform and all open.</p><a class="btn ghost" href="/future/">Future concepts</a></div></section>
-<section class="sec"><div class="band"><div><h2>Fair pay. No tipping.</h2><p>Everyone at Rollwell works part-time for a guaranteed hourly wage plus a Bitcoin bonus every day, funded by us.</p><a class="btn" href="/fair-pay/">How our pay works</a></div>{img("team", "Engineers and designers gathered around a full-size car clay model in a bright Texas design studio")}</div></section>"""
+<section class="sec"><div class="band"><div><h2>Fair pay. No tipping.</h2><p>Everyone at Rollwell works part-time for $100 an hour with taxes included plus a Bitcoin bonus every day, funded by us.</p><a class="btn" href="/fair-pay/">How our pay works</a></div>{img("team", "Engineers and designers gathered around a full-size car clay model in a bright Texas design studio")}</div></section>"""
     ld = {"@context": "https://schema.org", "@type": "Organization", "name": "Rollwell", "url": "https://rollwell.ai/",
           "slogan": "Electric cars for everyone.", "logo": "https://rollwell.ai/img/og.jpg", "description": S["desc"],
           "address": {"@type": "PostalAddress", "addressLocality": "Taylor", "addressRegion": "TX", "addressCountry": "US"}}
@@ -407,7 +407,7 @@ ALLP = ["/", "/cars/", "/platform/", "/charging/", "/repair/", "/factory/", "/de
 
 
 def shared():
-    write(os.path.join(OUT, "fair-pay", "index.html"), pg("Fair pay and Bitcoin bonuses | Rollwell", "How Rollwell pays its team: part-time roles, a guaranteed wage, daily Bitcoin bonuses, no tipping, and plain-language Bitcoin education.", fair_pay(S), "/fair-pay/"))
+    write(os.path.join(OUT, "fair-pay", "index.html"), pg("Fair pay and Bitcoin bonuses | Rollwell", "How Rollwell pays its team: part-time roles, $100 an hour with taxes included, daily Bitcoin bonuses, no tipping, and plain-language Bitcoin education.", fair_pay(S), "/fair-pay/"))
     write(os.path.join(OUT, "careers", "index.html"), pg("Careers | Rollwell", "Careers at Rollwell. Join our team building affordable, repairable electric cars in Taylor, Texas.", careers(S), "/careers/"))
     write(os.path.join(OUT, "careers", "careers.js"), CAREERS_JS)
     open(os.path.join(OUT, "careers", "index.html"), "a").write('<script src="careers.js" defer></script>\n')

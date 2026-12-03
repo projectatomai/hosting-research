@@ -89,7 +89,7 @@ def home():
 {src(("Ziegler-Graham et al., 2008", "https://pubmed.ncbi.nlm.nih.gov/18295618/"), ("WHO standards for prosthetics and orthotics", "https://www.who.int/publications/i/item/9789241512480"))}</section>
 <section class="sec split"><div>{img("fitting", "A prosthetist fitting a socket on a patient's leg in a bright clinic")}</div><div><h2>Fitted by people, tuned for you</h2><p>Every leg starts with a certified prosthetist or physical therapist. We scan, fit a clear test socket, build, tune the settings while you walk, and keep adjusting as your body changes.</p><a class="btn ghost" href="/fitting/">How fitting works</a></div></section>
 <section class="sec split flip"><div>{img("workshop", "A small prosthetics workshop where technicians shape plastic sockets")}</div><div><h2>Open designs, anywhere</h2><p>Our socket, knee, ankle and robotic-leg designs are published in full and free to use. A clinic or workshop anywhere can build them, change them and make them better, with no license and no permission needed.</p><a class="btn" href="/designs/">See the open designs</a></div></section>
-<section class="sec"><div class="band"><div><h2>Fair pay. No tipping.</h2><p>Everyone at Stridewell works part-time for a guaranteed wage plus Bitcoin bonuses for great work, funded by us.</p><a class="btn" href="/fair-pay/">How our pay works</a></div>{img("team", "Engineers and a prosthetist testing a prosthetic knee on a bench")}</div></section>"""
+<section class="sec"><div class="band"><div><h2>Fair pay. No tipping.</h2><p>Everyone at Stridewell works part-time for $100 an hour with taxes included plus Bitcoin bonuses for great work, funded by us.</p><a class="btn" href="/fair-pay/">How our pay works</a></div>{img("team", "Engineers and a prosthetist testing a prosthetic knee on a bench")}</div></section>"""
     ld = {"@context": "https://schema.org", "@type": "Organization", "name": "Stridewell", "url": "https://stridewell.ai/",
           "slogan": "Legs for everyone who wants to walk.", "logo": "https://stridewell.ai/img/og.jpg", "description": S["desc"]}
     write(os.path.join(OUT, "index.html"), pg("Stridewell | Prosthetic legs and robotic legs", S["desc"], body, "/", ld))
@@ -262,7 +262,7 @@ def designs():
 
 # ---------------------------------------------------------------- shared pages
 def shared():
-    write(os.path.join(OUT, "fair-pay", "index.html"), pg("Fair pay and Bitcoin bonuses | Stridewell", "How Stridewell pays its team: part-time roles, a guaranteed wage, Bitcoin bonuses, no tipping, and plain-language Bitcoin education.", fair_pay(S), "/fair-pay/"))
+    write(os.path.join(OUT, "fair-pay", "index.html"), pg("Fair pay and Bitcoin bonuses | Stridewell", "How Stridewell pays its team: part-time roles, $100 an hour with taxes included, Bitcoin bonuses, no tipping, and plain-language Bitcoin education.", fair_pay(S), "/fair-pay/"))
     write(os.path.join(OUT, "careers", "index.html"), pg("Careers | Stridewell", "Careers at Stridewell. Send us a short request to work with us.", careers(S), "/careers/"))
     write(os.path.join(OUT, "careers", "careers.js"), CAREERS_JS)
     open(os.path.join(OUT, "careers", "index.html"), "a").write('<script src="careers.js" defer></script>\n')

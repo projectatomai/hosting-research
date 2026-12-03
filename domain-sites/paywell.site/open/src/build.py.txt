@@ -5,7 +5,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "dom
 D = "https://paywell.site"
 LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f3d2e"/><circle cx="16" cy="14.5" r="8.5" fill="#e0a526"/><circle cx="16" cy="14.5" r="6.6" fill="none" stroke="#0f3d2e" stroke-opacity=".35" stroke-width="1"/><path d="M16 9.6l1.5 3.1 3.4.5-2.5 2.4.6 3.4-3-1.6-3 1.6.6-3.4-2.5-2.4 3.4-.5z" fill="#0f3d2e"/><path d="M8.5 25.5c2.2 1.6 4.7 2.4 7.5 2.4s5.3-.8 7.5-2.4" fill="none" stroke="#7fd1a3" stroke-width="2.2" stroke-linecap="round"/></svg>'
 FAV = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f3d2e'/%3E%3Ccircle cx='16' cy='14.5' r='8.5' fill='%23e0a526'/%3E%3Ccircle cx='16' cy='14.5' r='6.6' fill='none' stroke='%230f3d2e' stroke-opacity='.35' stroke-width='1'/%3E%3Cpath d='M16 9.6l1.5 3.1 3.4.5-2.5 2.4.6 3.4-3-1.6-3 1.6.6-3.4-2.5-2.4 3.4-.5z' fill='%230f3d2e'/%3E%3Cpath d='M8.5 25.5c2.2 1.6 4.7 2.4 7.5 2.4s5.3-.8 7.5-2.4' fill='none' stroke='%237fd1a3' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E"
-NAV = [("/how-it-works/", "How it works"), ("/fair-pay/", "Fair pay"), ("/learn/", "Bitcoin basics"), ("/rate/", "Rate a visit"), ("/app/", "Team app"), ("/open/", "Open code")]
+NAV = [("/how-it-works/", "How it works"), ("/model/", "Organization model"), ("/fair-pay/", "Fair pay"), ("/learn/", "Bitcoin basics"), ("/rate/", "Rate a visit"), ("/app/", "Team app"), ("/open/", "Open code")]
 
 def head(path, title, desc, extra=""):
     nav = "".join(f'<a href="{h}"{" aria-current=page" if h == path else ""}>{t}</a>' for h, t in NAV)
@@ -64,12 +64,12 @@ ORG = '''
 '''
 
 # ---------------- Home ----------------
-write("index.html", head("/", "Paywell | Fair pay you can see", "Paywell pays team members a guaranteed wage plus daily Bitcoin bonuses shown in dollars, and lets customers thank great service with a rating instead of a tip.", ORG + '<link rel="stylesheet" href="/assets/money-live.v1.css">\n<script defer src="/assets/money-live.v1.js"></script>\n') + f'''<div class="wrap">
+write("index.html", head("/", "Paywell | Fair pay you can see", "Paywell pays $100 for every hour worked, taxes included, plus daily Bitcoin bonuses shown in dollars. Free and open to everyone, with no banks, and lets customers thank great service with a rating instead of a tip.", ORG + '<link rel="stylesheet" href="/assets/money-live.v1.css">\n<script defer src="/assets/money-live.v1.js"></script>\n') + f'''<div class="wrap">
 <section class="hero">
 <div>
 <p class="status">Open now in test mode. Test coins only, no real money moves.</p>
 <h1>Fair pay you can see.</h1>
-<p class="lede">A guaranteed wage, a daily Bitcoin bonus shown in plain dollars, and a simple way for customers to say thank you without spending a cent. No tip jars. No tip screens.</p>
+<p class="lede">$100 for every hour you work, with your taxes taken care of out of it, a daily Bitcoin bonus shown in plain dollars, and a simple way for customers to say thank you without spending a cent. No tip jars. No tip screens.</p>
 <div class="btns"><a class="btn" href="/app/">Start a test team</a><a class="btn o" href="/how-it-works/">How it works</a></div>
 </div>
 <div class="art"><img src="/img/hero.webp" width="1536" height="1024" alt="A dog groomer in a bright salon smiling at her phone during a short break"></div>
@@ -79,7 +79,7 @@ write("index.html", head("/", "Paywell | Fair pay you can see", "Paywell pays te
 <section class="sec"><div class="wrap">
 <p class="eyebrow">How Paywell works</p>
 <h2>Do great work, earn more Bitcoin.</h2>
-<p class="sub">Your wage is always guaranteed. On top of it, a daily Bitcoin bonus grows with what customers and teammates say about your work, and with your tier. There are only three tiers.</p>
+<p class="sub">You tell us your hours each week and get $100 for every one, taxes included, no questions asked. On top of it, a daily Bitcoin bonus grows with what customers and teammates say about your work, and with your tier. There are only three tiers.</p>
 {DIAGRAM}
 {RANKS_HTML}
 <p style="margin-top:22px"><a class="btn o" href="/how-it-works/">See the full rules</a></p>
@@ -150,7 +150,7 @@ write("index.html", head("/", "Paywell | Fair pay you can see", "Paywell pays te
 <div>
 <p class="eyebrow">Fair pay. No tipping.</p>
 <h2>One policy, every company.</h2>
-<p class="sub">Every company that pays through Paywell follows the same promise: part-time roles paid by the hour, as much or as little as each person wants up to 39 hours a week, days off whenever they want, a guaranteed wage, daily performance bonuses, paid out automatically funded by the company, and no tips asked for or accepted. Customers never see a tip prompt.</p>
+<p class="sub">Every company that pays through Paywell follows the same promise: part-time roles paid by the hour, as much or as little as each person wants up to 39 hours a week, days off whenever they want, $100 for every hour worked, taxes included, daily performance bonuses, paid out automatically funded by the company, and no tips asked for or accepted. Customers never see a tip prompt.</p>
 <p><a class="btn o" href="/fair-pay/">Read the fair pay policy</a></p>
 </div>
 </div></section>
@@ -163,12 +163,12 @@ write("index.html", head("/", "Paywell | Fair pay you can see", "Paywell pays te
 </div></section>
 
 <section class="sec"><div class="wrap">
-<div class="callout"><b>Where things stand.</b> The team app works today in test mode: start a team, invite teammates, check in, send rating links, take test payments and chat. It uses Bitcoin’s test network, so the coins have no value. Real wages and bonuses will go through a licensed payroll provider, and no real money moves through Paywell until every legal and tax check is done. Everything we build is open for anyone to copy: <a href="/open/">see the code</a>.</div>
+<div class="callout"><b>Where things stand.</b> The team app works today in test mode: start a team, invite teammates, check in, send rating links, take test payments and chat. It uses Bitcoin’s test network, so the coins have no value. Real pay will be cash in the mail and Bitcoin to your own wallet, with no banks, and no real money moves through Paywell until every legal and tax check is done. Everything we build is open for anyone to copy: <a href="/open/">see the code</a>.</div>
 </div></section>
 ''' + FOOT)
 
 # ---------------- How it works ----------------
-write("how-it-works/index.html", head("/how-it-works/", "How Paywell works | Wages, bonuses and ratings", "How Paywell pays a guaranteed wage plus a daily Bitcoin bonus based on customer reviews, peer reviews and one of three tiers, and how reviews are checked, disputed and protected from fraud.") + f'''<div class="wrap">
+write("how-it-works/index.html", head("/how-it-works/", "How Paywell works | Wages, bonuses and ratings", "How Paywell pays $100 an hour, taxes included, plus a daily Bitcoin bonus based on customer reviews, peer reviews and one of three tiers, and how reviews are checked, disputed and protected from fraud.") + f'''<div class="wrap">
 <section class="hero" style="padding-bottom:40px">
 <div>
 <p class="eyebrow">How it works</p>
@@ -181,11 +181,11 @@ write("how-it-works/index.html", head("/how-it-works/", "How Paywell works | Wag
 
 <section class="sec"><div class="wrap prose">
 <h2 id="pay">1. Your pay</h2>
-<p>Your pay has two parts. The wage is fixed. The Bitcoin bonus grows with your reviews and your tier.</p>
+<p>Your pay has two parts. The hourly pay is fixed: $100 for every hour you report, taxes included. The Bitcoin bonus grows with your reviews and your tier.</p>
 ''' + DIAGRAM + '''
 <table class="t">
 <tr><th>Part</th><th>How it’s paid</th><th>Can reviews change it?</th></tr>
-<tr><td><b>Guaranteed wage</b></td><td>Hourly, in U.S. dollars, with normal tax withholding. At or above the legal minimum wage where you work, plus overtime as the law requires. Mailed to you in cash, in $100 bills, on the same payday every time, rounded up to the next $100.</td><td>Never. Base pay and payday never depend on ratings.</td></tr>
+<tr><td><b>$100 an hour</b></td><td>Each week you report how many hours you worked, just the number, nothing about what you did. You get $100 for every hour, no questions asked. Your taxes are built into that $100: we pay them out of it for you, and you get the rest. Mailed to you in cash, in $100 bills, on the same payday every time, with a pay record.</td><td>Never. Hourly pay and payday never depend on ratings.</td></tr>
 <tr><td><b>Daily Bitcoin bonus</b></td><td>Your score × your tier’s bonus shares × the value of one share, set by your company and shown to the team. Paid automatically every day in Bitcoin to your wallet, shown in dollars, and rounded up to the next $100.</td><td>Only today’s bonus, before it’s paid. It never goes below zero.</td></tr>
 </table>
 <p>Bonuses are wages too. They show on your pay stub at their dollar value on the day they’re paid, and taxes are withheld and reported the same way as the rest of your pay. If you work overtime, these bonuses are counted in your regular rate, so your overtime pay goes up with them, as federal law requires.</p>
@@ -267,13 +267,13 @@ write("how-it-works/index.html", head("/how-it-works/", "How Paywell works | Wag
 <h2 id="wallet">7. Your wallet, your choice</h2>
 <div class="photo" style="margin:14px 0 18px"><img src="/img/keys.webp" width="1536" height="1024" alt="A person unlocking a phone with their face at a bus stop in the morning" loading="lazy"></div>
 <p>When you sign up, you choose where your Bitcoin goes: <b>we create a wallet for you</b> with your account (your BioLock locks its backup, nothing to write down), or <b>you paste the address of a wallet you already have</b> and bonuses go straight there. You can switch any time.</p>
-<p>Bonuses paid to your Paywell wallet land in the app. You can keep them there, send them to another wallet you control, spend them where Bitcoin is accepted, or turn them into dollars through a licensed provider. It works the other way too: if you’d like, you can choose to turn some of your own dollars into Bitcoin after payday, through a licensed provider, always your choice and never required. <a href="/learn/">Learn the basics</a> before you move anything.</p>
+<p>Bonuses paid to your Paywell wallet land in the app. You can keep them there, send them to another wallet you control, spend them where Bitcoin is accepted. Paywell never uses banks: hourly pay comes as cash in the mail, bonuses come as Bitcoin, and what you do with either is up to you. <a href="/learn/">Learn the basics</a> before you move anything.</p>
 <p><b>Your keys, not ours.</b> A wallet we make for you is opened only by your BioLock. We keep a locked backup we cannot open, so we can never move your coins, and neither can anyone who breaks into our servers.</p>
 </div></section>
 ''' + FOOT)
 
 # ---------------- Fair pay ----------------
-write("fair-pay/index.html", head("/fair-pay/", "Fair pay. No tipping. | Paywell", "The fair pay policy every Paywell company follows: part-time roles, a guaranteed wage, daily company-funded Bitcoin bonuses, paid out automatically, and no tips.") + f'''<div class="wrap">
+write("fair-pay/index.html", head("/fair-pay/", "Fair pay. No tipping. | Paywell", "The fair pay policy every Paywell company follows: part-time roles, $100 for every hour worked, taxes included, daily company-funded Bitcoin bonuses, paid out automatically, and no tips.") + f'''<div class="wrap">
 <section class="hero" style="padding-bottom:40px">
 <div>
 <p class="eyebrow">Our employment policy</p>
@@ -286,11 +286,11 @@ write("fair-pay/index.html", head("/fair-pay/", "Fair pay. No tipping. | Paywell
 <section class="sec"><div class="wrap prose">
 <h2>The policy</h2>
 <div class="never yes">
-<div>Part-time, paid hourly</div><div>Work as much or as little as you want</div><div>Days off whenever you want</div><div>A guaranteed wage</div><div>Daily Bitcoin bonuses</div><div>Rewards paid by the company</div><div>Thanks through ratings</div>
+<div>Part-time, paid hourly</div><div>Work as much or as little as you want</div><div>Days off whenever you want</div><div>$100 an hour, taxes included</div><div>Daily Bitcoin bonuses</div><div>Rewards paid by the company</div><div>Thanks through ratings</div>
 </div>
 <ol class="steps">
 <li><b>Part-time roles.</b><span>Every role is part-time and paid by the hour. Team members work as much or as little as they want, up to 39 hours a week, and take days off whenever they want.</span></li>
-<li><b>A guaranteed wage.</b><span>Every team member gets a steady hourly wage that meets or beats every wage law where they work, mailed in cash in $100 bills and rounded up to the next $100.</span></li>
+<li><b>$100 an hour, taxes included.</b><span>Team members report their hours each week, just the number, and get $100 for every hour, no questions asked. Their taxes are built into the $100 and paid out of it for them. Mailed in cash.</span></li>
 <li><b>Daily Bitcoin bonuses.</b><span>On top of that wage, team members get a bonus every day, paid out automatically, shown in dollars and paid in Bitcoin. It grows with customer reviews, peer reviews and tier (there are three).</span></li>
 <li><b>No tips.</b><span>Team members don’t ask for or accept tips. Customers never see a tip jar, tip line or tip screen.</span></li>
 <li><b>Thanks without spending.</b><span>Customers who loved the service can leave a rating. Great ratings raise that person’s bonus.</span></li>
@@ -345,7 +345,7 @@ write("learn/index.html", head("/learn/", "Bitcoin basics | Paywell", "Plain-Eng
 <div class="callout warn"><b>Good rule of thumb:</b> don’t hold more in Bitcoin than you could handle seeing drop by half. Keep money for bills in dollars.</div>
 <h2 id="taxes">Taxes</h2>
 <ul>
-<li><b>When you get it:</b> your bonus is taxable pay at its dollar value on the day it’s paid. It shows on your pay stub and your year-end tax form, and taxes are withheld for you.</li>
+<li><b>When you get it:</b> your bonus is taxable pay at its dollar value on the day it’s paid, like your hourly pay. The taxes are paid out of it for you, and it shows on your pay record and your year-end tax form.</li>
 <li><b>When you sell, spend or convert it:</b> if the price went up since you got it, the gain may be taxable. If it went down, you may have a loss.</li>
 <li><b>Records:</b> the app keeps the date and dollar value of everything that comes in and goes out, so you or your tax preparer have what you need.</li>
 </ul>
@@ -385,7 +385,7 @@ write("privacy/index.html", head("/privacy/", "Privacy | Paywell", "How Paywell 
 <p>When you rate a visit we keep the rating, any note you write, the visit it belongs to, and the time. We use basic signals such as how many ratings come from one network to stop fraud, and we don’t sell or share them. Team members see your rating and note, never your contact details.</p>
 <h2>Team app</h2>
 <p>Team chat messages are visible to your company’s team and kept until they’re deleted. Sign-in uses BioLock, so we never hold a password; your face or fingerprint never leaves your device.</p>
-<p>For team members we keep what’s needed to pay you correctly and follow the law: pay records, bonus records, ratings, disputes, wallet activity and tax records. Payroll and money conversion are handled by licensed providers who follow their own privacy rules. Your wallet backup is locked on your phone with your BioLock before it reaches us. We store it but can’t open it, and only you can get it back.</p>
+<p>For team members we keep what’s needed to pay you correctly and follow the law: pay records, bonus records, ratings, disputes, wallet activity and tax records. There are no banks in the middle: pay goes out as cash in the mail and Bitcoin to your wallet. Your wallet backup is locked on your phone with your BioLock before it reaches us. We store it but can’t open it, and only you can get it back.</p>
 <h2>Careers requests</h2>
 <p>If you send a request on our Careers page, we keep your message so we can reply.</p>
 <h2>Your choices</h2>
@@ -546,7 +546,7 @@ write("open/index.html", head("/open/", "Open code | Paywell", "All of Paywell i
 <li>Deploy to Cloudflare Pages with that database bound as <code>PAYWELL_DB</code>.</li>
 <li>Change the domain name in <code>paywell-app.js</code> (it’s the BioLock website ID), and you have your own Paywell.</li>
 </ol>
-<div class="callout"><b>Before real money moves.</b> Test mode uses Bitcoin’s test network. Paying real wages needs a licensed payroll provider, normal tax withholding and reporting, and the money transmitter rules in each state. Our <a href="/research/">research page</a> lists the sources.</div>
+<div class="callout"><b>Before real money moves.</b> Test mode uses Bitcoin’s test network. Paying real wages means paying and reporting each person’s taxes out of their $100 an hour, and following the rules for cash and Bitcoin in each state. Our <a href="/research/">research page</a> lists the sources.</div>
 </div></section>
 ''' + FOOT)
 
@@ -559,6 +559,45 @@ write("pay/index.html", head("/pay/", "Pay at the counter | Paywell", "Customers
 </section></div>
 """ + FOOT)
 
-pages = ["/", "/how-it-works/", "/fair-pay/", "/learn/", "/rate/", "/app/", "/open/", "/research/", "/privacy/"]
+# ---------------- Organization model ----------------
+write("model/index.html", head("/model/", "Organization model | Paywell", "How Paywell works from end to end: free to use, open source, no banks, $100 an hour with taxes included, daily Bitcoin bonuses, ratings instead of tips.") + """<div class="wrap prose" style="padding:40px 0 70px">
+<p class="eyebrow">Organization model</p>
+<h1 class="sm">Free, open and run by the people who use it.</h1>
+<p class="lede">Paywell is free to use, from end to end. No fees, no subscriptions, no cut of anyone’s pay, no ads and no selling data. Every line of code is open, and anyone can copy it.</p>
+
+<h2>Nobody owns it</h2>
+<p>Paywell isn’t a company and isn’t registered anywhere. Nobody owns the model. Any organization can pick it up, use it as it is, change it, or run its own copy, with no permission needed. <a href="/open/">Get the code</a>.</p>
+
+<h2>No banks</h2>
+<p>Paywell is a no-banking system. Hourly pay is mailed in cash. Bonuses go out in Bitcoin, to a wallet the team member controls. Nobody needs a bank account, a card or direct deposit to get paid.</p>
+
+<h2>How pay works</h2>
+<ol>
+<li><b>Report your hours.</b> Once a week, each team member enters how many hours they worked. Just the number, nothing about what they did.</li>
+<li><b>Get $100 for every hour.</b> No questions asked. The taxes are built into the $100: the organization pays them out of it, and the team member gets the rest.</li>
+<li><b>Cash in the mail.</b> Pay is mailed in cash on the same payday every time, with a pay record. If it’s lost or never arrives, another goes out automatically, no questions asked.</li>
+<li><b>A daily Bitcoin bonus.</b> On top of hourly pay, a bonus is paid every day in Bitcoin. It grows with customer ratings, teammate reviews and tier, and it’s rounded up to the next $100.</li>
+</ol>
+
+<h2>How customers fit in</h2>
+<p>Customers pay at the counter kiosk, in cash or Bitcoin, then tap a rating for the person who helped them. No phone, no app, no tip screen. The rating is the thank-you, and great ratings raise the bonus.</p>
+
+<h2>How teams run themselves</h2>
+<ul>
+<li><b>No managers.</b> Teams manage themselves. There are three tiers: Explorer, Builder and Guide.</li>
+<li><b>Daily check-ins.</b> Teammates rate each other at the end of each shift. Reviews never touch hourly pay.</li>
+<li><b>Three strikes.</b> Any teammate can give a strike with a written reason, and it counts when a second teammate agrees. At three strikes the person leaves, gets final pay on time, and can’t join any Paywell team for a year. <a href="/how-it-works/#strikes">The rules</a>.</li>
+<li><b>Part-time, your way.</b> Work as much or as little as you want, up to 39 hours a week, and take days off whenever you want.</li>
+</ul>
+
+<h2>What it costs</h2>
+<p>Nothing. Using Paywell is free for organizations, team members and customers. The only money that moves is pay: $100 for each hour worked, taxes included, and the daily bonus, all paid by the organization to its own team.</p>
+
+<h2>Run it yourself</h2>
+<p>Everything is public domain: the code, the database, the designs and this model. Start a test team in the <a href="/app/">team app</a>, read the <a href="/how-it-works/">full rules</a>, or <a href="/open/">copy the code</a> and run your own.</p>
+</div>
+""" + FOOT)
+
+pages = ["/", "/how-it-works/", "/model/", "/fair-pay/", "/learn/", "/rate/", "/app/", "/open/", "/research/", "/privacy/"]
 write("robots.txt", "User-agent: *\nAllow: /\nDisallow: /r/\n")
 print("built", ROOT)

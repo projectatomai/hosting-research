@@ -116,7 +116,7 @@ FEATS = [
     ("No delivery apps", "We deliver our own food in our own vehicles with our own drivers. We never hand your meal to an app or a stranger."),
     ("Pay ahead, on your phone", "Order and pay on our website. We take no cash and no cards at the restaurant, so nobody handles money at the window or the table."),
     ("Three ways to eat", "Sit down in the dining room, drive through on the way somewhere, or have it brought to your door, hot."),
-    ("No tipping", "Our team is paid a guaranteed wage plus daily bonuses. You will never see a tip screen."),
+    ("No tipping", "Our team is paid $100 an hour with taxes included plus daily bonuses. You will never see a tip screen."),
     ("Open, all of it", "Our recipes, restaurant plans, kitchen layouts and research are public domain. Anyone can use them."),
 ]
 
@@ -142,7 +142,7 @@ def home():
 <section class="sec split flip"><div>{img("farm", "A Platewell farmer and chef walking a row of greens on a small local farm in the morning")}</div><div><h2>Grown on our own farms</h2><p>Every Platewell restaurant is close to our own farms. Our chefs and growers plan the menu together before each season, and we share those plans openly.</p><p>All our food is made by Platewell, and it is all sourced locally. We do not import anything.</p><a class="btn ghost" href="/farms/">Meet the farms</a></div></section>
 <section class="sec split"><div>{img("ebike", "A Platewell delivery driver riding an electric cargo bike with an insulated food box down a quiet street")}</div><div><h2>Our drivers work for us</h2><p>Every Platewell delivery driver is a Platewell employee, trained in food safety, driving our own electric bikes and small electric cars. We only deliver as far as food stays hot, and we never hand an order to a delivery app.</p><a class="btn ghost" href="/delivery/">How delivery works</a></div></section>
 <section class="sec split flip"><div>{img("kitchen", "Cooks working an open induction kitchen line in a bright restaurant")}</div><div><h2>Open plans, anywhere</h2><p>Our recipes, floor plans, drive-through layout, kitchen line, delivery system and food safety plan are published in full and free to use. A cook with a dream in any town can build on them, with no license and no permission needed.</p><a class="btn" href="/designs/">See the open designs</a></div></section>
-<section class="sec"><div class="band"><div><h2>Fair pay. No tipping.</h2><p>Everyone at Platewell works part-time for a guaranteed wage plus Bitcoin bonuses for great work, funded by us.</p><a class="btn" href="/fair-pay/">How our pay works</a></div>{img("team", "A Platewell kitchen and service team standing together in a bright restaurant before opening")}</div></section>"""
+<section class="sec"><div class="band"><div><h2>Fair pay. No tipping.</h2><p>Everyone at Platewell works part-time for $100 an hour with taxes included plus Bitcoin bonuses for great work, funded by us.</p><a class="btn" href="/fair-pay/">How our pay works</a></div>{img("team", "A Platewell kitchen and service team standing together in a bright restaurant before opening")}</div></section>"""
     ld = {"@context": "https://schema.org", "@type": "Organization", "name": "Platewell", "url": "https://platewell.ai/",
           "slogan": "Real food, three ways.", "logo": "https://platewell.ai/img/og.jpg", "description": S["desc"]}
     write(os.path.join(OUT, "index.html"), pg("Platewell | Real food, three ways: dine in, drive through, delivered", S["desc"], body, "/", ld))
@@ -270,7 +270,7 @@ def restaurant():
 <section class="sec">{floor_svg()}</section>
 <section class="sec split"><div>{img("counter", "A Platewell server bringing plates from the open kitchen counter to a table")}</div><div><h2>Service that knows the food</h2>
 <p>Our servers and hosts are Platewell employees who taste every dish and visit our farms. Ask where the carrots came from, and they will tell you.</p>
-<p>Your bill comes to your phone and you pay on our website. We take no cash and no cards at the restaurant, and there is no tip line and no tip screen. Our team earns a guaranteed wage and a daily bonus. If someone made your meal better, you can say so with a free rating.</p>
+<p>Your bill comes to your phone and you pay on our website. We take no cash and no cards at the restaurant, and there is no tip line and no tip screen. Our team earns $100 an hour with taxes included and a daily bonus. If someone made your meal better, you can say so with a free rating.</p>
 <a class="btn ghost" href="/fair-pay/">How our pay works</a></div></section>
 <section class="sec split flip"><div>{img("patio", "A shaded Platewell patio with plants, wood tables and string lights in the evening")}</div><div><h2>Built to last and to run clean</h2>
 <ul class="ticks" style="grid-template-columns:1fr"><li>All-electric building: induction cooking, heat pumps, no gas lines</li><li>Big windows and daylight, warm LED light at night</li><li>Real plates, glasses and cutlery in the dining room</li><li>Food scraps composted on our own farms</li><li>Solar on the roof and canopy where the site allows</li></ul>
@@ -329,7 +329,7 @@ def delivery():
 <p class="lede">Every Platewell delivery is cooked in our kitchen, packed by our crew and brought to you by a driver who works for Platewell, in our own electric vehicle. We do not use delivery apps, and we never hand your food to anyone else.</p>{PRE}</div>
 {img("delivery", "A Platewell delivery driver handing a sealed, insulated bag to a neighbor at a front door", True)}</section>
 <section class="sec">{OWN}<h2>Why we deliver ourselves</h2><div class="cards">
-<div class="card"><h3>Drivers are employees</h3><p>Every Platewell driver is on our team, part-time, with a guaranteed wage, daily bonuses, training and health care through the clinics we work with. Not a contractor, not a gig.</p></div>
+<div class="card"><h3>Drivers are employees</h3><p>Every Platewell driver is on our team, part-time, with $100 an hour with taxes included, daily bonuses, training and health care through the clinics we work with. Not a contractor, not a gig.</p></div>
 <div class="card"><h3>Trained in food safety</h3><p>Our drivers learn the same food safety rules as our cooks: hot stays hot, cold stays cold, and the seal stays closed.</p></div>
 <div class="card"><h3>Our own vehicles</h3><p>Electric cargo bikes for short trips and small electric cars for longer ones, all owned, charged and kept up by Platewell.</p></div>
 <div class="card"><h3>Close enough to stay hot</h3><p>Each restaurant only delivers as far as it can reach while food is still at the right temperature. If you are outside that zone, we say so, and you can drive through instead.</p></div>
@@ -582,7 +582,7 @@ def order_pad():
 
 # ---------------------------------------------------------------- shared pages
 def shared():
-    write(os.path.join(OUT, "fair-pay", "index.html"), pg("Fair pay and Bitcoin bonuses | Platewell", "How Platewell pays its team: part-time roles, a guaranteed wage, daily Bitcoin bonuses, no tipping, and plain-language Bitcoin education.", fair_pay(S), "/fair-pay/"))
+    write(os.path.join(OUT, "fair-pay", "index.html"), pg("Fair pay and Bitcoin bonuses | Platewell", "How Platewell pays its team: part-time roles, $100 an hour with taxes included, daily Bitcoin bonuses, no tipping, and plain-language Bitcoin education.", fair_pay(S), "/fair-pay/"))
     write(os.path.join(OUT, "careers", "index.html"), pg("Careers | Platewell", "Careers at Platewell. Every cook, server, crew member and driver works for Platewell. Send us a short request to work with us.", careers(S), "/careers/"))
     write(os.path.join(OUT, "careers", "careers.js"), CAREERS_JS)
     open(os.path.join(OUT, "careers", "index.html"), "a").write('<script src="careers.js" defer></script>\n')

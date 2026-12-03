@@ -34,3 +34,5 @@ CREATE INDEX IF NOT EXISTS strikes_org ON strikes(org, status);
 -- One-year bar across every Paywell team: each BioLock key of a person who left after 3 strikes.
 CREATE TABLE IF NOT EXISTS bars (cred TEXT PRIMARY KEY, person TEXT NOT NULL, name TEXT NOT NULL, until INTEGER NOT NULL, created INTEGER NOT NULL);
 CREATE INDEX IF NOT EXISTS bars_until ON bars(until);
+-- Hours: each person reports their own weekly total (just the number). Paid $100 per hour, take-home.
+CREATE TABLE IF NOT EXISTS hours (person TEXT NOT NULL, week TEXT NOT NULL, hours INTEGER NOT NULL, updated INTEGER NOT NULL, PRIMARY KEY (person, week));

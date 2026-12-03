@@ -272,7 +272,7 @@ def designs():
 
 # ---------------------------------------------------------------- shared pages
 def shared():
-    write(os.path.join(OUT, "fair-pay", "index.html"), pg("Fair pay and Bitcoin bonuses | Roofwell", "How Roofwell pays its team: part-time roles paid by the hour, a guaranteed wage, daily Bitcoin bonuses, no tipping, and plain-language Bitcoin education.", fair_pay(S), "/fair-pay/"))
+    write(os.path.join(OUT, "fair-pay", "index.html"), pg("Fair pay and Bitcoin bonuses | Roofwell", "How Roofwell pays its team: part-time roles paid by the hour, $100 an hour with taxes included, daily Bitcoin bonuses, no tipping, and plain-language Bitcoin education.", fair_pay(S), "/fair-pay/"))
     write(os.path.join(OUT, "careers", "index.html"), pg("Careers | Roofwell", "Careers at Roofwell, a roofing team in Bradenton, Florida. Join our team.", careers(S), "/careers/"))
     write(os.path.join(OUT, "careers", "careers.js"), CAREERS_JS)
     open(os.path.join(OUT, "careers", "index.html"), "a").write('<script src="careers.js" defer></script>\n')

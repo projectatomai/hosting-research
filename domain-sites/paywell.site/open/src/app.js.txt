@@ -156,6 +156,13 @@ const day10 = (t) => new Date(t).toLocaleDateString('en-US', { month: 'long', da
 function strikeList(list) {
   return list.map((k) => '<div class="row"><div class="l"><b>' + (k.status === 'counted' ? 'Strike' : k.status === 'pending' ? 'Waiting for a teammate to confirm' : 'Turned down, doesn’t count') + '</b><span>“' + esc(k.reason) + '”</span><span>From ' + esc(k.by_name) + (k.confirmed_name ? (k.status === 'counted' ? ', confirmed by ' : ', turned down by ') + esc(k.confirmed_name) : '') + ' · ' + when(k.created) + '</span></div></div>').join('');
 }
+function hoursTile() {
+  const cur = (S.hours || []).find((h) => h.week === S.week);
+  const past = (S.hours || []).filter((h) => h.week !== S.week).slice(0, 6);
+  return '<form class="tile fm" id="hoursf"><h3>Your hours this week</h3><p>Just the number. You get ' + usd(S.hourlyCents) + ' for every hour, no questions asked. Your taxes are paid out of it for you, and the rest is mailed to you in cash on payday.</p>' +
+    '<label for="hrs">Hours worked since Monday</label><input id="hrs" type="number" inputmode="numeric" min="0" max="' + S.maxWeekHours + '" step="1" value="' + (cur ? cur.hours : '') + '" placeholder="0"><p class="calc" id="hpay">' + (cur ? cur.hours + ' hours × ' + usd(S.hourlyCents) + ' = <b>' + usd(cur.hours * S.hourlyCents) + '</b>' : '') + '</p><button class="btn" type="submit">' + (cur ? 'Update hours' : 'Save hours') + '</button>' +
+    (past.length ? '<div style="margin-top:12px">' + past.map((h) => '<div class="row"><div class="l"><b>Week of ' + dayName(h.week) + '</b><span>' + h.hours + ' hours</span></div><div class="r"><b>' + usd(h.hours * S.hourlyCents) + '</b></div></div>').join('') + '</div>' : '') + '</form>';
+}
 const views = {
   separated() {
     const x = S.separated, counted = S.strikes.filter((k) => k.status === 'counted');
@@ -169,9 +176,10 @@ const views = {
     const s = S.score;
     const paidTo = S.me.payout === 'own' ? 'your own wallet' : 'your Paywell wallet';
     return '<div class="pg"><div><h2>Hi, ' + esc(S.me.name) + '</h2><p class="small">' + esc(S.org.name) + ' · ' + esc(S.me.tierName) + ' (' + S.me.shares + ' bonus share' + (S.me.shares === 1 ? '' : 's') + ')</p></div>' +
+      hoursTile() +
       '<div class="g2"><div class="tile"><h3>Today’s Bitcoin bonus</h3><div class="usd big">' + usd(S.todayCents) + '</div><p>Paid automatically every day to ' + paidTo + '. Test mode: worked out for real, no money moves.</p></div>' +
       '<div class="tile"><h3>Your score: ' + s.score + '</h3>' + scoreBar(s.score) + '<p>Customers ' + (s.customerN ? s.customerAvg + ' ★ (' + s.customerN + ')' : 'no ratings yet') + ' · 60%<br>Teammates ' + (s.peerN ? s.peerAvg + ' ★ (' + s.peerN + ')' : 'no reviews yet') + ' · 40%' + (!s.customerN && !s.peerN ? '<br>Everyone starts at 70 until reviews come in.' : '') + '</p></div></div>' +
-      '<div class="tile"><h3>How today’s bonus is worked out</h3><p class="calc">Score ' + s.score + ' × ' + S.me.shares + ' share' + (S.me.shares === 1 ? '' : 's') + ' (' + esc(S.me.tierName) + ') × ' + usd(S.org.shareCents) + ' per share = <b>' + usd(S.todayCents) + '</b></p><p>Your wage is separate: at least the minimum wage where you work, and reviews never lower it.</p></div>' +
+      '<div class="tile"><h3>How today’s bonus is worked out</h3><p class="calc">Score ' + s.score + ' × ' + S.me.shares + ' share' + (S.me.shares === 1 ? '' : 's') + ' (' + esc(S.me.tierName) + ') × ' + usd(S.org.shareCents) + ' per share = <b>' + usd(S.todayCents) + '</b></p><p>Your hourly pay is separate: $100 for every hour you report, taxes included. Reviews never lower it.</p></div>' +
       '<div class="tile"><h3>Daily bonuses</h3>' + (S.days.length ? S.days.map((d) => '<div class="row"><div class="l"><b>' + dayName(d.day) + '</b><span>Score ' + d.score + ' · ' + esc(S.tiers[d.tier].name) + '</span></div><div class="r"><b>' + usd(d.cents) + '</b><div class="small">test</div></div></div>').join('') : '<p>Your first daily bonus shows here tomorrow.</p>') + '</div>' +
       (S.strikes.length ? '<div class="tile"><h3>Your strikes: ' + S.strikes.filter((k) => k.status === 'counted').length + ' of ' + S.strikesOut + '</h3><p>At ' + S.strikesOut + ' strikes you leave the team and can’t join any Paywell team for a year. <a href="/how-it-works/#strikes">How strikes work</a></p>' + strikeList(S.strikes) + '</div>' : '') +
       '<div class="acts"><button class="btn" data-go="take">Get paid</button><button class="btn o" data-go="checkin">Daily check-in</button><button class="btn o" data-go="wallet">Wallet</button></div></div>';
@@ -435,6 +443,10 @@ document.addEventListener('submit', async (e) => {
       if (r.error) return fail('The network didn’t take it: ' + r.error);
       $('#wbox').innerHTML = '<div class="tile center"><div class="big-ok">✓</div><h3>Sent</h3><p class="mono small">' + esc(r.txid) + '</p></div>';
       setTimeout(refreshWallet, 3000); return;
+    }
+    if (f.id === 'hoursf') {
+      await api('/api/app/hours', { hours: Number($('#hrs').value || 0) });
+      await refresh(); return;
     }
     if (f.id === 'strikef') {
       const reason = $('#kreason').value.trim();

@@ -139,7 +139,7 @@ WHY = [
     ("Trees planted to live", "Wide, shallow holes, the root flare at the surface, mulch kept off the trunk and steady water while roots spread. We follow the university field trials."),
     ("Water used wisely", "Drip lines in the beds, a working rain sensor, and plants grouped by thirst. We water roots, not sidewalks."),
     ("Natural-first pest care", "We find out why a pest is there and fix that first: seal, clean, trap, and bring in helpful insects. No rodent poisons."),
-    ("No tipping", "Our team is paid a guaranteed hourly wage plus daily bonuses. You will never see a tip line."),
+    ("No tipping", "Our team is paid $100 an hour with taxes included plus daily bonuses. You will never see a tip line."),
     ("Open, all of it", "Our plant lists, planting specs, garden plans and research are public domain. Anyone can use them."),
 ]
 
@@ -190,7 +190,7 @@ def home():
 <p>Most pest problems have a cause: a gap under a door, a leaky pipe, a wood pile against the wall, a stressed plant. We find the cause and fix it first. When a product is needed, we choose the gentlest one that works, and we never use rodent poisons, which can harm owls, hawks and pets that eat poisoned rodents.</p>
 {src(SRC_IPM, SRC_USGSROD)}<a class="btn" href="/pest-control/">How our pest care works</a></div></section>
 <section class="sec split flip"><div>{img("plan", "A hand-drawn colored landscape plan with a scale ruler and pencils")}</div><div><h2>Open plans, anywhere</h2><p>Our plant lists, planting specs, garden center layout, garden plans and pest care steps are published in full and free to use. A gardener with a dream in any town can build on them, with no permission needed.</p><a class="btn" href="/designs/">See the open designs</a></div></section>
-<section class="sec"><div class="band"><div><h2>Fair pay. No tipping.</h2><p>Everyone at Rootward works part-time for a guaranteed hourly wage plus a daily bonus for great work, funded by us. We organize ourselves, with no managers.</p><a class="btn" href="/fair-pay/">How our pay works</a></div>{img("team", "A friendly garden center team standing together among rows of plants")}</div></section>"""
+<section class="sec"><div class="band"><div><h2>Fair pay. No tipping.</h2><p>Everyone at Rootward works part-time for $100 an hour with taxes included plus a daily bonus for great work, funded by us. We organize ourselves, with no managers.</p><a class="btn" href="/fair-pay/">How our pay works</a></div>{img("team", "A friendly garden center team standing together among rows of plants")}</div></section>"""
     ld = {"@context": "https://schema.org", "@type": "Organization", "name": "Rootward Gardens", "url": f"https://{D}/",
           "slogan": "Everything your garden needs, from one team.", "logo": f"https://{D}/img/og.jpg", "description": S["desc"]}
     write(os.path.join(OUT, "index.html"), pg("Rootward Gardens | Garden center, garden design, landscaping and natural pest control", S["desc"], body, "/", ld))
@@ -682,7 +682,7 @@ ALLP = ["/", "/garden-center/", "/plants/", "/design/", "/landscaping/", "/pest-
 
 
 def shared():
-    write(os.path.join(OUT, "fair-pay", "index.html"), pg("Fair pay and Bitcoin bonuses | Rootward Gardens", "How Rootward Gardens pays its team: part-time roles, a guaranteed hourly wage, daily Bitcoin bonuses, no tipping, and plain-language Bitcoin education.", fair_pay(S), "/fair-pay/"))
+    write(os.path.join(OUT, "fair-pay", "index.html"), pg("Fair pay and Bitcoin bonuses | Rootward Gardens", "How Rootward Gardens pays its team: part-time roles, $100 an hour with taxes included, daily Bitcoin bonuses, no tipping, and plain-language Bitcoin education.", fair_pay(S), "/fair-pay/"))
     write(os.path.join(OUT, "careers", "index.html"), pg("Careers | Rootward Gardens", "Careers at Rootward Gardens. We're looking for people to join our team.", careers(S), "/careers/"))
     write(os.path.join(OUT, "careers", "careers.js"), CAREERS_JS)
     open(os.path.join(OUT, "careers", "index.html"), "a").write('<script src="careers.js" defer></script>\n')

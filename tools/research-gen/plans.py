@@ -159,7 +159,7 @@ PLANS['platewell.ai'] = dict(
 PLANS['freeshift.ai'] = dict(
     status='Starting in Gig Harbor, Washington, near Seattle. We are setting up and will open shifts as the companies we staff open.',
     about=['Freeshift is a staffing and consulting company. We hire each person once, and they can then work at any of the companies we staff, in any city where we operate, whenever they want.',
-           'Every team member is an hourly employee: part-time, up to 39 hours a week across every company combined, paid at least minimum wage, plus a Bitcoin bonus every day. Pay, shifts and ratings run on Paywell. Health care, eye care and the gym come through our holistic clinics.'],
+           'Every team member is an hourly employee: part-time, up to 39 hours a week across every company combined, paid $100 for every hour worked, taxes included, plus a Bitcoin bonus every day. Pay, shifts and ratings run on Paywell. Health care, eye care and the gym come through our holistic clinics.'],
     how=[('Join once', 'Sign up online: tax forms, a live video ID check and E-Verify, approved in minutes.'),
          ('Pick shifts', 'Every open shift at every company we staff shows up; tap to take one.'),
          ('Work anywhere', 'Move cities or switch companies from your phone; your ratings and tier come with you.'),
@@ -294,14 +294,14 @@ PLANS['homeandroad.ai'] = dict(
 PLANS['paywell.site'] = dict(
   status="Working today in test mode: BioLock keys, teams, daily check-ins, rating links, take payment, a test-network wallet and team chat. No real money moves yet.",
   about=[
-    "Paywell is an open pay and ratings platform for teams, with no tipping. Every role is part-time and paid by the hour. Team members work as much or as little as they want, up to 39 hours a week, and take days off whenever they want. Team members earn at least the legal minimum wage, on the same payday every time, plus a daily performance bonus paid out automatically in Bitcoin and handled as wages, with normal withholding. Pay is mailed in cash, every payment is rounded up to the next $100 (in $100 bills or in Bitcoin), a pay record comes with each one, and anything lost or not received is resent automatically, no questions asked.",
+    "Paywell is an open pay and ratings platform for teams, with no tipping. Every role is part-time and paid by the hour. Team members work as much or as little as they want, up to 39 hours a week, and take days off whenever they want. Team members report their hours each week and earn $100 for every hour, taxes included, on the same payday every time, plus a daily performance bonus paid out automatically in Bitcoin and handled as wages. Taxes come out of the pay itself and are paid for each person. Pay is mailed in cash, every payment is rounded up to the next $100 (in $100 bills or in Bitcoin), a pay record comes with each one, and anything lost or not received is resent automatically, no questions asked.",
     "The bonus comes from a score from 0 to 100: customer reviews count for 60% and the daily peer check-in for 40%. Three tiers, Explorer, Builder and Guide, set each person's bonus shares (1, 1 and a half, 2). Daily bonus = score × tier shares × the value of one share, set by the company and shown to the whole team.",
     "Ratings never touch wages, payday, earned pay, wallet balances or bonuses already paid. Low customer ratings are checked before they count, any rating can be disputed, and a missing check-in is never counted as a yes or a no.",
-    "Each person picks where the bonus goes: a wallet we make for them, opened only by their BioLock key (we store a locked backup we cannot open), or a wallet they already have. Turning Bitcoin into dollars, or their own dollars into Bitcoin, is always optional and goes through licensed providers.",
-    "How it earns: companies that use Paywell would pay a small service fee for payroll, ratings and chat; bonuses are always funded by the company, never by customers. Everything, code included, is public domain so anyone can run their own copy.",
+    "Each person picks where the bonus goes: a wallet we make for them, opened only by their BioLock key (we store a locked backup we cannot open), or a wallet they already have. Paywell is a no-banking system: hourly pay is mailed in cash and bonuses go to Bitcoin wallets, with no bank accounts needed.",
+    "Organization model: Paywell is free to use, end to end, with no fees of any kind. Nobody owns it, it is not a company and it is not registered. Every organization that uses it pays its own team: $100 for every hour reported, taxes included, plus the daily bonus. Everything, code included, is public domain so anyone can run their own copy.",
   ],
   how=[
-    ("Work", "Team members work part-time shifts and are paid at least minimum wage through normal payroll."),
+    ("Work", "Team members work part-time shifts and are paid $100 for every hour worked, taxes included, in cash."),
     ("Check in", "At the end of each shift, each person rates the teammates they worked with: 1 to 5 stars and an optional note. Private to the company."),
     ("Rate", "At the end of each visit, the customer taps a rating on the kiosk at the counter. Each rating is signed and tied to one visit. Nothing to do on their phone, and no app, no account, no tip."),
     ("Score", "Customer reviews 60% plus check-ins 40%, over the last four weeks, so one bad day doesn't matter."),
@@ -312,12 +312,13 @@ PLANS['paywell.site'] = dict(
     ["Team app (web)", [["Pay and daily bonus", []], ["Daily check-in", []], ["Customer rating links", []], ["Take payment", []], ["Wallet (BioLock-locked)", []], ["Team chat", []]]],
     ["Each company's team", [["Guides (2 shares)", []], ["Builders (1½ shares)", []], ["Explorers (1 share)", []]]],
     ["Fairness reviewers (disputes, outside the team)", []],
-    ["Licensed services", [["Payroll provider", []], ["Bitcoin conversion provider", []]]],
+    ["Pay (no banks)", [["Cash in the mail", []], ["Bitcoin wallets", []]]],
   ]],
   decided=[
     "No tipping, ever. No tip screens, no tip jars.",
     "Part-time roles only, paid by the hour. Team members work as much or as little as they want, up to 39 hours a week, and take days off whenever they want.",
-    "Base pay and payday never depend on ratings.",
+    "$100 for every hour reported, taxes included, no questions asked. Base pay and payday never depend on ratings.",
+    "Free to use, no fees. No banks: cash and Bitcoin only. Nobody owns the model.",
     "Daily automatic Bitcoin bonuses, handled as wages.",
     "Customer reviews 60%, daily peer check-ins 40%.",
     "Three tiers: Explorer, Builder and Guide.",
@@ -327,7 +328,7 @@ PLANS['paywell.site'] = dict(
     "All code, designs and the model are public domain.",
   ],
   next=[
-    "Licensed payroll and Bitcoin conversion, and state money rules, before any real money moves.",
+    "Tax reporting for cash pay and state rules for cash and Bitcoin, before any real money moves.",
     "First real teams at our own brands' locations.",
     "Disputes screen and fairness reviewer tools in the app.",
   ],

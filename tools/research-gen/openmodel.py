@@ -5,7 +5,7 @@ Freeshift, BioLock); support services link each other.
 """
 SERVICES = {
     'freeshift': ('Freeshift', 'https://freeshift.ai/', 'hires people once and places them in part-time shifts, so we never run our own hiring office'),
-    'paywell': ('Paywell', 'https://paywell.site/', 'pays everyone a guaranteed wage plus daily performance bonuses, and lets customers rate great service instead of tipping'),
+    'paywell': ('Paywell', 'https://paywell.site/', 'pays everyone $100 an hour with taxes included plus daily performance bonuses, and lets customers rate great service instead of tipping'),
     'clearmeadow': ('Clearmeadow', 'https://clearmeadow.ai/', 'gives everyone who works with us preventive health care at its clinics'),
     'biolock': ('BioLock', 'https://biolock.dev/', 'lets people sign in with a fingerprint or their face, with no passwords'),
 }
@@ -45,8 +45,8 @@ add('evenharbor.ai', ['Starting capital from local investors.', 'A small neighbo
     [('Form a founding group', 'Local people with real banking experience.'), ('Write the plan', 'A three-year plan built around your neighborhood.'), ('Apply for a charter and deposit insurance', 'Work with your state and federal regulators.'), ('Open one office', 'Then add online banking.')])
 add('homeandroad.ai', ['Capital held to pay claims.', 'Reinsurance.', 'Claims handling.', 'State filings and audits.', 'Part-time pay and bonuses.'],
     [('Pick one state', 'Insurance is licensed state by state.'), ('Raise the capital regulators require', 'Claims must always be payable.'), ('Write plain policies', 'Every line in everyday words.'), ('File and get approved', 'Then open for auto and home.')])
-add('paywell.site', ['Web hosting for the app.', 'Payroll processing.', 'Bitcoin conversion and record keeping.', 'Our own time to build and test.'],
-    [('Use the open code', 'The app is open; run your own copy.'), ('Connect payroll', 'Guaranteed wage through normal payroll first.'), ('Add daily bonuses', 'Based on customer and teammate ratings, taxed as wages.'), ('Replace tips with ratings', 'Customers thank people with a rating.')],
+add('paywell.site', ['Web hosting for the app (free to use, no fees).', 'Hourly pay: $100 an hour, taxes included, mailed in cash.', 'Daily Bitcoin bonuses and pay records.', 'Our own time to build and test.'],
+    [('Use the open code', 'The app is open; run your own copy.'), ('Pay by the hour', 'Each person reports their hours weekly and gets $100 an hour, taxes included, in cash. No banks.'), ('Add daily bonuses', 'Based on customer and teammate ratings, taxed as wages.'), ('Replace tips with ratings', 'Customers thank people with a rating.')],
     ['freeshift', 'clearmeadow', 'biolock'])
 add('cypressinbloom.com', ['Storefront rent and security.', 'Product bought from licensed growers.', 'Tracking and testing required by state rules.', 'Part-time pay and bonuses.', 'Cart recycling.'],
     [('Take over an existing license', 'New licenses are scarce; an existing one is the practical start.'), ('Follow state tracking rules', 'Every product is tracked from seed to sale.'), ('Choose safer formats', 'Live rosin vapes and edibles over smoking, reusable batteries.'), ('Recycle carts', 'Take empties back at the counter.')])

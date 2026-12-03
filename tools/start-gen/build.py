@@ -85,7 +85,7 @@ def code_links(domain):
             f'<a href="https://branchwell.ai/{org}" rel="noopener">Everything else we publish</a>')
 
 
-PAY = ('Hire people part-time and pay by the hour, at least your local minimum wage. Let them work as much or as little '
+PAY = ('Hire people part-time and pay $100 for every hour they report, taxes included, no questions asked. Let them work as much or as little '
        'as they want, up to 39 hours a week, and take days off whenever they want. Pay a bonus every day, automatically, '
        'that grows with how well each person does, based on customer ratings. No tipping. Mail pay in cash, in $100 bills, '
        'with a pay record showing hours and taxes withheld, and round every payment up to the next $100, cash or Bitcoin. '

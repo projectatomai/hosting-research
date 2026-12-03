@@ -165,6 +165,8 @@ async function summary(db, person) {
   return {
     me: { id: person.id, name: person.name, tier: person.tier, tierName: TIERS[person.tier].name, shares: TIERS[person.tier].shares, admin: !!person.admin, payout: person.payout_mode, payoutAddr: person.payout_addr, joined: person.created },
     org: { name: org.name, shareCents: org.share_cents, test: true },
+    hourlyCents: HOURLY_CENTS, maxWeekHours: MAX_WEEK_HOURS, week: weekOf(now),
+    hours: (await db.prepare('SELECT week, hours, updated FROM hours WHERE person=? ORDER BY week DESC LIMIT 8').bind(person.id).all()).results,
     strikes: myStrikes, strikesOut: STRIKES_OUT, toConfirm, teamStrikes,
     separated: person.separated ? { at: person.separated, rehireAfter: person.rehire_after, finalPayDue: person.final_pay_due } : null,
     score: s, todayCents: bonusCents(org.share_cents, person.tier, s.score), days, team, reviewedToday: reviewed, ratings, peers,
@@ -200,6 +202,12 @@ async function chain(request, path) {
   const r = await fetch(ESPLORA + target, { cf: { cacheTtl: 10, cacheEverything: true } });
   return new Response(await r.text(), { status: r.status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 }
+
+// ---------- Hours: each person reports their own hours for the week (just the number). $100 take-home per hour,
+// with the taxes paid on top by the organization. No questions asked.
+const HOURLY_CENTS = 10000;
+const MAX_WEEK_HOURS = 39;
+const weekOf = (t) => { const d = new Date(day(t) + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
 
 // ---------- Strikes (Builder standard): 3 strikes and you leave, barred from every Paywell team for a year ----------
 const STRIKES_OUT = 3;
@@ -358,6 +366,13 @@ export async function appApi(request, env, path) {
       const r = await db.prepare('INSERT OR IGNORE INTO peer (author, target, day, stars, note, created) VALUES (?,?,?,?,?,?)').bind(p.id, target, day(Date.now()), stars, clean(b.note, 500), Date.now()).run();
       if (!r.meta.changes) throw new Error('You already reviewed them today.');
       return json({ ok: true });
+    }
+    // This week's hours (you can change them until the week ends). Pay = hours × $100, take-home.
+    if (path === '/api/app/hours' && method === 'POST') {
+      const h = Number(b.hours);
+      if (!Number.isInteger(h) || h < 0 || h > MAX_WEEK_HOURS) throw new Error('Enter whole hours, 0 to ' + MAX_WEEK_HOURS + '.');
+      await db.prepare('INSERT INTO hours (person, week, hours, updated) VALUES (?,?,?,?) ON CONFLICT(person, week) DO UPDATE SET hours=excluded.hours, updated=excluded.updated').bind(p.id, weekOf(Date.now()), h, Date.now()).run();
+      return json({ ok: true, payCents: h * HOURLY_CENTS });
     }
     // Give a strike: any teammate, with a written reason the person will read. It counts once another teammate
     // (not the person, not the one who gave it) confirms it. On teams of two, it counts right away.

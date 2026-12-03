@@ -32,7 +32,7 @@ S = dict(domain="freeshift.ai", name="Freeshift", icon=ICON,
     nav=[("/how-it-works/", "How it works"), ("/anywhere/", "Work anywhere"), ("/companies/", "For companies"), ("/health/", "Health")],
     desc="Freeshift is a staffing company that hires you once, then lets you work at any of the companies we staff, in any city we serve, whenever you want. Part-time, paid by the hour, with a Bitcoin bonus every day.",
     careers="We're hiring people for every kind of work the companies we staff do: clinics, grocery stores, restaurants, home services, workshops, pet care, shipping and offices, plus recruiters, payroll and onboarding specialists and consultants for our own team.",
-    llms="Freeshift is a staffing and consulting company headquartered in Gig Harbor, Washington. It hires each person once as an hourly employee and places them at many companies, in any city and country it serves. Team members start and stop work whenever they want, pick their own shifts, move between companies and cities freely, and work part-time up to 39 hours a week across all companies combined. They are paid by the hour at or above minimum wage, plus a Bitcoin bonus every day, paid automatically, with no tipping. Pay, shifts and ratings run on Paywell (paywell.site). Health care, eye care and a gym come through Clearmeadow holistic clinics (clearmeadow.ai). Sign-in uses BioLock only. Freeshift is opening now; shifts open as the companies we staff open.")
+    llms="Freeshift is a staffing and consulting company headquartered in Gig Harbor, Washington. It hires each person once as an hourly employee and places them at many companies, in any city and country it serves. Team members start and stop work whenever they want, pick their own shifts, move between companies and cities freely, and work part-time up to 39 hours a week across all companies combined. They are paid $100 for every hour worked, taxes included, plus a Bitcoin bonus every day, paid automatically, with no tipping. Pay, shifts and ratings run on Paywell (paywell.site). Health care, eye care and a gym come through Clearmeadow holistic clinics (clearmeadow.ai). Sign-in uses BioLock only. Freeshift is opening now; shifts open as the companies we staff open.")
 
 PAYWELL = '<a href="https://paywell.site/" rel="noopener">Paywell</a>'
 CLEARMEADOW = '<a href="https://clearmeadow.ai/" rel="noopener">Clearmeadow</a>'
@@ -67,7 +67,7 @@ FEATS = [
     ("Hired once", "Join one time. After that, every company we staff we serve is open to you, with no new interview and no new paperwork."),
     ("Start and stop anytime", "No set schedule. Pick up a shift for this afternoon, drop one you can't make, take a week off. You decide."),
     ("Go anywhere", "Move to a new city or a new kind of work whenever you want. Your ratings, tier and pay history come with you."),
-    ("Paid by the hour, every week", "A guaranteed hourly wage that meets or beats the law where you work, paid in dollars."),
+    ("Paid by the hour, every week", "$100 for every hour, taxes included, paid in cash."),
     ("A Bitcoin bonus every day", "On top of your wage, a bonus paid out automatically every day, growing with your ratings and your tier."),
     ("Health, eyes and a gym", "Health care, eye care and a place to work out, all in one place, through our holistic clinics."),
 ]
@@ -150,7 +150,7 @@ def anywhere():
 <div class="step"><h3>Shifts open</h3><p>Team members who live there, or who want to move there, can start picking up shifts.</p></div>
 </div></section>
 <section class="sec split"><div>{img("move", "A woman with a backpack walking through a bright train station")}</div><div><h2>Moving is easy</h2>
-<ul class="ticks"><li>Change your home city in the app, anytime.</li><li>Where we already work, you can pick up shifts the same day.</li><li>Your tier, ratings and pay history move with you.</li><li>Your hourly wage always meets or beats the local minimum wage.</li></ul></div></section>
+<ul class="ticks"><li>Change your home city in the app, anytime.</li><li>Where we already work, you can pick up shifts the same day.</li><li>Your tier, ratings and pay history move with you.</li><li>You get $100 for every hour you work, taxes included.</li></ul></div></section>
 <section class="sec split flip"><div>{img("world", "Two team members greeting at a small sunny harbor in a coastal Central American town")}</div><div><h2>Outside the United States</h2>
 <p>When a company we staff opens in another country, we register there as the employer and hire our team under that country's laws, so you keep working with us day to day.</p></div></section>
 <section class="sec"><h2>Where we're starting</h2><div class="stats">
@@ -201,7 +201,7 @@ def health():
 
 
 def shared():
-    write(os.path.join(OUT, "fair-pay", "index.html"), pg("Fair pay and Bitcoin bonuses | Freeshift", "How Freeshift pays its team: part-time roles paid by the hour, a guaranteed wage, a Bitcoin bonus every day, no tipping, and plain-language Bitcoin education.", fair_pay(S), "/fair-pay/"))
+    write(os.path.join(OUT, "fair-pay", "index.html"), pg("Fair pay and Bitcoin bonuses | Freeshift", "How Freeshift pays its team: part-time roles paid by the hour, $100 an hour with taxes included, a Bitcoin bonus every day, no tipping, and plain-language Bitcoin education.", fair_pay(S), "/fair-pay/"))
     write(os.path.join(OUT, "careers", "index.html"), pg("Careers | Freeshift", "Join our team at Freeshift.", careers(S), "/careers/"))
     write(os.path.join(OUT, "careers", "careers.js"), CAREERS_JS)
     open(os.path.join(OUT, "careers", "index.html"), "a").write('<script src="careers.js" defer></script>\n')

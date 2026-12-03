@@ -17,8 +17,8 @@ EXTRA = ['paywell.site/index.html', 'paywell.site/how-it-works/index.html', 'fre
 # phrase fixes where pages describe how wages are delivered
 PHRASES = [('Hourly, in U.S. dollars, through regular payroll with normal tax withholding.',
             'Hourly, in U.S. dollars, mailed in cash in $100 bills and rounded up to the next $100, with normal tax withholding and a pay record.'),
-           (', at least the minimum wage where they work, through normal payroll.',
-            ', at least the minimum wage where they work, mailed in cash and rounded up to the next $100.')]
+           (', $100 for every hour worked, taxes included, mailed in cash.',
+            ', $100 for every hour worked, taxes included, mailed in cash.')]
 # Sites with nobody on staff (no team, no pay): never add the pay note; strip it if present.
 NO_STAFF = {'faithwell.ai'}
 RX = re.compile(r'<section data-pay-cash="1".*?</section>', re.S)
