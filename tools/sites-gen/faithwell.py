@@ -110,7 +110,7 @@ CAUSES = []
 
 MANTRA = [
     ("Love God", "with all your heart, soul, mind and strength."),
-    ("Your relationship with God is one to one.", "Nobody else gets to tell you what it should be. Not a preacher, not a book, not even this website. Do your own research."),
+    ("Your relationship with God is one to one.", "Nobody else gets to tell you what it should be. Not a preacher, not a book, not even this website. We offer guidance, never fact. Do your own research."),
     ("Love everyone, no exceptions.", "Every race, every faith, LGBTQ and trans people, strangers and even enemies."),
     ("Life is a gift.", "Be grateful for it, enjoy it and rest."),
     ("Conservation in everything.", "Waste nothing. Protect the land, water, soil, air and wild places."),
@@ -156,7 +156,7 @@ def home():
 </ul></div></section>
 <section class="sec"><h2>Everything we believe</h2><p class="sub">Our whole creed, in plain words.</p>
 <ol class="mantra">{"".join(f"<li><b>{esc(a)}</b> <span>{esc(b)}</span></li>" for a, b in MANTRA)}</ol>
-<div class="notice" style="margin-top:24px"><b>You and God, one to one.</b> You’re meant to have your own relationship with God. Don’t let anybody else tell you how it should be, and that includes this website. Read, pray, ask questions and do your own research.</div>
+<div class="notice" style="margin-top:24px"><b>You and God, one to one.</b> You’re meant to have your own relationship with God. Don’t let anybody else tell you how it should be, and that includes this website. Read, pray, ask questions and do your own research. Nothing on this site is offered as fact. It is only guidance.</div>
 <p style="margin-top:20px"><a class="btn ghost" href="/teachings/">Read our teachings</a></p></section>
 <section class="sec"><h2>Faith, wherever you are</h2>
 <p class="sub">A new 15-minute sermon every day. A simple way to pray together with the people around you. Giving that goes straight to the work. No building, no drive, no collection plate.</p>
