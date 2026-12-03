@@ -1,0 +1,32 @@
+{
+  "company": "clearmeadow",
+  "tasks": [
+    {
+      "id": "clearmeadow-1",
+      "title": "Choose the first neighborhood",
+      "description": "Choose the first neighborhood.\n\nWhere things stand: In planning. No clinic is open yet.",
+      "company": "clearmeadow",
+      "repo": "https://branchwell.ai/clearmeadow/website",
+      "source": "https://clearmeadow.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "clearmeadow-2",
+      "title": "Find the licensed medical director the law requires, and the first care team",
+      "description": "Find the licensed medical director the law requires, and the first care team.\n\nWhere things stand: In planning. No clinic is open yet.",
+      "company": "clearmeadow",
+      "repo": "https://branchwell.ai/clearmeadow/website",
+      "source": "https://clearmeadow.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "clearmeadow-3",
+      "title": "Line up licensing for the first clinic",
+      "description": "Line up licensing for the first clinic.\n\nWhere things stand: In planning. No clinic is open yet.",
+      "company": "clearmeadow",
+      "repo": "https://branchwell.ai/clearmeadow/website",
+      "source": "https://clearmeadow.ai/research/",
+      "status": "open"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "company": "lightwell",
+  "tasks": [
+    {
+      "id": "lightwell-1",
+      "title": "First prototype fixtures",
+      "description": "First prototype fixtures.\n\nWhere things stand: A lighting concept in design.",
+      "company": "lightwell",
+      "repo": "https://branchwell.ai/lightwell/website",
+      "source": "https://hellolightwell.com/research/",
+      "status": "open"
+    }
+  ]
+}

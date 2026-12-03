@@ -1,0 +1,14 @@
+{
+  "company": "groundroom",
+  "tasks": [
+    {
+      "id": "groundroom-1",
+      "title": "First prototype for room layouts",
+      "description": "First prototype for room layouts.\n\nWhere things stand: An early design project. Nothing to download yet.",
+      "company": "groundroom",
+      "repo": "https://branchwell.ai/groundroom/app",
+      "source": "https://groundroom.ai/research/",
+      "status": "open"
+    }
+  ]
+}

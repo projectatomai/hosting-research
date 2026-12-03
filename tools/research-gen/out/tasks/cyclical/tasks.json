@@ -1,0 +1,14 @@
+{
+  "company": "cyclical",
+  "tasks": [
+    {
+      "id": "cyclical-1",
+      "title": "Windows and Linux installers",
+      "description": "Windows and Linux installers.\n\nWhere things stand: Free and open. Available for Mac, with Windows and Linux builds.",
+      "company": "cyclical",
+      "repo": "https://branchwell.ai/cyclical/research",
+      "source": "https://cyclical.systems/research/",
+      "status": "open"
+    }
+  ]
+}

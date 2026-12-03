@@ -1,0 +1,50 @@
+{
+  "company": "rootwardgardens",
+  "tasks": [
+    {
+      "id": "rootwardgardens-1",
+      "title": "Choose the site for the first garden center",
+      "description": "Choose the site for the first garden center.\n\nWhere things stand: Getting ready to open. Our first garden center is planned for Bradenton, Florida. We are not open or booking work yet.",
+      "company": "rootwardgardens",
+      "repo": "https://branchwell.ai/rootwardgardens/website",
+      "source": "https://rootwardgardens.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "rootwardgardens-2",
+      "title": "Register as a nursery and earn the pest control license",
+      "description": "Register as a nursery and earn the pest control license.\n\nWhere things stand: Getting ready to open. Our first garden center is planned for Bradenton, Florida. We are not open or booking work yet.",
+      "company": "rootwardgardens",
+      "repo": "https://branchwell.ai/rootwardgardens/website",
+      "source": "https://rootwardgardens.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "rootwardgardens-3",
+      "title": "Build the first team",
+      "description": "Build the first team.\n\nWhere things stand: Getting ready to open. Our first garden center is planned for Bradenton, Florida. We are not open or booking work yet.",
+      "company": "rootwardgardens",
+      "repo": "https://branchwell.ai/rootwardgardens/website",
+      "source": "https://rootwardgardens.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "rootwardgardens-4",
+      "title": "Plant the demo gardens and publish their plans",
+      "description": "Plant the demo gardens and publish their plans.\n\nWhere things stand: Getting ready to open. Our first garden center is planned for Bradenton, Florida. We are not open or booking work yet.",
+      "company": "rootwardgardens",
+      "repo": "https://branchwell.ai/rootwardgardens/website",
+      "source": "https://rootwardgardens.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "rootwardgardens-5",
+      "title": "Publish the Gulf coast plant list as a table",
+      "description": "Publish the Gulf coast plant list as a table.\n\nWhere things stand: Getting ready to open. Our first garden center is planned for Bradenton, Florida. We are not open or booking work yet.",
+      "company": "rootwardgardens",
+      "repo": "https://branchwell.ai/rootwardgardens/website",
+      "source": "https://rootwardgardens.ai/research/",
+      "status": "open"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "company": "clothworks",
+  "tasks": [
+    {
+      "id": "clothworks-1",
+      "title": "Fabric swatch testing",
+      "description": "Fabric swatch testing.\n\nWhere things stand: Products are concepts in development. Nothing is for sale yet.",
+      "company": "clothworks",
+      "repo": "https://branchwell.ai/clothworks/website",
+      "source": "https://clothworks.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "clothworks-2",
+      "title": "A take-back pilot with one recycler",
+      "description": "A take-back pilot with one recycler.\n\nWhere things stand: Products are concepts in development. Nothing is for sale yet.",
+      "company": "clothworks",
+      "repo": "https://branchwell.ai/clothworks/website",
+      "source": "https://clothworks.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "clothworks-3",
+      "title": "Skin-safety and recycled-content certifications",
+      "description": "Skin-safety and recycled-content certifications.\n\nWhere things stand: Products are concepts in development. Nothing is for sale yet.",
+      "company": "clothworks",
+      "repo": "https://branchwell.ai/clothworks/website",
+      "source": "https://clothworks.ai/research/",
+      "status": "open"
+    }
+  ]
+}

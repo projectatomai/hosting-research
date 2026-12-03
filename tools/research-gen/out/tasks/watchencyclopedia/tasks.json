@@ -1,0 +1,14 @@
+{
+  "company": "watchencyclopedia",
+  "tasks": [
+    {
+      "id": "watchencyclopedia-1",
+      "title": "More pages on repair and history",
+      "description": "More pages on repair and history.\n\nWhere things stand: Live and growing.",
+      "company": "watchencyclopedia",
+      "repo": "https://branchwell.ai/watchencyclopedia/website",
+      "source": "https://watchencyclopedia.org/research/",
+      "status": "open"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "company": "sidestreetmakers",
+  "tasks": [
+    {
+      "id": "sidestreetmakers-1",
+      "title": "Finish the Lowline chair prototype",
+      "description": "Finish the Lowline chair prototype.\n\nWhere things stand: In development. Furniture is not for sale yet.",
+      "company": "sidestreetmakers",
+      "repo": "https://branchwell.ai/sidestreetmakers/research",
+      "source": "https://sidestreetmakers.com/research/",
+      "status": "open"
+    },
+    {
+      "id": "sidestreetmakers-2",
+      "title": "Set up the shop",
+      "description": "Set up the shop.\n\nWhere things stand: In development. Furniture is not for sale yet.",
+      "company": "sidestreetmakers",
+      "repo": "https://branchwell.ai/sidestreetmakers/research",
+      "source": "https://sidestreetmakers.com/research/",
+      "status": "open"
+    }
+  ]
+}

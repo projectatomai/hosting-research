@@ -1,0 +1,14 @@
+{
+  "company": "pulsecanvas",
+  "tasks": [
+    {
+      "id": "pulsecanvas-1",
+      "title": "More scenes and visualizers",
+      "description": "More scenes and visualizers.\n\nWhere things stand: Free for Mac.",
+      "company": "pulsecanvas",
+      "repo": "https://branchwell.ai/pulsecanvas/app",
+      "source": "https://pulsecanvas.ai/research/",
+      "status": "open"
+    }
+  ]
+}

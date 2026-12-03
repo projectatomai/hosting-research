@@ -1,0 +1,14 @@
+{
+  "company": "textley",
+  "tasks": [
+    {
+      "id": "textley-1",
+      "title": "More languages and themes",
+      "description": "More languages and themes.\n\nWhere things stand: Free for Mac.",
+      "company": "textley",
+      "repo": "https://branchwell.ai/textley/app",
+      "source": "https://textley.ai/research/",
+      "status": "open"
+    }
+  ]
+}

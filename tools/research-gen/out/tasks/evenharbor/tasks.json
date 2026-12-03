@@ -1,0 +1,23 @@
+{
+  "company": "evenharbor",
+  "tasks": [
+    {
+      "id": "evenharbor-1",
+      "title": "Recruit the chief executive and board",
+      "description": "Recruit the chief executive and board.\n\nWhere things stand: Being organized. Evenharbor is not a bank yet and takes no deposits.",
+      "company": "evenharbor",
+      "repo": "https://branchwell.ai/evenharbor/website",
+      "source": "https://evenharbor.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "evenharbor-2",
+      "title": "Pre-filing meetings with Washington state and federal regulators",
+      "description": "Pre-filing meetings with Washington state and federal regulators.\n\nWhere things stand: Being organized. Evenharbor is not a bank yet and takes no deposits.",
+      "company": "evenharbor",
+      "repo": "https://branchwell.ai/evenharbor/website",
+      "source": "https://evenharbor.ai/research/",
+      "status": "open"
+    }
+  ]
+}

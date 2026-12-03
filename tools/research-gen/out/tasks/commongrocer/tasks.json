@@ -1,0 +1,23 @@
+{
+  "company": "commongrocer",
+  "tasks": [
+    {
+      "id": "commongrocer-1",
+      "title": "Buy our first farmland",
+      "description": "Buy our first farmland.\n\nWhere things stand: Getting ready to open. Our first store is planned for the Seattle area, starting in Gig Harbor, Washington.",
+      "company": "commongrocer",
+      "repo": "https://branchwell.ai/commongrocer/website",
+      "source": "https://commongrocer.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "commongrocer-2",
+      "title": "Choose the store site",
+      "description": "Choose the store site.\n\nWhere things stand: Getting ready to open. Our first store is planned for the Seattle area, starting in Gig Harbor, Washington.",
+      "company": "commongrocer",
+      "repo": "https://branchwell.ai/commongrocer/website",
+      "source": "https://commongrocer.ai/research/",
+      "status": "open"
+    }
+  ]
+}

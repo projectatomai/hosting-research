@@ -1,0 +1,23 @@
+{
+  "company": "tradenook",
+  "tasks": [
+    {
+      "id": "tradenook-1",
+      "title": "Choose the first neighborhoods",
+      "description": "Choose the first neighborhoods.\n\nWhere things stand: The website for trading is in development, first neighborhoods are being chosen, and no nook is open yet.",
+      "company": "tradenook",
+      "repo": "https://branchwell.ai/tradenook/website",
+      "source": "https://tradenook.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "tradenook-2",
+      "title": "Open the first nook",
+      "description": "Open the first nook.\n\nWhere things stand: The website for trading is in development, first neighborhoods are being chosen, and no nook is open yet.",
+      "company": "tradenook",
+      "repo": "https://branchwell.ai/tradenook/website",
+      "source": "https://tradenook.ai/research/",
+      "status": "open"
+    }
+  ]
+}

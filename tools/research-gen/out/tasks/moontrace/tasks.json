@@ -1,0 +1,14 @@
+{
+  "company": "moontrace",
+  "tasks": [
+    {
+      "id": "moontrace-1",
+      "title": "First working prototype",
+      "description": "First working prototype.\n\nWhere things stand: In design.",
+      "company": "moontrace",
+      "repo": "https://branchwell.ai/moontrace/website",
+      "source": "https://moontrace.ai/research/",
+      "status": "open"
+    }
+  ]
+}

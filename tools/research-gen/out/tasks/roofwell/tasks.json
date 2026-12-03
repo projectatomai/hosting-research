@@ -1,0 +1,50 @@
+{
+  "company": "roofwell",
+  "tasks": [
+    {
+      "id": "roofwell-1",
+      "title": "Form the company in Florida",
+      "description": "Form the company in Florida.\n\nWhere things stand: Getting ready. Roofwell is forming in Bradenton, Florida, and is not booking jobs yet.",
+      "company": "roofwell",
+      "repo": "https://branchwell.ai/roofwell/website",
+      "source": "https://roofwell.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "roofwell-2",
+      "title": "Bring a Florida Certified Roofing Contractor and a Florida Certified Electrical Contractor onto the team as qualifiers",
+      "description": "Bring a Florida Certified Roofing Contractor and a Florida Certified Electrical Contractor onto the team as qualifiers.\n\nWhere things stand: Getting ready. Roofwell is forming in Bradenton, Florida, and is not booking jobs yet.",
+      "company": "roofwell",
+      "repo": "https://branchwell.ai/roofwell/website",
+      "source": "https://roofwell.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "roofwell-3",
+      "title": "Insurance and workers' compensation",
+      "description": "Insurance and workers' compensation.\n\nWhere things stand: Getting ready. Roofwell is forming in Bradenton, Florida, and is not booking jobs yet.",
+      "company": "roofwell",
+      "repo": "https://branchwell.ai/roofwell/website",
+      "source": "https://roofwell.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "roofwell-4",
+      "title": "Train the crew: OSHA 10 and 30, fall protection, FORTIFIED Roof, and our solar roof and battery methods",
+      "description": "Train the crew: OSHA 10 and 30, fall protection, FORTIFIED Roof, and our solar roof and battery methods.\n\nWhere things stand: Getting ready. Roofwell is forming in Bradenton, Florida, and is not booking jobs yet.",
+      "company": "roofwell",
+      "repo": "https://branchwell.ai/roofwell/website",
+      "source": "https://roofwell.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "roofwell-5",
+      "title": "First solar roofs in Bradenton",
+      "description": "First solar roofs in Bradenton.\n\nWhere things stand: Getting ready. Roofwell is forming in Bradenton, Florida, and is not booking jobs yet.",
+      "company": "roofwell",
+      "repo": "https://branchwell.ai/roofwell/website",
+      "source": "https://roofwell.ai/research/",
+      "status": "open"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "company": "kindpaw",
+  "tasks": [
+    {
+      "id": "kindpaw-1",
+      "title": "First prototypes and pet testing",
+      "description": "First prototypes and pet testing.\n\nWhere things stand: Products are concepts in design. Nothing is for sale yet.",
+      "company": "kindpaw",
+      "repo": "https://branchwell.ai/kindpaw/website",
+      "source": "https://kindpaw.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "kindpaw-2",
+      "title": "Choose a maker for the first products",
+      "description": "Choose a maker for the first products.\n\nWhere things stand: Products are concepts in design. Nothing is for sale yet.",
+      "company": "kindpaw",
+      "repo": "https://branchwell.ai/kindpaw/website",
+      "source": "https://kindpaw.ai/research/",
+      "status": "open"
+    }
+  ]
+}

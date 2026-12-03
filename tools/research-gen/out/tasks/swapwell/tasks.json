@@ -1,0 +1,41 @@
+{
+  "company": "swapwell",
+  "tasks": [
+    {
+      "id": "swapwell-1",
+      "title": "Build first prototypes of the pump drawer, heater cassette and hub",
+      "description": "Build first prototypes of the pump drawer, heater cassette and hub.\n\nWhere things stand: In design. Our products are open designs being built and tested now, not for sale yet.",
+      "company": "swapwell",
+      "repo": "https://branchwell.ai/swapwell/website",
+      "source": "https://swapwell.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "swapwell-2",
+      "title": "Prove the BioLock door lock on a bench, then add Aliro and Matter",
+      "description": "Prove the BioLock door lock on a bench, then add Aliro and Matter.\n\nWhere things stand: In design. Our products are open designs being built and tested now, not for sale yet.",
+      "company": "swapwell",
+      "repo": "https://branchwell.ai/swapwell/website",
+      "source": "https://swapwell.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "swapwell-3",
+      "title": "Start safety certification",
+      "description": "Start safety certification.\n\nWhere things stand: In design. Our products are open designs being built and tested now, not for sale yet.",
+      "company": "swapwell",
+      "repo": "https://branchwell.ai/swapwell/website",
+      "source": "https://swapwell.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "swapwell-4",
+      "title": "Publish full repair guides",
+      "description": "Publish full repair guides.\n\nWhere things stand: In design. Our products are open designs being built and tested now, not for sale yet.",
+      "company": "swapwell",
+      "repo": "https://branchwell.ai/swapwell/website",
+      "source": "https://swapwell.ai/research/",
+      "status": "open"
+    }
+  ]
+}

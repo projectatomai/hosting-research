@@ -1,0 +1,23 @@
+{
+  "company": "carryspan",
+  "tasks": [
+    {
+      "id": "carryspan-1",
+      "title": "Register as a Florida household mover",
+      "description": "Register as a Florida household mover.\n\nWhere things stand: Starting in Bradenton, Florida: home moving and door-to-door delivery with our own movers and trucks.",
+      "company": "carryspan",
+      "repo": "https://branchwell.ai/carryspan/website",
+      "source": "https://carryspan.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "carryspan-2",
+      "title": "Buy our first moving trucks",
+      "description": "Buy our first moving trucks.\n\nWhere things stand: Starting in Bradenton, Florida: home moving and door-to-door delivery with our own movers and trucks.",
+      "company": "carryspan",
+      "repo": "https://branchwell.ai/carryspan/website",
+      "source": "https://carryspan.ai/research/",
+      "status": "open"
+    }
+  ]
+}

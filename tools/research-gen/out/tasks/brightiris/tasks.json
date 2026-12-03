@@ -1,0 +1,23 @@
+{
+  "company": "brightiris",
+  "tasks": [
+    {
+      "id": "brightiris-1",
+      "title": "More guides for children and screen time",
+      "description": "More guides for children and screen time.\n\nWhere things stand: A research group. We have no locations and sell nothing.",
+      "company": "brightiris",
+      "repo": "https://branchwell.ai/brightiris/website",
+      "source": "https://brightiris.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "brightiris-2",
+      "title": "A plain guide to reading eye exam results",
+      "description": "A plain guide to reading eye exam results.\n\nWhere things stand: A research group. We have no locations and sell nothing.",
+      "company": "brightiris",
+      "repo": "https://branchwell.ai/brightiris/website",
+      "source": "https://brightiris.ai/research/",
+      "status": "open"
+    }
+  ]
+}

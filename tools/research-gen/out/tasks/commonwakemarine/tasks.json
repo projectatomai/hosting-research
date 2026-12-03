@@ -1,0 +1,23 @@
+{
+  "company": "commonwakemarine",
+  "tasks": [
+    {
+      "id": "commonwakemarine-1",
+      "title": "First electric boat design",
+      "description": "First electric boat design.\n\nWhere things stand: In design. Nothing is on the water and we offer no trips or rentals.",
+      "company": "commonwakemarine",
+      "repo": "https://branchwell.ai/commonwakemarine/website",
+      "source": "https://commonwakemarine.org/research/",
+      "status": "open"
+    },
+    {
+      "id": "commonwakemarine-2",
+      "title": "First underwater robot prototype",
+      "description": "First underwater robot prototype.\n\nWhere things stand: In design. Nothing is on the water and we offer no trips or rentals.",
+      "company": "commonwakemarine",
+      "repo": "https://branchwell.ai/commonwakemarine/website",
+      "source": "https://commonwakemarine.org/research/",
+      "status": "open"
+    }
+  ]
+}

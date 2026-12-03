@@ -1,0 +1,50 @@
+{
+  "company": "stormwell",
+  "tasks": [
+    {
+      "id": "stormwell-1",
+      "title": "Form the company in Florida",
+      "description": "Form the company in Florida.\n\nWhere things stand: Getting ready. Stormwell is forming in Bradenton, Florida, and is not booking jobs yet.",
+      "company": "stormwell",
+      "repo": "https://branchwell.ai/stormwell/website",
+      "source": "https://stormwell.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "stormwell-2",
+      "title": "Bring a Florida-licensed contractor onto the team as qualifier",
+      "description": "Bring a Florida-licensed contractor onto the team as qualifier.\n\nWhere things stand: Getting ready. Stormwell is forming in Bradenton, Florida, and is not booking jobs yet.",
+      "company": "stormwell",
+      "repo": "https://branchwell.ai/stormwell/website",
+      "source": "https://stormwell.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "stormwell-3",
+      "title": "Insurance and workers' compensation",
+      "description": "Insurance and workers' compensation.\n\nWhere things stand: Getting ready. Stormwell is forming in Bradenton, Florida, and is not booking jobs yet.",
+      "company": "stormwell",
+      "repo": "https://branchwell.ai/stormwell/website",
+      "source": "https://stormwell.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "stormwell-4",
+      "title": "Finish our own shutter, window and door designs",
+      "description": "Finish our own shutter, window and door designs.\n\nWhere things stand: Getting ready. Stormwell is forming in Bradenton, Florida, and is not booking jobs yet.",
+      "company": "stormwell",
+      "repo": "https://branchwell.ai/stormwell/website",
+      "source": "https://stormwell.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "stormwell-5",
+      "title": "First homes in Bradenton",
+      "description": "First homes in Bradenton.\n\nWhere things stand: Getting ready. Stormwell is forming in Bradenton, Florida, and is not booking jobs yet.",
+      "company": "stormwell",
+      "repo": "https://branchwell.ai/stormwell/website",
+      "source": "https://stormwell.ai/research/",
+      "status": "open"
+    }
+  ]
+}

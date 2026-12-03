@@ -1,0 +1,23 @@
+{
+  "company": "cypressinbloom",
+  "tasks": [
+    {
+      "id": "cypressinbloom-1",
+      "title": "Find an existing Seattle store license to take over",
+      "description": "Find an existing Seattle store license to take over.\n\nWhere things stand: A planned independent cannabis storefront in Seattle, Washington. Not open, no sales.",
+      "company": "cypressinbloom",
+      "repo": "https://branchwell.ai/cypressinbloom/website",
+      "source": "https://cypressinbloom.com/research/",
+      "status": "open"
+    },
+    {
+      "id": "cypressinbloom-2",
+      "title": "Paid battery samples and safety testing",
+      "description": "Paid battery samples and safety testing.\n\nWhere things stand: A planned independent cannabis storefront in Seattle, Washington. Not open, no sales.",
+      "company": "cypressinbloom",
+      "repo": "https://branchwell.ai/cypressinbloom/website",
+      "source": "https://cypressinbloom.com/research/",
+      "status": "open"
+    }
+  ]
+}

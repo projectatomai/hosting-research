@@ -1,0 +1,14 @@
+{
+  "company": "opentalon",
+  "tasks": [
+    {
+      "id": "opentalon-1",
+      "title": "More agent connections",
+      "description": "More agent connections.\n\nWhere things stand: Free for Mac.",
+      "company": "opentalon",
+      "repo": "https://branchwell.ai/opentalon/app",
+      "source": "https://opentalon.ai/research/",
+      "status": "open"
+    }
+  ]
+}

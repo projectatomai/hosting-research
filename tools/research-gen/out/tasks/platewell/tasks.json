@@ -1,0 +1,50 @@
+{
+  "company": "platewell",
+  "tasks": [
+    {
+      "id": "platewell-1",
+      "title": "Finish the menu in a test kitchen",
+      "description": "Finish the menu in a test kitchen.\n\nWhere things stand: In planning. The first Platewell restaurant is not open yet.",
+      "company": "platewell",
+      "repo": "https://branchwell.ai/platewell/website",
+      "source": "https://platewell.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "platewell-2",
+      "title": "Start our first farms",
+      "description": "Start our first farms.\n\nWhere things stand: In planning. The first Platewell restaurant is not open yet.",
+      "company": "platewell",
+      "repo": "https://branchwell.ai/platewell/website",
+      "source": "https://platewell.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "platewell-3",
+      "title": "Choose the first location",
+      "description": "Choose the first location.\n\nWhere things stand: In planning. The first Platewell restaurant is not open yet.",
+      "company": "platewell",
+      "repo": "https://branchwell.ai/platewell/website",
+      "source": "https://platewell.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "platewell-4",
+      "title": "Publish the full building and kitchen plans",
+      "description": "Publish the full building and kitchen plans.\n\nWhere things stand: In planning. The first Platewell restaurant is not open yet.",
+      "company": "platewell",
+      "repo": "https://branchwell.ai/platewell/website",
+      "source": "https://platewell.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "platewell-5",
+      "title": "Test delivery zones and food temperatures",
+      "description": "Test delivery zones and food temperatures.\n\nWhere things stand: In planning. The first Platewell restaurant is not open yet.",
+      "company": "platewell",
+      "repo": "https://branchwell.ai/platewell/website",
+      "source": "https://platewell.ai/research/",
+      "status": "open"
+    }
+  ]
+}

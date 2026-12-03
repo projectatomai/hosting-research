@@ -1,0 +1,23 @@
+{
+  "company": "petgrove",
+  "tasks": [
+    {
+      "id": "petgrove-1",
+      "title": "Choose the first location",
+      "description": "Choose the first location.\n\nWhere things stand: In planning. No location is open yet.",
+      "company": "petgrove",
+      "repo": "https://branchwell.ai/petgrove/website",
+      "source": "https://petgrove.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "petgrove-2",
+      "title": "Hire the first team for that location",
+      "description": "Hire the first team for that location.\n\nWhere things stand: In planning. No location is open yet.",
+      "company": "petgrove",
+      "repo": "https://branchwell.ai/petgrove/website",
+      "source": "https://petgrove.ai/research/",
+      "status": "open"
+    }
+  ]
+}

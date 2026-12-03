@@ -1,0 +1,23 @@
+{
+  "company": "sunlaid",
+  "tasks": [
+    {
+      "id": "sunlaid-1",
+      "title": "Ground-level roof mockup",
+      "description": "Ground-level roof mockup.\n\nWhere things stand: Designing our own solar roof, roof underlayment, home battery and solar carport in Bradenton, Florida. In design and not for sale yet.",
+      "company": "sunlaid",
+      "repo": "https://branchwell.ai/sunlaid/website",
+      "source": "https://sunlaid.com/research/",
+      "status": "open"
+    },
+    {
+      "id": "sunlaid-2",
+      "title": "First battery bay prototype",
+      "description": "First battery bay prototype.\n\nWhere things stand: Designing our own solar roof, roof underlayment, home battery and solar carport in Bradenton, Florida. In design and not for sale yet.",
+      "company": "sunlaid",
+      "repo": "https://branchwell.ai/sunlaid/website",
+      "source": "https://sunlaid.com/research/",
+      "status": "open"
+    }
+  ]
+}

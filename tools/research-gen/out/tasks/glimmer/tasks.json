@@ -1,0 +1,14 @@
+{
+  "company": "glimmer",
+  "tasks": [
+    {
+      "id": "glimmer-1",
+      "title": "More lessons",
+      "description": "More lessons.\n\nWhere things stand: Free for Mac, iPhone and iPad (TestFlight).",
+      "company": "glimmer",
+      "repo": "https://branchwell.ai/glimmer/app",
+      "source": "https://glimmertoday.ai/research/",
+      "status": "open"
+    }
+  ]
+}

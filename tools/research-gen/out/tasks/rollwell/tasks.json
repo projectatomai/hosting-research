@@ -1,0 +1,50 @@
+{
+  "company": "rollwell",
+  "tasks": [
+    {
+      "id": "rollwell-1",
+      "title": "Form the company in Texas",
+      "description": "Form the company in Texas.\n\nWhere things stand: In design. No Rollwell car is built, crash-tested, certified or for sale yet.",
+      "company": "rollwell",
+      "repo": "https://branchwell.ai/rollwell/website",
+      "source": "https://rollwell.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "rollwell-2",
+      "title": "Bench-test a first battery module and pack design",
+      "description": "Bench-test a first battery module and pack design.\n\nWhere things stand: In design. No Rollwell car is built, crash-tested, certified or for sale yet.",
+      "company": "rollwell",
+      "repo": "https://branchwell.ai/rollwell/website",
+      "source": "https://rollwell.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "rollwell-3",
+      "title": "Build the drive unit prototype",
+      "description": "Build the drive unit prototype.\n\nWhere things stand: In design. No Rollwell car is built, crash-tested, certified or for sale yet.",
+      "company": "rollwell",
+      "repo": "https://branchwell.ai/rollwell/website",
+      "source": "https://rollwell.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "rollwell-4",
+      "title": "A full vehicle simulation of Rollwell One",
+      "description": "A full vehicle simulation of Rollwell One.\n\nWhere things stand: In design. No Rollwell car is built, crash-tested, certified or for sale yet.",
+      "company": "rollwell",
+      "repo": "https://branchwell.ai/rollwell/website",
+      "source": "https://rollwell.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "rollwell-5",
+      "title": "A first rolling chassis",
+      "description": "A first rolling chassis.\n\nWhere things stand: In design. No Rollwell car is built, crash-tested, certified or for sale yet.",
+      "company": "rollwell",
+      "repo": "https://branchwell.ai/rollwell/website",
+      "source": "https://rollwell.ai/research/",
+      "status": "open"
+    }
+  ]
+}

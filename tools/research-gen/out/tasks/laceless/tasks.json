@@ -1,0 +1,23 @@
+{
+  "company": "laceless",
+  "tasks": [
+    {
+      "id": "laceless-1",
+      "title": "First all-TPU prototype",
+      "description": "First all-TPU prototype.\n\nWhere things stand: Shoes are in design. Nothing is for sale yet.",
+      "company": "laceless",
+      "repo": "https://branchwell.ai/laceless/website",
+      "source": "https://laceless.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "laceless-2",
+      "title": "A take-back pilot with a TPU recycler",
+      "description": "A take-back pilot with a TPU recycler.\n\nWhere things stand: Shoes are in design. Nothing is for sale yet.",
+      "company": "laceless",
+      "repo": "https://branchwell.ai/laceless/website",
+      "source": "https://laceless.ai/research/",
+      "status": "open"
+    }
+  ]
+}

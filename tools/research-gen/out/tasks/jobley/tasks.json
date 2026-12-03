@@ -1,0 +1,14 @@
+{
+  "company": "jobley",
+  "tasks": [
+    {
+      "id": "jobley-1",
+      "title": "More groups and roles",
+      "description": "More groups and roles.\n\nWhere things stand: Open to people anywhere.",
+      "company": "jobley",
+      "repo": "https://branchwell.ai/jobley/app",
+      "source": "https://jobley.ai/research/",
+      "status": "open"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "company": "homegrove",
+  "tasks": [
+    {
+      "id": "homegrove-1",
+      "title": "Finish licensing and insurance in every trade",
+      "description": "Finish licensing and insurance in every trade.\n\nWhere things stand: Opening soon. We are hiring, getting licensed and insured, and not booking jobs yet.",
+      "company": "homegrove",
+      "repo": "https://branchwell.ai/homegrove/website",
+      "source": "https://homegrove.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "homegrove-2",
+      "title": "Hire the first project coordinators",
+      "description": "Hire the first project coordinators.\n\nWhere things stand: Opening soon. We are hiring, getting licensed and insured, and not booking jobs yet.",
+      "company": "homegrove",
+      "repo": "https://branchwell.ai/homegrove/website",
+      "source": "https://homegrove.ai/research/",
+      "status": "open"
+    }
+  ]
+}

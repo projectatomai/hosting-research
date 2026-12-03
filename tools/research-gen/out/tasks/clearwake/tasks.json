@@ -1,0 +1,14 @@
+{
+  "company": "clearwake",
+  "tasks": [
+    {
+      "id": "clearwake-1",
+      "title": "Tabs",
+      "description": "Tabs.\n\nWhere things stand: Available for Mac, Windows, Linux, Android and the web.",
+      "company": "clearwake",
+      "repo": "https://branchwell.ai/clearwake/app",
+      "source": "https://clearwake.ai/research/",
+      "status": "open"
+    }
+  ]
+}

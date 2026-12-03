@@ -1,0 +1,14 @@
+{
+  "company": "jotley",
+  "tasks": [
+    {
+      "id": "jotley-1",
+      "title": "Better search across notes",
+      "description": "Better search across notes.\n\nWhere things stand: Free to use.",
+      "company": "jotley",
+      "repo": "https://branchwell.ai/jotley/app",
+      "source": "https://jotley.ai/research/",
+      "status": "open"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "company": "stridewell",
+  "tasks": [
+    {
+      "id": "stridewell-1",
+      "title": "Bench rigs for the socket and knee",
+      "description": "Bench rigs for the socket and knee.\n\nWhere things stand: In design. No Stridewell leg is available or cleared by a regulator yet.",
+      "company": "stridewell",
+      "repo": "https://branchwell.ai/stridewell/website",
+      "source": "https://stridewell.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "stridewell-2",
+      "title": "Structural tests to ISO 10328",
+      "description": "Structural tests to ISO 10328.\n\nWhere things stand: In design. No Stridewell leg is available or cleared by a regulator yet.",
+      "company": "stridewell",
+      "repo": "https://branchwell.ai/stridewell/website",
+      "source": "https://stridewell.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "stridewell-3",
+      "title": "Supervised trials run by our own clinicians",
+      "description": "Supervised trials run by our own clinicians.\n\nWhere things stand: In design. No Stridewell leg is available or cleared by a regulator yet.",
+      "company": "stridewell",
+      "repo": "https://branchwell.ai/stridewell/website",
+      "source": "https://stridewell.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "stridewell-4",
+      "title": "A crutch-assisted robotic-legs prototype",
+      "description": "A crutch-assisted robotic-legs prototype.\n\nWhere things stand: In design. No Stridewell leg is available or cleared by a regulator yet.",
+      "company": "stridewell",
+      "repo": "https://branchwell.ai/stridewell/website",
+      "source": "https://stridewell.ai/research/",
+      "status": "open"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "company": "skillfarm",
+  "tasks": [
+    {
+      "id": "skillfarm-1",
+      "title": "More agent formats",
+      "description": "More agent formats.\n\nWhere things stand: Free to use.",
+      "company": "skillfarm",
+      "repo": "https://branchwell.ai/skillfarm/website",
+      "source": "https://skillfarm.ai/research/",
+      "status": "open"
+    }
+  ]
+}

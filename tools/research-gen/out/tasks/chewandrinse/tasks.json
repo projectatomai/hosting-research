@@ -1,0 +1,23 @@
+{
+  "company": "chewandrinse",
+  "tasks": [
+    {
+      "id": "chewandrinse-1",
+      "title": "Plain guides for children, braces and dry mouth",
+      "description": "Plain guides for children, braces and dry mouth.\n\nWhere things stand: A public guide to holistic tooth care. We are not a dental office.",
+      "company": "chewandrinse",
+      "repo": "https://branchwell.ai/chewandrinse/website",
+      "source": "https://chewandrinse.com/research/",
+      "status": "open"
+    },
+    {
+      "id": "chewandrinse-2",
+      "title": "A short guide to choosing a sugar-free gum",
+      "description": "A short guide to choosing a sugar-free gum.\n\nWhere things stand: A public guide to holistic tooth care. We are not a dental office.",
+      "company": "chewandrinse",
+      "repo": "https://branchwell.ai/chewandrinse/website",
+      "source": "https://chewandrinse.com/research/",
+      "status": "open"
+    }
+  ]
+}

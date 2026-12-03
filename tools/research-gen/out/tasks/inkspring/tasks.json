@@ -1,0 +1,14 @@
+{
+  "company": "inkspring",
+  "tasks": [
+    {
+      "id": "inkspring-1",
+      "title": "More networks",
+      "description": "More networks.\n\nWhere things stand: Free for Mac, with an iPhone and iPad companion (TestFlight).",
+      "company": "inkspring",
+      "repo": "https://branchwell.ai/inkspring/app",
+      "source": "https://inkspring.ai/research/",
+      "status": "open"
+    }
+  ]
+}

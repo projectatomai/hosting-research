@@ -1,0 +1,50 @@
+{
+  "company": "freeshift",
+  "tasks": [
+    {
+      "id": "freeshift-1",
+      "title": "Form the company in Washington",
+      "description": "Form the company in Washington.\n\nWhere things stand: Starting in Gig Harbor, Washington, near Seattle. We are setting up and will open shifts as the companies we staff open.",
+      "company": "freeshift",
+      "repo": "https://branchwell.ai/freeshift/website",
+      "source": "https://freeshift.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "freeshift-2",
+      "title": "Choose a multi-state payroll provider and enroll in E-Verify",
+      "description": "Choose a multi-state payroll provider and enroll in E-Verify.\n\nWhere things stand: Starting in Gig Harbor, Washington, near Seattle. We are setting up and will open shifts as the companies we staff open.",
+      "company": "freeshift",
+      "repo": "https://branchwell.ai/freeshift/website",
+      "source": "https://freeshift.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "freeshift-3",
+      "title": "Buy workers' compensation coverage",
+      "description": "Buy workers' compensation coverage.\n\nWhere things stand: Starting in Gig Harbor, Washington, near Seattle. We are setting up and will open shifts as the companies we staff open.",
+      "company": "freeshift",
+      "repo": "https://branchwell.ai/freeshift/website",
+      "source": "https://freeshift.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "freeshift-4",
+      "title": "Register in Texas and Florida",
+      "description": "Register in Texas and Florida.\n\nWhere things stand: Starting in Gig Harbor, Washington, near Seattle. We are setting up and will open shifts as the companies we staff open.",
+      "company": "freeshift",
+      "repo": "https://branchwell.ai/freeshift/website",
+      "source": "https://freeshift.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "freeshift-5",
+      "title": "Open the shift board on Paywell",
+      "description": "Open the shift board on Paywell.\n\nWhere things stand: Starting in Gig Harbor, Washington, near Seattle. We are setting up and will open shifts as the companies we staff open.",
+      "company": "freeshift",
+      "repo": "https://branchwell.ai/freeshift/website",
+      "source": "https://freeshift.ai/research/",
+      "status": "open"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "company": "everbuilt",
+  "tasks": [
+    {
+      "id": "everbuilt-1",
+      "title": "Make and test the first structural profiles and wall panel",
+      "description": "Make and test the first structural profiles and wall panel.\n\nWhere things stand: In design. No Everbuilt home has been built, tested or approved by any building authority yet.",
+      "company": "everbuilt",
+      "repo": "https://branchwell.ai/everbuilt/website",
+      "source": "https://everbuilt.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "everbuilt-2",
+      "title": "Full-scale fire tests of the wall and interior panel",
+      "description": "Full-scale fire tests of the wall and interior panel.\n\nWhere things stand: In design. No Everbuilt home has been built, tested or approved by any building authority yet.",
+      "company": "everbuilt",
+      "repo": "https://branchwell.ai/everbuilt/website",
+      "source": "https://everbuilt.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "everbuilt-3",
+      "title": "Build one test module and run it through a year of weather",
+      "description": "Build one test module and run it through a year of weather.\n\nWhere things stand: In design. No Everbuilt home has been built, tested or approved by any building authority yet.",
+      "company": "everbuilt",
+      "repo": "https://branchwell.ai/everbuilt/website",
+      "source": "https://everbuilt.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "everbuilt-4",
+      "title": "Seek a code evaluation for the framing system",
+      "description": "Seek a code evaluation for the framing system.\n\nWhere things stand: In design. No Everbuilt home has been built, tested or approved by any building authority yet.",
+      "company": "everbuilt",
+      "repo": "https://branchwell.ai/everbuilt/website",
+      "source": "https://everbuilt.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "everbuilt-5",
+      "title": "Open our first warehouse and factory in Bradenton, Florida, and build the team there",
+      "description": "Open our first warehouse and factory in Bradenton, Florida, and build the team there.\n\nWhere things stand: In design. No Everbuilt home has been built, tested or approved by any building authority yet.",
+      "company": "everbuilt",
+      "repo": "https://branchwell.ai/everbuilt/website",
+      "source": "https://everbuilt.ai/research/",
+      "status": "open"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "company": "lumengesso",
+  "tasks": [
+    {
+      "id": "lumengesso-1",
+      "title": "More styles",
+      "description": "More styles.\n\nWhere things stand: Taking commissions.",
+      "company": "lumengesso",
+      "repo": "https://branchwell.ai/lumengesso/website",
+      "source": "https://lumengesso.com/research/",
+      "status": "open"
+    }
+  ]
+}

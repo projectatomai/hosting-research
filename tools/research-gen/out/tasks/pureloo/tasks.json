@@ -1,0 +1,32 @@
+{
+  "company": "pureloo",
+  "tasks": [
+    {
+      "id": "pureloo-1",
+      "title": "Build the first seats and tank units",
+      "description": "Build the first seats and tank units.\n\nWhere things stand: In design. Pureloo is not available yet, and every number is a design target.",
+      "company": "pureloo",
+      "repo": "https://branchwell.ai/pureloo/website",
+      "source": "https://pureloo.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "pureloo-2",
+      "title": "Test fit on as many toilets as we can find",
+      "description": "Test fit on as many toilets as we can find.\n\nWhere things stand: In design. Pureloo is not available yet, and every number is a design target.",
+      "company": "pureloo",
+      "repo": "https://branchwell.ai/pureloo/website",
+      "source": "https://pureloo.ai/research/",
+      "status": "open"
+    },
+    {
+      "id": "pureloo-3",
+      "title": "Start bidet seat and battery safety testing",
+      "description": "Start bidet seat and battery safety testing.\n\nWhere things stand: In design. Pureloo is not available yet, and every number is a design target.",
+      "company": "pureloo",
+      "repo": "https://branchwell.ai/pureloo/website",
+      "source": "https://pureloo.ai/research/",
+      "status": "open"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "company": "paywell",
+  "tasks": [
+    {
+      "id": "paywell-1",
+      "title": "Licensed payroll and Bitcoin conversion, and state money rules, before any real money moves",
+      "description": "Licensed payroll and Bitcoin conversion, and state money rules, before any real money moves.\n\nWhere things stand: Working today in test mode: BioLock keys, teams, daily check-ins, rating links, take payment, a test-network wallet and team chat. No real money moves yet.",
+      "company": "paywell",
+      "repo": "https://branchwell.ai/paywell/website",
+      "source": "https://paywell.site/research/",
+      "status": "open"
+    },
+    {
+      "id": "paywell-2",
+      "title": "First real teams at our own brands' locations",
+      "description": "First real teams at our own brands' locations.\n\nWhere things stand: Working today in test mode: BioLock keys, teams, daily check-ins, rating links, take payment, a test-network wallet and team chat. No real money moves yet.",
+      "company": "paywell",
+      "repo": "https://branchwell.ai/paywell/website",
+      "source": "https://paywell.site/research/",
+      "status": "open"
+    },
+    {
+      "id": "paywell-3",
+      "title": "Disputes screen and fairness reviewer tools in the app",
+      "description": "Disputes screen and fairness reviewer tools in the app.\n\nWhere things stand: Working today in test mode: BioLock keys, teams, daily check-ins, rating links, take payment, a test-network wallet and team chat. No real money moves yet.",
+      "company": "paywell",
+      "repo": "https://branchwell.ai/paywell/website",
+      "source": "https://paywell.site/research/",
+      "status": "open"
+    }
+  ]
+}

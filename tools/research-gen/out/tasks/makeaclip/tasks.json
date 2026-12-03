@@ -1,0 +1,14 @@
+{
+  "company": "makeaclip",
+  "tasks": [
+    {
+      "id": "makeaclip-1",
+      "title": "First version of the tool",
+      "description": "First version of the tool.\n\nWhere things stand: Coming soon.",
+      "company": "makeaclip",
+      "repo": "https://branchwell.ai/makeaclip/website",
+      "source": "https://makeaclip.ai/research/",
+      "status": "open"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "company": "bucksley",
+  "tasks": [
+    {
+      "id": "bucksley-1",
+      "title": "More bank coverage",
+      "description": "More bank coverage.\n\nWhere things stand: Free for Mac and iPhone (TestFlight).",
+      "company": "bucksley",
+      "repo": "https://branchwell.ai/bucksley/app",
+      "source": "https://bucksley.ai/research/",
+      "status": "open"
+    }
+  ]
+}

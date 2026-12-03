@@ -1,0 +1,14 @@
+{
+  "company": "fieldofwhy",
+  "tasks": [
+    {
+      "id": "fieldofwhy-1",
+      "title": "Choose the first center location",
+      "description": "Choose the first center location.\n\nWhere things stand: Planned. No centers are open and enrollment has not started.",
+      "company": "fieldofwhy",
+      "repo": "https://branchwell.ai/fieldofwhy/website",
+      "source": "https://fieldofwhy.ai/research/",
+      "status": "open"
+    }
+  ]
+}

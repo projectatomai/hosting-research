@@ -1,0 +1,14 @@
+{
+  "company": "plainsearch",
+  "tasks": [
+    {
+      "id": "plainsearch-1",
+      "title": "Better ranking",
+      "description": "Better ranking.\n\nWhere things stand: Free to use.",
+      "company": "plainsearch",
+      "repo": "https://branchwell.ai/plainsearch/website",
+      "source": "https://plainsearch.ai/research/",
+      "status": "open"
+    }
+  ]
+}

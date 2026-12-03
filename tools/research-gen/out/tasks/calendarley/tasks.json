@@ -1,0 +1,14 @@
+{
+  "company": "calendarley",
+  "tasks": [
+    {
+      "id": "calendarley-1",
+      "title": "First version of the app",
+      "description": "First version of the app.\n\nWhere things stand: Coming soon.",
+      "company": "calendarley",
+      "repo": "https://branchwell.ai/calendarley/website",
+      "source": "https://calendarley.ai/research/",
+      "status": "open"
+    }
+  ]
+}

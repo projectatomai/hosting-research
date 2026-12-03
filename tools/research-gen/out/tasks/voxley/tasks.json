@@ -1,0 +1,14 @@
+{
+  "company": "voxley",
+  "tasks": [
+    {
+      "id": "voxley-1",
+      "title": "More cleanup styles",
+      "description": "More cleanup styles.\n\nWhere things stand: Free for Mac.",
+      "company": "voxley",
+      "repo": "https://branchwell.ai/voxley/app",
+      "source": "https://voxley.si/research/",
+      "status": "open"
+    }
+  ]
+}
