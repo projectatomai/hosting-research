@@ -11,3 +11,15 @@ html:root::-webkit-scrollbar-thumb {
 html:root::-webkit-scrollbar-track {
   background-color: #222;
 }
+
+/* The browser paints the root canvas before filters, so its colors must also be gray. */
+html:root {
+  --bg: #f5f5f5;
+  background-color: #f5f5f5;
+}
+@media (prefers-color-scheme: dark) {
+  html:root {
+    --bg: #151515;
+    background-color: #151515;
+  }
+}
