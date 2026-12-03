@@ -465,7 +465,6 @@ write("app/index.html", head("/app/", "Team app | Paywell", "The Paywell team ap
 
 # ---------------- Open code ----------------
 import shutil
-GH = "https://github.com/projectatomai/hosting-research/blob/main/"
 SRC = [
  ("domain-sites/functions/paywell-app.js", "paywell-app.js", "Team app server: passkey sign-up and sign-in (WebAuthn checked on our server), teams, setup links, daily check-ins, scores, daily bonus math, chat, rating links, and the test-network Bitcoin proxy."),
  ("domain-sites/functions/paywell-api.js", "paywell-api.js", "Customer rating links (signed, one use, 14 days) and the wallet vault that stores a passkey-locked backup we cannot open."),
@@ -481,14 +480,14 @@ REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 os.makedirs(os.path.join(ROOT, "open", "src"), exist_ok=True)
 for rel, name, _ in SRC:
     shutil.copyfile(os.path.join(REPO, rel), os.path.join(ROOT, "open", "src", name + ".txt"))
-rows = "".join(f'<tr><td><b>{html.escape(n)}</b></td><td>{html.escape(d)}</td><td><a href="/open/src/{n}.txt">Read it here</a> · <a href="{GH}{r}">Source</a></td></tr>' for r, n, d in SRC)
+rows = "".join(f'<tr><td><b>{html.escape(n)}</b></td><td>{html.escape(d)}</td><td><a href="/open/src/{n}.txt">Read it here</a></td></tr>' for r, n, d in SRC)
 write("open/index.html", head("/open/", "Open code | Paywell", "All of Paywell is open: the team app, the server, the database, the wallet, the rating links, the logo and the pay model. Copy any of it, free, no permission needed.") + f'''<div class="wrap">
 <section class="hero">
 <div>
 <p class="eyebrow">Open code</p>
 <h1>Take it. It’s yours too.</h1>
 <p class="lede">Every line of Paywell is public and free to copy, change and use, for any reason, with no permission needed. The code, the database, the designs, the logo and the full pay model are all here. We give it away on purpose: fair pay should be easy for every company to start.</p>
-<div class="btns"><a class="btn" href="https://github.com/projectatomai/hosting-research">See it all on GitHub</a><a class="btn o" href="/research/">Read the research</a></div>
+<div class="btns"><a class="btn" href="https://branchwell.ai/paywell/website">See it all on Branchwell</a><a class="btn o" href="/research/">Read the research</a></div>
 </div>
 <div class="art"><img src="/img/open.webp" width="1536" height="1024" alt="A laptop on a workbench showing code beside a notebook with a hand-drawn diagram of the bonus formula" loading="lazy"></div>
 </section>
