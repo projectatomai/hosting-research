@@ -74,7 +74,7 @@ add('pureloo.ai', ['Toilets and parts.', 'Installer training.', 'Service visits.
 add('everbuilt.ai', ['A factory and tooling.', 'Recycled synthetic materials.', 'Testing and code approval.', 'Transport and site crews.', 'Part-time pay and bonuses.'],
     [('Start with one home design', 'Every part pre-cut and pre-assembled.'), ('Build a small factory', 'Panels, framing and systems made indoors.'), ('Get it approved', 'Test against local building codes first.'), ('Assemble on site', 'Nothing is cut on site.')])
 add('platewell.ai', ['Restaurant space and kitchen.', 'Our own farms.', 'Delivery vehicles.', 'Part-time pay and bonuses.', 'Food permits.'],
-    [('Get farmland', 'Cook from scratch with what they grow.'), ('Open one restaurant', 'Dining room, pickup drive-through and delivery.'), ('Order ahead online', 'No cash, no waiting.'), ('Do everything in-house', 'Your own cooks and drivers.')])
+    [('Grow your own food', 'Farm your own land and cook from scratch with what you grow.'), ('Open one restaurant', 'Dining room, pickup drive-through and delivery.'), ('Order ahead online', 'No cash, no waiting.'), ('Do everything in-house', 'Your own cooks and drivers.')])
 add('swapwell.ai', ['Parts and prototypes.', 'Testing and certification.', 'Repair parts stock.', 'Part-time pay and bonuses.'],
     [('Start with one product', 'The lock or the pool system.'), ('Design for repair', 'Every module swaps out.'), ('Test and certify', 'Safety marks before sale.'), ('Publish the specs', 'Anyone can build or fix them.')],
     STAFFED + ['biolock'])
