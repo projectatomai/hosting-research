@@ -48,6 +48,10 @@ const SOURCE = {
 const NO_RESEARCH = new Set(['vexley.ai']);
 const SRC_CSS = '<style id="bw-src">footer .ft-min{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 14px;width:100%;margin:0;padding:18px 0;font-size:15px;line-height:1.5}footer .ft-min a{color:inherit;text-decoration:underline;text-underline-offset:3px;padding:4px 0}footer .ft-min span{opacity:.55}.bw-src-wrap{margin:0;padding:18px 0;text-align:center}</style>';
 
+// The same non-destructive grayscale treatment used for Branchwell sites. Root filtering
+// includes CSS backgrounds, inline SVG and video without changing assets or layout.
+const MONOCHROME = '<style id="atom-monochrome">html:root{filter:grayscale(1);accent-color:#767676;scrollbar-color:#aaa #222}html:root::-webkit-scrollbar-thumb{background-color:#aaa}html:root::-webkit-scrollbar-track{background-color:#222}@media(forced-colors:active){html:root{filter:none;accent-color:auto;scrollbar-color:auto}html:root::-webkit-scrollbar-thumb,html:root::-webkit-scrollbar-track{background-color:revert}}</style>';
+
 // Every HTML page gets the no-orphans fix (no single word alone on a last line), whatever generator built it,
 // and a footer that is only "Research · Source" (Source = the file on Branchwell that builds the page).
 // NO SEO on any site (Brad, 2026-12-02): nothing on our sites tries to optimize for a search engine.
@@ -70,6 +74,9 @@ function finish(res, host, path) {
   const type = res.headers.get('content-type') || '';
   if (!type.includes('text/html') || typeof HTMLRewriter === 'undefined') return res;
   let rw = noSeo(new HTMLRewriter()).on('head', { element(el) { el.append(NO_ORPHANS, { html: true }); } });
+  if (host !== 'clearmeadow.ai' && !(host === 'clearwake.ai' && path === '/fetch')) {
+    rw = rw.on('head', { element(el) { el.append(MONOCHROME, { html: true }); } });
+  }
   const org = SOURCE[host];
   if (org) {
     const href = `https://branchwell.ai/${org}/website/for${path.replace(/[^A-Za-z0-9._~\/-]/g, '')}`;
