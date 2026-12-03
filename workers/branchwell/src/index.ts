@@ -25,6 +25,7 @@ type Org = { handle: string; name: string; domain: string | null; about: string 
 const asset = (body: string, type: string) => new Response(body, { headers: { 'content-type': type, 'cache-control': 'public, max-age=3600', 'access-control-allow-origin': '*' } });
 const APP = ['/assets/app.js'];
 
+const RENAMED: Record<string, string> = { hellolightwell: 'lightwell' };
 async function repoRow(env: Env, name: string) {
   return env.DB.prepare('SELECT name, owner, COALESCE(do_name, name) AS do_name, description, created_by, created_at, updated_at FROM repos WHERE name = ?').bind(name.toLowerCase()).first<RepoRow>();
 }
@@ -56,6 +57,12 @@ export default {
     const url = new URL(req.url);
     if (url.hostname === 'www.branchwell.ai') return Response.redirect(SITE + url.pathname + url.search, 301);
     const path = decodeURIComponent(url.pathname);
+    // Programs that changed their handle: old addresses move to the new one.
+    const seg = url.pathname.split('/')[1]?.toLowerCase().replace(/\.git$/, '');
+    if (seg && RENAMED[seg]) {
+      const first = url.pathname.split('/')[1];
+      return Response.redirect(SITE + '/' + RENAMED[seg] + (first.toLowerCase().endsWith('.git') ? '.git' : '') + url.pathname.slice(1 + first.length) + url.search, 301);
+    }
     try {
       // ---------- Git over HTTPS ----------
       const g = url.pathname.match(GIT_RE);

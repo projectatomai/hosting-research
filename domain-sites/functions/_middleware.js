@@ -26,7 +26,7 @@ const SOURCE = {
   'clearwake.ai': 'clearwake', 'clothworks.ai': 'clothworks', 'commongrocer.ai': 'commongrocer',
   'commonwakemarine.org': 'commonwakemarine', 'cypressinbloom.com': 'cypressinbloom', 'evenharbor.ai': 'evenharbor',
   'everbuilt.ai': 'everbuilt', 'fieldofwhy.ai': 'fieldofwhy', 'freeshift.ai': 'freeshift', 'groundroom.ai': 'groundroom',
-  'hellolightwell.com': 'hellolightwell', 'homeandroad.ai': 'homeandroad', 'homegrove.ai': 'homegrove',
+  'hellolightwell.com': 'lightwell', 'homeandroad.ai': 'homeandroad', 'homegrove.ai': 'homegrove',
   'jobley.ai': 'jobley', 'kindpaw.ai': 'kindpaw', 'laceless.ai': 'laceless',
   'makeaclip.ai': 'makeaclip', 'moontrace.ai': 'moontrace',
   'paywell.company': 'paywell', 'petgrove.ai': 'petgrove', 'platewell.ai': 'platewell', 'pulsecanvas.ai': 'pulsecanvas',

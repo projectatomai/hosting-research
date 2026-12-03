@@ -208,6 +208,6 @@ async function useLink(env: Env, token: string, accountId: string) {
   return (r.meta.changes || 0) === 1;
 }
 
-export const RESERVED = new Set(['trendii', 'quillflow', 'otherworldvision', 'noctvrne', 'jotkey', 'champagnedamage', 'brightpatchstories', 'neverwastv', 'api', 'assets', 'widget', 'signin', 'signout', 'account', 'new', 'repos', 'how-to-pull', 'how-to-contribute', 'rules',
+export const RESERVED = new Set(['hellolightwell', 'trendii', 'quillflow', 'otherworldvision', 'noctvrne', 'jotkey', 'champagnedamage', 'brightpatchstories', 'neverwastv', 'api', 'assets', 'widget', 'signin', 'signout', 'account', 'new', 'repos', 'how-to-pull', 'how-to-contribute', 'rules',
   'features', 'feature-vote', 'careers', 'privacy', 'source', 'robots.txt', 'sitemap.xml', 'llms.txt', 'favicon.svg', 'admin', 'branchwell-votes',
   'about', 'help', 'login', 'logout', 'settings', 'u', 'static', 'www', 'git', 'root', 'system', 'votes', 'search', 'explore', 'add-device', 'approve-key', 'companies', 'programs', 'research', 'projects', 'orgs']);
