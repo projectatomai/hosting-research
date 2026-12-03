@@ -125,3 +125,6 @@ _E.setdefault('biolock.dev', 'BioLock is free and open. It is kept going by the 
 
 add('glintwell.ai', ['Compute: graphics cards or rented accelerator time for training and testing.', 'Storage for data and checkpoints.', 'Our own time to research, write and check every page and model.', 'Web hosting.'],
     [('Start tiny', 'Train a small model on one graphics card to learn every step.'), ('Use public data', 'Start from open, already-filtered datasets and check their terms.'), ('Test on small models', 'Fit scaling curves before any big run.'), ('Publish everything', 'Weights, recipes and scores, so others can build on them.')], [])
+
+add('lenswell.ai', ['Lens design and test benches.', 'An optics shop: grinding, polishing, molding and coating machines.', 'A clean room for sensors and lens alignment.', 'Sensor design and chip fabrication.', 'Part-time pay and bonuses.'],
+    [('Design first', 'Simulate every lens and sensor before cutting glass or silicon.'), ('Measure everything', 'Test benches for sharpness, color and noise come before production.'), ('Start small', 'Polish and test a few lenses by hand, then add machines.'), ('Publish everything', 'Designs, measurements and test reports.')])

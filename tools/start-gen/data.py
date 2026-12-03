@@ -162,6 +162,13 @@ G('sidestreetmakers.com', name='Side Street Makers', kind='place',
 
 G('glintwell.ai', name='Glintwell', kind='guide')
 
+G('lenswell.ai', name='Lenswell', kind='place',
+  place='Start in a clean, temperature-steady industrial space with room for an optics shop, a small clean room and a test lab.',
+  rules=['Electrical and radio rules for connected devices where you sell', 'Product safety and labeling rules', 'Privacy and security rules for home cameras', 'Workplace safety rules for glass, abrasives and coatings'],
+  equip=['Lens grinding and polishing machines', 'A vacuum coating chamber', 'An interferometer and MTF test bench', 'A small clean room for sensor bonding and lens alignment', 'Calibrated lights and a camera test lab'],
+  make='We design our own lenses and image sensors, grind and coat our own glass, and build every camera on one shared sensor and processing platform. Our designs and measurements are open.',
+  first='Design one fixed lens, polish and test it by hand, and build a few home cameras around it before adding more.')
+
 G('stormwell.ai', name='Stormwell', kind='place',
   place='Start in a town where storms hit hard. A shop with room for trucks and stock is enough.',
   rules=['Contractor license where you work', 'Product approval for every shutter, window and door you install', 'Permits and inspections for each job', 'Liability and workers\' compensation insurance'],

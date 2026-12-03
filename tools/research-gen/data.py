@@ -811,6 +811,30 @@ SITES['stormwell.ai'] = dict(
      "The National Hurricane Center's checklist for getting a home ready before a storm, including protecting windows and doors early."),
   ])
 
+SITES['lenswell.ai'] = dict(
+  intro="We design and build cameras, lenses and image sensors in Taylor, Texas, and every camera shoots 4K at 24 or 60 frames a second. Here is the public research behind our work: optics and optical glass, lens design and making, image sensors, video standards, image processing and camera security, all in our own words.",
+  items=[
+    ("Thin lenses (University Physics, Volume 3)", "OpenStax", "2016", "https://openstax.org/books/university-physics-volume-3/pages/2-4-thin-lenses",
+     "A free, open textbook chapter on how lenses form images: focal points, ray tracing, the thin-lens equation and magnification. It is the starting point for everything else on our site."),
+    ("A Review of the Pinned Photodiode for CCD and CMOS Image Sensors", "IEEE Journal of the Electron Devices Society", "2014", "https://core.ac.uk/download/231131487.pdf",
+     "Traces how the pinned photodiode was invented and why nearly every image sensor now uses it: it empties completely at each readout, which keeps noise, dark current and leftover images very low. Our sensor is built on it."),
+    ("CMOS image sensors: electronic camera-on-a-chip", "IEEE Transactions on Electron Devices", "1997", "https://www.csd.uoc.gr/~hy371/bibliography/DigitalCamera_on_a_chip.pdf",
+     "The paper that explained how a whole camera, pixels, amplifiers, converters and timing, could be built on one ordinary chip. Today almost every camera sensor follows this approach."),
+    ("Color imaging array (US patent 3,971,065)", "U.S. Patent and Trademark Office", "1976", "https://patents.google.com/patent/US3971065A",
+     "The original patent for the repeating red, green, green, blue filter pattern over a sensor's pixels, with twice as many green filters because our eyes are most sensitive to green. It is long expired and free for anyone to use."),
+    ("EMVA Standard 1288, Release 4.0", "European Machine Vision Association", "2021", "https://www.emva.org/wp-content/uploads/EMVA1288General_4.0Release.pdf",
+     "An open standard for measuring cameras and sensors the same way everywhere: quantum efficiency, read noise, dark current, full-well capacity, dynamic range and pixel uniformity. We will publish our sensor measurements in this form."),
+    ("Recommendation ITU-R BT.2020: parameter values for ultra-high definition television", "International Telecommunication Union", "2015", "https://www.itu.int/rec/R-REC-BT.2020/en",
+     "The international standard for 4K and 8K video: the 3840 by 2160 picture, frame rates, the wide color space and 10- or 12-bit samples. Our cameras record to it."),
+    ("Recommendation ITU-R BT.2100: high dynamic range television", "International Telecommunication Union", "2025", "https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.2100-3-202502-I!!PDF-E.pdf",
+     "Defines the two curves used for high dynamic range video, one built for film-style grading and one for live video that still looks right on ordinary screens. Our cameras support both."),
+    ("AV1 video codec specification", "Alliance for Open Media", "2019", "https://aomedia.org/specifications/av1/",
+     "An open, royalty-free video format that plays in modern browsers. We use it for finished video so no one ever needs a license, or our software, to play their own footage."),
+    ("IoT Device Cybersecurity Capability Core Baseline (NISTIR 8259A)", "U.S. National Institute of Standards and Technology", "2020", "https://csrc.nist.gov/pubs/ir/8259/a/final",
+     "The basic security features every connected device should have: a unique identity, safe configuration, data protection, controlled access, secure updates and a way to know its state. Our home camera is designed to meet all six."),
+    ("Fraunhofer Institute for Applied Optics and Precision Engineering", "Fraunhofer IOF, Jena", "", "https://www.iof.fraunhofer.de/en.html",
+     "A public research institute in Jena, Germany, the town where modern lens and optical glass science began. Its work on precision optics, coatings and optical measurement shows what world-class optics practice looks like today."),
+  ])
 SITES['glintwell.ai'] = dict(
   intro="We make open language models. Here is the public research we build on, from data and pretraining to post-training, distillation, running and measuring models, including the large body of work published in Chinese, all in our own words.",
   items=[
