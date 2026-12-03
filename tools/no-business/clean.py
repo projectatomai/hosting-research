@@ -15,6 +15,19 @@ SITES = os.path.normpath(os.path.join(HERE, '..', '..', 'domain-sites'))
 # Most specific first. Case is matched, then restored on the first letter.
 SWAPS = [
     (r'business[- ]models?', 'open model'),
+    (r'business and occupation \((?:B&amp;O|B&O)\) tax', 'B&O tax'),
+    (r'business and occupation tax', 'B&O tax'),
+    (r'Harvard Business School', 'Harvard HBS'),
+    (r'Harvard Business Review', 'Harvard HBR'),
+    (r'Google Business Profile', 'Google local profile'),
+    (r'business and finance', 'finance and operations'),
+    (r'business teachers', 'commerce teachers'),
+    (r'business property', 'commercial property'),
+    (r'business operations', 'operations'),
+    (r'business managers', 'managers'),
+    (r'business cards?', 'contact card'),
+    (r'side business', 'side gig'),
+    (r'unfinished business', 'unfinished work'),
     (r'money services businesses', 'money services providers'),
     (r'money services business', 'money services provider'),
     (r'small[- ]businesses', 'small shops'),
@@ -23,8 +36,8 @@ SWAPS = [
     (r'business day', 'working day'),
     (r'business hours', 'opening hours'),
     (r'business owners?', 'shop owners'),
-    (r'businesses', 'shops and firms'),
-    (r'business', 'work'),
+    (r'businesses', 'firms'),
+    (r'business', 'commerce'),
 ]
 WORD = re.compile(r'business', re.I)
 SWAP_RES = [(re.compile(r'\b' + a + r'\b', re.I), b) for a, b in SWAPS]
