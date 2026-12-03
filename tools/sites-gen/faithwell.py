@@ -703,6 +703,11 @@ def money_page():
      ("Cut out the middlemen.", "Every middleman takes a cut and adds nothing you can’t do yourself."),
      ("Do the work yourself.", "Learn the skills, share them with your neighbors and keep the work, and the money, close to home."),
      ("Lift each other up.", "The farm feeds the store, the store feeds the town, the town supports the farm. That’s a community.")])}</section>
+<section class="sec"><h2>Stuck in a dead-end job? Walk away.</h2><p class="sub">Life is too short to spend it somewhere that’s going nowhere. Dream big. Don’t let the big man bring you down.</p>
+{ul([("Just leave.", "If your job is a dead end, find a new one, or make your own work. You don’t owe your life to anyone’s company."),
+     ("Cash out and go, if that’s what it takes.", "We believe your dreams matter more than a retirement account. Cashing it out to start over is a fair choice."),
+     ("Know the cost.", "Cashing out a retirement account early usually means paying income tax on it plus a 10% penalty. Count that before you jump."),
+     ("Live your dreams.", "Walk away from what’s killing you and toward what you love. Make a plan, then go.")])}</section>
 <section class="sec"><h2>Don’t wait. Start today.</h2><p class="sub">Nobody has to pay you before you can work. You can do anything you want, starting right now.</p>
 {ul([("Why are you sitting around?", "Don’t you have work to do? Something to build, fix, grow or make?"),
      ("Learn something today.", "A skill, a trade, a language, how to read your own books. Every day you learn, your life gets bigger."),
