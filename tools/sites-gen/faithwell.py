@@ -462,7 +462,13 @@ def fear_page():
               ("What is the worst that could happen,", "and could you live through it? Most of the time you could."),
               ("Would you say this to a friend?", "If a friend told you this fear, what would you tell them?"),
               ("Keep the answer that holds.", "If an answer falls apart when you test it, it was not the truth.")]),
-           ("Then act", "A fear you understand loses its grip.", [
+           ("There is little to truly fear", "If you really think it through, most of what we fear has no hold on us.", [
+              ("You are free.", "You are not owned by your job, your debts or what the neighbors think."),
+              ("You need far less than you’ve been told.", "Much of what society says you must have, you can live without: the bigger house, the newer car, the latest everything."),
+              ("You are stronger than you think.", "People have lived simply on the land for thousands of years. With some know-how, you could too: find water, make shelter, grow and gather food."),
+              ("Learn simple skills,", "like growing food, fixing things, cooking from scratch and first aid. Each one makes a fear smaller."),
+              ("Be wise, not reckless.", "Overcoming fear isn’t about taking foolish risks. Learn, prepare and go step by step.")]),
+           ("Then act, and overcome", "A fear you understand loses its grip. Work to overcome it.", [
               ("If the fear is not rational,", "let it go, and notice when it tries to come back."),
               ("If the fear is real,", "make a small plan and take the first step."),
               ("Pray about it,", "and talk it over with someone you trust or with your prayer group."),
