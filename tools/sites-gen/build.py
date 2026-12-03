@@ -122,11 +122,11 @@ def clearmeadow_body(s):
 <div class="step"><h3>Leave with a plan</h3><p>Clear next steps in plain words, written down for you, and a team that checks in on how it's going.</p></div></div></section>
 
 <section class="sec" id="care"><h2>The care we'll offer</h2><p class="sub">Everyday care for the whole family, in one familiar place.</p>
-<section class="workout-gallery" id="workout" aria-labelledby="workout-title"><p class="eyebrow">Facility concept / Not open yet</p><h3 id="workout-title">A workout space, open to the public</h3><p class="sub">Movement is one of the best kinds of prevention, so every Clearmeadow clinic will have its own workout space on site. It's open to everyone, not just patients, for a small fee per visit, paid in cash, Bitcoin or gold. We'll share fees once they're set.</p>
+<section class="workout-gallery" id="workout" aria-labelledby="workout-title"><p class="eyebrow">Facility concept / Not open yet</p><h3 id="workout-title">A workout space, open to the public</h3><p class="sub">Movement is one of the best kinds of prevention, so every Clearmeadow clinic will have its own workout space on site. It's open to everyone, not just patients, with no membership required.</p>
 <figure class="gym-wide"><div class="ph"><img src="/img/gym-wide.webp" width="1440" height="960" alt="Planned gym with treadmills, a recumbent bike, strength equipment and a wide central aisle" loading="lazy" decoding="async"></div><figcaption>Concept render · Cardio and main workout floor</figcaption></figure>
 <div class="gym-details"><figure><div class="ph"><img src="/img/gym-strength.webp" width="900" height="600" alt="Dumbbell rack, adjustable bench and cable station by large windows" loading="lazy" decoding="async"></div><figcaption>Concept render · Strength area</figcaption></figure><figure><div class="ph"><img src="/img/gym-mobility.webp" width="900" height="600" alt="Open studio with exercise mats, a chair and a wall-mounted balance rail" loading="lazy" decoding="async"></div><figcaption>Concept render · Stretch and mobility studio</figcaption></figure></div>
 <div class="cards"><div class="card"><h3>Open to everyone</h3><p>Walk in, whether or not you're a patient. No membership and no contract.</p></div>
-<div class="card"><h3>Pay per visit</h3><p>A small fee each time you come, in cash, Bitcoin or gold. Nothing else.</p></div>
+<div class="card"><h3>One visit at a time</h3><p>No membership required.</p></div>
 <div class="card"><h3>Part of your care</h3><p>Your care team can build movement into your plan, right down the hall.</p></div></div></section>
 <h3 class="care-services-title">Inside planned clinic care</h3>
 <div class="tiles">
