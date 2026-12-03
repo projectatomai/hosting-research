@@ -82,14 +82,14 @@ def more_groups(domain, seen=()):
     return out
 
 
-def source_card(i, item):
+def finding_paragraph(item):
     """Our own summary only: no title, publisher, year or link (Brad 2026-12-03: no credits, no outbound links).
     Source URLs stay in code (data.py, more/*.py) and are exported to sources.json for the update monitor."""
     title, source, year, url, summary = item
     text = summary
     if source and source in text:
         text = text.replace(source, 'One study')
-    return f'<li class="rs-item" id="s{i}"><p>{e(text)}</p></li>'
+    return f'<p>{e(text)}</p>'
 
 
 def alt_text(prompt):
@@ -135,7 +135,7 @@ def research_main(domain, name, site, imgs=None):
     out = [f'<main class="cr rs" id="main">',
            f'<a class="cr-home" href="/">&larr; {e(name)}</a>',
            f'<header class="rs-hero{" has-img" if hero else ""}">{head}</header>']
-    jump = [('#how', 'How it works'), ('#setup', 'How to set one up'), ('#copy', 'Start your own'), ('#sources', 'The research')]
+    jump = [('#how', 'How it works'), ('#setup', 'How to set one up'), ('#copy', 'Start your own'), ('#findings', 'Research findings')]
     if not p.get('org'):
         jump = [j for j in jump if j[0] != '#team']
     if p:
@@ -145,18 +145,17 @@ def research_main(domain, name, site, imgs=None):
                   (str(n_src), 'research findings' if n_src != 1 else 'research finding'), ('Free', 'to copy and share')]
         out.append('<div class="rs-glance">' + ''.join(f'<div><b>{a}</b><span>{b}</span></div>' for g in glance if g for a, b in [g]) + '</div>')
     out.append(plan_html(domain, name, imgs))
-    out.append('<p class="rs-note">Everything below is public research we have read and put in our own words. It is free to copy and share. Nothing here is medical, legal or financial advice.</p>')
+    out.append('<p class="rs-note">These notes explain what we learned and what matters for the project. It is free to copy and share. Nothing here is medical, legal or financial advice.</p>')
     groups = [('Main findings', site['items'])] + more_groups(domain, [it[3] for it in site['items']])
     if len(groups) > 1:
         out.append('<nav class="rs-jump rs-topics" aria-label="Research topics">' + ''.join(f'<a href="#t{k}">{e(h)} <small>{len(g)}</small></a>' for k, (h, g) in enumerate(groups)) + '</nav>')
-    i = 0
     for k, (head, items) in enumerate(groups):
         if len(groups) > 1:
             out.append(f'<h3 class="rs-h3 rs-topic" id="t{k}">{e(head)}</h3>')
-        out.append('<ol class="rs-list">')
+        out.append('<div class="rs-findings">')
         for it in items:
-            i += 1; out.append(source_card(i, it))
-        out.append('</ol>')
+            out.append(finding_paragraph(it))
+        out.append('</div>')
     out += [f'<p class="rs-updated">Updated {UPDATED}.</p>', '</main>']
     return '\n'.join(out)
 
@@ -175,12 +174,12 @@ def build(domain, site, d=None, name=None, tpl_file=None):
         page = re.sub(r'<main\b.*?</main>', lambda _: body, tpl, count=1, flags=re.S)
     else:  # no <main>: replace everything between the header and the footer
         page = re.sub(r'(</header>).*?(<footer)', lambda m: m.group(1) + '\n' + body + '\n' + m.group(2), tpl, count=1, flags=re.S)
-    if 'class="rs-list"' not in page:
+    if 'class="rs-findings"' not in page:
         raise SystemExit(f'research page for {domain} did not get its content')
     # drop the careers form script, fix head
     page = re.sub(r'\s*<script[^>]*careers[^>]*>\s*</script>', '', page)
     page = re.sub(r'<title>.*?</title>', f'<title>Research · {e(name)}</title>', page, count=1, flags=re.S)
-    desc = f'How {name} works, how it is organized and how anyone can start their own, plus the public research behind it, with links to every source.'
+    desc = f'How {name} works, how it is organized and how anyone can start their own, plus the public research behind it.'
     if re.search(r'<meta name="description"[^>]*>', page):
         page = re.sub(r'<meta name="description"[^>]*>', f'<meta name="description" content="{e(desc)}">', page, count=1)
     else:

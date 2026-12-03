@@ -172,7 +172,7 @@ def plan_html(domain, name, imgs=None):
     out.append(f'<h3 class="rs-h3" id="copy">Start your own</h3><p>Nothing here is secret. Anyone can copy how {e(name)} works and open their own version.</p><ol class="rs-steps">')
     out += [f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a, b in copy_steps(name, p)]
     out.append('</ol></section>')
-    out.append('<h2 class="rs-h2" id="sources">The research</h2>')
+    out.append('<h2 class="rs-h2" id="findings">Research findings</h2>')
     return '\n'.join(out)
 
 

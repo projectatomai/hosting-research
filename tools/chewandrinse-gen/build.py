@@ -47,7 +47,7 @@ def shell(body):
     return f'<body><div class="shell"><header><a class="logo" href="/">Chew &amp; Rinse</a>{NAV}</header><main id="main">\n{body}\n</main>{FOOT}</div></body></html>\n'
 
 def R(n):  # link to an item on the research page
-    return f'<a href="/research/#s{n}">source</a>'
+    return ''
 
 HOME = f"""<section id="gum" class="hero"><div><p class="label">Holistic dental research</p>
 <div class="visitor-welcome" data-visitor-odometer data-visitor-site="chewandrinse"></div>

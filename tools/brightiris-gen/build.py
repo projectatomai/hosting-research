@@ -130,7 +130,7 @@ WG = f'''<section class="page prose"><h1>Going without glasses: what the researc
 <li>Outdoor light, screen breaks and regular exams are the habits with the best support.</li>
 <li>If new research shows otherwise, we will update this page.</li>
 </ul>
-<p class="sources">All sources are listed on our <a href="/research/">Research</a> page.</p>
+<p class="sources"><a href="/research/">Read our research notes.</a></p>
 {PD}</section>'''
 
 # ---------- medicines ----------
@@ -204,7 +204,7 @@ MED = f'''<section class="page prose"><h1>Medicines that can affect your eyes</h
 </ul>
 <h2>A medicine that helps</h2>
 <p>Not every eye effect is bad. Low-dose atropine eye drops, an anticholinergic, are used by eye doctors to slow nearsightedness in children ({a(P+'39945354/','Cochrane living review')}).</p>
-<p class="sources">All sources are also listed on our <a href="/research/">Research</a> page. Updated December 2026.</p>
+<p class="sources"><a href="/research/">Read our research notes.</a> Updated December 2026.</p>
 {PD}</section>'''
 
 page('/', 'Bright Iris | Eye-health research, free for everyone',
@@ -241,7 +241,7 @@ DESK = f'''<section class="page prose"><h1>Set up your desk for your eyes and ne
 
 <h2>What the research does and doesn't say</h2>
 <p>Good setup reduces awkward neck and shoulder postures and eases eye strain and dryness. It won't change your prescription or prevent eye disease, so keep up regular eye exams.</p>
-<p class="sources">All sources are listed on our <a href="/research/">Research</a> page.</p>
+<p class="sources"><a href="/research/">Read our research notes.</a></p>
 {PD}</section>'''
 page('/desk-setup/', 'Set up your desk for your eyes and neck · Bright Iris',
      'Why a laptop alone is not ergonomic, and a better setup: a monitor with a small computer or an all-in-one, a separate keyboard and mouse, screen height, distance and the 20-20-20 habit.', DESK)

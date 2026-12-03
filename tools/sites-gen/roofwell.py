@@ -177,15 +177,15 @@ def progress():
     for st, date, title, text in steps:
         d = f'<span class="pg-date">{esc(date)}</span>' if date else ""
         items.append(f'<li class="pg-item"><div class="pg-meta"><span class="pg-pill {st}">{LABEL[st]}</span>{d}</div><h3>{esc(title)}</h3><p>{esc(text)}</p></li>')
-    srcs = "".join(f'<li><h3><a href="{esc(u)}" rel="noopener">{esc(t)}</a></h3><p class="who">{esc(w)}</p><p>{esc(x)}</p></li>' for t, w, u, x in D["sources"])
+    srcs = "".join(f'<li><h3><a href="{esc(u)}" rel="noopener">{esc(t)}</a></h3><p>{esc(x)}</p></li>' for t, w, u, x in D["sources"])
     body = f"""<section class="hero" style="grid-template-columns:1fr"><div class="prose"><span class="eyebrow">Progress</span><h1 class="sm">Our path to opening</h1>
 <p class="lede">Roofwell is getting ready to open in Bradenton, Florida. We post every step here as it happens, and the whole plan is open so anyone can follow it.</p>
 <div class="pg-sum"><p><b>{done} of {len(steps)} steps done.</b>{(" Next up: " + esc(cur[2]) + ".") if cur else ""}</p><p>Updated {esc(D["updated"])}.</p></div></div></section>
 <section class="sec"><h2>The steps</h2><ol class="pg-list">{"".join(items)}</ol></section>
 <section class="sec"><div class="band"><div><h2>We're hiring two qualifiers</h2><p>A Florida Certified Roofing Contractor and a Florida Certified Electrical Contractor, to qualify Roofwell with the state. Part-time, paid by the hour, with a daily Bitcoin bonus.</p><a class="btn" href="/careers/">Join our team</a></div>{img("crew", "A roofing crew working safely with harnesses and roof anchors")}</div></section>
 <section class="sec"><div class="prose"><h2>Timeline</h2><p>{esc(D["timeline"])}</p><h2>If we open in Washington</h2><p>{esc(D["washington"])}</p></div></section>
-<section class="sec"><h2>Sources</h2><p class="sub">Our summaries are public domain (<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0</a>): copy and share them freely. Each original source belongs to its authors. Nothing here is legal advice; rules change, so check each source before you act.</p>
-<ul class="rs">{srcs}</ul>{TM}</section>"""
+<section class="sec"><h2>Licensing and safety checks</h2><p class="sub">Verify the rules that apply before you act.</p>
+<ul class="rs-checks">{srcs}</ul>{TM}</section>"""
     write(os.path.join(OUT, "progress", "index.html"), pg("Our path to opening | Roofwell", "Every step Roofwell is taking toward opening in Bradenton, Florida, posted openly as it happens.", body, "/progress/"))
 
 

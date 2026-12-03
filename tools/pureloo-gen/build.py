@@ -15,7 +15,7 @@ import grove as G  # noqa: E402
 esc, img, write, page = G.esc, G.img, G.write, G.page
 N = "Pureloo"
 STATUS = '<p class="notice"><b>In design.</b> Pureloo is not available yet. We are building and testing the first units now, and every number on this site is a design target, not a tested rating.</p>'
-OPEN_NOTE = '<div class="open"><p><b>Open design.</b> Everything on this page, including the drawings, specs, parts list and numbers, is public domain (CC0). Anyone may copy, build, sell or improve it without asking us. Sources we cite belong to their authors.</p></div>'
+OPEN_NOTE = '<div class="open"><p><b>Open design.</b> Everything on this page, including the drawings, specs, parts list and numbers, is public domain (CC0). Anyone may copy, build, sell or improve it without asking us.</p></div>'
 
 CSS = """<style>
 .tw{overflow-x:auto;margin:0 0 24px}table.spec{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:16px}
@@ -41,7 +41,7 @@ def gal(items):
 
 
 def sources(items):
-    return '<ul class="src">' + "".join(f'<li><a href="{u}" rel="noopener">{esc(t)}</a><span>{esc(who)}</span><p>{esc(why)}</p></li>' for t, who, u, why in items) + "</ul>"
+    return '<div class="rs-findings">' + "".join(f'<p>{esc(why)}</p>' for t, who, u, why in items) + "</div>"
 
 
 def cards(items):

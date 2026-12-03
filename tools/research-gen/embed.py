@@ -9,7 +9,7 @@ import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from plan_render import plan_html  # noqa: E402
-from build import more_groups, source_card  # noqa: E402
+from build import more_groups, finding_paragraph  # noqa: E402
 from extra import EXTRA  # noqa: E402
 import html as _h
 
@@ -33,7 +33,7 @@ STATIC = [  # (repo, path, domain, name)
 
 
 def frag(domain, name):
-    return plan_html(domain, name).replace('\n<h2 class="rs-h2" id="sources">The research</h2>', '')
+    return plan_html(domain, name).replace('\n<h2 class="rs-h2" id="findings">Research findings</h2>', '')
 
 
 def more_html(domain):
@@ -43,14 +43,13 @@ def more_html(domain):
     if not groups:
         return ''
     n = sum(len(g) for _, g in groups)
-    out = [f'<section class="rs-more"><h2 class="rs-h2" id="more-research">More research <small>({n} sources)</small></h2>',
+    out = [f'<section class="rs-more"><h2 class="rs-h2" id="more-research">More research <small>({n} findings)</small></h2>',
            '<nav class="rs-jump rs-topics" aria-label="Research topics">' + ''.join(f'<a href="#mt{k}">{_h.escape(h)} <small>{len(g)}</small></a>' for k, (h, g) in enumerate(groups)) + '</nav>']
-    i = 100
     for k, (head, items) in enumerate(groups):
-        out.append(f'<h3 class="rs-h3 rs-topic" id="mt{k}">{_h.escape(head)}</h3><ol class="rs-list">')
+        out.append(f'<h3 class="rs-h3 rs-topic" id="mt{k}">{_h.escape(head)}</h3><div class="rs-findings">')
         for it in items:
-            i += 1; out.append(source_card(i, it))
-        out.append('</ol>')
+            out.append(finding_paragraph(it))
+        out.append('</div>')
     out.append('</section>')
     return '\n'.join(out)
 

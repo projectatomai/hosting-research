@@ -29,11 +29,10 @@ def gal(img, items):
 
 
 def sources(items):
-    return '<ul class="src">' + "".join(
-        f'<li><a href="{u}" rel="noopener">{t}</a><span>{who}</span><p>{why}</p></li>' for t, who, u, why in items) + "</ul>"
+    return '<div class="rs-findings">' + "".join(f'<p>{why}</p>' for t, who, u, why in items) + "</div>"
 
 
-OPEN_NOTE = '<div class="open"><p><b>Open design.</b> Everything on this page, including the drawings, specs and repair notes, is public domain (CC0). Anyone may copy, build, sell or improve it without asking us. Sources we cite belong to their authors.</p></div>'
+OPEN_NOTE = '<div class="open"><p><b>Open design.</b> Everything on this page, including the drawings, specs and repair notes, is public domain (CC0). Anyone may copy, build, sell or improve it without asking us.</p></div>'
 
 # ---------- diagrams (inline SVG, theme-aware) ----------
 SYSTEM_SVG = """<div class="diagram"><svg viewBox="0 0 960 360" role="img" aria-labelledby="sysT"><title id="sysT">How the home hub connects the pool system, water heater, EV charger, any solar or battery, and the home</title>
