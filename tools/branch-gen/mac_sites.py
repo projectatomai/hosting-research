@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Inject the 'open your own branch' note into a Mac-hosted site's home page HTML.
+"""Inject the 'Start your own' note into a Mac-hosted site's home page HTML.
 Usage: python3 mac_sites.py <domain> <path/to/index.html>     (prints block only with --block)
 """
 import sys, os
@@ -7,24 +7,24 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build import inject, block
 from data import SITES, PD, LICENSE
 SITES.update({
- 'moontrace.ai': ('Make your own branch', 'Anyone can make their own branch of Moontrace without asking us, and can give it a different name. ' + PD, False),
- 'sunlaid.com': ('Open your own branch', 'Anyone can open their own branch of Sunlaid in their own town, without asking us. Keep our name or choose your own. ' + PD, True),
- 'hellolightwell.com': ('Start your own branch', 'Anyone can start their own branch of Lightwell without asking us, and can give it a different name. ' + PD, False),
- 'skillfarm.ai': ('Start your own branch', 'Anyone can start their own branch of Skillfarm without asking us, and can give it a different name. ' + PD, False),
+ 'moontrace.ai': ('Start your own', 'Anyone can start their own Moontrace without asking us, and can give it a different name. ' + PD, False),
+ 'sunlaid.com': ('Start your own', 'Anyone can start their own Sunlaid in their own town, without asking us. Keep our name or choose your own. ' + PD, True),
+ 'hellolightwell.com': ('Start your own', 'Anyone can start their own Lightwell without asking us, and can give it a different name. ' + PD, False),
+ 'skillfarm.ai': ('Start your own', 'Anyone can start their own Skillfarm without asking us, and can give it a different name. ' + PD, False),
 
  # App sites in their own repos (static sites use css_href='/branch-note.css' for strict CSPs)
- 'bucksley.ai': ('Make your own branch', 'Anyone can make their own branch of Bucksley without asking us, and can ship it under a different name. ' + PD, False),
- 'graphley.ai': ('Make your own branch', 'Anyone can make their own branch of Graphley without asking us, and can ship it under a different name. ' + PD, False),
- 'textley.ai': ('Make your own branch', 'Anyone can make their own branch of Textley without asking us, and can ship it under a different name. ' + PD, False),
- 'jobley.ai': ('Start your own branch', 'Anyone can start their own branch of Jobley for their own community, without asking us, and can give it a different name. ' + PD, False),
- 'voxley.si': ('Make your own branch', 'Anyone can make their own branch of Voxley without asking us, and can ship it under a different name. ' + PD, False),
- 'pulsecanvas.ai': ('Make your own branch', 'Anyone can make their own branch of PulseCanvas without asking us, and can ship it under a different name. ' + PD, False),
- 'jotley.ai': ('Make your own branch', 'Anyone can make their own branch of Jotley without asking us, and can ship it under a different name. ' + PD, False),
- 'inkspring.ai': ('Make your own branch', 'Anyone can make their own branch of Inkspring without asking us, and can ship it under a different name. ' + PD, False),
- 'opentalon.ai': ('Make your own branch', 'Anyone can make their own branch of OpenTalon without asking us, and can ship it under a different name. ' + PD, False),
- 'glimmertoday.ai': ('Make your own branch', 'Anyone can make their own branch of Glimmer without asking us, and can run it under a different name. ' + PD, False),
- 'lumengesso.com': ('Open your own studio', 'Anyone can open their own branch of Lumen & Gesso, in their own town, without asking us, and can give it a different name. ' + PD, False),
- 'airesourcepro.com': ('Start your own branch', 'Anyone can start their own branch of AI Resource Pro without asking us, and can give it a different name. ' + PD, False),
+ 'bucksley.ai': ('Start your own', 'Anyone can start their own Bucksley without asking us, and can ship it under a different name. ' + PD, False),
+ 'graphley.ai': ('Start your own', 'Anyone can start their own Graphley without asking us, and can ship it under a different name. ' + PD, False),
+ 'textley.ai': ('Start your own', 'Anyone can start their own Textley without asking us, and can ship it under a different name. ' + PD, False),
+ 'jobley.ai': ('Start your own', 'Anyone can start their own Jobley for their own community, without asking us, and can give it a different name. ' + PD, False),
+ 'voxley.si': ('Start your own', 'Anyone can start their own Voxley without asking us, and can ship it under a different name. ' + PD, False),
+ 'pulsecanvas.ai': ('Start your own', 'Anyone can start their own PulseCanvas without asking us, and can ship it under a different name. ' + PD, False),
+ 'jotley.ai': ('Start your own', 'Anyone can start their own Jotley without asking us, and can ship it under a different name. ' + PD, False),
+ 'inkspring.ai': ('Start your own', 'Anyone can start their own Inkspring without asking us, and can ship it under a different name. ' + PD, False),
+ 'opentalon.ai': ('Start your own', 'Anyone can start their own OpenTalon without asking us, and can ship it under a different name. ' + PD, False),
+ 'glimmertoday.ai': ('Start your own', 'Anyone can start their own Glimmer without asking us, and can run it under a different name. ' + PD, False),
+ 'lumengesso.com': ('Open your own studio', 'Anyone can start their own Lumen & Gesso, in their own town, without asking us, and can give it a different name. ' + PD, False),
+ 'airesourcepro.com': ('Start your own', 'Anyone can start their own AI Resource Pro without asking us, and can give it a different name. ' + PD, False),
 })
 if __name__ == '__main__':
     d = sys.argv[1]

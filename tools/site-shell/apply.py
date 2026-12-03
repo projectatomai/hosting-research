@@ -255,6 +255,15 @@ def main(argv):
     if not check:
         ns = sum(no_seo.strip_tree(r) for r in roots)
         if ns: print(f'no-seo: {ns} file(s) cleaned')
+    # never the word "business" (tools/no-business): rewrite visible text; --check fails on any left
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'no-business'))
+    import clean as no_business
+    if check:
+        nb2 = no_business.run(roots, check=True)
+        if nb2: print(f'{nb2} page(s) say "business"'); bad += nb2
+    else:
+        nc = no_business.run(roots)
+        if nc: print(f'no-business: {nc} file(s) cleaned')
     if check and bad: sys.exit(1)
 
 if __name__ == '__main__':

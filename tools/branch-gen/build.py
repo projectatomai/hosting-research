@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Add the 'open your own branch' note to each site's home page, just above the footer.
+"""Add the 'Start your own' note to each site's home page, just above the footer.
 
 Idempotent (replaces the block between the branch-note markers). Re-run after any site generator,
 like research-gen. research-gen/build.py calls this at the end.
@@ -34,7 +34,7 @@ def block(heading, body, licensed, css_href=None):
     style = f'<link rel="stylesheet" href="{css_href}">' if css_href else f'<style>{CSS}</style>'
     lic = f'<p class="bn-lic">{no_widow(LICENSE)}</p>' if licensed else ''
     return (f'{START}{style}<section class="branch-note" id="branch" aria-labelledby="branch-h"><div class="bn-box">'
-            f'<p class="bn-eye">We\'re open source</p>'
+            f'<p class="bn-eye">Open model</p>'
             f'<h2 id="branch-h">{no_widow(heading)}</h2><p>{no_widow(body)}</p>{lic}</div></section>{END}\n')
 
 
@@ -77,5 +77,5 @@ def block_inline(heading, body, licensed):
     lic = f'<p style="{ST["lic"]}">{no_widow(LICENSE)}</p>' if licensed else ''
     last = ST['p'] if licensed else ST['p'].replace('margin:0 0 10px', 'margin:0')
     return (f'{START}<section class="branch-note" id="branch" aria-labelledby="branch-h" style="{ST["sec"]}"><div style="{ST["box"]}">'
-            f'<p style="{ST["eye"]}">We\'re open source</p><h2 id="branch-h" style="{ST["h2"]}">{no_widow(heading)}</h2>'
+            f'<p style="{ST["eye"]}">Open model</p><h2 id="branch-h" style="{ST["h2"]}">{no_widow(heading)}</h2>'
             f'<p style="{last}">{no_widow(body)}</p>{lic}</div></section>{END}\n')
