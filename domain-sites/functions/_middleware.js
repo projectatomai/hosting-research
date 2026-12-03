@@ -4,6 +4,7 @@
 import { clearwakeFetch } from './clearwake-fetch.js';
 import { paywellApi } from './paywell-api.js';
 import { tradenookApi } from './tradenook-api.ts';
+import { calendarleyApi } from './calendarley-api.js';
 import { faithwellApi } from './faithwell-api.js';
 import { NO_ORPHANS } from './_no-orphans.js';
 
@@ -111,6 +112,8 @@ async function route({ request, env, next }) {
   }
   // Tradenook market API (TypeScript, D1). The market itself is static pages in /tradenook.ai/market/.
   if (host === 'tradenook.ai' && url.pathname.startsWith('/api/')) return tradenookApi(request, env, url);
+  // Calendarley request inbox: sealed booking requests, read only by the calendar owner (D1 calendarley).
+  if (host === 'calendarley.ai' && url.pathname.startsWith('/api/')) return calendarleyApi(request, env, url);
   // Watch Encyclopedia: pictures and data for its big entries are stored in our media bucket.
   if (host === 'watchencyclopedia.org' && /^\/media\/(five-thousand-years|everything-launched)\/[A-Za-z0-9._\/-]+$/.test(url.pathname) && !url.pathname.includes('..')) {
     if (request.method !== 'GET' && request.method !== 'HEAD') return new Response(null, { status: 405 });

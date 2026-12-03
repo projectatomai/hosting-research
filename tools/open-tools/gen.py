@@ -16,13 +16,13 @@ E = html.escape
 TOOLS = [
   dict(slug='calendarley', domain='calendarley.ai', name='Calendarley', accent='#3b6fb6', keep_pages=True,
        title='A calm calendar with booking pages', lede='Plan your days and let people book open times with one link. Free, private, and it works in your browser.',
-       open='Open Calendarley', note='Booking requests arrive by email with a code you paste in. Instant booking comes with shared data.', what='a calendar',
+       open='Open Calendarley', note='Booking requests come straight into your Requests tab, sealed so only you can read them. No email involved.', what='a calendar',
        cards=[('Month and agenda', 'See the month at a glance or the next 60 days as a list. Repeat events daily, weekly, monthly or yearly.'),
               ('Booking pages', 'Set your open hours and what people can book. Share one link; people pick a time and send you a request.'),
               ('Its own private calendar', 'Start a fresh calendar here. It never connects to or copies from any other calendar, and your data stays in your browser.'),
               ('No sign-up', 'Open it and start. No ads, no tracking, nothing to pay.')],
        extra=['book'],
-       how=['Add events on the month view or the agenda.', 'Turn on a booking page: pick your hours and what people can book.', 'Share the link. Each request arrives by email with a code; paste it and the visit lands on your calendar.'],
+       how=['Add events on the month view or the agenda.', 'Turn on a booking page: pick your hours and what people can book.', 'Share the link. Requests land in your Requests tab; accept one and it goes on your calendar, and the visitor sees your answer.'],
        findings=[('Fewer tools, fewer misses', 'Small teams lose time when a calendar and a booking tool disagree. Keeping both in one place removes double bookings.'),
                  ('Buffers matter', 'A few minutes between visits keeps the day on time; our booking page builds that in.'),
                  ('Private by design', 'A calendar that connects to nothing else cannot leak your days to anyone else.')]),
@@ -143,7 +143,11 @@ def app_page(t, script='app.js', title=None):
     extra = f'<style>{open(css).read()}</style>' if os.path.exists(css) else ''
     title = title or f'{t["name"]} | {t["open"]}'
     return (head(t, title, t['lede'], f'<link rel="stylesheet" href="/app/kit.css"><style>:root{{--a:{t["accent"]}}}</style>{extra}<meta name="robots" content="noindex">')
-            + f'</head><body><script src="/app/kit.js"></script><script src="/app/{script}" defer></script></body></html>\n')
+            + f'</head><body><script src="/app/kit.js"></script>{seal_tag(t)}<script src="/app/{script}" defer></script></body></html>\n')
+
+
+def seal_tag(t):
+    return '<script src="/app/seal.js"></script>' if os.path.exists(os.path.join(HERE, t['slug'], 'seal.js')) else ''
 
 
 def book_page(t):
@@ -151,7 +155,7 @@ def book_page(t):
     extra = f'<style>{open(css).read()}</style>' if os.path.exists(css) else ''
     return (head(t, f'Book a time | {t["name"]}', 'Pick an open time.', f'<link rel="stylesheet" href="/app/kit.css"><style>:root{{--a:{t["accent"]}}}</style>{extra}<meta name="robots" content="noindex">')
             + '</head><body><header class="ot-top"><span class="ot-brand"><span class="ot-dot" aria-hidden="true"></span>Book a time</span></header>'
-            + '<main class="ot-main" id="main" style="max-width:820px"></main><script src="/app/kit.js"></script><script src="/book/book.js" defer></script></body></html>\n')
+            + '<main class="ot-main" id="main" style="max-width:820px"></main><script src="/app/kit.js"></script>' + seal_tag(t) + '<script src="/book/book.js" defer></script></body></html>\n')
 
 
 def start(t):
@@ -215,6 +219,8 @@ def main():
         for name in ('kit.js', 'kit.css'):
             shutil.copy(os.path.join(HERE, 'kit', name), os.path.join(d, 'app', name))
         shutil.copy(os.path.join(HERE, t['slug'], 'app.js'), os.path.join(d, 'app', 'app.js'))
+        if seal_tag(t):
+            shutil.copy(os.path.join(HERE, t['slug'], 'seal.js'), os.path.join(d, 'app', 'seal.js'))
         write(os.path.join(d, 'app', 'index.html'), app_page(t))
         if 'book' in t.get('extra', []):
             write(os.path.join(d, 'book', 'index.html'), book_page(t))

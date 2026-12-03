@@ -4,7 +4,7 @@
   const main = K.$('#main');
   let P;
   try { P = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1).replace(/-/g, '+').replace(/_/g, '/'))))); } catch { P = null; }
-  if (!P || !P.s || !P.h) {
+  if (!P || !P.s || !P.h || !P.x || !P.k) {
     main.append(h('h1', { class: 'ot-h' }, 'This booking link is not complete'), h('p', { class: 'mut' }, 'Ask the person who sent it for a fresh link.'));
     return;
   }
@@ -57,30 +57,56 @@
     const f = h('div', { class: 'ot-card', style: { maxWidth: '560px' } },
       h('p', null, h('strong', null, P.s[svc][0] + ', ' + K.longDate(day) + ' at ' + K.time12(time))),
       K.field('Your name', K.input({ name: 'n', id: 'bk-name', required: true })),
-      K.field('Your email', K.input({ name: 'e', type: 'email', required: true })),
-      K.field('Phone (optional)', K.input({ name: 'p', type: 'tel' })),
+      K.field('How can they reach you? (optional)', K.input({ name: 'c' })),
       K.field('Anything we should know? (optional)', h('textarea', { name: 'note' })),
-      h('button', { type: 'button', class: 'pill primary big', onclick: () => {
+      h('button', { type: 'button', class: 'pill primary big', onclick: async (ev) => {
         const v = K.read(f);
-        if (!v.n.trim() || !/.+@.+\..+/.test(v.e)) { K.toast('Add your name and email'); return; }
-        const req = { n: v.n.trim(), e: v.e.trim(), p: v.p.trim(), note: v.note.trim(), s: P.s[svc][0], m: P.s[svc][1], d: day, t: time };
-        done(req);
-      } }, 'Request this time'));
+        if (!v.n.trim()) { K.toast('Add your name'); return; }
+        const req = { n: v.n.trim().slice(0, 80), c: v.c.trim().slice(0, 120), note: v.note.trim().slice(0, 600), s: P.s[svc][0], m: P.s[svc][1], d: day, t: time };
+        ev.target.disabled = true; ev.target.textContent = 'Sending…';
+        try { await send(req); } catch (e) { ev.target.disabled = false; ev.target.textContent = 'Request this time'; K.toast(e.message || 'Could not send. Try again.'); }
+      } }, 'Request this time'),
+      h('input', { name: 'website', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true', style: { position: 'absolute', left: '-9999px' } }));
     main.append(f);
   }
 
-  function done(req) {
-    const code = 'REQ-' + b64(req);
-    const when = K.longDate(req.d) + ' at ' + K.time12(req.t);
-    const body = 'Hello,\n\nI would like to book ' + req.s + ' on ' + when + '.\n\n' + req.n + (req.p ? '\n' + req.p : '') + (req.note ? '\n\n' + req.note : '') + '\n\nRequest code (paste it into Calendarley):\n' + code + '\n';
-    const mail = 'mailto:' + encodeURIComponent(P.e) + '?subject=' + encodeURIComponent('Booking request: ' + req.s + ', ' + when) + '&body=' + encodeURIComponent(body);
-    K.clear(main);
-    main.append(h('h1', { class: 'ot-h' }, 'One more step'),
-      h('p', null, 'Send your request so ' + (P.n || 'we') + ' can confirm ' + req.s + ' on ' + when + '.'),
-      h('div', { class: 'ot-bar' },
-        h('a', { class: 'pill primary big', href: mail }, 'Send my request')),
-      h('p', { class: 'mut' }, 'If your email does not open, copy this and email it to ' + P.e + ':'),
-      h('textarea', { class: 'ot-in', rows: 6, readonly: true, 'aria-label': 'Request to copy' }, body));
+  // Requests go only to Calendarley's own inbox, sealed so only the calendar owner can read them.
+  const MINE = 'calendarley-sent-' + P.x;
+  const mine = () => { try { return JSON.parse(localStorage.getItem(MINE) || '[]'); } catch { return []; } };
+  const keep = (list) => { try { localStorage.setItem(MINE, JSON.stringify(list.slice(0, 20))); } catch {} };
+
+  async function send(req) {
+    const blob = await Seal.seal(req, P.k);
+    const hp = K.$('input[name=website]');
+    const r = await fetch('/api/request', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ inbox: P.x, blob, website: hp ? hp.value : '' }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.id) throw new Error(j.error || 'Could not send. Try again.');
+    keep([{ id: j.id, s: req.s, d: req.d, t: req.t, at: Date.now() }, ...mine()]);
+    sent();
   }
+
+  const LABEL = { waiting: 'Waiting for an answer', confirmed: 'Confirmed', declined: 'Not available', gone: 'No longer listed' };
+  async function sent() {
+    K.clear(main);
+    main.append(h('h1', { class: 'ot-h' }, 'Your requests'), h('p', { class: 'mut' }, 'Keep this page open or come back to this link. Answers show up here.'));
+    const list = h('div');
+    main.append(list, h('div', { class: 'ot-bar' }, h('button', { type: 'button', class: 'pill', onclick: () => { time = null; draw(); } }, 'Request another time')));
+    async function refresh() {
+      K.clear(list);
+      for (const m of mine()) {
+        let st = { status: 'waiting' };
+        try { st = await (await fetch('/api/status?id=' + encodeURIComponent(m.id))).json(); } catch {}
+        list.append(h('div', { class: 'ot-card' },
+          h('p', null, h('strong', null, m.s + ', ' + K.longDate(m.d) + ' at ' + K.time12(m.t))),
+          h('p', null, h('span', { class: 'tag ' + (st.status === 'confirmed' ? 'good' : st.status === 'declined' ? 'bad' : '') }, LABEL[st.status] || st.status)),
+          st.note ? h('p', { class: 'mut' }, st.note) : null));
+      }
+    }
+    await refresh();
+    clearInterval(sent.timer);
+    sent.timer = setInterval(() => { if (document.visibilityState === 'visible' && main.contains(list)) refresh(); else if (!main.contains(list)) clearInterval(sent.timer); }, 20000);
+  }
+
+  if (mine().length && !location.search.includes('new')) { sent(); return; }
   draw();
 })();

@@ -4,7 +4,7 @@
   const COLORS = [['#3b6fb6', 'Blue'], ['#1f7a3d', 'Green'], ['#b0452b', 'Rust'], ['#7a4fb3', 'Violet'], ['#9a6200', 'Amber'], ['#555', 'Gray']];
   const store = await K.store('calendarley', {
     events: [], // {id,title,date,start,end,allDay,color,notes,where,repeat:'none|daily|weekly|monthly'}
-    booking: { name: '', email: '', intro: '', buffer: 10, days: 30, services: [{ id: 'a', name: 'Visit', mins: 30 }],
+    booking: { name: '', inbox: null, intro: '', buffer: 10, days: 30, services: [{ id: 'a', name: 'Visit', mins: 30 }],
       hours: { 1: [['09:00', '17:00']], 2: [['09:00', '17:00']], 3: [['09:00', '17:00']], 4: [['09:00', '17:00']], 5: [['09:00', '17:00']] } },
     requests: [],
   });
@@ -131,27 +131,37 @@
   // Calendarley is its own private calendar: it never connects to, syncs with or imports from any outside calendar.
 
   // ----- booking page setup -----
+  // Requests come back to Calendarley's own inbox, sealed so only this browser can open them. Nothing goes out by email.
   const b64 = (obj) => btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-  const unb64 = (s) => JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/')))));
-  function bookingLink() {
+  const api = async (path, body) => {
+    const r = await fetch('/api/' + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || 'The inbox did not answer');
+    return j;
+  };
+  async function ensureInbox() {
     const B = S.booking;
+    if (!B.inbox) { const keys = await Seal.newKeys(); B.inbox = { id: Seal.randomId(), key: Seal.randomId(32), pub: keys.pub, priv: keys.priv }; await store.saveNow(); }
+    await api('inbox', { id: B.inbox.id, key: B.inbox.key });
+    return B.inbox;
+  }
+  async function bookingLink() {
+    const B = S.booking; const box = await ensureInbox();
     const busy = [];
     for (let i = 0; i <= B.days; i++) {
       const d = K.addDays(K.isoDate(), i);
       eventsOn(d).forEach((e) => busy.push(e.allDay || !e.start ? [d] : [d, e.start, e.end || e.start]));
     }
-    const payload = { n: B.name, e: B.email, i: B.intro, b: +B.buffer || 0, d: +B.days || 30, s: B.services.map((s) => [s.name, +s.mins]), h: B.hours, busy, made: K.isoDate() };
+    const payload = { n: B.name, x: box.id, k: box.pub, i: B.intro, b: +B.buffer || 0, d: +B.days || 30, s: B.services.map((s) => [s.name, +s.mins]), h: B.hours, busy, made: K.isoDate() };
     return location.origin + '/book/#' + b64(payload);
   }
   function booking(main) {
     const B = S.booking;
     main.append(h('h1', { class: 'ot-h' }, 'Booking page'),
-      h('p', { class: 'mut', style: { maxWidth: '680px' } }, 'Share a link where people pick an open time. They send you a request, and you add it here with one click. The link carries your open hours and busy times, so make a fresh link after big changes.'));
+      h('p', { class: 'mut', style: { maxWidth: '680px' } }, 'Share a link where people pick an open time. Their request lands in your Requests tab, sealed so only you can read it. You accept or decline, and they see your answer on their booking page. The link carries your open hours and busy times, so make a fresh link after big changes.'));
     const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     const form = h('div', { class: 'ot-card' },
-      h('div', { class: 'ot-row' },
-        K.field('Your name or your organization', K.input({ value: B.name, oninput: (e) => { B.name = e.target.value; store.save(); } })),
-        K.field('Email for requests', K.input({ type: 'email', value: B.email, oninput: (e) => { B.email = e.target.value; store.save(); } }))),
+      K.field('Your name or your organization', K.input({ value: B.name, oninput: (e) => { B.name = e.target.value; store.save(); } })),
       K.field('A short welcome line', K.input({ value: B.intro, placeholder: 'Pick a time that works for you.', oninput: (e) => { B.intro = e.target.value; store.save(); } })),
       h('div', { class: 'ot-row' },
         K.field('Minutes between visits', K.input({ type: 'number', min: 0, value: B.buffer, oninput: (e) => { B.buffer = e.target.value; store.save(); } })),
@@ -185,36 +195,69 @@
     drawSvc(); drawHrs();
     const out = h('div', { class: 'ot-card', style: { marginTop: '14px' } },
       h('h3', { style: { marginTop: 0 } }, 'Your link'),
-      h('p', { class: 'mut' }, 'Make the link, then copy it into an email, a text or your website.'),
+      h('p', { class: 'mut' }, 'Make the link, then share it wherever people find you.'),
       h('div', { class: 'ot-bar' },
-        h('button', { type: 'button', class: 'pill primary', onclick: () => {
-          if (!B.email) { K.toast('Add an email for requests first'); return; }
-          const link = bookingLink(); const box = K.$('#lnk', out); box.value = link; box.hidden = false;
+        h('button', { type: 'button', class: 'pill primary', onclick: async () => {
+          let link; try { link = await bookingLink(); } catch (e) { K.toast(e.message); return; }
+          const box = K.$('#lnk', out); box.value = link; box.hidden = false;
           navigator.clipboard && navigator.clipboard.writeText(link).then(() => K.toast('Link copied'), () => K.toast('Link ready'));
         } }, 'Make and copy link'),
-        h('button', { type: 'button', class: 'pill', onclick: () => { if (!B.email) { K.toast('Add an email for requests first'); return; } window.open(bookingLink(), '_blank'); } }, 'Preview')),
+        h('button', { type: 'button', class: 'pill', onclick: async () => { const w = window.open('', '_blank'); try { w.location = await bookingLink(); } catch (e) { w.close(); K.toast(e.message); } } }, 'Preview')),
       h('textarea', { id: 'lnk', class: 'ot-in', readonly: true, hidden: true, rows: 3, 'aria-label': 'Booking link' }));
     main.append(out);
-    const req = h('div', { class: 'ot-card', style: { marginTop: '14px' } },
-      h('h3', { style: { marginTop: 0 } }, 'Add a request'),
-      h('p', { class: 'mut' }, 'When someone books, their email holds a request code. Paste it here.'),
-      h('textarea', { class: 'ot-in', rows: 3, id: 'code', placeholder: 'Paste the request code', 'aria-label': 'Request code' }),
-      h('div', { class: 'ot-bar', style: { marginTop: '10px' } }, h('button', { type: 'button', class: 'pill primary', onclick: () => {
-        const raw = K.$('#code', req).value.trim().replace(/^.*?REQ-/s, '').split(/\s/)[0];
-        let r; try { r = unb64(raw); } catch { K.toast('That code could not be read'); return; }
-        if (!r || !r.d || !r.t) { K.toast('That code could not be read'); return; }
-        const clash = eventsOn(r.d).some((e) => !e.allDay && e.start && e.start < K.hhmm(K.mins(r.t) + r.m) && (e.end || e.start) > r.t);
-        const ev = { id: K.uid(), title: r.s + ' with ' + r.n, date: r.d, start: r.t, end: K.hhmm(K.mins(r.t) + r.m), allDay: false, color: COLORS[1][0], where: '', notes: [r.e, r.p, r.note].filter(Boolean).join('\n'), repeat: 'none' };
-        S.events.push(ev); S.requests.unshift({ at: new Date().toISOString(), ...r }); store.save();
-        K.$('#code', req).value = '';
-        K.toast(clash ? 'Added. It overlaps something else that day.' : 'Added to your calendar');
-        selected = r.d; view = r.d.slice(0, 7); render();
-      } }, 'Add to calendar')));
-    main.append(req);
-    if (S.requests.length) main.append(h('h3', null, 'Recent requests'), K.table(['When', 'Who', 'What'], S.requests.slice(0, 20).map((r) => [K.niceDate(r.d) + ', ' + K.time12(r.t), r.n + (r.e ? ' (' + r.e + ')' : ''), r.s])));
+    if (B.inbox) main.append(h('p', { class: 'mut', style: { marginTop: '14px' } }, 'Your inbox key lives only in this browser. Export your data to keep a copy; without it, sealed requests cannot be opened.'));
   }
 
-  const shell = K.shell({ name: 'Calendarley', exportName: 'calendarley', store, tabs: [{ id: 'month', label: 'Month' }, { id: 'agenda', label: 'Agenda' }, { id: 'booking', label: 'Booking page' }],
-    onTab: (id, main) => ({ month, agenda, booking })[id](main) });
+  // ----- requests inbox -----
+  let waiting = 0;
+  async function loadRequests() {
+    const B = S.booking; if (!B.inbox) return [];
+    const j = await api('requests', { inbox: B.inbox.id, key: B.inbox.key });
+    const list = [];
+    for (const r of j.requests) { try { list.push({ ...r, body: await Seal.open(r.blob, B.inbox.priv) }); } catch { list.push({ ...r, body: null }); } }
+    waiting = list.filter((r) => r.status === 'waiting' && r.body).length;
+    return list;
+  }
+  function requests(main) {
+    main.append(K.bar(h('h1', { class: 'ot-h', style: { margin: 0 } }, 'Requests'), h('span', { class: 'grow' }), h('button', { type: 'button', class: 'pill', onclick: render }, 'Check now')));
+    if (!S.booking.inbox) { main.append(h('p', { class: 'ot-empty' }, 'Make a booking link on the Booking page first. Requests show up here.')); return; }
+    const box = h('div', null, h('p', { class: 'mut' }, 'Opening your inbox...')); main.append(box);
+    loadRequests().then((list) => {
+      K.clear(box);
+      const open = list.filter((r) => r.status === 'waiting');
+      if (!open.length) box.append(h('p', { class: 'ot-empty' }, 'No waiting requests.'));
+      open.forEach((r) => {
+        const q = r.body;
+        if (!q) { box.append(h('div', { class: 'ot-card cal-req' }, h('p', { class: 'mut' }, 'A request this browser cannot open (it was made for another copy of your calendar).'), h('button', { type: 'button', class: 'pill ghost', onclick: async () => { await api('remove', { inbox: S.booking.inbox.id, key: S.booking.inbox.key, id: r.id }); render(); } }, 'Remove'))); return; }
+        const end = K.hhmm(K.mins(q.t) + q.m);
+        const clash = eventsOn(q.d).some((e) => !e.allDay && e.start && e.start < end && (e.end || e.start) > q.t);
+        const note = K.input({ class: 'ot-in', placeholder: 'Note for them (optional)', 'aria-label': 'Note for them' });
+        box.append(h('div', { class: 'ot-card cal-req' },
+          h('div', null, h('strong', null, q.s + ' with ' + q.n), h('div', null, K.longDate(q.d) + ', ' + K.time12(q.t) + ' to ' + K.time12(end)),
+            q.c ? h('div', { class: 'mut' }, 'Reach them: ' + q.c) : null, q.note ? h('div', { class: 'mut' }, '"' + q.note + '"') : null,
+            clash ? h('span', { class: 'tag warn' }, 'Overlaps something on your calendar') : null),
+          note,
+          h('div', { class: 'ot-bar', style: { margin: 0 } },
+            h('button', { type: 'button', class: 'pill', onclick: async () => {
+              try { await api('answer', { inbox: S.booking.inbox.id, key: S.booking.inbox.key, id: r.id, status: 'declined', note: note.value }); K.toast('Declined. They will see it.'); render(); } catch (e) { K.toast(e.message); }
+            } }, 'Decline'),
+            h('button', { type: 'button', class: 'pill primary', onclick: async () => {
+              try {
+                await api('answer', { inbox: S.booking.inbox.id, key: S.booking.inbox.key, id: r.id, status: 'confirmed', note: note.value });
+                S.events.push({ id: K.uid(), title: q.s + ' with ' + q.n, date: q.d, start: q.t, end, allDay: false, color: COLORS[1][0], where: '', notes: [q.c, q.note].filter(Boolean).join('\n'), repeat: 'none', fromRequest: r.id });
+                store.save(); K.toast('Accepted and added to your calendar'); render();
+              } catch (e) { K.toast(e.message); }
+            } }, 'Accept'))));
+      });
+      const done = list.filter((r) => r.status !== 'waiting' && r.body);
+      if (done.length) box.append(h('h3', null, 'Answered'), K.table(['When', 'Who', 'What', 'Answer'], done.slice(0, 30).map((r) => [K.niceDate(r.body.d) + ', ' + K.time12(r.body.t), r.body.n, r.body.s,
+        h('span', { class: 'tag ' + (r.status === 'confirmed' ? 'good' : 'bad') }, r.status === 'confirmed' ? 'Accepted' : 'Declined')])));
+    }).catch((e) => { K.clear(box).append(h('p', { class: 'ot-empty' }, 'Could not reach your inbox: ' + e.message)); });
+  }
+
+  const shell = K.shell({ name: 'Calendarley', exportName: 'calendarley', store, tabs: [{ id: 'month', label: 'Month' }, { id: 'agenda', label: 'Agenda' }, { id: 'requests', label: 'Requests' }, { id: 'booking', label: 'Booking page' }],
+    onTab: (id, main) => ({ month, agenda, requests, booking })[id](main) });
+  // a gentle note on the month view when requests are waiting
+  if (S.booking.inbox) loadRequests().then(() => { if (waiting && shell.current === 'month') { const m = K.$('#main'); m.prepend(h('div', { class: 'ot-card cal-banner' }, h('span', null, waiting + (waiting === 1 ? ' booking request is' : ' booking requests are') + ' waiting.'), h('button', { type: 'button', class: 'pill primary', onclick: () => shell.go('requests') }, 'See requests'))); } }).catch(() => {});
   function render() { shell.go(shell.current); }
 })();
