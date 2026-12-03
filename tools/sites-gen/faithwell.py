@@ -53,6 +53,8 @@ footer{justify-content:center}
 .grp-votes{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.vote{font:inherit;min-height:44px;min-width:64px;border-radius:999px;border:1.5px solid var(--line);background:var(--soft);color:var(--fg);cursor:pointer;font-weight:700}
 .vote:disabled{opacity:.6}.vote-note{font-size:14px;color:var(--mut)}
 p.empty{color:var(--mut)}
+.hero>div{min-width:0}.visitor-odometer{max-width:100%}.visitor-odometer-note{white-space:normal;min-width:0}
+.mantra{columns:2 320px;column-gap:28px;padding-left:1.4em;margin:0;max-width:1000px}.mantra li{break-inside:avoid;margin:0 0 12px;font-size:18px}.mantra li b{color:var(--fg)}.mantra li span{color:var(--mut)}
 </style>"""
 
 FOOT = (f'<footer><nav class="ft-min" aria-label="Footer"><a href="/research/">Research</a><span aria-hidden="true">·</span>'
@@ -106,15 +108,51 @@ VETTING = [
 # Only causes that passed every check above. Each: (name, what it does, url, sources [(label, url)], checked "Month YYYY").
 CAUSES = []
 
+MANTRA = [
+    ("Love God", "with all your heart, soul, mind and strength."),
+    ("Love everyone, no exceptions.", "Every race, every faith, LGBTQ and trans people, strangers and even enemies."),
+    ("Life is a gift.", "Be grateful for it, enjoy it and rest."),
+    ("Conservation in everything.", "Waste nothing. Protect the land, water, soil, air and wild places."),
+    ("Be kind to every animal.", "Treat them like family, from their first day to their last."),
+    ("Make peace.", "End every nuclear weapon, in our country and across the whole world."),
+    ("Feed the hungry and care for the sick,", "the poor, widows, orphans and anyone left alone."),
+    ("Health care for everyone,", "body and mind, before things go wrong."),
+    ("Honest pay and time to rest", "for every worker."),
+    ("Shared land stays shared.", "Public land stays publicly owned and open to all."),
+    ("Tell the truth", "and share what you know freely."),
+    ("Question everything,", "including what you were taught and how you read your holy book."),
+    ("Listen to your body.", "It tells you what it needs."),
+    ("The church is people, not a building.", "Gather anywhere. No one’s permission needed."),
+    ("Give away what you don’t need.", "Give the things you own but don’t need to the poor, as much as you can."),
+    ("Give to the work, not to overhead.", "Give straight to people in need, never to keep up a building."),
+    ("A church should give only good.", "No politics, no money pressure, no fear or shame."),
+    ("Never party politics. Never asking for money.", ""),
+]
+
 
 def home():
     ss = sermons()
     today = sermon_card(ss[0], True) if ss else SOON
     body = f"""<section class="hero" style="grid-template-columns:1fr"><div>
 <div class="visitor-welcome" data-visitor-odometer data-visitor-site="{SITE_ID}"></div>
-<h1>Church, wherever you are.</h1>
-<p class="lede">A new 15-minute sermon every day. A simple way to pray together with the people around you. Giving that goes straight to the work. No building, no drive, no collection plate.</p>
-<div class="btns"><a class="btn" href="/sermons/">Today’s sermon</a><a class="btn ghost" href="/groups/">Find a group</a></div></div></section>
+<span class="eyebrow">The meaning of life</span>
+<h1>The meaning of life is love.</h1>
+<p class="lede">You were made to love God, to love every person around you, and to care for the world He made and every creature in it. That’s it. Everything else follows from that.</p>
+{verse("You shall love the Lord your God with all your heart, and with all your soul, and with all your mind, and with all your strength. … You shall love your neighbor as yourself.", "Mark 12:30-31")}
+<ul class="ticks" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));max-width:900px">
+<li><b>Love God.</b> Talk to Him, thank Him, listen for Him.</li>
+<li><b>Love everyone.</b> No exceptions: every race, every faith, LGBTQ and trans people, strangers and enemies.</li>
+<li><b>Care for creation.</b> Waste nothing. Protect the land, the water and every animal.</li>
+<li><b>Show up for each other.</b> Feed the hungry, visit the sick, help your neighbor.</li>
+<li><b>Seek the truth.</b> Ask questions and test everything you are taught.</li>
+<li><b>Rest and be grateful.</b> Enjoy the life you were given. It is a gift.</li>
+</ul></div></section>
+<section class="sec"><h2>Everything we believe</h2><p class="sub">Our whole creed, in plain words.</p>
+<ol class="mantra">{"".join(f"<li><b>{esc(a)}</b> <span>{esc(b)}</span></li>" for a, b in MANTRA)}</ol>
+<p style="margin-top:20px"><a class="btn ghost" href="/teachings/">Read our teachings</a></p></section>
+<section class="sec"><h2>Church, wherever you are</h2>
+<p class="sub">A new 15-minute sermon every day. A simple way to pray together with the people around you. Giving that goes straight to the work. No building, no drive, no collection plate.</p>
+<div class="btns"><a class="btn" href="/sermons/">Today’s sermon</a><a class="btn ghost" href="/groups/">Find a group</a></div></section>
 <section class="sec"><h2>Today’s sermon</h2><p class="sub">Every morning: one passage of the Bible, explained plainly, with a short prayer at the end. Watch or listen anywhere.</p>
 {today}</section>
 <section class="sec"><h2>For anyone far from a church</h2><p class="sub">If the nearest church is a long drive away, you don’t need to make it. Worship at home, on the porch or on the tractor, then pray with your neighbors. That is all the early church had.</p>
@@ -136,7 +174,7 @@ def home():
 <section class="sec"><h2>Is your church good for you?</h2><p class="sub">A good church gives you only good things: the Gospel, prayer, comfort and real help. If yours does, stay and be thankful. If it pushes politics, presses you about money or teaches anything beyond the Gospel, we gently recommend you leave and worship with us.</p>
 <a class="btn ghost" href="/your-church/">How to tell</a></section>
 <section class="sec"><div class="start"><div><h2>Start your own</h2><p>Everything here is open: the sermon process, the prayer group guide and the way we check causes. Anyone can start an online church like this one.</p></div><a class="btn" href="/start/">How to start one</a></div></section>"""
-    write(os.path.join(OUT, "index.html"), pg(f"{NAME} | Church, wherever you are", S["desc"], body, "/"))
+    write(os.path.join(OUT, "index.html"), pg(f"{NAME} | The meaning of life is love", S["desc"], body, "/"))
 
 
 def sermons_page():
