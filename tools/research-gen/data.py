@@ -5,7 +5,7 @@
 SITES = {}
 
 SITES['brightiris.ai'] = dict(
-  intro="We are an eye-health research group. These are the studies and official sources behind our pages on daily eye habits, going without glasses, eye exercises and medicines that affect the eyes, summarized in our own words. Our summaries are public domain (CC0); each study belongs to its authors.",
+  intro="We are an eye-health research group. These are the studies and official sources behind our pages on daily eye habits, going without glasses, eye exercises and medicines that affect the eyes, summarized in our own words. Free to copy and share.",
   items=[
     ('A systematic review of the applicability and efficacy of eye exercises', 'Rawstron, Burley and Elder, J Pediatr Ophthalmol Strabismus', '2005', 'https://pubmed.ncbi.nlm.nih.gov/15825744/', 'Reviewing the published studies, the authors found no clear scientific evidence that eye exercises improve eyesight or refractive errors such as nearsightedness.'),
     ('Vision training not proven to make vision sharper', 'American Academy of Ophthalmology', '', 'https://www.aao.org/eye-health/tips-prevention/vision-training-not-proven-to-make-vision-sharper', 'An AAO task force looked at vision-training programs sold to improve eyesight and found no good evidence that they reduce nearsightedness, farsightedness or astigmatism.'),
@@ -420,7 +420,7 @@ SITES['neverwastv.com'] = dict(
   ])
 
 SITES['paywell.site'] = dict(
-  intro="Paywell pays a guaranteed wage plus a daily Bitcoin bonus, replaces tips with ratings, and signs people in with BioLock only. These are the public sources behind each part of that design: pay law, taxes, money rules, reviews, fairness and the technology. Our summaries are public domain (CC0); each source belongs to its authors. Nothing here is legal or tax advice.",
+  intro="Paywell pays a guaranteed wage plus a daily Bitcoin bonus, replaces tips with ratings, and signs people in with BioLock only. These are the public sources behind each part of that design: pay law, taxes, money rules, reviews, fairness and the technology. Free to copy and share. Nothing here is legal or tax advice.",
   items=[
     ("Tipping culture in America: public sees a changed landscape", "Pew Research Center", "2023", "https://www.pewresearch.org/2023/11/09/tipping-culture-in-america-public-sees-a-changed-landscape/",
      "Most Americans say tipping is expected in more places than it used to be, and many are unsure how much to tip or feel pressured by tip screens. Paywell removes the tip screen entirely."),

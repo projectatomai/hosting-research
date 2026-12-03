@@ -83,11 +83,13 @@ def more_groups(domain, seen=()):
 
 
 def source_card(i, item):
+    """Our own summary only: no title, publisher, year or link (Brad 2026-12-03: no credits, no outbound links).
+    Source URLs stay in code (data.py, more/*.py) and are exported to sources.json for the update monitor."""
     title, source, year, url, summary = item
-    yr = f'<span class="rs-year">{e(year)}</span>' if year else ''
-    return (f'<li class="rs-item" id="s{i}"><p class="rs-src"><span>{e(source)}</span>{yr}</p>'
-            f'<h2><a href="{e(url)}" rel="noopener" target="_blank">{e(title)}</a></h2>'
-            f'<p>{e(summary)}</p><a class="rs-read" href="{e(url)}" rel="noopener" target="_blank" aria-label="Read the original: {e(title)}">Read the original &#8599;</a></li>')
+    text = summary
+    if source and source in text:
+        text = text.replace(source, 'One study')
+    return f'<li class="rs-item" id="s{i}"><p>{e(text)}</p></li>'
 
 
 def alt_text(prompt):
@@ -127,7 +129,7 @@ def research_main(domain, name, site, imgs=None):
     hero = imgs.get('hero')
     head = (f'<div class="rs-hero-text"><p class="rs-eyebrow">Research</p><h1>Research</h1>'
             f'<p class="rs-intro">{e(site["intro"])}</p>'
-            f'<p class="rs-lede">Everything about how {e(name)} works is on this page: the steps, {"the team, " if p.get("org") else ""}what we have decided, and how to start your own. Then the public research behind it, with a link to every source.</p></div>')
+            f'<p class="rs-lede">Everything about how {e(name)} works is on this page: the steps, {"the team, " if p.get("org") else ""}what we have decided, and how to start your own. Then the public research behind it, in our own words.</p></div>')
     if hero:
         head += f'<figure class="rs-hero-fig"><img src="{e(hero[0])}" alt="{e(hero[1])}" fetchpriority="high" decoding="async"></figure>'
     out = [f'<main class="cr rs" id="main">',
@@ -140,10 +142,10 @@ def research_main(domain, name, site, imgs=None):
         out.append('<nav class="rs-jump" aria-label="On this page">' + ''.join(f'<a href="{h}">{t}</a>' for h, t in jump) + '</nav>')
         teams = len(p['org'][1]) if p.get('org') else 0
         glance = [(str(len(p['how'])), 'steps from start to finish'), (str(teams), 'equal circles of work') if teams else None, ('0', 'managers') if teams else None,
-                  (str(n_src), 'public sources' if n_src != 1 else 'public source'), ('CC0', 'free to copy and share')]
+                  (str(n_src), 'research findings' if n_src != 1 else 'research finding'), ('Free', 'to copy and share')]
         out.append('<div class="rs-glance">' + ''.join(f'<div><b>{a}</b><span>{b}</span></div>' for g in glance if g for a, b in [g]) + '</div>')
     out.append(plan_html(domain, name, imgs))
-    out.append('<p class="rs-note">We summarize public research in our own words and link every original source so you can read it yourself. Our summaries are public domain (<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener" target="_blank">CC0</a>): copy and share them freely. Each original source belongs to its authors. Nothing here is medical, legal or financial advice.</p>')
+    out.append('<p class="rs-note">Everything below is public research we have read and put in our own words. It is free to copy and share. Nothing here is medical, legal or financial advice.</p>')
     groups = [('Key sources', site['items'])] + more_groups(domain, [it[3] for it in site['items']])
     if len(groups) > 1:
         out.append('<nav class="rs-jump rs-topics" aria-label="Research topics">' + ''.join(f'<a href="#t{k}">{e(h)} <small>{len(g)}</small></a>' for k, (h, g) in enumerate(groups)) + '</nav>')
@@ -213,6 +215,17 @@ def build(domain, site, d=None, name=None, tpl_file=None):
     print('built', domain, len(site['items']), 'sources')
 
 
+def export_sources():
+    """Private list of every source URL (never served: lives in tools/, not domain-sites/). The update monitor reads it."""
+    import json
+    out = {}
+    for domain, site in SITES.items():
+        rows = list(site['items']) + [it for _, g in more_groups(domain, [it[3] for it in site['items']]) for it in g]
+        out[domain] = [dict(title=t, source=s_, year=y, url=u) for t, s_, y, u, _ in rows]
+    with open(os.path.join(HERE, 'sources.json'), 'w') as f:
+        json.dump(out, f, indent=1, ensure_ascii=False)
+
+
 if __name__ == '__main__':
     if sys.argv[1:2] == ['--into']:  # build one site into another folder: --into DOMAIN DIR NAME [TEMPLATE.html]
         _, dom, folder, nm, *t = sys.argv[1:]
@@ -220,6 +233,7 @@ if __name__ == '__main__':
         build(dom, SITES.get(dom) or EXTRA[dom], d=folder, name=nm, tpl_file=t[0] if t else None)
         sys.exit(0)
     only = set(sys.argv[1:])
+    export_sources()
     for domain, site in SITES.items():
         if only and domain not in only: continue
         if domain == 'moontrace.ai':
@@ -233,3 +247,5 @@ if __name__ == '__main__':
     subprocess.run([sys.executable, os.path.join(HERE, '..', 'branch-gen', 'build.py'), *sorted(only)], check=False)
     # every subpage keeps its site's own header, nav, theme and footer (tools/site-shell): always last
     subprocess.run([sys.executable, os.path.join(HERE, '..', 'site-shell', 'apply.py'), *sorted(only)], check=False)
+    # no credits, no outbound links, no outside brands (tools/no-brands): after the shell
+    subprocess.run([sys.executable, os.path.join(HERE, '..', 'no-brands', 'sweep.py'), *sorted(only)], check=False)

@@ -19,7 +19,7 @@ APP_SETUP = [('Get the code', 'Every line is open. Download it and build it on y
              ('Keep it free', 'No ads and no selling of data: that is what keeps people trusting it.')]
 MEDIA_COSTS = ['Our own time to research, write and check every page.', 'Web hosting.', 'Drawings and photos.']
 MEDIA_SETUP = [('Pick a topic you know', 'Start with one subject people keep asking about.'),
-               ('Read the research', 'Use public sources and link every one.'),
+               ('Read the research', 'Read public research and put it in your own words.'),
                ('Write it plainly', 'Short pages, plain words, honest about what is not known.'),
                ('Publish and keep it current', 'Fix mistakes in public and date every update.')]
 
@@ -95,7 +95,7 @@ add('moontrace.ai', ['Hardware engineering and prototypes.', 'Software for the a
 add('projectatom.ai', ['Web hosting.', 'Volunteer time.', 'Materials for open designs.'],
     [('Pick a problem', 'One thing people need.'), ('Build it in the open', 'Publish as you go.'), ('Invite help', 'Anyone can join.'), ('Share everything', 'Public domain.')], [])
 add('becomeapro.ai', ['Our own time to research, write and check every lesson.', 'Web hosting.', 'Drawings and diagrams.'],
-    [('Pick a field you know', 'Start with one trade or profession you can teach well.'), ('Read the research', 'Use public sources and link every one.'),
+    [('Pick a field you know', 'Start with one trade or profession you can teach well.'), ('Read the research', 'Read public research and put it in your own words.'),
      ('Write it plainly', 'One useful skill per lesson, in plain words, with something to practice.'), ('Publish and keep it current', 'Fix mistakes in public and date every update.')], [])
 add('protomota.com', ['Our own time.', 'Web hosting.', 'Computers and software.'],
     [('Start small', 'One useful app or site.'), ('Use safe tools', 'Memory-safe languages where possible.'), ('Publish what you learn', 'Help the next person.'), ('Keep it simple', 'Fewer parts, fewer bugs.')], [])

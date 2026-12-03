@@ -264,13 +264,12 @@ def library():
     jump = "".join(f'<a href="#g{i}">{esc(t)}</a>' for i, (t, _) in enumerate(SD_GROUPS))
     secs = []
     for i, (t, items) in enumerate(SD_GROUPS):
-        cards = "".join(f'<div class="card"><span class="lic">{esc(p.split(" · ")[1] if " · License: " in p else (y or "Paper"))}</span><h3><a href="{u}" rel="noopener">{esc(n)}</a></h3>'
-                        f'<p style="font-size:14px;margin:0 0 6px">{esc(p.split(" · ")[0])}{(" · " + esc(y)) if y and " · License: " not in p else ""}</p><p>{esc(s)}</p></div>' for n, p, y, u, s in items)
+        cards = "".join(f'<div class="card"><p>{esc(s)}</p></div>' for n, p, y, u, s in items)  # our words only: no titles, credits or links
         secs.append(f'<section class="sec" id="g{i}"><h2>{esc(t)}</h2><div class="lib">{cards}</div></section>')
     n = sum(len(x[1]) for x in SD_GROUPS)
     body = f"""<section class="hero" style="grid-template-columns:1fr"><div><span class="eyebrow">Self-driving library</span><h1 class="sm">Everything open about self-driving, in one place</h1>
 <p class="lede">{n} papers, standards, laws, datasets and open-source projects on self-driving cars, each with a plain summary and a link to the original. Start anywhere.</p>
-<p class="notice"><b>Whose is what.</b> Our summaries are public domain (<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0</a>). Every paper, dataset and project belongs to its authors and keeps its own license, shown on each card. Use each one under its own terms.</p>
+<p class="notice">Public research and open work on self-driving, in our own words. Free to copy and share.</p>
 <div class="jump">{jump}</div></div></section>
 {''.join(secs)}"""
     write(os.path.join(OUT, "self-driving", "library", "index.html"), pg("Self-driving library | Rollwell", f"{n} self-driving papers, standards, laws, datasets and open-source projects, each summarized in plain words with its original license and link.", body, "/self-driving/library/"))
