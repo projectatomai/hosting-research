@@ -34,7 +34,7 @@ const SOURCE = {
   'jobley.ai': 'jobley', 'kindpaw.ai': 'kindpaw', 'laceless.ai': 'laceless',
   'makeaclip.ai': 'makeaclip', 'moontrace.ai': 'moontrace',
   'paywell.site': 'paywell', 'petgrove.ai': 'petgrove', 'platewell.ai': 'platewell', 'pulsecanvas.ai': 'pulsecanvas',
-  'pureloo.ai': 'pureloo', 'rollwell.ai': 'rollwell', 'roofwell.ai': 'roofwell', 'stormwell.ai': 'stormwell', 'rootwardgardens.ai': 'rootwardgardens',
+  'pureloo.ai': 'pureloo', 'rollwell.ai': 'rollwell', 'roofwell.ai': 'roofwell', 'stormwell.ai': 'stormwell', 'glintwell.ai': 'glintwell', 'rootwardgardens.ai': 'rootwardgardens',
   'stridewell.ai': 'stridewell', 'sunlaid.com': 'sunlaid', 'swapwell.ai': 'swapwell', 'textley.ai': 'textley',
   'tradenook.ai': 'tradenook', 'vexley.ai': 'vexley', 'voxley.si': 'voxley',
   'watchencyclopedia.org': 'watchencyclopedia',

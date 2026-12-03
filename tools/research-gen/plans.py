@@ -581,6 +581,7 @@ PLANS['rollwell.ai'] = dict(
 
 # ---------------------------------------------------------------- how each one sustains itself (no prices)
 EARN = {
+    'glintwell.ai': 'Glintwell sells nothing and runs no ads. Every model we finish, and everything we learn making it, is free for anyone to use.',
     'rollwell.ai': 'Rollwell plans to earn from each car it builds and sells, and from parts and service over the long life of each car. Sharing one platform and its parts across every car keeps costs down; charging is planned to stay free.',
     'lumengesso.com': 'Lumen & Gesso earns from each portrait commission. Artists are paid for every portrait they finish.',
     'projectatom.ai': 'Project ATOM is run as a nonprofit and kept going by volunteers and supporters. Everything it makes is free.',
@@ -673,3 +674,17 @@ PLANS['stormwell.ai'] = dict(
     org=N('Stormwell', N('Install crews'), N('Survey and estimates'), N('Service and storm response'), N('Trucks, tools and materials')),
     decided=['Protect every opening, including the garage door.', 'Only impact-tested products with Florida Product Approval.', 'Install exactly as the product was tested.', 'Fall protection and two-person lifts on every job.', 'Based in Bradenton, Florida.', 'All methods public domain.'],
     next=['Form the company in Florida.', 'Bring a Florida-licensed contractor onto the team as qualifier.', 'Insurance and workers\' compensation.', 'Finish our own shutter, window and door designs.', 'First homes in Bradenton.'])
+
+PLANS['glintwell.ai'] = dict(
+    status='Just starting. Glintwell has not released a model yet; this site holds the public research we build on.',
+    volunteers=True,
+    about=['Glintwell makes open language models from scratch: we gather and clean data, pretrain, post-train and distill models, and measure them honestly.',
+           'Everything we learn is published as we go: data recipes, training settings, code and evaluation configs, and the weights of every model we finish.'],
+    how=[('Data', 'Gather public text, clean it, remove copies and private details, and mix it.'),
+         ('Pretrain', 'Train small models first to test every choice, then scale up the winners.'),
+         ('Post-train', 'Instruction tuning, preference learning and reinforcement learning with checkable answers.'),
+         ('Distill', 'Teach small, fast models from larger ones whose terms allow it.'),
+         ('Measure', 'Held-out tests, published settings, and reading real outputs.'),
+         ('Release', 'Open weights, open recipes, open scores.')],
+    decided=['Open weights for every model we finish.', 'Open recipes: data filters, mixtures, settings and evaluation configs.', 'Small models first, made strong with distillation.', 'Only public data whose terms allow training, with private details removed.', 'Only learn from models whose terms allow it.', 'Publish every score, including the bad ones.', 'All of our writing is public domain.'],
+    next=['Train a series of tiny models to test our data and training pipeline end to end.', 'Publish our first cleaned data recipe.', 'Train and release our first small open model.', 'Distill reasoning into it and publish the results.'])

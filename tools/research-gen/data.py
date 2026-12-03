@@ -810,3 +810,32 @@ SITES['stormwell.ai'] = dict(
     ("Get ready for hurricane season", "National Hurricane Center", "", "https://www.nhc.noaa.gov/prepare/ready.php",
      "The National Hurricane Center's checklist for getting a home ready before a storm, including protecting windows and doors early."),
   ])
+
+SITES['glintwell.ai'] = dict(
+  intro="We make open language models. Here is the public research we build on, from data and pretraining to post-training, distillation, running and measuring models, including the large body of work published in Chinese, all in our own words.",
+  items=[
+    ("Attention Is All You Need", "arXiv", "2017", "https://arxiv.org/abs/1706.03762",
+     "Introduced the transformer: a model built only from attention and simple feed-forward layers. It trained much faster than earlier designs and became the basis of every modern language model."),
+    ("Scaling Laws for Neural Language Models", "arXiv", "2020", "https://arxiv.org/abs/2001.08361",
+     "Showed that a language model's loss falls as a smooth power law as you add parameters, data and compute, so large runs can be predicted from small ones."),
+    ("Training Compute-Optimal Large Language Models", "arXiv", "2022", "https://arxiv.org/abs/2203.15556",
+     "Found that for a fixed compute budget, model size and training tokens should grow together, at roughly 20 tokens per parameter. Many earlier models were too big for the data they saw."),
+    ("Language Models are Few-Shot Learners", "arXiv", "2020", "https://arxiv.org/abs/2005.14165",
+     "A 175-billion-parameter model learned to do new tasks from a few examples written in the prompt, with no further training."),
+    ("Training language models to follow instructions with human feedback", "arXiv", "2022", "https://arxiv.org/abs/2203.02155",
+     "Fine-tuning on human-written answers, then optimizing against a reward model trained on people's rankings, made a much smaller model preferred over a far larger untuned one."),
+    ("Direct Preference Optimization", "arXiv", "2023", "https://arxiv.org/abs/2305.18290",
+     "Showed preference learning can skip the separate reward model and reinforcement learning: train directly on pairs of better and worse answers with a simple loss."),
+    ("DeepSeek-V3 Technical Report", "arXiv", "2024", "https://arxiv.org/abs/2412.19437",
+     "A 671-billion-parameter expert model with 37 billion active per token, trained on 14.8 trillion tokens in 8-bit precision for about 2.8 million accelerator-hours. Introduced bias-based expert balancing without a loss penalty and multi-token prediction at scale."),
+    ("DeepSeek-R1", "arXiv", "2025", "https://arxiv.org/abs/2501.12948",
+     "Showed long step-by-step reasoning can emerge from reinforcement learning with only checkable rewards, then gave a four-stage recipe for readable reasoning and distilled it into small dense models from 1.5 to 70 billion parameters."),
+    ("DeepSeekMath and Group Relative Policy Optimization", "arXiv", "2024", "https://arxiv.org/abs/2402.03300",
+     "Built a large math corpus from web pages and introduced group relative policy optimization: reinforcement learning that scores each answer against the average of a group, with no value model."),
+    ("Distilling the Knowledge in a Neural Network", "arXiv", "2015", "https://arxiv.org/abs/1503.02531",
+     "The founding distillation paper: a small model learns from a large one's softened probabilities, which carry far more information than single correct labels."),
+    ("Qwen3 Technical Report", "arXiv", "2025", "https://arxiv.org/abs/2505.09388",
+     "A family of dense and expert models trained on about 36 trillion tokens in 119 languages, with thinking and non-thinking modes in one model and a thinking budget. Small models were trained by distilling from the largest."),
+    ("Kimi K2: Open Agentic Intelligence", "arXiv", "2025", "https://arxiv.org/abs/2507.20534",
+     "A 1-trillion-parameter expert model with 32 billion active, trained on 15.5 trillion tokens with a matrix-orthogonalizing optimizer and a clipping fix that avoided any loss spike; post-trained with large-scale synthetic tool use."),
+  ])

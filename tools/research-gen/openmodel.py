@@ -122,3 +122,6 @@ M['biolock.dev'] = dict(costs=['Our own time to build and test.', 'Web hosting.'
     services=['paywell', 'freeshift', 'clearmeadow'])
 from plans import EARN as _E
 _E.setdefault('biolock.dev', 'BioLock is free and open. It is kept going by the sites and services that sign people in with it.')
+
+add('glintwell.ai', ['Compute: graphics cards or rented accelerator time for training and testing.', 'Storage for data and checkpoints.', 'Our own time to research, write and check every page and model.', 'Web hosting.'],
+    [('Start tiny', 'Train a small model on one graphics card to learn every step.'), ('Use public data', 'Start from open, already-filtered datasets and check their terms.'), ('Test on small models', 'Fit scaling curves before any big run.'), ('Publish everything', 'Weights, recipes and scores, so others can build on them.')], [])

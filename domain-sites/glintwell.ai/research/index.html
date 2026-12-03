@@ -1,0 +1,277 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research · Glintwell</title><meta name="description" content="How Glintwell works, how it is organized and how anyone can start their own, plus the public research behind it, with links to every source."><meta property="og:type" content="website"><meta property="og:site_name" content="Glintwell"><meta property="og:title" content="Research · Glintwell"><meta property="og:description" content="How Glintwell works, how it is organized and how anyone can start their own, plus the public research behind it, with links to every source."><meta property="og:url" content="https://glintwell.ai/research/"><meta property="og:image" content="https://glintwell.ai/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://glintwell.ai/img/og.jpg">
+<meta name="theme-color" content="#f6f5f1"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%2315182b'/%3E%3Cpath d='M24 8 L27.2 20.8 L40 24 L27.2 27.2 L24 40 L20.8 27.2 L8 24 L20.8 20.8 Z' fill='%23f5c451'/%3E%3Ccircle cx='36' cy='12' r='2.6' fill='%23f5c451' opacity='.7'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}:root{--bg:#f6f5f1;--fg:#15182b;--mut:#555a6e;--card:#ffffff;--line:#e2e0d8;--a:#2f3a8f;--aT:#ffffff;--soft:#e9eaf3}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0f1a;--fg:#eceef7;--mut:#a6abc2;--card:#151829;--line:#262a40;--a:#f5c451;--aT:#14161f;--soft:#1b1f35}}
+html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}.wrap{max-width:1160px;margin:0 auto;padding:0 20px}a{color:inherit}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--a);color:var(--aT);padding:10px 16px;border-radius:999px;z-index:9}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--a);outline-offset:3px;border-radius:6px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:16px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:22px;letter-spacing:-.02em;color:var(--fg);text-decoration:none;display:flex;align-items:center;gap:10px;min-height:48px}.brand svg{width:38px;height:38px}
+nav{display:flex;gap:4px;flex-wrap:wrap}nav a{color:var(--mut);text-decoration:none;font-size:15px;font-weight:600;padding:12px 14px;border-radius:999px;min-height:48px;display:inline-flex;align-items:center}nav a:hover,nav a[aria-current]{color:var(--fg);background:var(--soft)}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center;padding:36px 0 60px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--a);margin:0 0 14px}
+h1{font-size:clamp(40px,6.2vw,72px);line-height:1.02;margin:0 0 20px;letter-spacing:-.04em}h1.sm{font-size:clamp(36px,5vw,58px)}
+.lede{font-size:20px;color:var(--mut);max-width:580px;margin:0 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;min-height:50px;padding:12px 26px;border-radius:999px;background:var(--a);color:var(--aT);text-decoration:none;font-weight:700}.btn.ghost{background:transparent;color:var(--fg);border:1.5px solid var(--line)}
+.ph{border-radius:28px;overflow:hidden;background:var(--soft)}.ph img{width:100%;aspect-ratio:3/2;object-fit:cover}
+h2{font-size:clamp(30px,4.2vw,44px);letter-spacing:-.03em;line-height:1.08;margin:0 0 12px}h3{line-height:1.25}
+.sec{padding:64px 0;border-top:1px solid var(--line)}p.sub{color:var(--mut);max-width:680px;margin:0 0 32px;font-size:18px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}.split.flip>div:first-child{order:2}.split p{color:var(--mut);font-size:18px;margin:0 0 16px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.pill{padding:8px 16px;border-radius:999px;background:var(--soft);font-size:15px;font-weight:600;text-decoration:none}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.d{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;text-decoration:none;color:inherit;display:block;transition:transform .15s}.d:hover{transform:translateY(-3px)}.d .ph{border-radius:0}.d div.t{padding:18px 20px 22px}.d h3{margin:0 0 6px;font-size:20px}.d p{margin:0;color:var(--mut);font-size:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}.card h3{font-size:19px;margin:0 0 6px}.card p{margin:0;color:var(--mut)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}.step:before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--a);color:var(--aT);font-weight:700;margin-bottom:10px}
+.step h3{margin:0 0 6px;font-size:19px}.step p{margin:0;color:var(--mut)}
+.band{background:var(--a);color:var(--aT);border-radius:28px;padding:44px;display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+.band h2{color:var(--aT)}.band p{opacity:.92;margin:0 0 14px;font-size:18px}.band .btn{background:var(--aT);color:var(--a)}
+ul.ticks{list-style:none;padding:0;margin:0 0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 24px}ul.ticks li{padding-left:30px;position:relative;color:var(--fg)}ul.ticks li:before{content:"";position:absolute;left:0;top:7px;width:16px;height:9px;border-left:3px solid var(--a);border-bottom:3px solid var(--a);transform:rotate(-45deg)}
+.prose{max-width:760px}.prose p,.prose li{color:var(--mut);font-size:18px}.prose h2{margin-top:44px}.prose h3{font-size:22px;margin:28px 0 6px;color:var(--fg)}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 20px;margin:0 0 10px}summary{cursor:pointer;font-weight:700;padding:16px 0;min-height:48px;list-style-position:outside}details p{color:var(--mut);margin:0 0 16px}
+.notice{background:var(--soft);border-radius:18px;padding:16px 20px;font-size:16px;margin:0 0 28px;max-width:680px}.notice b{color:var(--a)}
+table.usd{border-collapse:collapse;width:100%;max-width:560px;margin:8px 0 20px;background:var(--card);border-radius:14px;overflow:hidden}table.usd td{padding:12px 16px;border-bottom:1px solid var(--line)}table.usd td.r{text-align:right;font-weight:700}table.usd small{display:block;color:var(--mut);font-weight:400}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.gal figure{margin:0}.gal .ph{border-radius:18px}.gal figcaption{font-size:14px;color:var(--mut);padding:6px 4px 0}.gal .big{grid-column:span 2;grid-row:span 2}.gal .big .ph img{aspect-ratio:auto;height:100%}.gal .big .ph{height:100%}@media (max-width:820px){.gal{grid-template-columns:repeat(2,1fr)}}@media (max-width:520px){.gal{grid-template-columns:1fr}.gal .big{grid-column:auto;grid-row:auto}}
+.diagram{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px}.diagram svg{width:100%;height:auto}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mut);font-size:14px;display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center}footer a{padding:10px 0}footer .count{margin-left:auto}
+section.priv{padding:20px 0 56px;max-width:720px}section.priv h2{font-size:24px;margin-top:28px}
+@media (max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:820px){.hero,.split,.band{grid-template-columns:1fr}.split.flip>div:first-child{order:0}.hero{padding:12px 0 44px}.band{padding:30px 24px}footer .count{margin-left:0}}
+@media (max-width:520px){.tiles{grid-template-columns:1fr}nav a{padding:10px 10px}}</style><style>
+.dz{border-top:1px solid var(--line);padding:56px 0}.dz:first-of-type{border-top:0}
+.dz .split{align-items:start}.dz h2{margin-bottom:10px}.tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--a);margin:0 0 10px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}.jump a{padding:8px 16px;border-radius:999px;background:var(--soft);text-decoration:none;font-weight:600;font-size:15px}
+.prose ul,.prose ol{padding-left:22px}.prose li{margin:0 0 8px}.prose b{color:var(--fg)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:8px 0 28px}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}.facts b{display:block;font-size:28px;letter-spacing:-.02em;color:var(--a)}.facts span{color:var(--mut);font-size:15px}
+.kv{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);margin:12px 0 24px;max-width:860px}
+.kv div{padding:12px 16px;border-bottom:1px solid var(--line)}.kv div:nth-child(odd){font-weight:700}.kv div:nth-child(even){color:var(--mut)}
+.kv div:nth-last-child(-n+2){border-bottom:0}
+@media (max-width:620px){.kv{grid-template-columns:1fr}.kv div:nth-child(odd){border-bottom:0;padding-bottom:2px}}
+.gl dt{font-weight:700;margin-top:18px;font-size:18px}.gl dd{margin:4px 0 0;color:var(--mut);font-size:17px}
+.tl{list-style:none;padding:0;margin:0;border-left:3px solid var(--a);max-width:820px}
+.tl li{position:relative;padding:0 0 22px 24px}.tl li:before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--a)}
+.tl b{display:block;color:var(--a)}.tl span{color:var(--mut)}
+.hero-art{border-radius:28px;overflow:hidden;background:var(--soft)}.hero-art svg{display:block;width:100%;height:auto}
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);border-radius:12px;padding:12px 16px;display:inline-block;margin:4px 0 14px;font-size:16px}
+</style><link rel="stylesheet" href="/research/research.css">
+</head><body><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<header><a class="brand" href="../" aria-label="Glintwell home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#15182b"/><path d="M24 8 L27.2 20.8 L40 24 L27.2 27.2 L24 40 L20.8 27.2 L8 24 L20.8 20.8 Z" fill="#f5c451"/><circle cx="36" cy="12" r="2.6" fill="#f5c451" opacity=".7"/></svg>Glintwell</a><nav aria-label="Main"><a href="../pretraining/">Pretraining</a><a href="../post-training/">Post-training</a><a href="../distillation/">Distillation</a><a href="../running/">Running models</a><a href="../evaluation/">Evaluation</a><a href="../field/">The field</a><a href="../train/">Train your own</a></nav></header>
+<main class="cr rs" id="main">
+<a class="cr-home" href="/">&larr; Glintwell</a>
+<header class="rs-hero"><div class="rs-hero-text"><p class="rs-eyebrow">Research</p><h1>Research</h1><p class="rs-intro">We make open language models. Here is the public research we build on, from data and pretraining to post-training, distillation, running and measuring models, including the large body of work published in Chinese, all in our own words.</p><p class="rs-lede">Everything about how Glintwell works is on this page: the steps, what we have decided, and how to start your own. Then the public research behind it, in our own words.</p></div></header>
+<nav class="rs-jump" aria-label="On this page"><a href="#how">How it works</a><a href="#costs">What it costs</a><a href="#setup">How to set one up</a><a href="#copy">Start your own</a><a href="#sources">The research</a></nav>
+<div class="rs-glance"><div><b>6</b><span>steps from start to finish</span></div><div><b>143</b><span>research findings</span></div><div><b>Free</b><span>to copy and share</span></div></div>
+<section class="rs-plan" aria-labelledby="plan">
+<h2 id="plan" class="rs-h2">Our organization model: how Glintwell works</h2>
+<p class="rs-status"><strong>Where we are:</strong> Just starting. Glintwell has not released a model yet; this site holds the public research we build on.</p>
+<p>Glintwell makes open language models from scratch: we gather and clean data, pretrain, post-train and distill models, and measure them honestly.</p><p>Everything we learn is published as we go: data recipes, training settings, code and evaluation configs, and the weights of every model we finish.</p>
+<h3 class="rs-h3" id="how">How it works</h3><ol class="rs-flow">
+<li><b>Data</b><span>Gather public text, clean it, remove copies and private details, and mix it.</span></li>
+<li><b>Pretrain</b><span>Train small models first to test every choice, then scale up the winners.</span></li>
+<li><b>Post-train</b><span>Instruction tuning, preference learning and reinforcement learning with checkable answers.</span></li>
+<li><b>Distill</b><span>Teach small, fast models from larger ones whose terms allow it.</span></li>
+<li><b>Measure</b><span>Held-out tests, published settings, and reading real outputs.</span></li>
+<li><b>Release</b><span>Open weights, open recipes, open scores.</span></li>
+</ol>
+<h3 class="rs-h3" id="earn">How it pays for itself</h3><p>Glintwell sells nothing and runs no ads. Every model we finish, and everything we learn making it, is free for anyone to use.</p>
+<div class="rs-cols"><div class="rs-card"><h3 class="rs-h3" id="costs">What it costs to run</h3><ul class="rs-bullets rs-arrows"><li>Compute: graphics cards or rented accelerator time for training and testing.</li><li>Storage for data and checkpoints.</li><li>Our own time to research, write and check every page and model.</li><li>Web hosting.</li></ul></div><div class="rs-card"><h3 class="rs-h3" id="setup">How to set one up</h3><ol class="rs-bullets rs-num"><li><b>Start tiny.</b> Train a small model on one graphics card to learn every step.</li><li><b>Use public data.</b> Start from open, already-filtered datasets and check their terms.</li><li><b>Test on small models.</b> Fit scaling curves before any big run.</li><li><b>Publish everything.</b> Weights, recipes and scores, so others can build on them.</li></ol></div></div>
+<div class="rs-cols"><div class="rs-card"><h3 class="rs-h3">What we've decided</h3><ul class="rs-bullets rs-checks"><li>Open weights for every model we finish.</li><li>Open recipes: data filters, mixtures, settings and evaluation configs.</li><li>Small models first, made strong with distillation.</li><li>Only public data whose terms allow training, with private details removed.</li><li>Only learn from models whose terms allow it.</li><li>Publish every score, including the bad ones.</li><li>All of our writing is public domain.</li></ul></div><div class="rs-card"><h3 class="rs-h3">What comes next</h3><ul class="rs-bullets rs-arrows"><li>Train a series of tiny models to test our data and training pipeline end to end.</li><li>Publish our first cleaned data recipe.</li><li>Train and release our first small open model.</li><li>Distill reasoning into it and publish the results.</li></ul></div></div>
+<h3 class="rs-h3" id="copy">Start your own</h3><p>Nothing here is secret. Anyone can copy how Glintwell works and open their own version.</p><ol class="rs-steps">
+<li><b>Read this page</b><span>Everything about how Glintwell works is here and in the public sources below. Our designs, specs and plans are public domain.</span></li>
+<li><b>Pick your name and place</b><span>Choose your own name and where you will start. You do not need to ask us, and you do not need to call it Glintwell.</span></li>
+<li><b>Follow the steps</b><span>Run it the way the &quot;How it works&quot; steps describe, then improve on it.</span></li>
+<li><b>Share back</b><span>Publish what you learn, so the next person can start further ahead.</span></li>
+</ol></section>
+<h2 class="rs-h2" id="sources">The research</h2>
+<p class="rs-note">Everything below is public research we have read and put in our own words. It is free to copy and share. Nothing here is medical, legal or financial advice.</p>
+<nav class="rs-jump rs-topics" aria-label="Research topics"><a href="#t0">Key sources <small>12</small></a><a href="#t1">Data for pretraining <small>15</small></a><a href="#t2">Tokenizers <small>3</small></a><a href="#t3">Model architecture <small>12</small></a><a href="#t4">Mixture of experts <small>6</small></a><a href="#t5">Optimizers and training recipes <small>24</small></a><a href="#t6">Scaling to thousands of chips <small>16</small></a><a href="#t7">Instruction tuning and preference learning <small>12</small></a><a href="#t8">Reinforcement learning and reasoning <small>10</small></a><a href="#t9">Distillation and compression <small>10</small></a><a href="#t10">Running models efficiently <small>10</small></a><a href="#t11">Evaluation <small>7</small></a><a href="#t12">Learning resources (Chinese and English) <small>6</small></a></nav>
+<h3 class="rs-h3 rs-topic" id="t0">Key sources</h3>
+<ol class="rs-list">
+<li class="rs-item" id="s1"><p>Introduced the transformer: a model built only from attention and simple feed-forward layers. It trained much faster than earlier designs and became the basis of every modern language model.</p></li>
+<li class="rs-item" id="s2"><p>Showed that a language model&#x27;s loss falls as a smooth power law as you add parameters, data and compute, so large runs can be predicted from small ones.</p></li>
+<li class="rs-item" id="s3"><p>Found that for a fixed compute budget, model size and training tokens should grow together, at roughly 20 tokens per parameter. Many earlier models were too big for the data they saw.</p></li>
+<li class="rs-item" id="s4"><p>A 175-billion-parameter model learned to do new tasks from a few examples written in the prompt, with no further training.</p></li>
+<li class="rs-item" id="s5"><p>Fine-tuning on human-written answers, then optimizing against a reward model trained on people&#x27;s rankings, made a much smaller model preferred over a far larger untuned one.</p></li>
+<li class="rs-item" id="s6"><p>Showed preference learning can skip the separate reward model and reinforcement learning: train directly on pairs of better and worse answers with a simple loss.</p></li>
+<li class="rs-item" id="s7"><p>A 671-billion-parameter expert model with 37 billion active per token, trained on 14.8 trillion tokens in 8-bit precision for about 2.8 million accelerator-hours. Introduced bias-based expert balancing without a loss penalty and multi-token prediction at scale.</p></li>
+<li class="rs-item" id="s8"><p>Showed long step-by-step reasoning can emerge from reinforcement learning with only checkable rewards, then gave a four-stage recipe for readable reasoning and distilled it into small dense models from 1.5 to 70 billion parameters.</p></li>
+<li class="rs-item" id="s9"><p>Built a large math corpus from web pages and introduced group relative policy optimization: reinforcement learning that scores each answer against the average of a group, with no value model.</p></li>
+<li class="rs-item" id="s10"><p>The founding distillation paper: a small model learns from a large one&#x27;s softened probabilities, which carry far more information than single correct labels.</p></li>
+<li class="rs-item" id="s11"><p>A family of dense and expert models trained on about 36 trillion tokens in 119 languages, with thinking and non-thinking modes in one model and a thinking budget. Small models were trained by distilling from the largest.</p></li>
+<li class="rs-item" id="s12"><p>A 1-trillion-parameter expert model with 32 billion active, trained on 15.5 trillion tokens with a matrix-orthogonalizing optimizer and a clipping fix that avoided any loss spike; post-trained with large-scale synthetic tool use.</p></li>
+</ol>
+<h3 class="rs-h3 rs-topic" id="t1">Data for pretraining</h3>
+<ol class="rs-list">
+<li class="rs-item" id="s13"><p>A 15-trillion-token English web dataset built from 96 crawl snapshots, with every filtering step tested by training small models. An educational-quality classifier subset gave large gains on knowledge and reasoning tests.</p></li>
+<li class="rs-item" id="s14"><p>A controlled test bed for comparing data recipes at fixed compute. A simple model-based quality filter beat elaborate rule pipelines, and the resulting 7-billion-parameter model matched far more expensive ones.</p></li>
+<li class="rs-item" id="s15"><p>Showed that carefully filtered and deduplicated web text alone can train models as good as those trained on hand-curated mixes.</p></li>
+<li class="rs-item" id="s16"><p>A fully documented 3-trillion-token open corpus with its tools, released so others can study and rebuild every step of data preparation.</p></li>
+<li class="rs-item" id="s17"><p>An early open 800 GB mix of 22 diverse sources, showing that variety beyond web text improves general knowledge.</p></li>
+<li class="rs-item" id="s18"><p>Built a cleaned web corpus with simple rules and ran a broad, systematic study of pretraining choices.</p></li>
+<li class="rs-item" id="s19"><p>Removing exact and near-duplicate text cut memorized output by about ten times and made training more efficient with no loss in quality.</p></li>
+<li class="rs-item" id="s20"><p>Uses a small proxy model to choose how much of each data domain to include, speeding up training of a much larger model.</p></li>
+<li class="rs-item" id="s21"><p>A small code model trained on filtered &quot;textbook quality&quot; web data plus synthetic exercises beat much larger models, showing data quality can stand in for scale.</p></li>
+<li class="rs-item" id="s22"><p>An open Chinese and English pretraining collection of more than 2 terabytes, cleaned with published filters for safety and quality.</p></li>
+<li class="rs-item" id="s23"><p>Released a large cleaned Chinese web corpus and described a two-stage training process for a bilingual model, including checks for test-set leakage.</p></li>
+<li class="rs-item" id="s24"><p>A tool chain and dataset for extracting high-quality Chinese web text, scoring every document with rules and a quality model.</p></li>
+<li class="rs-item" id="s25"><p>A 500 GB high-quality Chinese corpus built with a two-stage hybrid filter, where a small classifier learned from a large model&#x27;s quality judgments.</p></li>
+<li class="rs-item" id="s26"><p>A bilingual 7-billion-parameter model released with all of its pretraining data, cleaning pipeline, checkpoints and training code.</p></li>
+<li class="rs-item" id="s27"><p>Explains how test questions leak into training data and the methods used to detect it.</p></li>
+</ol>
+<h3 class="rs-h3 rs-topic" id="t2">Tokenizers</h3>
+<ol class="rs-list">
+<li class="rs-item" id="s28"><p>Introduced byte-pair encoding for language: split words into frequent pieces so any word can be represented with a fixed vocabulary.</p></li>
+<li class="rs-item" id="s29"><p>A tokenizer that works directly on raw text in any language, with no need for spaces between words, which matters for Chinese and Japanese.</p></li>
+<li class="rs-item" id="s30"><p>Describes a bilingual model family with a byte-level vocabulary of about 150,000 tokens tuned to encode Chinese, English and code efficiently, and splitting numbers into single digits.</p></li>
+</ol>
+<h3 class="rs-h3 rs-topic" id="t3">Model architecture</h3>
+<ol class="rs-list">
+<li class="rs-item" id="s31"><p>Encodes position by rotating query and key vectors, so attention depends naturally on the distance between tokens. Now used in nearly every language model.</p></li>
+<li class="rs-item" id="s32"><p>The original Chinese blog post deriving rotary position embeddings from first principles, before the paper.</p></li>
+<li class="rs-item" id="s33"><p>Gated feed-forward layers such as SwiGLU give better quality than the original design for the same compute.</p></li>
+<li class="rs-item" id="s34"><p>A simpler, faster normalization that rescales by the root mean square only and works as well as the original.</p></li>
+<li class="rs-item" id="s35"><p>Several query heads share one key and value head, cutting inference memory with little quality loss; existing models can be converted cheaply.</p></li>
+<li class="rs-item" id="s36"><p>Multi-query attention: all heads share one key and value, making text generation much faster.</p></li>
+<li class="rs-item" id="s37"><p>Introduced multi-head latent attention, which compresses keys and values into a small latent vector and cut the inference cache by more than 90 percent, together with a fine-grained expert design.</p></li>
+<li class="rs-item" id="s38"><p>A trainable sparse attention that combines compressed summaries, selected blocks and a local window, matching full attention while running much faster on long texts.</p></li>
+<li class="rs-item" id="s39"><p>Added a fine-grained sparse attention that picks the most relevant earlier tokens with a light indexer, cutting long-context cost, plus scaled-up reinforcement learning and agent training.</p></li>
+<li class="rs-item" id="s40"><p>Training to predict several future tokens at once improved code models and allowed faster generation.</p></li>
+<li class="rs-item" id="s41"><p>Rescales rotary position frequencies so a model trained on short texts can be extended to much longer contexts with little extra training.</p></li>
+<li class="rs-item" id="s42"><p>A hybrid model where most layers use linear attention and every eighth uses full attention, reaching contexts of millions of tokens.</p></li>
+</ol>
+<h3 class="rs-h3 rs-topic" id="t4">Mixture of experts</h3>
+<ol class="rs-list">
+<li class="rs-item" id="s43"><p>Routing each token to a single expert made trillion-parameter models practical and showed simple routing works.</p></li>
+<li class="rs-item" id="s44"><p>Scaled expert models to 600 billion parameters with automatic sharding across thousands of chips.</p></li>
+<li class="rs-item" id="s45"><p>Split experts into many small ones and added always-on shared experts, so each expert specializes more and knowledge is less duplicated.</p></li>
+<li class="rs-item" id="s46"><p>An open model with 8 experts per layer, 2 chosen per token, matching much larger dense models at a fraction of the active compute.</p></li>
+<li class="rs-item" id="s47"><p>Balances experts by adjusting a per-expert bias on routing scores instead of adding a loss penalty, improving both balance and quality.</p></li>
+<li class="rs-item" id="s48"><p>An open expert model of 389 billion parameters with 52 billion active, with published findings on expert learning rates and large synthetic data.</p></li>
+</ol>
+<h3 class="rs-h3 rs-topic" id="t5">Optimizers and training recipes</h3>
+<ol class="rs-list">
+<li class="rs-item" id="s49"><p>The adaptive optimizer that keeps running averages of gradients and their squares to set a step size for each weight.</p></li>
+<li class="rs-item" id="s50"><p>Separating weight decay from the adaptive update fixed a flaw in Adam and became the standard for training language models.</p></li>
+<li class="rs-item" id="s51"><p>With weight decay and per-matrix scaling, an orthogonalizing optimizer trained large models with about twice the compute efficiency of AdamW.</p></li>
+<li class="rs-item" id="s52"><p>Scaling rules for initialization and learning rates let the best settings found on a small model transfer directly to a large one.</p></li>
+<li class="rs-item" id="s53"><p>Introduced the warmup-stable-decay learning rate schedule and used it to study data and model scaling cheaply with small models.</p></li>
+<li class="rs-item" id="s54"><p>Fit scaling laws for batch size and learning rate, and found the best model-to-data ratio depends on data quality.</p></li>
+<li class="rs-item" id="s55"><p>Training in 16-bit with a 32-bit master copy of weights and loss scaling halves memory with no loss in accuracy.</p></li>
+<li class="rs-item" id="s56"><p>Defined two 8-bit floating point formats and showed they can train large models to the same quality as 16-bit.</p></li>
+<li class="rs-item" id="s57"><p>Reproduced large-run instabilities in small models and showed fixes such as normalizing queries and keys and a small output penalty.</p></li>
+<li class="rs-item" id="s58"><p>A fully open model family with a detailed account of stability fixes and a late-training stage on high-quality data that brought big gains.</p></li>
+<li class="rs-item" id="s59"><p>Released a model with every piece needed to reproduce it: data, training code, logs and hundreds of checkpoints.</p></li>
+<li class="rs-item" id="s60"><p>An open bilingual model trained on 2.6 trillion tokens, with published methods for normalizing the output layer and limiting large output values for stability.</p></li>
+<li class="rs-item" id="s61"><p>Describes data preparation, long-context training up to 200,000 tokens and a conditional reward model for alignment, with intermediate checkpoints released.</p></li>
+<li class="rs-item" id="s62"><p>Attributes most of its quality to a heavily filtered 3.1-trillion-token bilingual corpus and a small, hand-polished fine-tuning set.</p></li>
+<li class="rs-item" id="s63"><p>Scaled pretraining data from 7 to 18 trillion tokens and used over a million fine-tuning examples plus multi-stage reinforcement learning.</p></li>
+<li class="rs-item" id="s64"><p>An open family from 0.5 to 72 billion parameters, covering about 30 languages, with grouped-query attention throughout.</p></li>
+<li class="rs-item" id="s65"><p>Traces a bilingual model family from a 130-billion-parameter model to later versions, including alignment and tool-use methods.</p></li>
+<li class="rs-item" id="s66"><p>A 355-billion-parameter expert model with 32 billion active, trained with a mid-training stage for code and reasoning and expert-iteration reinforcement learning for agent tasks.</p></li>
+<li class="rs-item" id="s67"><p>Describes a next-generation open model focused on long, multi-step software engineering tasks.</p></li>
+<li class="rs-item" id="s68"><p>An open reasoning model of 456 billion parameters with hybrid linear attention and a million-token context, trained with a clipped importance-sampling reinforcement learning method that keeps rare tokens learning.</p></li>
+<li class="rs-item" id="s69"><p>Scaled reinforcement learning with long context and showed &quot;long-to-short&quot; methods that transfer long reasoning ability into concise answers.</p></li>
+<li class="rs-item" id="s70"><p>A reasoning expert model with 20 billion active parameters, describing its reinforcement learning infrastructure and data for checkable and open-ended tasks.</p></li>
+<li class="rs-item" id="s71"><p>A detailed public account of training dense models up to 405 billion parameters on 15 trillion tokens, including data, parallelism and hardware failures at scale.</p></li>
+<li class="rs-item" id="s72"><p>A 1.1-billion-parameter model trained on about 3 trillion tokens, showing small models keep improving far past the compute-optimal point.</p></li>
+</ol>
+<h3 class="rs-h3 rs-topic" id="t6">Scaling to thousands of chips</h3>
+<ol class="rs-list">
+<li class="rs-item" id="s73"><p>Splits each layer&#x27;s matrices across chips (tensor parallelism) with a few simple communication steps.</p></li>
+<li class="rs-item" id="s74"><p>Combined tensor, pipeline and data parallelism with an interleaved pipeline schedule to train a trillion-parameter model at high efficiency.</p></li>
+<li class="rs-item" id="s75"><p>Removes duplicated optimizer state, gradients and weights across data-parallel copies, making very large models fit.</p></li>
+<li class="rs-item" id="s76"><p>An industrial implementation of fully sharded training, with lessons on overlapping communication and memory.</p></li>
+<li class="rs-item" id="s77"><p>Pipeline parallelism with micro-batches, so different layers on different chips work at the same time.</p></li>
+<li class="rs-item" id="s78"><p>Sequence parallelism and selective recomputation cut activation memory several times with little extra compute.</p></li>
+<li class="rs-item" id="s79"><p>Gradient checkpointing: save only some intermediate results and recompute the rest during the backward pass.</p></li>
+<li class="rs-item" id="s80"><p>Computes exact attention in tiles that fit in fast on-chip memory, making it several times faster and using far less memory.</p></li>
+<li class="rs-item" id="s81"><p>Better work splitting brought attention close to the chip&#x27;s peak speed.</p></li>
+<li class="rs-item" id="s82"><p>Overlaps data movement and math and uses 8-bit precision on newer chips for further speedups.</p></li>
+<li class="rs-item" id="s83"><p>Splits a very long sequence across chips arranged in a ring, passing keys and values around, so context length grows with the number of chips.</p></li>
+<li class="rs-item" id="s84"><p>An open bidirectional pipeline schedule that overlaps computation and communication so pipeline stages are almost never idle.</p></li>
+<li class="rs-item" id="s85"><p>An open library for the all-to-all communication that sends tokens to experts on other chips, for both training and inference.</p></li>
+<li class="rs-item" id="s86"><p>Compact open kernels for 8-bit matrix multiplication with fine-grained scaling, for dense and expert layers.</p></li>
+<li class="rs-item" id="s87"><p>An open kernel that makes latent-attention decoding fast for variable-length requests.</p></li>
+<li class="rs-item" id="s88"><p>An open high-throughput file system built for training data and checkpoints across large clusters.</p></li>
+</ol>
+<h3 class="rs-h3 rs-topic" id="t7">Instruction tuning and preference learning</h3>
+<ol class="rs-list">
+<li class="rs-item" id="s89"><p>Showed agents can learn complex behavior from people comparing pairs of short clips, the root of learning from human feedback.</p></li>
+<li class="rs-item" id="s90"><p>A reward model trained on human comparisons, then reinforcement learning against it, produced summaries people preferred over human-written ones.</p></li>
+<li class="rs-item" id="s91"><p>A stable reinforcement learning method that limits how far each update moves the policy; long the default for learning from human feedback.</p></li>
+<li class="rs-item" id="s92"><p>Fine-tuning on more than 1,800 tasks phrased as instructions, with step-by-step examples, improved models of every size.</p></li>
+<li class="rs-item" id="s93"><p>A model writes its own instructions and answers, which are filtered and used to fine-tune it, cutting the need for human-written data.</p></li>
+<li class="rs-item" id="s94"><p>Only 1,000 carefully chosen examples were enough to teach a strong pretrained model a good conversational style.</p></li>
+<li class="rs-item" id="s95"><p>A model critiques and revises its own answers against written principles, and AI feedback replaces most human labels for harmlessness.</p></li>
+<li class="rs-item" id="s96"><p>Optimizing too hard against a learned reward model eventually makes real quality fall; the paper measures how fast.</p></li>
+<li class="rs-item" id="s97"><p>Learns from single answers marked good or bad, without needing pairs.</p></li>
+<li class="rs-item" id="s98"><p>Combines fine-tuning and preference learning in one step, with no reference model.</p></li>
+<li class="rs-item" id="s99"><p>Uses the average log-probability of an answer as the reward, with a margin, removing the reference model and reducing length bias.</p></li>
+<li class="rs-item" id="s100"><p>A fully open post-training recipe with all data and code: fine-tuning, preference learning, then reinforcement learning with verifiable rewards.</p></li>
+</ol>
+<h3 class="rs-h3 rs-topic" id="t8">Reinforcement learning and reasoning</h3>
+<ol class="rs-list">
+<li class="rs-item" id="s101"><p>Asking a model to write out intermediate steps greatly improved math and logic in large models.</p></li>
+<li class="rs-item" id="s102"><p>A model generates reasoning, keeps the chains that reach correct answers and trains on them, improving step by step.</p></li>
+<li class="rs-item" id="s103"><p>Rewarding each step of a solution worked better than rewarding only the final answer for hard math, and released 800,000 step-level labels.</p></li>
+<li class="rs-item" id="s104"><p>Four fixes for reasoning reinforcement learning: higher clipping for rare tokens, skipping all-right or all-wrong prompt groups, token-level loss and soft penalties for overlong answers, with full code and data.</p></li>
+<li class="rs-item" id="s105"><p>Fine-tuning on 1,000 hard, carefully chosen problems plus forcing the model to keep thinking gave strong reasoning at very low cost.</p></li>
+<li class="rs-item" id="s106"><p>A math model improved by self-generated data, a math reward model and reinforcement learning, with tool-assisted reasoning in Chinese and English.</p></li>
+<li class="rs-item" id="s107"><p>Code models trained from scratch on 2 trillion tokens with repository-level data and fill-in-the-middle training.</p></li>
+<li class="rs-item" id="s108"><p>A test of fixing real issues in real software projects, judged by whether the project&#x27;s own tests pass; now also used as a training environment.</p></li>
+<li class="rs-item" id="s109"><p>An open, flexible framework for reinforcement learning on language models, running fast generation and training on the same cluster.</p></li>
+<li class="rs-item" id="s110"><p>An open framework for learning from human feedback and reasoning reinforcement learning at scale.</p></li>
+</ol>
+<h3 class="rs-h3 rs-topic" id="t9">Distillation and compression</h3>
+<ol class="rs-list">
+<li class="rs-item" id="s111"><p>Training a student on the teacher&#x27;s full generated outputs works better than matching word by word, and lets a small model run without beam search.</p></li>
+<li class="rs-item" id="s112"><p>Distillation during pretraining made a model 40 percent smaller and 60 percent faster while keeping 97 percent of its ability.</p></li>
+<li class="rs-item" id="s113"><p>Using reverse KL makes the student focus on the teacher&#x27;s most likely outputs instead of spreading thin, giving better long answers.</p></li>
+<li class="rs-item" id="s114"><p>Training the student on its own generated sequences, scored by the teacher, fixes the mismatch between training and use.</p></li>
+<li class="rs-item" id="s115"><p>Pruning width and depth from a large model and then distilling recovered quality with up to 40 times fewer training tokens than training from scratch.</p></li>
+<li class="rs-item" id="s116"><p>Structured pruning to a target shape, followed by continued pretraining with dynamic data mixing, produced strong small models cheaply.</p></li>
+<li class="rs-item" id="s117"><p>Small models trained with distillation from a larger teacher&#x27;s predictions instead of next-token targets beat same-size models trained normally.</p></li>
+<li class="rs-item" id="s118"><p>Reviews methods where the student generates and the teacher gives token-level feedback, and when they beat plain fine-tuning or reinforcement learning.</p></li>
+<li class="rs-item" id="s119"><p>Studies where on-policy distillation helps and where it hurts, depending on the gap between student and teacher.</p></li>
+<li class="rs-item" id="s120"><p>Analyzes which tokens carry the teacher&#x27;s advantage during on-policy distillation.</p></li>
+</ol>
+<h3 class="rs-h3 rs-topic" id="t10">Running models efficiently</h3>
+<ol class="rs-list">
+<li class="rs-item" id="s121"><p>Stores the key-value cache in fixed-size pages, nearly eliminating wasted memory and raising serving throughput several times.</p></li>
+<li class="rs-item" id="s122"><p>A small model drafts tokens and the large model checks them in parallel, with output identical to the large model alone.</p></li>
+<li class="rs-item" id="s123"><p>Adds extra decoding heads to a model to propose several next tokens at once, speeding generation without a separate draft model.</p></li>
+<li class="rs-item" id="s124"><p>Drafts at the level of the model&#x27;s internal features rather than tokens, giving higher acceptance and bigger speedups.</p></li>
+<li class="rs-item" id="s125"><p>Quantizes weights to 3 or 4 bits one layer at a time using second-order information, with little quality loss.</p></li>
+<li class="rs-item" id="s126"><p>Protects the small fraction of weights that matter most, chosen by activation size, for accurate 4-bit models.</p></li>
+<li class="rs-item" id="s127"><p>Moves the difficulty of outliers from activations into weights so both can use 8-bit math.</p></li>
+<li class="rs-item" id="s128"><p>Found that a few outlier features break 8-bit math in large models and handled them separately in 16-bit.</p></li>
+<li class="rs-item" id="s129"><p>Freezes the model and trains small low-rank matrices beside each layer, cutting trainable weights by thousands of times.</p></li>
+<li class="rs-item" id="s130"><p>Fine-tunes adapters on top of a frozen 4-bit model, making it possible to tune a 65-billion-parameter model on a single chip.</p></li>
+</ol>
+<h3 class="rs-h3 rs-topic" id="t11">Evaluation</h3>
+<ol class="rs-list">
+<li class="rs-item" id="s131"><p>A multiple-choice exam across 57 subjects that became the standard knowledge test.</p></li>
+<li class="rs-item" id="s132"><p>A Chinese evaluation of nearly 14,000 multiple-choice questions across 52 subjects at four difficulty levels.</p></li>
+<li class="rs-item" id="s133"><p>A Chinese multitask test across 67 subjects, many specific to Chinese culture, law and history.</p></li>
+<li class="rs-item" id="s134"><p>Measures code generation by running hidden unit tests, and introduced the pass@k measure.</p></li>
+<li class="rs-item" id="s135"><p>A set of 8,500 grade-school math word problems, and early evidence that checking answers with a trained verifier helps.</p></li>
+<li class="rs-item" id="s136"><p>12,500 competition math problems with step-by-step solutions.</p></li>
+<li class="rs-item" id="s137"><p>Very hard science questions written by experts, where skilled non-experts with web access still score low.</p></li>
+</ol>
+<h3 class="rs-h3 rs-topic" id="t12">Learning resources (Chinese and English)</h3>
+<ol class="rs-list">
+<li class="rs-item" id="s138"><p>A Chinese open project that trains a 26-million-parameter model from scratch, covering pretraining, fine-tuning, preference learning and distillation, in about two hours on one consumer graphics card.</p></li>
+<li class="rs-item" id="s139"><p>A free Chinese course that explains the transformer and walks through building, pretraining and fine-tuning a small model step by step.</p></li>
+<li class="rs-item" id="s140"><p>Chinese course notes on how large language models work: data, architecture, training, adaptation and risks.</p></li>
+<li class="rs-item" id="s141"><p>Chinese step-by-step guides for running and fine-tuning many open models on a single machine.</p></li>
+<li class="rs-item" id="s142"><p>An open fine-tuning toolkit, documented in Chinese and English, supporting full tuning, adapters, preference learning and reinforcement learning for hundreds of models.</p></li>
+<li class="rs-item" id="s143"><p>Open documentation for running, quantizing and fine-tuning an open model family, available in Chinese and English.</p></li>
+</ol>
+<p class="rs-updated">Updated December 2026.</p>
+<section data-pay-cash="1" style="max-width:860px;margin:32px auto;padding:24px 22px;border:1px solid currentColor;border-radius:18px;box-sizing:border-box"><h2 style="margin:0 0 8px">Pay mailed in cash</h2><p style="margin:0;line-height:1.6">Your pay is mailed to you in cash, in $100 bills, with a pay record showing your hours and the taxes withheld. Every payment is rounded up to the next $100, whether it comes in cash or in Bitcoin. If it gets lost in the mail, doesn’t arrive, or goes missing for any other reason, we automatically send another. No questions asked.</p></section></main>
+<footer><a href="../glossary/">Glossary</a><a href="../research/">Research</a><a href="../privacy/">Privacy</a></footer>
+</div></body></html>

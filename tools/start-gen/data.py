@@ -160,6 +160,8 @@ G('sidestreetmakers.com', name='Side Street Makers', kind='place',
   make='We build our own furniture from solid recycled-plastic lumber, and sell replacement parts so each piece lasts.',
   first='Build one chair, sit in it every day, then build a small batch.')
 
+G('glintwell.ai', name='Glintwell', kind='guide')
+
 G('stormwell.ai', name='Stormwell', kind='place',
   place='Start in a town where storms hit hard. A shop with room for trucks and stock is enough.',
   rules=['Contractor license where you work', 'Product approval for every shutter, window and door you install', 'Permits and inspections for each job', 'Liability and workers\' compensation insurance'],

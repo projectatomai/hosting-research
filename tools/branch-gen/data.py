@@ -99,6 +99,8 @@ SITES = {
    'Anyone can start their own Freeshift in their own city, hiring and placing people the same way, without asking us. Keep our name or choose your own. ' + PD, True),
  'roofwell.ai': ('Start your own',
    'Anyone can start their own Roofwell in their own town, installing solar roofs the way we do, without asking us. Keep our name or choose your own. ' + PD, True),
+ 'glintwell.ai': ('Start your own',
+   'Anyone can train and release their own models the way we do, or start their own Glintwell, without asking us. Keep our name or choose your own. ' + PD, False),
  'stormwell.ai': ('Start your own',
    'Anyone can start their own Stormwell in their own town, protecting homes the way we do, without asking us. Keep our name or choose your own. ' + PD, True),
  'rollwell.ai': ('Build your own',

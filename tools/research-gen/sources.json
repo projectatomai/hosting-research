@@ -8583,6 +8583,866 @@
    "url": "https://flsenate.gov/Laws/Statutes/2024/489.113"
   }
  ],
+ "glintwell.ai": [
+  {
+   "title": "Attention Is All You Need",
+   "source": "arXiv",
+   "year": "2017",
+   "url": "https://arxiv.org/abs/1706.03762"
+  },
+  {
+   "title": "Scaling Laws for Neural Language Models",
+   "source": "arXiv",
+   "year": "2020",
+   "url": "https://arxiv.org/abs/2001.08361"
+  },
+  {
+   "title": "Training Compute-Optimal Large Language Models",
+   "source": "arXiv",
+   "year": "2022",
+   "url": "https://arxiv.org/abs/2203.15556"
+  },
+  {
+   "title": "Language Models are Few-Shot Learners",
+   "source": "arXiv",
+   "year": "2020",
+   "url": "https://arxiv.org/abs/2005.14165"
+  },
+  {
+   "title": "Training language models to follow instructions with human feedback",
+   "source": "arXiv",
+   "year": "2022",
+   "url": "https://arxiv.org/abs/2203.02155"
+  },
+  {
+   "title": "Direct Preference Optimization",
+   "source": "arXiv",
+   "year": "2023",
+   "url": "https://arxiv.org/abs/2305.18290"
+  },
+  {
+   "title": "DeepSeek-V3 Technical Report",
+   "source": "arXiv",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2412.19437"
+  },
+  {
+   "title": "DeepSeek-R1",
+   "source": "arXiv",
+   "year": "2025",
+   "url": "https://arxiv.org/abs/2501.12948"
+  },
+  {
+   "title": "DeepSeekMath and Group Relative Policy Optimization",
+   "source": "arXiv",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2402.03300"
+  },
+  {
+   "title": "Distilling the Knowledge in a Neural Network",
+   "source": "arXiv",
+   "year": "2015",
+   "url": "https://arxiv.org/abs/1503.02531"
+  },
+  {
+   "title": "Qwen3 Technical Report",
+   "source": "arXiv",
+   "year": "2025",
+   "url": "https://arxiv.org/abs/2505.09388"
+  },
+  {
+   "title": "Kimi K2: Open Agentic Intelligence",
+   "source": "arXiv",
+   "year": "2025",
+   "url": "https://arxiv.org/abs/2507.20534"
+  },
+  {
+   "title": "The FineWeb Datasets",
+   "source": "arXiv",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2406.17557"
+  },
+  {
+   "title": "DataComp-LM",
+   "source": "arXiv",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2406.11794"
+  },
+  {
+   "title": "The RefinedWeb Dataset",
+   "source": "arXiv",
+   "year": "2023",
+   "url": "https://arxiv.org/abs/2306.01116"
+  },
+  {
+   "title": "Dolma",
+   "source": "arXiv",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2402.00159"
+  },
+  {
+   "title": "The Pile",
+   "source": "arXiv",
+   "year": "2020",
+   "url": "https://arxiv.org/abs/2101.00027"
+  },
+  {
+   "title": "Exploring the Limits of Transfer Learning (C4)",
+   "source": "arXiv",
+   "year": "2019",
+   "url": "https://arxiv.org/abs/1910.10683"
+  },
+  {
+   "title": "Deduplicating Training Data Makes Language Models Better",
+   "source": "arXiv",
+   "year": "2021",
+   "url": "https://arxiv.org/abs/2107.06499"
+  },
+  {
+   "title": "DoReMi: Optimizing Data Mixtures",
+   "source": "arXiv",
+   "year": "2023",
+   "url": "https://arxiv.org/abs/2305.10429"
+  },
+  {
+   "title": "Textbooks Are All You Need",
+   "source": "arXiv",
+   "year": "2023",
+   "url": "https://arxiv.org/abs/2306.11644"
+  },
+  {
+   "title": "WanJuan: a comprehensive multimodal dataset",
+   "source": "arXiv",
+   "year": "2023",
+   "url": "https://arxiv.org/abs/2308.10755"
+  },
+  {
+   "title": "Skywork: a more open bilingual foundation model (SkyPile)",
+   "source": "arXiv",
+   "year": "2023",
+   "url": "https://arxiv.org/abs/2310.19341"
+  },
+  {
+   "title": "ChineseWebText",
+   "source": "arXiv",
+   "year": "2023",
+   "url": "https://arxiv.org/abs/2311.01149"
+  },
+  {
+   "title": "CCI3.0-HQ",
+   "source": "arXiv",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2410.18505"
+  },
+  {
+   "title": "MAP-Neo: a fully open bilingual model",
+   "source": "arXiv",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2405.19327"
+  },
+  {
+   "title": "Data contamination survey",
+   "source": "arXiv",
+   "year": "2023",
+   "url": "https://arxiv.org/abs/2311.09783"
+  },
+  {
+   "title": "Neural Machine Translation of Rare Words with Subword Units",
+   "source": "arXiv",
+   "year": "2015",
+   "url": "https://arxiv.org/abs/1508.07909"
+  },
+  {
+   "title": "SentencePiece",
+   "source": "arXiv",
+   "year": "2018",
+   "url": "https://arxiv.org/abs/1808.06226"
+  },
+  {
+   "title": "Qwen Technical Report",
+   "source": "arXiv",
+   "year": "2023",
+   "url": "https://arxiv.org/abs/2309.16609"
+  },
+  {
+   "title": "RoFormer: Rotary Position Embedding",
+   "source": "arXiv",
+   "year": "2021",
+   "url": "https://arxiv.org/abs/2104.09864"
+  },
+  {
+   "title": "Rotary position embedding, first write-up (in Chinese)",
+   "source": "kexue.fm",
+   "year": "2021",
+   "url": "https://kexue.fm/archives/8265"
+  },
+  {
+   "title": "GLU Variants Improve Transformer",
+   "source": "arXiv",
+   "year": "2020",
+   "url": "https://arxiv.org/abs/2002.05202"
+  },
+  {
+   "title": "Root Mean Square Layer Normalization",
+   "source": "arXiv",
+   "year": "2019",
+   "url": "https://arxiv.org/abs/1910.07467"
+  },
+  {
+   "title": "GQA: Grouped-Query Attention",
+   "source": "arXiv",
+   "year": "2023",
+   "url": "https://arxiv.org/abs/2305.13245"
+  },
+  {
+   "title": "Fast Transformer Decoding: One Write-Head is All You Need",
+   "source": "arXiv",
+   "year": "2019",
+   "url": "https://arxiv.org/abs/1911.02150"
+  },
+  {
+   "title": "DeepSeek-V2",
+   "source": "arXiv",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2405.04434"
+  },
+  {
+   "title": "Native Sparse Attention",
+   "source": "arXiv",
+   "year": "2025",
+   "url": "https://arxiv.org/abs/2502.11089"
+  },
+  {
+   "title": "DeepSeek-V3.2",
+   "source": "arXiv",
+   "year": "2025",
+   "url": "https://arxiv.org/abs/2512.02556"
+  },
+  {
+   "title": "Better and Faster Large Language Models via Multi-token Prediction",
+   "source": "arXiv",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2404.19737"
+  },
+  {
+   "title": "YaRN: Efficient Context Window Extension",
+   "source": "arXiv",
+   "year": "2023",
+   "url": "https://arxiv.org/abs/2309.00071"
+  },
+  {
+   "title": "MiniMax-01: Scaling Foundation Models with Lightning Attention",
+   "source": "arXiv",
+   "year": "2025",
+   "url": "https://arxiv.org/abs/2501.08313"
+  },
+  {
+   "title": "Switch Transformers",
+   "source": "arXiv",
+   "year": "2021",
+   "url": "https://arxiv.org/abs/2101.03961"
+  },
+  {
+   "title": "GShard",
+   "source": "arXiv",
+   "year": "2020",
+   "url": "https://arxiv.org/abs/2006.16668"
+  },
+  {
+   "title": "DeepSeekMoE",
+   "source": "arXiv",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2401.06066"
+  },
+  {
+   "title": "Mixtral of Experts",
+   "source": "arXiv",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2401.04088"
+  },
+  {
+   "title": "Auxiliary-loss-free load balancing",
+   "source": "arXiv",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2408.15664"
+  },
+  {
+   "title": "Hunyuan-Large",
+   "source": "arXiv",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2411.02265"
+  },
+  {
+   "title": "Adam: A Method for Stochastic Optimization",
+   "source": "arXiv",
+   "year": "2014",
+   "url": "https://arxiv.org/abs/1412.6980"
+  },
+  {
+   "title": "Decoupled Weight Decay Regularization (AdamW)",
+   "source": "arXiv",
+   "year": "2017",
+   "url": "https://arxiv.org/abs/1711.05101"
+  },
+  {
+   "title": "Muon is Scalable for LLM Training",
+   "source": "arXiv",
+   "year": "2025",
+   "url": "https://arxiv.org/abs/2502.16982"
+  },
+  {
+   "title": "Tensor Programs V: zero-shot hyperparameter transfer",
+   "source": "arXiv",
+   "year": "2022",
+   "url": "https://arxiv.org/abs/2203.03466"
+  },
+  {
+   "title": "MiniCPM: small models with scalable training strategies",
+   "source": "arXiv",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2404.06395"
+  },
+  {
+   "title": "DeepSeek LLM: Scaling Open-Source Language Models with Longtermism",
+   "source": "arXiv",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2401.02954"
+  },
+  {
+   "title": "Mixed Precision Training",
+   "source": "arXiv",
+   "year": "2017",
+   "url": "https://arxiv.org/abs/1710.03740"
+  },
+  {
+   "title": "FP8 Formats for Deep Learning",
+   "source": "arXiv",
+   "year": "2022",
+   "url": "https://arxiv.org/abs/2209.05433"
+  },
+  {
+   "title": "Small-scale proxies for large-scale instabilities",
+   "source": "arXiv",
+   "year": "2023",
+   "url": "https://arxiv.org/abs/2309.14322"
+  },
+  {
+   "title": "OLMo 2",
+   "source": "arXiv",
+   "year": "2025",
+   "url": "https://arxiv.org/abs/2501.00656"
+  },
+  {
+   "title": "OLMo: Accelerating the Science of Language Models",
+   "source": "arXiv",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2402.00838"
+  },
+  {
+   "title": "Baichuan 2",
+   "source": "arXiv",
+   "year": "2023",
+   "url": "https://arxiv.org/abs/2309.10305"
+  },
+  {
+   "title": "InternLM2 Technical Report",
+   "source": "arXiv",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2403.17297"
+  },
+  {
+   "title": "Yi: Open Foundation Models",
+   "source": "arXiv",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2403.04652"
+  },
+  {
+   "title": "Qwen2.5 Technical Report",
+   "source": "arXiv",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2412.15115"
+  },
+  {
+   "title": "Qwen2 Technical Report",
+   "source": "arXiv",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2407.10671"
+  },
+  {
+   "title": "ChatGLM: from GLM-130B to GLM-4",
+   "source": "arXiv",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2406.12793"
+  },
+  {
+   "title": "GLM-4.5: Agentic, Reasoning, and Coding Foundation Models",
+   "source": "arXiv",
+   "year": "2025",
+   "url": "https://arxiv.org/abs/2508.06471"
+  },
+  {
+   "title": "GLM-5",
+   "source": "arXiv",
+   "year": "2026",
+   "url": "https://arxiv.org/abs/2602.15763"
+  },
+  {
+   "title": "MiniMax-M1",
+   "source": "arXiv",
+   "year": "2025",
+   "url": "https://arxiv.org/abs/2506.13585"
+  },
+  {
+   "title": "Kimi k1.5",
+   "source": "arXiv",
+   "year": "2025",
+   "url": "https://arxiv.org/abs/2501.12599"
+  },
+  {
+   "title": "Seed1.5-Thinking",
+   "source": "arXiv",
+   "year": "2025",
+   "url": "https://arxiv.org/abs/2504.13914"
+  },
+  {
+   "title": "The Llama 3 Herd of Models",
+   "source": "arXiv",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2407.21783"
+  },
+  {
+   "title": "TinyLlama",
+   "source": "arXiv",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2401.02385"
+  },
+  {
+   "title": "Megatron-LM",
+   "source": "arXiv",
+   "year": "2019",
+   "url": "https://arxiv.org/abs/1909.08053"
+  },
+  {
+   "title": "Efficient Large-Scale Language Model Training on GPU Clusters",
+   "source": "arXiv",
+   "year": "2021",
+   "url": "https://arxiv.org/abs/2104.04473"
+  },
+  {
+   "title": "ZeRO: Memory Optimizations",
+   "source": "arXiv",
+   "year": "2019",
+   "url": "https://arxiv.org/abs/1910.02054"
+  },
+  {
+   "title": "Fully Sharded Data Parallel",
+   "source": "arXiv",
+   "year": "2023",
+   "url": "https://arxiv.org/abs/2304.11277"
+  },
+  {
+   "title": "GPipe",
+   "source": "arXiv",
+   "year": "2018",
+   "url": "https://arxiv.org/abs/1811.06965"
+  },
+  {
+   "title": "Reducing Activation Recomputation",
+   "source": "arXiv",
+   "year": "2022",
+   "url": "https://arxiv.org/abs/2205.05198"
+  },
+  {
+   "title": "Training Deep Nets with Sublinear Memory Cost",
+   "source": "arXiv",
+   "year": "2016",
+   "url": "https://arxiv.org/abs/1604.06174"
+  },
+  {
+   "title": "FlashAttention",
+   "source": "arXiv",
+   "year": "2022",
+   "url": "https://arxiv.org/abs/2205.14135"
+  },
+  {
+   "title": "FlashAttention-2",
+   "source": "arXiv",
+   "year": "2023",
+   "url": "https://arxiv.org/abs/2307.08691"
+  },
+  {
+   "title": "FlashAttention-3",
+   "source": "arXiv",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2407.08608"
+  },
+  {
+   "title": "Ring Attention",
+   "source": "arXiv",
+   "year": "2023",
+   "url": "https://arxiv.org/abs/2310.01889"
+  },
+  {
+   "title": "DualPipe pipeline schedule",
+   "source": "Code repository",
+   "year": "2025",
+   "url": "https://github.com/deepseek-ai/DualPipe"
+  },
+  {
+   "title": "DeepEP expert-parallel communication library",
+   "source": "Code repository",
+   "year": "2025",
+   "url": "https://github.com/deepseek-ai/DeepEP"
+  },
+  {
+   "title": "DeepGEMM 8-bit matrix kernels",
+   "source": "Code repository",
+   "year": "2025",
+   "url": "https://github.com/deepseek-ai/DeepGEMM"
+  },
+  {
+   "title": "FlashMLA decoding kernel",
+   "source": "Code repository",
+   "year": "2025",
+   "url": "https://github.com/deepseek-ai/FlashMLA"
+  },
+  {
+   "title": "3FS distributed file system",
+   "source": "Code repository",
+   "year": "2025",
+   "url": "https://github.com/deepseek-ai/3FS"
+  },
+  {
+   "title": "Deep reinforcement learning from human preferences",
+   "source": "arXiv",
+   "year": "2017",
+   "url": "https://arxiv.org/abs/1706.03741"
+  },
+  {
+   "title": "Learning to summarize from human feedback",
+   "source": "arXiv",
+   "year": "2020",
+   "url": "https://arxiv.org/abs/2009.01325"
+  },
+  {
+   "title": "Proximal Policy Optimization Algorithms",
+   "source": "arXiv",
+   "year": "2017",
+   "url": "https://arxiv.org/abs/1707.06347"
+  },
+  {
+   "title": "Scaling Instruction-Finetuned Language Models",
+   "source": "arXiv",
+   "year": "2022",
+   "url": "https://arxiv.org/abs/2210.11416"
+  },
+  {
+   "title": "Self-Instruct",
+   "source": "arXiv",
+   "year": "2022",
+   "url": "https://arxiv.org/abs/2212.10560"
+  },
+  {
+   "title": "LIMA: Less Is More for Alignment",
+   "source": "arXiv",
+   "year": "2023",
+   "url": "https://arxiv.org/abs/2305.11206"
+  },
+  {
+   "title": "Constitutional AI",
+   "source": "arXiv",
+   "year": "2022",
+   "url": "https://arxiv.org/abs/2212.08073"
+  },
+  {
+   "title": "Scaling Laws for Reward Model Overoptimization",
+   "source": "arXiv",
+   "year": "2022",
+   "url": "https://arxiv.org/abs/2210.10760"
+  },
+  {
+   "title": "KTO: Model Alignment as Prospect Theoretic Optimization",
+   "source": "arXiv",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2402.01306"
+  },
+  {
+   "title": "ORPO: Monolithic Preference Optimization",
+   "source": "arXiv",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2403.07691"
+  },
+  {
+   "title": "SimPO: Simple Preference Optimization",
+   "source": "arXiv",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2405.14734"
+  },
+  {
+   "title": "Tülu 3: Pushing Frontiers in Open Language Model Post-Training",
+   "source": "arXiv",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2411.15124"
+  },
+  {
+   "title": "Chain-of-Thought Prompting",
+   "source": "arXiv",
+   "year": "2022",
+   "url": "https://arxiv.org/abs/2201.11903"
+  },
+  {
+   "title": "STaR: Bootstrapping Reasoning With Reasoning",
+   "source": "arXiv",
+   "year": "2022",
+   "url": "https://arxiv.org/abs/2203.14465"
+  },
+  {
+   "title": "Let's Verify Step by Step",
+   "source": "arXiv",
+   "year": "2023",
+   "url": "https://arxiv.org/abs/2305.20050"
+  },
+  {
+   "title": "DAPO: open large-scale RL for reasoning",
+   "source": "arXiv",
+   "year": "2025",
+   "url": "https://arxiv.org/abs/2503.14476"
+  },
+  {
+   "title": "s1: Simple test-time scaling",
+   "source": "arXiv",
+   "year": "2025",
+   "url": "https://arxiv.org/abs/2501.19393"
+  },
+  {
+   "title": "Qwen2.5-Math",
+   "source": "arXiv",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2409.12122"
+  },
+  {
+   "title": "DeepSeek-Coder",
+   "source": "arXiv",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2401.14196"
+  },
+  {
+   "title": "SWE-bench",
+   "source": "arXiv",
+   "year": "2023",
+   "url": "https://arxiv.org/abs/2310.06770"
+  },
+  {
+   "title": "verl reinforcement learning framework",
+   "source": "Code repository",
+   "year": "2024",
+   "url": "https://github.com/volcengine/verl"
+  },
+  {
+   "title": "OpenRLHF",
+   "source": "Code repository",
+   "year": "2024",
+   "url": "https://github.com/OpenRLHF/OpenRLHF"
+  },
+  {
+   "title": "Sequence-Level Knowledge Distillation",
+   "source": "arXiv",
+   "year": "2016",
+   "url": "https://arxiv.org/abs/1606.07947"
+  },
+  {
+   "title": "DistilBERT",
+   "source": "arXiv",
+   "year": "2019",
+   "url": "https://arxiv.org/abs/1910.01108"
+  },
+  {
+   "title": "MiniLLM: Knowledge Distillation of Large Language Models",
+   "source": "arXiv",
+   "year": "2023",
+   "url": "https://arxiv.org/abs/2306.08543"
+  },
+  {
+   "title": "On-Policy Distillation of Language Models (GKD)",
+   "source": "arXiv",
+   "year": "2023",
+   "url": "https://arxiv.org/abs/2306.13649"
+  },
+  {
+   "title": "Compact Language Models via Pruning and Knowledge Distillation",
+   "source": "arXiv",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2407.14679"
+  },
+  {
+   "title": "Sheared LLaMA",
+   "source": "arXiv",
+   "year": "2023",
+   "url": "https://arxiv.org/abs/2310.06694"
+  },
+  {
+   "title": "Gemma 2: improving open models at a practical size",
+   "source": "arXiv",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2408.00118"
+  },
+  {
+   "title": "A Survey of On-Policy Distillation for Large Language Models",
+   "source": "arXiv",
+   "year": "2026",
+   "url": "https://arxiv.org/abs/2604.00626"
+  },
+  {
+   "title": "Unmasking On-Policy Distillation",
+   "source": "arXiv",
+   "year": "2026",
+   "url": "https://arxiv.org/abs/2605.10889"
+  },
+  {
+   "title": "Demystifying On-Policy Distillation",
+   "source": "arXiv",
+   "year": "2026",
+   "url": "https://arxiv.org/abs/2610.19145"
+  },
+  {
+   "title": "Efficient Memory Management with PagedAttention",
+   "source": "arXiv",
+   "year": "2023",
+   "url": "https://arxiv.org/abs/2309.06180"
+  },
+  {
+   "title": "Fast Inference via Speculative Decoding",
+   "source": "arXiv",
+   "year": "2022",
+   "url": "https://arxiv.org/abs/2211.17192"
+  },
+  {
+   "title": "Medusa",
+   "source": "arXiv",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2401.10774"
+  },
+  {
+   "title": "EAGLE: speculative sampling",
+   "source": "arXiv",
+   "year": "2024",
+   "url": "https://arxiv.org/abs/2401.15077"
+  },
+  {
+   "title": "GPTQ: accurate post-training quantization",
+   "source": "arXiv",
+   "year": "2022",
+   "url": "https://arxiv.org/abs/2210.17323"
+  },
+  {
+   "title": "AWQ: activation-aware weight quantization",
+   "source": "arXiv",
+   "year": "2023",
+   "url": "https://arxiv.org/abs/2306.00978"
+  },
+  {
+   "title": "SmoothQuant",
+   "source": "arXiv",
+   "year": "2022",
+   "url": "https://arxiv.org/abs/2211.10438"
+  },
+  {
+   "title": "LLM.int8()",
+   "source": "arXiv",
+   "year": "2022",
+   "url": "https://arxiv.org/abs/2208.07339"
+  },
+  {
+   "title": "LoRA: Low-Rank Adaptation",
+   "source": "arXiv",
+   "year": "2021",
+   "url": "https://arxiv.org/abs/2106.09685"
+  },
+  {
+   "title": "QLoRA",
+   "source": "arXiv",
+   "year": "2023",
+   "url": "https://arxiv.org/abs/2305.14314"
+  },
+  {
+   "title": "Measuring Massive Multitask Language Understanding",
+   "source": "arXiv",
+   "year": "2020",
+   "url": "https://arxiv.org/abs/2009.03300"
+  },
+  {
+   "title": "C-Eval",
+   "source": "arXiv",
+   "year": "2023",
+   "url": "https://arxiv.org/abs/2305.08322"
+  },
+  {
+   "title": "CMMLU",
+   "source": "arXiv",
+   "year": "2023",
+   "url": "https://arxiv.org/abs/2306.09212"
+  },
+  {
+   "title": "Evaluating Large Language Models Trained on Code (HumanEval)",
+   "source": "arXiv",
+   "year": "2021",
+   "url": "https://arxiv.org/abs/2107.03374"
+  },
+  {
+   "title": "Training Verifiers to Solve Math Word Problems (GSM8K)",
+   "source": "arXiv",
+   "year": "2021",
+   "url": "https://arxiv.org/abs/2110.14168"
+  },
+  {
+   "title": "Measuring Mathematical Problem Solving (MATH)",
+   "source": "arXiv",
+   "year": "2021",
+   "url": "https://arxiv.org/abs/2103.03874"
+  },
+  {
+   "title": "GPQA: graduate-level Google-proof Q&A",
+   "source": "arXiv",
+   "year": "2023",
+   "url": "https://arxiv.org/abs/2311.12022"
+  },
+  {
+   "title": "MiniMind: train a tiny language model from scratch",
+   "source": "Code repository",
+   "year": "2024",
+   "url": "https://github.com/jingyaogong/minimind"
+  },
+  {
+   "title": "Happy-LLM: building a language model from scratch",
+   "source": "Code repository",
+   "year": "2025",
+   "url": "https://github.com/datawhalechina/happy-llm"
+  },
+  {
+   "title": "So Large LM course notes",
+   "source": "Code repository",
+   "year": "2023",
+   "url": "https://github.com/datawhalechina/so-large-lm"
+  },
+  {
+   "title": "Self-LLM: deploying and fine-tuning open models",
+   "source": "Code repository",
+   "year": "2024",
+   "url": "https://github.com/datawhalechina/self-llm"
+  },
+  {
+   "title": "LLaMA-Factory",
+   "source": "Code repository",
+   "year": "2024",
+   "url": "https://github.com/hiyouga/LLaMA-Factory"
+  },
+  {
+   "title": "Qwen documentation",
+   "source": "Documentation",
+   "year": "2025",
+   "url": "https://qwen.readthedocs.io/"
+  }
+ ],
  "bucksley.ai": [
   {
    "title": "Economic Well-Being of U.S. Households in 2024",
