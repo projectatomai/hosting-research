@@ -1,22 +1,23 @@
 #!/bin/bash
-# Weekly research source monitor (Brad 2026-12-03). Runs from launchd (com.atom.source-watch, Sundays 3 AM)
-# in the Expand checkout /Volumes/Expand/Projects/Atom/source-watch/hosting-research.
-# 1) git pull  2) watch.py hashes every source in tools/research-gen/sources.json  3) when sources changed,
+# Research refresh step (Brad 2026-12-03). The monitoring itself now runs in the cloud: the atom-source-watch
+# Cloudflare Worker (tools/source-watch/worker, cron Sundays 03:00-05:50 UTC) hashes every source and writes
+# changes.json to R2. Run this afterwards from any hosting-research checkout (REPO env, default this one):
+# 1) git pull  2) fetch changes.json from the Worker  3) when sources changed,
 # claude -p re-reads them and updates our own-words summaries (facts only, no copying, no credits, no brands)
 # 4) build.py, revert careers/privacy churn, push to main. Dead links are listed in the log.
 set -u
-BASE=/Volumes/Expand/Projects/Atom/source-watch
-REPO="$BASE/hosting-research"
+REPO="${REPO:-$(cd "$(dirname "$0")/../.." && pwd)}"
+BASE="${SOURCE_WATCH_HOME:-$HOME/.cache/atom-source-watch}"
 LOGS="$BASE/logs"
 export PATH="/opt/homebrew/bin:$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin"
 export TMPDIR="$BASE/tmp"
-mkdir -p "$LOGS" "$TMPDIR" || { echo "$(date) cannot reach Expand" >> "$HOME/Library/Logs/atom-source-watch.log"; exit 1; }
+mkdir -p "$LOGS" "$TMPDIR" || exit 1
 LOG="$LOGS/$(date +%F).log"
 exec >>"$LOG" 2>&1
 echo "== $(date) source-watch start"
 cd "$REPO" || exit 1
 git checkout -q main && git pull -q --ff-only origin main || { echo "git pull failed"; exit 1; }
-python3 tools/source-watch/watch.py || { echo "watch.py failed"; exit 1; }
+curl -fsS https://atom-source-watch.braddunlap.workers.dev/changes.json -o tools/source-watch/changes.json || { echo "could not fetch changes.json"; exit 1; }
 
 python3 - <<'PY'
 import json
