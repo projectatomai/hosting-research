@@ -64,7 +64,7 @@ ORG = '''
 '''
 
 # ---------------- Home ----------------
-write("index.html", head("/", "Paywell | Fair pay you can see", "Paywell pays team members a guaranteed wage plus daily Bitcoin bonuses shown in dollars, and lets customers thank great service with a rating instead of a tip.", ORG) + f'''<div class="wrap">
+write("index.html", head("/", "Paywell | Fair pay you can see", "Paywell pays team members a guaranteed wage plus daily Bitcoin bonuses shown in dollars, and lets customers thank great service with a rating instead of a tip.", ORG + '<link rel="stylesheet" href="/assets/money-live.v1.css">\n<script defer src="/assets/money-live.v1.js"></script>\n') + f'''<div class="wrap">
 <section class="hero">
 <div>
 <p class="status">Open now in test mode. Test coins only, no real money moves.</p>
@@ -153,6 +153,13 @@ write("index.html", head("/", "Paywell | Fair pay you can see", "Paywell pays te
 <p class="sub">Every company that pays through Paywell follows the same promise: part-time roles paid by the hour, as much or as little as each person wants up to 39 hours a week, days off whenever they want, a guaranteed wage, daily performance bonuses, paid out automatically funded by the company, and no tips asked for or accepted. Customers never see a tip prompt.</p>
 <p><a class="btn o" href="/fair-pay/">Read the fair pay policy</a></p>
 </div>
+</div></section>
+
+<section class="sec" id="money"><div class="wrap">
+<p class="eyebrow">Live</p>
+<h2>The dollar, the debt and Bitcoin, right now.</h2>
+<p class="sub">Your bonus is paid in Bitcoin. Here is why that matters: the U.S. debt, ticking up live, next to the Bitcoin price and what a dollar still buys.</p>
+<div data-money-live style="--ml-accent:#e0a526;--ml-up:#c2410c"></div>
 </div></section>
 
 <section class="sec"><div class="wrap">
@@ -484,6 +491,8 @@ write("app/index.html", head("/app/", "Team app | Paywell", "The Paywell team ap
 
 # ---------------- Open code ----------------
 import shutil
+for _f in ("money-live.v1.js", "money-live.v1.css"):
+    shutil.copyfile(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "money-live", _f), os.path.join(ROOT, "assets", _f))
 SRC = [
  ("domain-sites/functions/paywell-app.js", "paywell-app.js", "Team app server: BioLock sign‑up and sign‑in (WebAuthn checked on our server), teams, setup links, daily check-ins, scores, daily bonus math, chat, rating links, and the test-network Bitcoin proxy."),
  ("domain-sites/functions/paywell-api.js", "paywell-api.js", "Customer rating links (signed, one use, 14 days) and the wallet vault that stores a BioLock-locked backup we cannot open."),
