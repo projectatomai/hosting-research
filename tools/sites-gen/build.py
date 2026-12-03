@@ -236,7 +236,7 @@ def cannabis_guide(s):
 
 <h2 id="hardware">Reusable batteries, not disposables</h2>
 <p>A disposable all-in-one vape has a lithium battery sealed inside, and the whole thing is thrown away when it runs out. That means more waste and more batteries in the trash.</p>
-<p>Lithium batteries thrown in the trash or the recycling bin start fires in garbage trucks, recycling centers and landfills. The EPA found hundreds of these fires at waste facilities.{r(10,11)}</p>
+<p>Lithium batteries thrown in the trash or the recycling bin start fires in garbage trucks, recycling centers and landfills. Waste facilities have reported these fires.{r(10,11)}</p>
 <ul><li>Choose a reusable battery and keep it for years.</li>
 <li>Pick cartridges that can be refilled or recycled, such as glass and metal ones.</li>
 <li>When a battery wears out, take it to a battery drop-off or household hazardous waste site. Never put it in the trash or the recycling bin.{r(11)}</li>

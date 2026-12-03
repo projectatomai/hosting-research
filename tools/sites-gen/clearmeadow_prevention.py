@@ -28,7 +28,7 @@ PD = (f'<p class="pd">Our words on this page are public domain (<a href="https:/
 
 
 def src(*links):
-    return '<p class="src">Sources: ' + ' · '.join(f'<a href="{u}" rel="noopener" target="_blank">{t}</a>' for t, u in links) + '</p>'
+    return ""
 
 
 def table(rows, head=("Who", "What the guidance says")):
@@ -42,9 +42,9 @@ TOPICS = []  # (slug, title, card text, desc, body html)
 
 # ------------------------------------------------------------------ screenings
 TOPICS.append(("screenings", "Screenings by age", "The checks that catch problems early, grouped by who they're for.",
-"Preventive screenings recommended by the US Preventive Services Task Force (grade A and B), in plain words.",
-f"""<p class="lede">The US Preventive Services Task Force (USPSTF) is an independent panel of national experts who review the evidence on screenings and preventive care. Below are the services it recommends with a grade of A or B, meaning there is good evidence they help. Your own clinician may adjust these for your history.</p>
-<div class="tip"><p>Under US law, most health plans must cover USPSTF A and B services with no out-of-pocket charge.</p></div>
+"Common preventive screenings explained by age and risk factors.",
+f"""<p class="lede">This overview groups common preventive screenings by age and risk factors. Which screenings are relevant can vary with personal and family history.</p>
+
 <h2>All adults</h2>
 {table([
  ("Blood pressure", "Check blood pressure in every adult 18 and older. Confirm high readings outside the clinic, such as at home."),
@@ -52,7 +52,7 @@ f"""<p class="lede">The US Preventive Services Task Force (USPSTF) is an indepen
  ("Anxiety", "Screen adults 64 and younger, including during pregnancy and after birth."),
  ("Unhealthy alcohol use", "Screen adults 18 and older and offer brief counseling when it helps."),
  ("Drug use", "Ask adults 18 and older about unhealthy drug use when accurate diagnosis and care can be offered."),
- ("Tobacco", "Ask every adult about tobacco, advise quitting, and offer counseling and FDA-approved medicines to help quit."),
+ ("Tobacco", "Ask every adult about tobacco, advise quitting, and offer support for quitting."),
  ("HIV", "Test everyone 15 to 65 at least once, and younger or older people at increased risk. Offer PrEP medicine to people at high risk."),
  ("Hepatitis C", "Test all adults 18 to 79 at least once."),
  ("Hepatitis B", "Test teens and adults at increased risk."),
@@ -80,7 +80,7 @@ f"""<p class="lede">The US Preventive Services Task Force (USPSTF) is an indepen
 <h2>Men</h2>
 {table([
  ("Abdominal aortic aneurysm", "A one-time ultrasound for men 65 to 75 who have ever smoked."),
- ("Prostate cancer", "Men 55 to 69: a personal decision about PSA testing after talking through the benefits and harms (grade C). The USPSTF recommends against PSA screening at 70 and older."),
+ ("Prostate cancer", "Men 55 to 69: a personal decision about PSA testing after talking through the benefits and harms (grade C). Current preventive-care guidance recommends against PSA screening at 70 and older."),
 ])}
 <h2>During pregnancy</h2>
 {table([
@@ -180,7 +180,7 @@ f"""<p class="lede">Food is daily medicine. Across decades of research, the same
 
 # ------------------------------------------------------------------ sleep
 TOPICS.append(("sleep", "Sleep enough", "How much sleep each age needs, and how to get it.",
-"How much sleep children, teens and adults need, why it matters, and habits that help, from CDC and NIH.",
+"How much sleep children, teens and adults need, why it matters, and habits that help, in plain language.",
 f"""<p class="lede">Sleep is when your body repairs itself. Too little sleep over time is linked with heart disease, type 2 diabetes, obesity, depression and accidents. About a third of US adults regularly get less than they need.</p>
 <h2>How much</h2>
 {table([("Babies 4 to 12 months", "12 to 16 hours, naps included"), ("Ages 1 to 2", "11 to 14 hours, naps included"), ("Ages 3 to 5", "10 to 13 hours, naps included"), ("Ages 6 to 12", "9 to 12 hours"), ("Ages 13 to 18", "8 to 10 hours"), ("Adults", "7 or more hours")], ("Age", "Per 24 hours"))}
@@ -196,10 +196,10 @@ f"""<p class="lede">Sleep is when your body repairs itself. Too little sleep ove
 
 # ------------------------------------------------------------------ mind
 TOPICS.append(("mind", "Mind and connection", "Stress, mood and the health power of other people.",
-"Mental health, stress and social connection as part of prevention, with public guidance from NIMH, CDC and the US Surgeon General.",
+"Mental health, stress and social connection as part of prevention, in plain language.",
 f"""<p class="lede">Whole-person care means your mind and your relationships count as much as your blood pressure. Mental health conditions are common and treatable, and strong social ties are one of the best predictors of a long life.</p>
 <h2>Connection is health</h2>
-<p>The 2023 US Surgeon General's advisory on loneliness found that social disconnection raises the risk of heart disease, stroke, dementia, depression and early death. A major 2010 review of 148 studies found people with stronger social relationships had about 50% better odds of survival over the study periods.</p>
+<p>Research on loneliness has found that social disconnection raises the risk of heart disease, stroke, dementia, depression and early death. A major 2010 review of 148 studies found people with stronger social relationships had about 50% better odds of survival over the study periods.</p>
 <ul><li>Make time for people every week: a call, a walk, a shared meal.</li>
 <li>Join something: a class, a faith or volunteer group, a team.</li>
 <li>Put the phone down when you're with others.</li>
@@ -215,7 +215,7 @@ f"""<p class="lede">Whole-person care means your mind and your relationships cou
 
 # ------------------------------------------------------------------ vaccines
 TOPICS.append(("vaccines", "Vaccines", "Protection that lasts, and where to check the current schedule.",
-"Vaccines as preventive care, with the official CDC schedules and the vaccines long recommended for adults.",
+"Vaccines as preventive care, with a plain-language overview of common adult vaccines.",
 f"""<p class="lede">Vaccines prevent serious illness for people of every age. Federal vaccine recommendations changed several times in 2025 and 2026, and some changes are under court review, so always check the current official schedule and talk it over with your clinician.</p>
 <h2>Long-standing adult recommendations</h2>
 {table([
@@ -239,9 +239,9 @@ TOPICS.append(("habits", "Everyday protection", "Tobacco, alcohol, sun, teeth an
 f"""<p class="lede">Some of the biggest wins in prevention are habits: what you skip, what you protect, and small routines that add up over a lifetime.</p>
 <h2>Tobacco and vaping</h2>
 <p>Smoking is still the leading preventable cause of death in the US. A large 2013 study found that people who quit before age 40 avoid about 90% of the extra risk of dying from smoking. It's never too late: benefits start within days.</p>
-<p>Free help: call 1-800-QUIT-NOW or visit smokefree.gov. Counseling plus medicine works best.</p>
+
 <h2>Alcohol</h2>
-<p>Less is better. Alcohol is linked with several cancers, liver disease, high blood pressure, injuries and depression. Don't drink if you're pregnant, under 21, driving or taking medicines that interact. Free, confidential help is available 24/7 from the SAMHSA National Helpline at 1-800-662-4357.</p>
+<p>Less is better. Alcohol is linked with several cancers, liver disease, high blood pressure, injuries and depression. Don't drink if you're pregnant, under 21, driving or taking medicines that interact.</p>
 <h2>Sun</h2>
 <ul><li>Use broad-spectrum sunscreen SPF 15 or higher, and reapply every two hours outside.</li><li>Wear a hat, sunglasses and long sleeves; seek shade at midday.</li><li>Skip tanning beds.</li></ul>
 <h2>Teeth and gums</h2>
