@@ -4,6 +4,7 @@
 import { clearwakeFetch } from './clearwake-fetch.js';
 import { paywellApi } from './paywell-api.js';
 import { tradenookApi } from './tradenook-api.ts';
+import { faithwellApi } from './faithwell-api.js';
 import { NO_ORPHANS } from './_no-orphans.js';
 
 // Branch previews (<branch>.atom-domain-sites.pages.dev) for sites whose domain isn't attached yet.
@@ -118,6 +119,8 @@ async function route({ request, env, next }) {
     headers.set('cache-control', up.ok ? 'public, max-age=86400' : 'no-store');
     return new Response(up.body, { status: up.status, headers });
   }
+  // Faithwell groups: anyone posts, votes rank them, 3 downvotes remove one (D1 binding FAITHWELL_DB).
+  if (host === 'faithwell.ai' && url.pathname.startsWith('/api/groups')) return faithwellApi(request, env, url);
   // Faithwell daily sermons: video, audio, posters and captions are stored in our media bucket.
   if (host === 'faithwell.ai' && /^\/media\/sermons\/\d{4}-\d{2}-\d{2}\/[A-Za-z0-9._-]+$/.test(url.pathname)) {
     if (request.method !== 'GET' && request.method !== 'HEAD') return new Response(null, { status: 405 });

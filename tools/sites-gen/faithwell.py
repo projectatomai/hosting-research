@@ -23,7 +23,7 @@ ICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width
 S = dict(domain=DOMAIN, name=NAME, icon=ICON,
     c=dict(bg="#fbf7f0", fg="#2a1d12", mut="#6b5a4a", card="#ffffff", line="#ecdfcd", a="#8a4f1d", aT="#ffffff", soft="#f4e9d9",
            dbg="#17110b", dfg="#f4ece2", dmut="#bba996", dcard="#211910", dline="#3a2c1d", da="#f0b56a", daT="#17110b", dsoft="#2a2015"),
-    nav=[("/sermons/", "Daily sermon"), ("/prayer-groups/", "Prayer groups"), ("/teachings/", "Teachings"), ("/giving/", "Giving"), ("/your-church/", "Your church")],
+    nav=[("/sermons/", "Daily sermon"), ("/groups/", "Groups"), ("/teachings/", "Teachings"), ("/giving/", "Giving"), ("/your-church/", "Your church")],
     desc="Church wherever you are. A new 15-minute sermon every day, a simple guide to starting your own prayer group, and giving that goes straight to the work.")
 
 EXTRA_CSS = """<style>
@@ -45,6 +45,14 @@ EXTRA_CSS = """<style>
 footer{justify-content:center}
 .start{border:2px solid currentColor;border-radius:24px;padding:28px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
 .start h2{margin:0 0 8px;font-size:clamp(24px,3.4vw,34px)}.start p{margin:0;font-size:18px;max-width:720px}
+.fw-in{display:block;width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--fg);margin-top:6px;box-sizing:border-box}
+.fw-form{display:grid;gap:14px;max-width:620px}.fw-form label{font-weight:600}.hp{position:absolute;left:-9999px}
+#add-msg{margin-left:12px;color:var(--mut)}
+.grps{display:grid;gap:12px}.grp{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;flex-wrap:wrap}
+.grp h3{margin:0 0 4px;font-size:20px}.grp p{margin:0;color:var(--mut)}.grp .grp-when{color:var(--fg);font-weight:600}.grp .grp-about{margin-top:6px}
+.grp-votes{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.vote{font:inherit;min-height:44px;min-width:64px;border-radius:999px;border:1.5px solid var(--line);background:var(--soft);color:var(--fg);cursor:pointer;font-weight:700}
+.vote:disabled{opacity:.6}.vote-note{font-size:14px;color:var(--mut)}
+p.empty{color:var(--mut)}
 </style>"""
 
 FOOT = (f'<footer><nav class="ft-min" aria-label="Footer"><a href="/research/">Research</a><span aria-hidden="true">·</span>'
@@ -106,7 +114,7 @@ def home():
 <div class="visitor-welcome" data-visitor-odometer data-visitor-site="{SITE_ID}"></div>
 <h1>Church, wherever you are.</h1>
 <p class="lede">A new 15-minute sermon every day. A simple way to pray together with the people around you. Giving that goes straight to the work. No building, no drive, no collection plate.</p>
-<div class="btns"><a class="btn" href="/sermons/">Today’s sermon</a><a class="btn ghost" href="/prayer-groups/">Start a prayer group</a></div></div></section>
+<div class="btns"><a class="btn" href="/sermons/">Today’s sermon</a><a class="btn ghost" href="/groups/">Find a group</a></div></div></section>
 <section class="sec"><h2>Today’s sermon</h2><p class="sub">Every morning: one passage of the Bible, explained plainly, with a short prayer at the end. Watch or listen anywhere.</p>
 {today}</section>
 <section class="sec"><h2>For anyone far from a church</h2><p class="sub">If the nearest church is a long drive away, you don’t need to make it. Worship at home, on the porch or on the tractor, then pray with your neighbors. That is all the early church had.</p>
@@ -149,7 +157,7 @@ def sermons_page():
 def groups():
     steps = [
         ("Find two or three people", "A spouse, a neighbor, a friend from work, a family down the road. Two or three is enough to start. Keep it small: 3 to 12 people."),
-        ("Pick a time and a place", "Same time every week works best. A kitchen table, a porch, a back room at the feed store or a video call for people far apart. Free and close by."),
+        ("Pick a time and a place", "Same time every week works best. A park picnic table, a porch, a kitchen, a library room or a video call for people far apart. Free and close by. You don’t need anyone’s permission."),
         ("Keep a simple order", "Welcome and catch up. Read one short passage (today’s sermon passage works well). Share what stood out. Share needs. Pray for each other. Close with the Lord’s Prayer. About an hour."),
         ("Take turns leading", "Nobody is the boss and nobody is paid. Each week a different person reads, keeps time and opens the prayer. Anyone can lead."),
         ("Care for each other", "Bring a meal when someone is sick. Give a ride. Help with a roof or a field. A prayer group is people who show up for each other all week."),
@@ -159,7 +167,7 @@ def groups():
     st = "".join(f'<div class="step"><h3>{esc(a)}</h3><p>{esc(b)}</p></div>' for a, b in steps)
     body = f"""<section class="hero" style="grid-template-columns:1fr"><div><span class="eyebrow">Prayer groups</span><h1 class="sm">Start your own prayer group</h1>
 <p class="lede">You don’t need a pastor, a building or permission. A few people who meet to read the Bible and pray for each other is a church in the oldest sense. Here is how to start one and keep it going on its own.</p></div></section>
-<section class="sec"><div class="steps">{st}</div></section>
+<section class="sec"><div class="steps">{st}</div><p style="margin-top:24px"><a class="btn" href="/groups/#add">List your group</a> <a class="btn ghost" href="/groups/">Find a group near you</a></p></section>
 <section class="sec split"><div><h2>How the first Christians did it</h2><p>The first churches met in homes. They read the Scriptures, shared meals, prayed and took care of anyone in need. They organized themselves, and the faith spread one small group at a time.</p></div>
 <div>{verse("Day by day, continuing steadfastly with one accord in the temple, and breaking bread at home, they took their food with gladness and singleness of heart.", "Acts 2:46")}</div></section>
 <section class="sec prose"><h2>Good habits for a healthy group</h2>
@@ -421,6 +429,38 @@ def love_page():
           "/love-for-all/", "Love one another, with no exceptions: LGBTQ and trans people are God’s children and fully welcome here.")
 
 
+GROUPS_JS = open(os.path.join(HERE, "faithwell_groups.js")).read()
+
+
+def groups_page():
+    body = f"""<section class="hero" style="grid-template-columns:1fr"><div><span class="eyebrow">Groups</span><h1 class="sm">Faithwell groups near you</h1>
+<p class="lede">Find a group that meets near you, or start your own. You don’t need anyone’s permission, and you don’t need a building. A park bench, a porch or a picnic table is enough.</p>
+<div class="btns"><a class="btn" href="#add">Add your group</a><a class="btn ghost" href="/prayer-groups/">How to start a group</a></div></div></section>
+<section class="sec"><h2>Find a group</h2><p class="sub">Anyone can list a group, and it goes up right away. Vote groups up when they are good and down when something is wrong. A group with 3 downvotes comes off the list.</p>
+<input id="find" type="search" placeholder="Search by town, place or day" aria-label="Search groups" class="fw-in" style="max-width:520px;margin:0 0 20px">
+<div id="groups" class="grps" aria-live="polite"><p class="empty">Loading groups…</p></div></section>
+<section class="sec" id="add"><h2>Add your group</h2><p class="sub">Say where and when you meet so people can find you. Please don’t include links, emails or phone numbers. Meet in a public place the first time.</p>
+<form id="add-group" class="fw-form" autocomplete="off">
+<label>Group name<input name="name" required maxlength="80" class="fw-in" placeholder="Riverside Faithwell Group"></label>
+<label>Town or area<input name="area" required maxlength="80" class="fw-in" placeholder="Tillman, Iowa"></label>
+<label>Where you meet<input name="place" required maxlength="140" class="fw-in" placeholder="Picnic shelter at Riverside Park"></label>
+<label>When you meet<input name="meets" required maxlength="100" class="fw-in" placeholder="Sundays at 10 AM"></label>
+<label>About your group (optional)<textarea name="about" maxlength="500" rows="3" class="fw-in" placeholder="Bible reading, prayer and coffee. Everyone welcome, kids too."></textarea></label>
+<label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<button class="btn" type="submit">Add group</button> <span id="add-msg" role="status"></span>
+</form></section>
+<section class="sec prose"><h2>Where to meet</h2>
+<p>You can meet almost anywhere people are welcome to gather. Some good places:</p>
+<ul class="ticks" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><li>Public parks, picnic shelters and town squares</li><li>Beaches, lakeshores and riverbanks</li><li>Trails and campgrounds</li><li>Library meeting rooms and community centers, which are often free</li><li>Someone’s home, porch or yard</li><li>A coffee shop or diner table, if you buy something</li><li>A video call, for people who are far apart</li></ul>
+<p>Small groups meeting in a public park almost never need a permit. If you grow large, want to reserve a shelter or use amplified sound, check with your town or park office first. Leave every place cleaner than you found it.</p>
+<h2>Staying safe</h2>
+<p>Meet new people in public places first. Never share money, passwords or private details with someone from a listing. Keep two adults with children at all times. If a listing looks wrong, downvote it.</p></section>"""
+    out = pg(f"Groups | {NAME}", "Find a Faithwell group near you or start your own. Meet anywhere: parks, porches, public places. No permission needed.", body, "/groups/")
+    out = out.replace("</body>", '<script src="/groups/groups.js" defer></script></body>', 1)
+    write(os.path.join(OUT, "groups", "index.html"), out)
+    write(os.path.join(OUT, "groups", "groups.js"), GROUPS_JS)
+
+
 def teachings():
     items = [("/love-for-all/", "Love for everyone", "LGBTQ and trans people are God’s children, made in His image, and fully welcome here."),
              ("/conservation/", "Conservation in everything", "Waste nothing. Care for water, energy, land, soil and wild places."),
@@ -532,5 +572,5 @@ def assets():
 
 
 if __name__ == "__main__":
-    assets(); home(); sermons_page(); groups(); giving(); your_church(); conservation(); animals(); body_page(); question_page(); love_page(); teachings(); stand(); start(); research(); privacy()
+    assets(); home(); sermons_page(); groups(); groups_page(); giving(); your_church(); conservation(); animals(); body_page(); question_page(); love_page(); teachings(); stand(); start(); research(); privacy()
     print("built", OUT)
