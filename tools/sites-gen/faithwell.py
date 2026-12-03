@@ -123,6 +123,7 @@ MANTRA = [
     ("Question everything,", "including what you were taught and how you read your holy book."),
     ("Listen to your body.", "It tells you what it needs."),
     ("The church is people, not a building.", "Gather anywhere. No one’s permission needed."),
+    ("Value life, and respect choice.", "People decide for themselves and live with the consequences. Help them choose well with birth control and honest teaching from an early age."),
     ("Possessions are a lie.", "Things never fill the heart and you can’t take them with you. Your worth is not what you own."),
     ("Never hoard wealth or possessions.", "Keep what you need and share the rest."),
     ("Give away what you don’t need.", "Give the things you own but don’t need to the poor, as much as you can."),
@@ -477,6 +478,29 @@ def fear_page():
           "/fear/", "Look inside, name what you are truly afraid of, ask whether that fear is rational, and pressure-test your first answer, because it is usually wrong.")
 
 
+def choice_page():
+    teach("Life and choice", "Life and choice",
+          "We value every life, and we are fully pro-choice. Each person decides what happens with their own body and their own life, and lives with the consequences of those choices. We hope people choose well, and that is why we teach birth control, awareness and honest sexual health education from an early age.",
+          [("I have set before you life and death, the blessing and the curse. Therefore choose life, that you may live, you and your descendants.", "Deuteronomy 30:19"),
+           ("For you, brothers, were called for freedom. Only don’t use your freedom for gain to the flesh, but through love be servants to one another.", "Galatians 5:13")],
+          [("Pro-life and pro-choice", "These are not opposites for us.", [
+              ("We value life.", "Every person is precious to God."),
+              ("We trust people to choose.", "Decisions about pregnancy belong to the person who is pregnant, not to a church, a crowd or anyone else."),
+              ("Choices have consequences.", "Each of us lives with the results of what we choose, and we learn from them (Galatians 6:7)."),
+              ("No shame, no judgment.", "Whatever someone has chosen, they are welcome here and loved.")]),
+           ("Help people choose well", "The best way to honor life is to help people make good choices before they ever face a hard one.", [
+              ("Birth control.", "We encourage it. Learn the options, how well each works, and talk with a health worker you trust."),
+              ("Awareness.", "Know your body, your cycle and how pregnancy happens."),
+              ("Protection.", "Use protection to prevent infections as well as pregnancy."),
+              ("Talk openly.", "Partners should talk about birth control and plans before sex, not after.")]),
+           ("Teach early, at every age", "Children are safer when they know the truth. Start as early as possible, in words that fit each age.", [
+              ("Little children:", "the real names for body parts, that their body belongs to them, and that they can always tell a trusted adult if anything feels wrong."),
+              ("Older children:", "how bodies change, how babies are made, and kindness and respect for everyone."),
+              ("Teens:", "consent, healthy relationships, birth control, protection and where to get honest help."),
+              ("Parents first.", "Have these talks at home, often and without embarrassment. Questions are always welcome.")])],
+          "/choice/", "We value life and we are fully pro-choice: people decide and live with the consequences. We encourage birth control, awareness and sexual health education from an early age.")
+
+
 def love_page():
     teach("Love for everyone", "Love for everyone",
           "Jesus gave us one commandment above the rest: love one another as He loved us. That means everyone, with no exceptions. Gay, lesbian, bisexual, transgender and queer people are God’s children, made in His image, and fully welcome here, just as they are.",
@@ -661,6 +685,7 @@ def teachings():
              ("/animals/", "How we treat animals", "Pets, farm animals, working animals and wildlife: what they need from us."),
              ("/body/", "Listen to your body", "Body odor is a natural signal. Wash when your body tells you to, and always wash your hands."),
              ("/question-everything/", "Question everything", "Test what you were taught, including how you read your holy book."),
+             ("/choice/", "Life and choice", "We value life and we are fully pro-choice. We encourage birth control and early, honest sex education."),
              ("/fear/", "Face your fears", "Name what you are truly afraid of, ask if it is rational, and don’t trust your first answer."),
              ("/your-church/", "Is your church good for you?", "Signs of a good church, and when it is time to leave."),
              ("/giving/", "Give to God’s work", "Why we recommend giving straight to vetted, volunteer-run causes."),
@@ -771,5 +796,5 @@ def assets():
 
 
 if __name__ == "__main__":
-    assets(); home(); sermons_page(); groups(); groups_page(); unlock_page(); giving(); your_church(); conservation(); animals(); body_page(); question_page(); love_page(); fear_page(); sins_page(); money_page(); teachings(); stand(); start(); research(); privacy()
+    assets(); home(); sermons_page(); groups(); groups_page(); unlock_page(); giving(); your_church(); conservation(); animals(); body_page(); question_page(); love_page(); fear_page(); choice_page(); sins_page(); money_page(); teachings(); stand(); start(); research(); privacy()
     print("built", OUT)
