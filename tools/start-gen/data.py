@@ -140,11 +140,11 @@ G('rollwell.ai', name='Rollwell', kind='place',
   first='Build one test car on the open platform and test it on a closed track before anyone drives it on the road.')
 
 G('roofwell.ai', name='Roofwell', kind='place',
-  place='Start in a town with lots of roofs and hard weather. A yard with room for trucks and materials is enough.',
-  rules=['Roofing contractor license where you work', 'Electrical license for solar and batteries', 'Permits and inspections for every roof', 'Liability and workers\' compensation insurance'],
-  equip=['Work trucks and trailers', 'Fall protection for every roofer, every day', 'Roofing tools and a dump trailer', 'Inspection drones and moisture meters'],
-  make='Our own crews build every roof. In the hottest months, nobody goes on a roof: the same team sells, plans and trains.',
-  first='Start with repairs and a few new roofs. Add solar and batteries once your team is licensed for them.')
+  place='Start in a sunny town with hard weather. A yard with room for trucks, solar shingles and battery arrays is enough.',
+  rules=['Roofing contractor license where you work', 'Electrical contractor license for solar and batteries', 'Building and electrical permits and inspections for every roof', 'The utility\'s rules for connecting solar to the grid', 'Liability and workers\' compensation insurance'],
+  equip=['Work trucks and trailers', 'Fall protection for every installer, every day', 'Roofing and electrical tools and a dump trailer', 'Solar and battery test meters'],
+  make='We install one thing: solar roofs, the whole roof system plus a battery array. We only repair roofs we installed. In the hottest months, nobody goes on a roof: the same team sells, plans and trains.',
+  first='Get licensed for both roofing and electrical work first, then install one solar roof and pass every inspection before you book the next.')
 
 G('rootwardgardens.ai', name='Rootward Gardens', kind='place',
   place='Start on a lot with room for a garden center, greenhouses and parking, in a town where people love their yards.',
