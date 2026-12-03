@@ -127,6 +127,7 @@ MANTRA = [
     ("Give away what you don’t need.", "Give the things you own but don’t need to the poor, as much as you can."),
     ("Give to the work, not to overhead.", "Give straight to people in need, never to keep up a building."),
     ("A church should give only good.", "No politics, no money pressure, no fear or shame."),
+    ("Step away from money’s grip.", "Own less, owe nothing, keep simple books. We prefer Bitcoin to the debt-backed dollar."),
     ("Remember the seven deadly sins:", "pride, greed, lust, envy, gluttony, wrath and sloth. Practice humility, generosity, self-control, gratitude, moderation, patience and diligence."),
     ("Never party politics. Never asking for money.", ""),
 ]
@@ -540,8 +541,78 @@ def sins_page():
           "/seven-deadly-sins/", "A reminder of the seven deadly sins (pride, greed, lust, envy, gluttony, wrath and sloth) and the virtue that heals each one.")
 
 
+MONEY_FLOW = """<div class="diagram" role="img" aria-label="Diagram: where new dollars come from. Banks and the Federal Reserve create new dollars when they lend. Every new dollar is matched by a debt that must be paid back with interest, which leads to more borrowing. The dollar is not backed by gold since 1971, only by trust and law.">
+<svg viewBox="0 0 900 360" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="17">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--a)"/></marker></defs>
+<g fill="var(--card)" stroke="var(--line)" stroke-width="2">
+<rect x="20" y="30" width="240" height="96" rx="18"/><rect x="330" y="30" width="240" height="96" rx="18"/><rect x="640" y="30" width="240" height="96" rx="18"/>
+<rect x="330" y="220" width="240" height="96" rx="18"/></g>
+<g fill="var(--fg)" text-anchor="middle" font-weight="700">
+<text x="140" y="70">Someone borrows</text><text x="450" y="70">A bank lends</text><text x="760" y="70">New dollars appear</text><text x="450" y="260">Debt + interest</text></g>
+<g fill="var(--mut)" text-anchor="middle" font-size="15">
+<text x="140" y="98">a person, a company</text><text x="140" y="116">or the government</text>
+<text x="450" y="98">the Federal Reserve</text><text x="450" y="116">stands behind the banks</text>
+<text x="760" y="98">typed into an account,</text><text x="760" y="116">not dug out of the ground</text>
+<text x="450" y="288">must be paid back, so</text><text x="450" y="306">more borrowing follows</text></g>
+<g stroke="var(--a)" stroke-width="3" fill="none" marker-end="url(#ar)">
+<path d="M262 78H326"/><path d="M572 78H636"/><path d="M760 130C760 200 680 268 576 268"/><path d="M326 268C220 268 140 210 140 130"/></g>
+<text x="450" y="352" text-anchor="middle" fill="var(--mut)" font-size="14">Since 1971 the dollar can’t be traded for gold. Its value rests on trust, law and debt.</text>
+</svg></div>"""
+
+MONEY_SUPPLY = """<div class="diagram" role="img" aria-label="Illustration, not to scale: the number of dollars keeps growing without a limit, while the number of bitcoin can never pass 21 million.">
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="16">
+<g stroke="var(--line)" stroke-width="2"><path d="M70 250H870"/><path d="M70 30V250"/></g>
+<path d="M70 240C300 230 500 200 620 140S800 50 860 30" fill="none" stroke="var(--a)" stroke-width="4"/>
+<path d="M70 240C160 170 260 120 400 100S700 90 860 90" fill="none" stroke="var(--fg)" stroke-width="4" stroke-dasharray="10 7"/>
+<path d="M70 90H860" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="3 6"/>
+<text x="640" y="125" fill="var(--a)" font-weight="700">Dollars: no limit</text>
+<text x="420" y="80" fill="var(--fg)" font-weight="700">Bitcoin: never more than 21 million</text>
+<text x="70" y="280" fill="var(--mut)" font-size="14">Time →</text>
+<text x="860" y="280" fill="var(--mut)" font-size="14" text-anchor="end">Illustration, not to scale</text>
+</svg></div>"""
+
+
+def money_page():
+    def ul(items):
+        return '<ul class="ticks" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">' + "".join(f"<li><b>{esc(a)}</b> {esc(b)}</li>" for a, b in items) + "</ul>"
+    body = f"""<section class="hero" style="grid-template-columns:1fr"><div><span class="eyebrow">Money</span><h1 class="sm">Money, and stepping away from its grip</h1>
+<p class="lede">Jesus said no one can serve two masters. Much of modern life pushes us to buy more, borrow more and chase more. Our faith asks us to step away from that, slowly and gently: own less, owe nothing, give more, and keep money in its place. This is our faith’s view, not financial advice.</p></div></section>
+<section class="sec">{verse("No one can serve two masters, for either he will hate the one and love the other; or else he will be devoted to one and despise the other. You can’t serve both God and Mammon.", "Matthew 6:24")}
+{verse("The rich rule over the poor. The borrower is servant to the lender.", "Proverbs 22:7")}</section>
+<section class="sec"><h2>What a dollar really is</h2><p class="sub">A dollar is an idea we all agree on. It isn’t backed by gold or silver anymore. It is worth something because people trust it, the law requires it for taxes and debts, and everyone else accepts it. Most new dollars are created as loans, so the whole system runs on debt.</p>
+{MONEY_FLOW}
+<p class="sub" style="margin-top:24px">Because more dollars keep being made, each one slowly buys less. A dollar from 1970 buys only about an eighth as much today.</p></section>
+<section class="sec"><h2>Why we prefer Bitcoin</h2><p class="sub">Bitcoin is money that no bank or country controls. There will never be more than 21 million bitcoin, so no one can print more of it. You can hold it yourself, and send it to anyone in the world without asking permission.</p>
+{MONEY_SUPPLY}
+<div class="notice" style="margin-top:24px"><b>Be careful.</b> Bitcoin’s price swings wildly. It has fallen by more than 70% more than once and could fall again. Only put in what you can afford to lose. Learn before you buy. Never share your secret recovery words with anyone. Nobody from Faithwell will ever ask you for money or bitcoin.</div></section>
+<section class="sec"><h2>Stepping away, slowly</h2><p class="sub">No big leaps. Small, steady steps.</p>
+{ul([("Buy less.", "Before you buy, ask whether you need it. Repair, borrow and share instead."),
+     ("Get out of debt.", "Pay off the highest-interest debt first. Avoid credit card balances and buy-now-pay-later."),
+     ("Keep a cushion.", "Save enough to cover a few months of needs before anything else."),
+     ("Never hoard.", "Keep what you need and give away what you don’t."),
+     ("Try Bitcoin in small amounts,", "if you choose to: a little at a time, after you understand it, and keep it in a wallet you control."),
+     ("Pay your taxes.", "In the United States, buying, selling and spending bitcoin can be taxable. Keep records.")])}</section>
+<section class="sec"><h2>The stock market</h2><p class="sub">Stocks rise and fall, sometimes hard. In 2008 the market lost about half its value, and in early 2020 it fell about a third in a few weeks. Over long stretches U.S. stocks have grown on average, but there is never a guarantee, and money you need soon can be caught in a fall.</p>
+{ul([("Know what you own.", "Owning stock means owning part of companies chasing profit. Ask whether they help or harm people, animals and the earth."),
+     ("Consider stepping away", "from companies that go against your faith, or from the market altogether, slowly and with care."),
+     ("Watch the costs.", "Selling can mean taxes and fees. Check before you move money, especially in retirement accounts."),
+     ("Don’t chase.", "Getting rich quick is how people lose the most. Steady and simple is better.")])}</section>
+<section class="sec"><h2>Keep simple books</h2><p class="sub">You can’t steward what you don’t see. A notebook or a simple spreadsheet is enough.</p>
+<div class="steps">
+<div class="step"><h3>Write down every dollar</h3><p>Everything that comes in and everything that goes out, the day it happens.</p></div>
+<div class="step"><h3>Sort it</h3><p>Three columns: needs, wants and giving.</p></div>
+<div class="step"><h3>Total it monthly</h3><p>See where it went. Cut one want each month and move it to giving or debt.</p></div>
+<div class="step"><h3>Track what you owe</h3><p>List every debt with its interest rate, and watch the total shrink.</p></div>
+<div class="step"><h3>Log your bitcoin</h3><p>The date, the amount and the price for every buy, sell and spend.</p></div>
+</div></section>
+<section class="sec">{verse("Don’t lay up treasures for yourselves on the earth, where moth and rust consume, and where thieves break through and steal; but lay up for yourselves treasures in heaven.", "Matthew 6:19-20")}
+<p class="sub">This page shares our faith’s view of money. It is not personal financial, tax or investment advice. Every choice about your money is yours.</p></section>"""
+    write(os.path.join(OUT, "money", "index.html"), pg(f"Money | {NAME}", "Our faith’s view of money: step away from debt and buying more, how the dollar works, why we prefer Bitcoin (and its risks), the stock market and simple bookkeeping.", body, "/money/"))
+
+
 def teachings():
     items = [("/love-for-all/", "Love for everyone", "LGBTQ and trans people are God’s children, made in His image, and fully welcome here."),
+             ("/money/", "Money, and stepping away from its grip", "How the dollar works, why we prefer Bitcoin (and its risks), the stock market and simple books."),
              ("/seven-deadly-sins/", "The seven deadly sins", "Pride, greed, lust, envy, gluttony, wrath and sloth, and the virtue that heals each one."),
              ("/conservation/", "Conservation in everything", "Waste nothing. Care for water, energy, land, soil and wild places."),
              ("/animals/", "How we treat animals", "Pets, farm animals, working animals and wildlife: what they need from us."),
@@ -654,5 +725,5 @@ def assets():
 
 
 if __name__ == "__main__":
-    assets(); home(); sermons_page(); groups(); groups_page(); unlock_page(); giving(); your_church(); conservation(); animals(); body_page(); question_page(); love_page(); sins_page(); teachings(); stand(); start(); research(); privacy()
+    assets(); home(); sermons_page(); groups(); groups_page(); unlock_page(); giving(); your_church(); conservation(); animals(); body_page(); question_page(); love_page(); sins_page(); money_page(); teachings(); stand(); start(); research(); privacy()
     print("built", OUT)
