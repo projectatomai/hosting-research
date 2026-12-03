@@ -301,7 +301,7 @@ PLANS['paywell.company'] = dict(
   how=[
     ("Work", "Team members work part-time shifts and are paid at least minimum wage through normal payroll."),
     ("Check in", "At the end of each shift, each person rates the teammates they worked with: 1 to 5 stars and an optional note. Private to the company."),
-    ("Rate", "Each customer gets a signed one-time rating link on the receipt, by text or email, or as a code at the end of the visit. No app, no account, no tip."),
+    ("Rate", "At the end of each visit, the customer taps a rating on the kiosk at the counter. Each rating is signed and tied to one visit. Nothing to do on their phone, and no app, no account, no tip."),
     ("Score", "Customer reviews 60% plus check-ins 40%, over the last four weeks, so one bad day doesn't matter."),
     ("Bonus", "Every day, score × tier shares × share value is paid automatically in Bitcoin, on the pay stub as wages, counted in overtime's regular rate."),
     ("Talk", "Team chat with channels, GIF stickers and shout-outs keeps it warm and fun."),

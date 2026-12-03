@@ -23,7 +23,7 @@ function load(t){
 }
 $('r-code').addEventListener('submit',function(e){
   e.preventDefault();var c=$('r-code-in').value.trim();
-  if(!c){err('Please enter the code from your receipt.');return;}
+  if(!c){err('Please enter your visit code.');return;}
   var m=c.match(/\/r\/([A-Za-z0-9_.-]+)/); if(m){load(m[1]);return;}
   if(c.indexOf('.')>0&&c.length>40){load(c);return;}
   err('');post('code',{code:c}).then(function(j){if(j._ok&&j.token)load(j.token);else err(j.error||'We couldn’t find that code.');}).catch(function(){err('We couldn’t reach Paywell. Try again in a minute.');});

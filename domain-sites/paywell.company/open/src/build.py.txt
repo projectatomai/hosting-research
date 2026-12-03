@@ -86,17 +86,17 @@ write("index.html", head("/", "Paywell | Fair pay you can see", "Paywell pays te
 </div></section>
 
 <section class="sec"><div class="wrap split">
-<div class="photo"><img src="/img/rate.webp" width="1536" height="1024" alt="A customer holding a phone above a receipt with a small printed code on a shop counter" loading="lazy"></div>
+<div class="photo"><img src="/img/rate.webp" width="1536" height="1024" alt="A customer tapping a rating on a tablet kiosk at a café counter while the barista smiles" loading="lazy"></div>
 <div>
 <p class="eyebrow">For customers</p>
 <h2>Say thanks in ten seconds.</h2>
-<p class="sub">Scan the code on your receipt or tap the link in your text or email. Pick a rating. That’s it. No app, no account, no tip.</p>
+<p class="sub">At the end of your visit, the kiosk at the counter asks how it went. Tap a rating. That’s it. Nothing to do on your phone, and no app, no account, no tip.</p>
 <ol class="steps">
-<li><b>Open your link</b><span>Each visit gets its own one-time link.</span></li>
+<li><b>Finish your visit</b><span>The kiosk at the counter opens a rating for your visit only.</span></li>
 <li><b>Tap a rating</b><span>Big, simple buttons. Add a note if you like.</span></li>
 <li><b>Done</b><span>Great ratings raise that person’s daily bonus. The company pays it, not you.</span></li>
 </ol>
-<p style="margin-top:22px"><a class="btn o" href="/rate/">Rate a visit</a></p>
+<p style="margin-top:22px"><a class="btn o" href="/rate/">Try the kiosk</a></p>
 </div>
 </div></section>
 
@@ -135,7 +135,7 @@ write("index.html", head("/", "Paywell | Fair pay you can see", "Paywell pays te
 <div class="card"><h3>Your ratings</h3><p>See each rating and dispute any you think is wrong.</p></div>
 <div class="card"><h3>Learn as you go</h3><p>Short lessons on fees, price swings, taxes and keeping it safe.</p></div>
 <div class="card"><h3>Team chat</h3><p>Channels for your crew, shout-outs, GIFs and shift swaps. Friendly, not corporate.</p></div>
-<div class="card"><h3>Take payment</h3><p>Show a code or tap phones. The customer pays, then rates the visit. No kiosks, no tip screens.</p></div>
+<div class="card"><h3>Take payment</h3><p>The customer pays at the kiosk on the counter, then rates the visit right there. Nothing to do on their phone, and no tip screens.</p></div>
 <div class="card"><h3>Daily check-in</h3><p>Rate the teammates you worked with today, in under a minute.</p></div>
 <div class="card"><h3>Passkey sign-in</h3><p>Your face or fingerprint is your login. No usernames, no passwords.</p></div>
 </div>
@@ -229,10 +229,10 @@ write("how-it-works/index.html", head("/how-it-works/", "How Paywell works | Wag
 <p>Disputes never count against you, and nobody can be punished for raising one. You can also ask for a second review by a different person.</p>
 
 <h2 id="fraud">6. Keeping reviews honest</h2>
-<div class="photo" style="margin:14px 0 18px"><img src="/img/takepay.webp" width="1536" height="1024" alt="A florist showing a code on her phone to a customer who scans it with his own phone" loading="lazy"></div>
+<div class="photo" style="margin:14px 0 18px"><img src="/img/takepay.webp" width="1536" height="1024" alt="A customer paying on a countertop kiosk at a flower shop while the florist smiles" loading="lazy"></div>
 <ul>
-<li><b>One visit, one link.</b> Each rating link is signed, tied to one real completed visit, works once, and expires after 14 days.</li>
-<li><b>Links go to the customer.</b> Links are printed on the receipt, sent to the contact the customer gave, or shown to them once as a code at the end of the visit. A team member can’t rate their own visit, and a link can’t be used twice.</li>
+<li><b>One visit, one rating.</b> Each rating is signed, tied to one real completed visit, and works once.</li>
+<li><b>The customer rates at the counter.</b> When a visit is done, the kiosk at the counter opens its rating for the customer. A team member can’t rate their own visit, and a visit can’t be rated twice.</li>
 <li><b>Unusual patterns are flagged.</b> Bursts of ratings, many ratings from one device, or ratings from people connected to the team member are set aside for review.</li>
 <li><b>Nobody can edit a rating.</b> Not anyone on the team. Every change, review and decision is logged.</li>
 <li><b>No personal tracking.</b> We don’t use ad trackers. Rating pages keep only what’s needed to check the rating.</li>
@@ -384,7 +384,7 @@ write("careers/index.html", head("/careers/", "Careers | Paywell", "Careers at P
 ''' + FOOT)
 
 # ---------------- 404 ----------------
-write("404.html", head("/404", "Page not found | Paywell", "This page doesn’t exist.") + '''<div class="wrap"><section style="padding:60px 0 90px"><h1 class="sm">We couldn’t find that page.</h1><p class="lede">If you were trying to rate a visit, check the link on your receipt, text or email, or enter your code.</p><div class="btns"><a class="btn" href="/rate/">Rate a visit</a><a class="btn o" href="/">Home</a></div></section></div>
+write("404.html", head("/404", "Page not found | Paywell", "This page doesn’t exist.") + '''<div class="wrap"><section style="padding:60px 0 90px"><h1 class="sm">We couldn’t find that page.</h1><p class="lede">If you were trying to rate a visit, use the kiosk at the counter, or enter your visit code.</p><div class="btns"><a class="btn" href="/rate/">Rate a visit</a><a class="btn o" href="/">Home</a></div></section></div>
 ''' + FOOT)
 
 # ---------------- Rate ----------------
@@ -392,13 +392,13 @@ write("rate/index.html", head("/rate/", "Rate your visit | Paywell", "Rate a vis
 <section id="r-start">
 <p class="eyebrow">Rate your visit</p>
 <h1 class="sm">Say thanks in ten seconds.</h1>
-<p class="lede">No app, no account and no tip. Your rating is the thank-you.</p>
+<p class="lede">Nothing to do on your phone, and no app, no account and no tip. Your rating is the thank-you.</p>
 <div id="r-loading" class="callout" hidden>Checking your link…</div>
 <div id="r-err" class="callout warn" role="alert" hidden></div>
 <form id="r-code" class="r-codeform">
-<label for="r-code-in">Enter the code from your receipt</label>
+<label for="r-code-in">Enter your visit code</label>
 <div class="r-row"><input id="r-code-in" name="code" autocomplete="off" autocapitalize="characters" inputmode="text" placeholder="K7Q2-M9XA" maxlength="40"><button class="btn" type="submit">Continue</button></div>
-<p class="small">Or scan the QR code on your receipt, or tap the link in your text or email.</p>
+<p class="small">At the shop, the kiosk at the counter opens your visit’s rating by itself.</p>
 </form>
 <p id="r-sample-wrap"><button id="r-sample" class="btn o" type="button">Try a sample visit</button></p>
 </section>
@@ -428,7 +428,7 @@ write("rate/index.html", head("/rate/", "Rate your visit | Paywell", "Rate a vis
 <section id="r-done" hidden>
 <h1 class="sm" id="r-done-h">Thank you!</h1>
 <p class="lede" id="r-done-p"></p>
-<div class="callout" id="r-done-test" hidden>This was a sample, so nothing was recorded. When Paywell opens, the link on your receipt, text or email works the same way.</div>
+<div class="callout" id="r-done-test" hidden>This was a sample, so nothing was recorded. When Paywell opens, the kiosk at the counter works the same way.</div>
 <p class="small" style="margin-top:20px">Ratings never lower anyone’s wage, earned pay or savings. <a href="/how-it-works/#safeguards">How ratings work</a></p>
 </section>
 

@@ -11,7 +11,7 @@
    "site": "paywell.company",
    "id": "rate",
    "size": "1536x1024",
-   "prompt": "Close-up of a customer's hand holding a phone above a paper receipt with a small printed QR code on a wooden counter, friendly shop interior softly blurred behind"
+   "prompt": "A smiling customer at a cafe counter tapping a large star button on a slim countertop tablet kiosk on a stand, her phone away in her bag, a friendly barista behind the counter smiling, warm shop interior softly blurred"
   },
   {
    "site": "paywell.company",
@@ -71,7 +71,7 @@
    "site": "paywell.company",
    "id": "takepay",
    "size": "1536x1024",
-   "prompt": "A florist holding up her phone showing a blurred square code to a customer, who scans it with his own phone across a flower shop counter, both smiling"
+   "prompt": "A florist and a smiling customer at a flower shop counter, the customer paying on a slim countertop tablet kiosk with a card reader on a stand, no phones in hand, bouquets around them"
   }
  ]
 }
