@@ -86,7 +86,8 @@ def careers_main(name, roles, has_fair_pay, domain=""):
     perks = f'<section><h2>Taken care of</h2><p>Everyone on our team gets these, free.</p><div class="ct-cards ct-perks">{cards}</div></section>'
     return f"""{CSS}
 <section><span class="ct-eyebrow">Careers</span><h1>Join our team</h1>
-<p class="ct-lede">We're looking for people to join our team at {n}. No résumé needed. Tell us your name, your email and what you'd like to do, and we'll get back to you.</p>
+<p class="ct-lede">We're looking for builders, or those aspiring to become one, to join our team at {n}. No résumé needed. Tell us your name, your email and what you'd like to do, and we'll get back to you.</p>
+<p class="ct-lede ct-builder"><b>What is a builder?</b> Someone who takes action. A builder sees what needs doing and does it, without waiting to ask questions or ask permission.</p>
 <p class="ct-lede ct-want">We're looking for curious, ambitious people who want to grow, take on hard new problems and help shape what we build. We're a crew, not an assembly line. Like a sailboat crew, we each work more than one role at a time: whoever is closest takes the helm, trims a sail or hauls a line when the wind shifts. You won't hear “that's not my job” here. If you want more than a job to clock in and out of, you'll fit right in.</p>
 {roles_p}
 <div class="ct-facts"><div><b>Your hours, your days off</b>Work as much or as little as you want, up to 39 hours a week, and take days off whenever you want</div><div><b>Paid hourly, in cash</b>A guaranteed hourly wage, mailed to you in $100 bills and always rounded up to the next $100. Lost or late? We send another, no questions asked</div><div><b>Daily Bitcoin bonus</b>Paid out automatically, every day</div><div><b>Health care and food</b>Holistic clinics, plus free groceries and meal delivery</div></div></section>
@@ -94,7 +95,7 @@ def careers_main(name, roles, has_fair_pay, domain=""):
 <div class="ct-row"><div><label for="cr-name">Name</label><input id="cr-name" name="name" required maxlength="120" autocomplete="name"></div>
 <div><label for="cr-email">Email</label><input id="cr-email" name="email" type="email" required maxlength="200" autocomplete="email"></div></div>
 <label for="cr-kind">What kind of work?</label>
-<select id="cr-kind" name="kind" required><option value="">Choose one</option><option value="tech">Tech: software, engineering, IT or data</option><option value="other">Everything else</option></select>
+<select id="cr-kind" name="kind" required><option value="">Choose one</option><option value="tech">Tech: software, IT or data</option><option value="other">Everything else</option></select>
 <div id="cr-tech" class="ct-tech" hidden>
 <p class="ct-small">Tech roles need both: a Branchwell profile, and your own website. We don't hire for tech roles without them.</p>
 <div class="ct-row"><div><label for="cr-github">Branchwell profile</label><input id="cr-github" name="github" type="url" maxlength="300" placeholder="https://branchwell.ai/yourname" autocomplete="url"></div>
@@ -123,7 +124,7 @@ def careers_main(name, roles, has_fair_pay, domain=""):
 HOME_BAND = ('<!--ct-home--><section class="ct-home" style="max-width:1180px;margin:48px auto;padding:0 20px;box-sizing:border-box">'
   '<div style="border:2px solid currentColor;border-radius:24px;padding:28px 28px 24px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between">'
   '<div style="max-width:720px"><h2 style="margin:0 0 8px;font-size:clamp(24px,3.4vw,34px);line-height:1.15">Join our team</h2>'
-  '<p style="margin:0;font-size:18px;line-height:1.55">We\'re looking for people to join our team. Part-time roles paid by the hour, work as much or as little as you want, take days off whenever you want, a bonus paid out automatically every day, holistic health care, and free groceries and meal delivery.</p></div>'
+  '<p style="margin:0;font-size:18px;line-height:1.55">We\'re looking for builders, or those aspiring to become one: people who take action without waiting to ask questions or ask permission. Part-time roles paid by the hour, work as much or as little as you want, take days off whenever you want, a bonus paid out automatically every day, holistic health care, and free groceries and meal delivery.</p></div>'
   '<a href="/careers/" style="display:inline-block;padding:14px 28px;border-radius:999px;border:2px solid currentColor;font-weight:700;text-decoration:none;color:inherit;font-size:17px">See careers</a>'
   '</div></section><!--/ct-home-->')
 HOME_PAT = re.compile(r"<!--ct-home-->.*?<!--/ct-home-->", re.S)
