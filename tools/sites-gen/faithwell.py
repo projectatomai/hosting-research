@@ -707,6 +707,7 @@ def money_page():
 {ul([("Why are you sitting around?", "Don’t you have work to do? Something to build, fix, grow or make?"),
      ("Learn something today.", "A skill, a trade, a language, how to read your own books. Every day you learn, your life gets bigger."),
      ("Make your life better, on purpose.", "Nobody is coming to do it for you. Pick one thing and do it today."),
+     ("Do something about it today.", "Nobody’s going to help you. It’s on you, and that’s good news, because it means you can."),
      ("Or don’t.", "Sit on the couch and play video games all day if that’s what you want. Nobody cares. Just don’t turn around and cry that your life sucks.")])}
 {verse("Go to the ant, you sluggard. Consider her ways, and be wise.", "Proverbs 6:6")}</section>
 <section class="sec"><h2>Stepping away, slowly</h2><p class="sub">No big leaps. Small, steady steps.</p>
