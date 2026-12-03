@@ -861,7 +861,16 @@ def research():
     body = f"""<section class="hero" style="grid-template-columns:1fr"><div><span class="eyebrow">Research</span><h1 class="sm">Research</h1>
 <p class="lede">The public sources behind what we say, summarized in our own words.</p></div></section>
 <section class="sec"><div class="cards">{items}</div>
-<p class="sub" style="margin-top:28px;font-size:15px">Our summaries are public domain (CC0). Each original source belongs to its authors.</p></section>"""
+<p class="sub" style="margin-top:28px;font-size:15px">Our summaries are public domain (CC0). Each original source belongs to its authors.</p></section>
+<section class="sec" id="project-atom-organization-model" aria-labelledby="project-atom-organization-model-title">
+  <h2 id="project-atom-organization-model-title">Project ATOM: organization model</h2>
+  <details class="card">
+    <summary>Working notes on the team model</summary>
+    <p>These are working notes, not a job listing or an announcement that the model is operating.</p>
+    <p>The proposal separates hourly compensation for time worked from daily Bitcoin rewards. Individual contribution and how the operation performs would both inform those rewards.</p>
+    <p>The benefits plan includes food during employment. Lodging, a vehicle and electronics are planned for later, for the duration of employment.</p>
+  </details>
+</section>"""
     write(os.path.join(OUT, "research", "index.html"), pg(f"Research | {NAME}", "The public research behind our daily sermons, prayer groups and giving.", body, "/research/"))
 
 
