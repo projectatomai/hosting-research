@@ -197,7 +197,10 @@ def build(domain, site, d=None, name=None, tpl_file=None):
     page = add_footer_link(page)
     os.makedirs(os.path.join(d, 'research'), exist_ok=True)
     open(os.path.join(d, 'research', 'index.html'), 'w').write(page)
-    open(os.path.join(d, 'research', 'research.css'), 'w').write(CSS)
+    stylesheet = CSS
+    if domain == 'cypressinbloom.com':
+        stylesheet += '\n/* Give the standalone counter photo room between adjacent research panels. */\n.rs-fig:has(> img[src="/research/img/how.webp"]) { margin-block: 34px; }\n@media (max-width: 680px) { .rs-fig:has(> img[src="/research/img/how.webp"]) { margin-block: 26px; } }\n'
+    open(os.path.join(d, 'research', 'research.css'), 'w').write(stylesheet)
     # footer links on home and careers
     for rel in ['index.html', 'careers/index.html']:
         p = os.path.join(d, rel)

@@ -105,3 +105,7 @@
 .rs-services li{border:1px solid rgba(128,128,128,.32);border-radius:16px;padding:14px 18px;background:rgba(128,128,128,.05);font-size:16px;line-height:1.55}
 .rs-services a{display:block;font-weight:700;font-size:18px;color:inherit;margin-bottom:4px}
 .rs-services span{opacity:.85}
+
+/* Give the standalone counter photo room between adjacent research panels. */
+.rs-fig:has(> img[src="/research/img/how.webp"]) { margin-block: 34px; }
+@media (max-width: 680px) { .rs-fig:has(> img[src="/research/img/how.webp"]) { margin-block: 26px; } }
