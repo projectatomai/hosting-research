@@ -23,7 +23,7 @@ ICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width
 S = dict(domain=DOMAIN, name=NAME, icon=ICON,
     c=dict(bg="#fbf7f0", fg="#2a1d12", mut="#6b5a4a", card="#ffffff", line="#ecdfcd", a="#8a4f1d", aT="#ffffff", soft="#f4e9d9",
            dbg="#17110b", dfg="#f4ece2", dmut="#bba996", dcard="#211910", dline="#3a2c1d", da="#f0b56a", daT="#17110b", dsoft="#2a2015"),
-    nav=[("/sermons/", "Daily sermon"), ("/prayer-groups/", "Prayer groups"), ("/giving/", "Giving"), ("/your-church/", "Your church"), ("/what-we-stand-for/", "What we stand for")],
+    nav=[("/sermons/", "Daily sermon"), ("/prayer-groups/", "Prayer groups"), ("/teachings/", "Teachings"), ("/giving/", "Giving"), ("/your-church/", "Your church")],
     desc="Church wherever you are. A new 15-minute sermon every day, a simple guide to starting your own prayer group, and giving that goes straight to the work.")
 
 EXTRA_CSS = """<style>
@@ -116,7 +116,14 @@ def home():
 <div class="card"><h3>Pray together</h3><p>Start a small prayer group at home with two or three people. We show you how, step by step, with nobody in charge.</p></div>
 <div class="card"><h3>Give where it counts</h3><p>Give straight to volunteer-run causes that feed, clothe and care for people, where every dollar does the work.</p></div>
 </div></section>
-<section class="sec split"><div><h2>What we believe</h2><p>We follow Jesus Christ. We read the whole Bible and we stand on what Christians everywhere have shared for centuries, summed up in the Apostles’ Creed. Every Christian is welcome here, whatever church you grew up in.</p><p>Our sermons stay on the Gospel and on how to live it: love God, love your neighbor, care for the poor. Never party politics. Never money.</p><a class="btn ghost" href="/what-we-stand-for/">What we stand for</a></div>
+<section class="sec"><h2>Caring for creation</h2><p class="sub">God made the earth and every creature on it, and He put us in charge of caring for them. Conservation and kindness to animals are part of our faith, taught in our sermons and practiced every day.</p>
+<div class="cards">
+<a class="card" href="/conservation/" style="text-decoration:none"><h3>Conservation in everything</h3><p>Waste nothing. Care for the land, water, soil, air and wild places, at home, on the farm and in town.</p></a>
+<a class="card" href="/animals/" style="text-decoration:none"><h3>How we treat animals</h3><p>Pets, farm animals, working animals and wildlife: what every creature needs from us, and what we must never do.</p></a>
+<a class="card" href="/love-for-all/" style="text-decoration:none"><h3>Love for everyone</h3><p>LGBTQ and trans people are God’s children and fully welcome here. Love one another, no exceptions.</p></a>
+<a class="card" href="/question-everything/" style="text-decoration:none"><h3>Question everything</h3><p>Don’t believe something just because you were taught it. Test everything, including how you read your holy book.</p></a>
+</div><p style="margin-top:20px"><a class="btn ghost" href="/teachings/">All our teachings</a></p></section>
+<section class="sec split"><div><h2>What we believe</h2><p>We follow Jesus Christ. We read the whole Bible and we stand on what Christians everywhere have shared for centuries, summed up in the Apostles’ Creed. Everyone is welcome here, whatever church you grew up in, whoever you are and whoever you love.</p><p>Our sermons stay on the Gospel and on how to live it: love God, love your neighbor, care for the poor, care for creation and every creature in it. Never party politics. Never money.</p><a class="btn ghost" href="/what-we-stand-for/">What we stand for</a></div>
 <div>{verse("Pure religion and undefiled before our God and Father is this: to visit the fatherless and widows in their affliction, and to keep oneself unstained by the world.", "James 1:27")}</div></section>
 <section class="sec"><h2>Is your church good for you?</h2><p class="sub">A good church gives you only good things: the Gospel, prayer, comfort and real help. If yours does, stay and be thankful. If it pushes politics, presses you about money or teaches anything beyond the Gospel, we gently recommend you leave and worship with us.</p>
 <a class="btn ghost" href="/your-church/">How to tell</a></section>
@@ -193,11 +200,13 @@ def your_church():
     good = ["It preaches the Gospel: who God is, what Jesus did and how to live it.",
             "You leave encouraged, comforted and closer to God.",
             "It prays for you and helps people in real need.",
+            "It welcomes everyone, including LGBTQ and trans people, just as they are.",
             "It never tells you how to vote.",
             "It never pressures you to give, or ties your standing to money."]
     bad = ["Politics from the pulpit: parties, candidates or how to vote.",
            "Pressure about money: tithing guilt, pledge drives, promises that giving brings blessings back.",
            "Fear, shame or control instead of grace.",
+           "Rejecting people for who they are or who they love, including LGBTQ and trans people.",
            "Teaching about anything other than spiritual matters, presented as God’s word.",
            "Leaders who can’t be questioned, or money no one can see."]
     li = lambda xs: "".join(f"<li>{esc(x)}</li>" for x in xs)
@@ -230,10 +239,210 @@ def start():
 <section class="sec prose"><h2>Our organization model</h2><p>We take no donations and sell nothing. We pay for hosting and sermon making ourselves, keep costs small and publish our methods so anyone can do the same. The code that builds this site is open on Branchwell.</p></section>"""
     write(os.path.join(OUT, "start", "index.html"), pg(f"Start your own | {NAME}", "How to start an online church: a daily sermon, a prayer group guide and honest giving.", body, "/start/"))
 
+
+def teach(title, eyebrow, lede, verses, sections, path, desc):
+    vs = "".join(verse(t, r) for t, r in verses)
+    secs = ""
+    for h, intro, items in sections:
+        li = "".join(f"<li><b>{esc(a)}</b> {esc(b)}</li>" for a, b in items)
+        secs += f'<section class="sec"><h2>{esc(h)}</h2><p class="sub">{esc(intro)}</p><ul class="ticks" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">{li}</ul></section>'
+    body = f"""<section class="hero" style="grid-template-columns:1fr"><div><span class="eyebrow">{esc(eyebrow)}</span><h1 class="sm">{esc(title)}</h1>
+<p class="lede">{esc(lede)}</p></div></section>
+<section class="sec">{vs}</section>{secs}
+<section class="sec"><div class="btns"><a class="btn" href="/sermons/">Today’s sermon</a><a class="btn ghost" href="/prayer-groups/">Start a prayer group</a></div></section>"""
+    write(os.path.join(OUT, path.strip("/"), "index.html"), pg(f"{title} | {NAME}", desc, body, path))
+
+
+def conservation():
+    teach("Conservation in everything", "Conservation",
+          "The earth belongs to God, not to us. We are its caretakers for a while, and we will hand it to our children and grandchildren. So we waste nothing, use only what we need and leave every place better than we found it. This is part of our faith, every day.",
+          [("The earth is Yahweh’s, with its fullness; the world, and those who dwell therein.", "Psalm 24:1"),
+           ("Yahweh God took the man, and put him into the garden of Eden to cultivate and keep it.", "Genesis 2:15"),
+           ("Gather up the broken pieces which are left over, that nothing be lost.", "John 6:12")],
+          [("Waste nothing", "Jesus fed thousands, then had the leftovers gathered so nothing was lost. Start there.", [
+              ("Food.", "Buy and cook only what you will eat. Eat leftovers. Compost scraps, or feed them to chickens."),
+              ("Things.", "Buy less. Buy things that last. Fix them when they break. Pass them on when you are done."),
+              ("Packaging.", "Choose reusable bags, jars and bottles. Skip single-use plastic when you can."),
+              ("Recycling.", "Rinse and sort what can be recycled. Reuse first, recycle second, throw away last.")]),
+           ("Water", "Clean water is a gift many people in the world still don’t have.", [
+              ("At home.", "Fix drips and running toilets. Short showers. Run full loads only."),
+              ("Outside.", "Water early or late, at the roots. Catch rainwater in barrels for the garden."),
+              ("Keep it clean.", "Never pour oil, paint, chemicals or medicine down drains or on the ground. Take them to a drop-off."),
+              ("Streams and wells.", "Keep animals, manure and fertilizer back from creeks, ponds and wellheads.")]),
+           ("Energy and air", "Use less, and use clean power when you can.", [
+              ("Turn it off.", "Lights, screens and heaters off when no one is using them."),
+              ("Seal the house.", "Weather-strip doors and windows and insulate the attic. Stay warm with less."),
+              ("Sun and wind.", "Dry clothes on a line. Choose solar power where it makes sense."),
+              ("Drive less.", "Combine errands, share rides and keep tires full and engines tuned."),
+              ("No burning trash.", "Burning plastic and trash poisons the air your family and neighbors breathe.")]),
+           ("Land and soil", "The land fed our grandparents and must feed our grandchildren. Scripture even gave the land a year of rest.", [
+              ("Keep soil covered.", "Plant cover crops, leave stubble and mulch gardens so rain doesn’t wash soil away."),
+              ("Rest and rotate.", "Rotate crops and pastures and let tired ground rest."),
+              ("Go easy on chemicals.", "Use the least spray and fertilizer that works, and never before rain."),
+              ("Plant trees.", "Trees hold soil, shade animals, cool homes and feed birds. Even in war, Scripture says not to cut down fruit trees (Deuteronomy 20:19)."),
+              ("Native plants.", "Plant flowers and shrubs that belong where you live. They feed bees and birds and need little water.")]),
+           ("Wild places", "Forests, prairies, wetlands, rivers and oceans are God’s handiwork.", [
+              ("Leave no trace.", "Pack out everything you pack in. Pick up litter you find, even if it isn’t yours."),
+              ("Stay on trails.", "Keep fires small and put them dead out."),
+              ("Protect wetlands.", "They clean water, stop floods and shelter wildlife. Never drain or fill them."),
+              ("Keep public land public.", "Shared land should stay open to everyone and cared for by all of us.")]),
+           ("Teach your children", "Conservation is learned at home.", [
+              ("Grow something.", "A garden teaches where food comes from and why soil and water matter."),
+              ("Fix things together.", "Show them how to mend, repair and reuse."),
+              ("Spend time outside.", "People protect what they love, and they love what they know."),
+              ("Say grace.", "Thank God for each meal and the land and hands that made it.")])],
+          "/conservation/", "Conservation is part of our faith: waste nothing, and care for water, energy, land, soil and wild places, with simple steps for every home.")
+
+
+def animals():
+    teach("How we treat animals", "Animals",
+          "Every animal is God’s creature, and He watches over each one. How we treat animals shows what is in our hearts. We treat them like family: with care, patience and kindness, from the first day to the last.",
+          [("A righteous man respects the life of his animal, but the tender mercies of the wicked are cruel.", "Proverbs 12:10"),
+           ("Aren’t five sparrows sold for two assaria coins? Not one of them is forgotten by God.", "Luke 12:6"),
+           ("Know well the state of your flocks, and pay attention to your herds.", "Proverbs 27:23")],
+          [("What every animal needs from us", "Whether it lives in the house, the barn or the field.", [
+              ("Clean water,", "always, and fresh food that is right for that animal."),
+              ("Shelter", "from heat, cold, rain and wind, with a clean, dry place to rest."),
+              ("Room to move", "and to behave naturally: to run, graze, root, roost, swim or play."),
+              ("Care when sick or hurt,", "including a veterinarian, without waiting."),
+              ("Company.", "Most animals need others of their kind, or people, every day."),
+              ("Gentle handling.", "Calm voices and patience. Never hitting, kicking or shocking.")]),
+           ("Pets", "A pet is a promise for its whole life.", [
+              ("Adopt,", "and only take on an animal you can care for for its whole life."),
+              ("Spay or neuter", "so there are fewer homeless animals."),
+              ("Never chain or abandon.", "Never leave an animal in a hot car or outside in dangerous weather."),
+              ("Exercise and play", "every day, and ID tags so a lost pet can come home."),
+              ("Old age.", "Care for them as they slow down, and never cast them off.")]),
+           ("Farm animals", "Animals raised for milk, eggs, wool or food deserve good lives.", [
+              ("Space, sunlight and fresh air,", "on pasture or in the open whenever possible."),
+              ("No crowding.", "No cages so small an animal can’t turn around."),
+              ("Know your animals.", "Check on them every day and notice when one is unwell."),
+              ("A gentle end.", "When an animal’s life must end, it should be calm, quick and painless. Animals are put down ethically, never with cruelty or fear."),
+              ("Buy with care.", "When you buy meat, milk and eggs, choose animals that were treated well.")]),
+           ("Working animals", "Scripture gave even the ox and the donkey a day of rest.", [
+              ("Rest.", "Working animals get regular rest, water and shade (Exodus 23:12)."),
+              ("Fair loads.", "Never overwork or overload an animal."),
+              ("Let them eat.", "“You shall not muzzle the ox when he treads out the grain” (Deuteronomy 25:4)."),
+              ("Retirement.", "When an animal can no longer work, it is cared for, not discarded.")]),
+           ("Wildlife", "Wild animals belong to God and to the wild.", [
+              ("Let wild animals be wild.", "Watch from a distance and don’t feed them."),
+              ("Slow down", "on country roads at dawn and dusk."),
+              ("Leave habitat.", "Hedgerows, dead trees, brush piles and wet spots shelter birds and small animals."),
+              ("Hunt and fish with respect,", "if you do: follow the law, take only what you will use and make it quick."),
+              ("Clean up.", "Pick up fishing line, hooks and plastic that trap and kill animals.")]),
+           ("Never", "Some things are always wrong.", [
+              ("Cruelty of any kind,", "or watching it and doing nothing."),
+              ("Animal fighting,", "or betting on it."),
+              ("Neglect:", "no food, no water, no care."),
+              ("Abandoning animals", "on roads or in the woods."),
+              ("Speak up.", "If you see an animal being hurt or neglected, call your local animal control.")])],
+          "/animals/", "Every animal is God’s creature: what pets, farm animals, working animals and wildlife need from us, and what we must never do.")
+
+
+
+def body_page():
+    teach("Listen to your body", "Your body",
+          "God made your body to tell you what it needs. Hunger says eat. Tiredness says rest. Body odor is one of those signals: it is your body’s way of saying it is time to wash. If you don’t smell and you aren’t dirty, you don’t need a full shower every day. Many of us were taught otherwise, and it simply isn’t true.",
+          [("Or don’t you know that your body is a temple of the Holy Spirit which is in you, which you have from God?", "1 Corinthians 6:19")],
+          [("What body odor means", "Odor isn’t dirt or sin. It is a natural signal.", [
+              ("Sweat itself barely smells.", "Odor comes when skin bacteria break down sweat, mostly in the armpits, groin and feet."),
+              ("It tells you when.", "When those places start to smell, wash them. When they don’t, they are usually fine."),
+              ("It changes with life.", "Hard work, heat, puberty, stress, illness and some foods all change how you smell."),
+              ("A sudden new smell", "that doesn’t go away with washing can be a sign of illness. Ask a doctor.")]),
+           ("You don’t need a shower every day", "For most healthy people, a full shower every day isn’t needed.", [
+              ("Your skin protects itself", "with its own oils and helpful bacteria. Scrubbing every day with hot water and soap strips them and can leave skin dry, itchy and cracked."),
+              ("Wash what needs it.", "A quick wash of armpits, groin and feet with water and a little mild soap keeps you clean between full showers."),
+              ("Hair too.", "Most people don’t need to wash their hair daily. Wash it when it feels oily or dirty."),
+              ("Shorter and cooler.", "When you do shower, keep it short and warm, not hot. It is gentler on skin and saves water.")]),
+           ("When washing really matters", "Some washing protects your health and other people’s, every time.", [
+              ("Hands, always,", "after the toilet, before cooking or eating, after handling animals, raw meat, soil or trash, and when you are sick. This prevents a lot of illness."),
+              ("After hard, sweaty or dirty work,", "or a hot day, wash the sweat and grime off, especially in skin folds."),
+              ("Cuts and wounds:", "keep them clean and covered."),
+              ("When you are sick", "or caring for someone who is, wash hands often and keep shared things clean."),
+              ("Babies, the elderly and the ill", "may need more help staying clean. Follow their doctor’s advice."),
+              ("After chemicals,", "pesticides, manure or anything harmful touches your skin, wash it off right away.")])],
+          "/body/", "Body odor is your body’s natural signal that it’s time to wash. Most people don’t need a shower every day, but always wash your hands.")
+
+
+def question_page():
+    teach("Question everything", "Question everything",
+          "Many of us were taught things all our lives that turned out to be wrong. Don’t believe something just because you were taught it, because it is old or because someone important said it. Ask questions. Look for yourself. Test everything, including what you hear from us and how you read your holy books. Honest questions don’t weaken real faith. They make it your own.",
+          [("Test all things, and hold firmly that which is good.", "1 Thessalonians 5:21"),
+           ("They received the word with all readiness of the mind, examining the Scriptures daily to see whether these things were so.", "Acts 17:11")],
+          [("Why we ask questions", "The Bible itself praises people who checked what they were told.", [
+              ("The Bereans", "checked even the apostle Paul against the Scriptures, and they were called noble for it (Acts 17:11)."),
+              ("Thomas", "asked to see for himself, and Jesus showed him (John 20:27)."),
+              ("Job and the Psalms", "are full of hard, honest questions put straight to God."),
+              ("Doubt is not a sin.", "It is part of looking for the truth.")]),
+           ("Question what you were taught", "Some of what we learned as children, at school, in church or from the news is wrong. Some of it is right. Find out which.", [
+              ("Ask who said it", "and how they know. Ask whether they gain from you believing it."),
+              ("Look for the evidence.", "What can you check with your own eyes, or in more than one honest source?"),
+              ("Notice habits", "you follow only because everyone does, and ask whether they really help you."),
+              ("Change your mind", "when the evidence is better. That is honesty, not weakness.")]),
+           ("Read your holy book for yourself", "Questioning Scripture isn’t attacking it. It is taking it seriously.", [
+              ("Read it yourself,", "the whole thing, not only the verses someone picked for you."),
+              ("Learn how it came to us:", "who wrote each book, when, in what language, and how it was copied and translated."),
+              ("Compare translations.", "Different translations can change the meaning of a verse."),
+              ("Read in context.", "Ask who a passage was written to and why, before deciding what it means for you."),
+              ("Ask hard questions", "about passages that trouble you, and talk them over in your prayer group.")]),
+           ("Question kindly", "Questions are for finding the truth, not for winning.", [
+              ("Listen first.", "Ask people why they believe what they believe."),
+              ("Never mock", "anyone’s faith or doubts."),
+              ("Question us too.", "If something on this site or in a sermon seems wrong to you, test it.")])],
+          "/question-everything/", "Don’t believe something just because you were taught it. Ask questions, look for yourself and test everything, including how you read your holy book.")
+
+
+def love_page():
+    teach("Love for everyone", "Love for everyone",
+          "Jesus gave us one commandment above the rest: love one another as He loved us. That means everyone, with no exceptions. Gay, lesbian, bisexual, transgender and queer people are God’s children, made in His image, and fully welcome here, just as they are.",
+          [("A new commandment I give to you, that you love one another. Just like I have loved you; you also love one another. By this everyone will know that you are my disciples, if you have love for one another.", "John 13:34-35"),
+           ("There is neither Jew nor Greek, there is neither slave nor free man, there is neither male nor female; for you are all one in Christ Jesus.", "Galatians 3:28"),
+           ("He who doesn’t love doesn’t know God, for God is love.", "1 John 4:8")],
+          [("What we believe", "Love is the test of faith, not who someone loves or who they are.", [
+              ("Everyone is welcome", "in our sermons, our prayer groups and our lives: LGBTQ people, trans people and everyone else."),
+              ("No one needs to change", "who they are to be loved by God or by us."),
+              ("Don’t judge.", "Jesus spent His time with the people others pushed away, and He told us to leave judging to God (Matthew 7:1)."),
+              ("Faith and identity go together.", "You can be gay or trans and a faithful Christian. Many are.")]),
+           ("Caring for trans people", "Trans people face more rejection, violence and loneliness than almost anyone. Jesus would be at their side, and so are we.", [
+              ("Use their name and pronouns.", "It is a small act of respect that means a great deal."),
+              ("Listen.", "Ask how they are doing and what they need, then believe them."),
+              ("Stand by them", "with family, at school, at work and when they need doctors or counselors."),
+              ("Keep them safe.", "Speak up when anyone mocks, threatens or hurts them.")]),
+           ("Families and young people", "LGBTQ young people do far better when the people around them accept them.", [
+              ("Love your child out loud.", "Tell them you love them, and keep saying it."),
+              ("Never send them away", "or force them to try to change who they are. That causes deep harm."),
+              ("Welcome their friends", "and the people they love."),
+              ("Get help in a crisis.", "In the United States, call or text 988 any time, day or night.")]),
+           ("In your prayer group", "Make sure everyone feels safe and at home.", [
+              ("Say it plainly.", "Tell new people that everyone is welcome here."),
+              ("Pray with, not about.", "Pray for people’s real needs, never for them to stop being who they are."),
+              ("Stop unkind talk", "gently and right away."),
+              ("Share leading.", "LGBTQ members lead, read and pray like everyone else.")])],
+          "/love-for-all/", "Love one another, with no exceptions: LGBTQ and trans people are God’s children and fully welcome here.")
+
+
+def teachings():
+    items = [("/love-for-all/", "Love for everyone", "LGBTQ and trans people are God’s children, made in His image, and fully welcome here."),
+             ("/conservation/", "Conservation in everything", "Waste nothing. Care for water, energy, land, soil and wild places."),
+             ("/animals/", "How we treat animals", "Pets, farm animals, working animals and wildlife: what they need from us."),
+             ("/body/", "Listen to your body", "Body odor is a natural signal. Wash when your body tells you to, and always wash your hands."),
+             ("/question-everything/", "Question everything", "Test what you were taught, including how you read your holy book."),
+             ("/your-church/", "Is your church good for you?", "Signs of a good church, and when it is time to leave."),
+             ("/giving/", "Give to God’s work", "Why we recommend giving straight to vetted, volunteer-run causes."),
+             ("/what-we-stand-for/", "What we stand for", "Peace and an end to nuclear weapons, and every good thing we stand for.")]
+    cards = "".join(f'<a class="card" href="{h}" style="text-decoration:none"><h3>{esc(t)}</h3><p>{esc(d)}</p></a>' for h, t, d in items)
+    body = f"""<section class="hero" style="grid-template-columns:1fr"><div><span class="eyebrow">Teachings</span><h1 class="sm">What we teach</h1>
+<p class="lede">Following Jesus touches everything: how we care for the earth and its creatures, our bodies, our minds and our money. Here is what we teach, in plain words.</p></div></section>
+<section class="sec"><div class="cards">{cards}</div></section>"""
+    write(os.path.join(OUT, "teachings", "index.html"), pg(f"Teachings | {NAME}", "What we teach: conservation, kindness to animals, listening to your body, questioning everything, healthy churches, giving and peace.", body, "/teachings/"))
+
+
 STANDS = [
     ("Peace, and an end to nuclear weapons", "We call for ending every nuclear weapon, in the United States and across the whole world. A weapon built to destroy whole cities, children and all, can never be squared with following Jesus. Many Christians agree: the World Council of Churches backs the treaty that bans them, and the Pope has called even owning them immoral.",
      ("Blessed are the peacemakers, for they shall be called children of God.", "Matthew 5:9"),
      [("UN treaty banning nuclear weapons", "https://www.unoda.org/en/our-work/weapons-mass-destruction/nuclear-weapons/treaty-prohibition-nuclear-weapons"), ("Pope Francis at Nagasaki, 2019", "https://www.vatican.va/content/francesco/en/speeches/2019/november/documents/papa-francesco_20191124_messaggio-arminucleari-nagasaki.html"), ("World Council of Churches statement", "https://www.oikoumene.org/resources/documents/statement-on-treaty-on-the-prohibition-of-nuclear-weapons-and-on-2017-nobel-peace-prize-awarded-to-the-international-campaign-to-abolish-nuclear-weapons")]),
+    ("Love for everyone", "Every person is made in God’s image. We love and welcome everyone, including LGBTQ and trans people, and we stand by anyone who is pushed away.",
+     ("A new commandment I give to you, that you love one another.", "John 13:34"), []),
     ("Kindness to animals", "Animals are God’s creatures and deserve to be treated like family. Room to move, clean water, good food, care when sick, no cruelty. Even animals raised for food should live good lives and be put down gently and ethically.",
      ("A righteous man respects the life of his animal, but the tender mercies of the wicked are cruel.", "Proverbs 12:10"), [("Animal welfare: a human responsibility (AVMA)", "https://www.avma.org/resources-tools/pet-owners/animalwelfare"), ("AVMA animal welfare principles", "https://www.avma.org/resources-tools/avma-policies")]),
     ("Caring for the earth", "The earth is the Lord’s, and we are its caretakers. Clean air and water, healthy soil, clean energy from the sun, and things made to be repaired and reused instead of thrown away.",
@@ -323,5 +532,5 @@ def assets():
 
 
 if __name__ == "__main__":
-    assets(); home(); sermons_page(); groups(); giving(); your_church(); stand(); start(); research(); privacy()
+    assets(); home(); sermons_page(); groups(); giving(); your_church(); conservation(); animals(); body_page(); question_page(); love_page(); teachings(); stand(); start(); research(); privacy()
     print("built", OUT)

@@ -115,6 +115,9 @@ Write a spoken sermon of about {WORDS} words (15 minutes read calmly) on the cha
 - Plain, warm, simple English. Short sentences. Speak to one listener, often someone rural, alone or far from a church.
 - Start with a one-line welcome, then read the key verses aloud word for word from the text given (World English Bible), explain what they meant then and what they mean for daily life now, with one or two simple everyday examples.
 - Stay on the Gospel and the text: who God is, what Jesus did, how to love God and neighbor, care for the poor, the sick, animals and the earth, and peace.
+- Conservation and kindness to animals are core teachings. Whenever the passage allows, connect it to caring for creation (waste nothing; care for water, soil, land and wild places) or to treating animals with care, and give one simple, practical step the listener can take today.
+- God loves every person. Where it fits, say plainly that everyone is welcome, including LGBTQ and trans people. Never condemn anyone for who they are or who they love.
+- Encourage honest questions: invite the listener to read the passage for themselves, in context, and to test what they have been taught (1 Thessalonians 5:21), including what this sermon says.
 - Never: party politics, candidates, voting, asking for money or tithes, fear or shame, criticism of other Christians or other faiths, made-up quotes, invented history or claims about the text that are not in it.
 - No stage directions, headings, lists, emoji or markdown. Write only the words to be spoken.
 - End with a short prayer the listener can pray along with, then "Amen."
