@@ -405,8 +405,8 @@ write("rate/index.html", head("/rate/", "Rate your visit | Paywell", "Rate a vis
 
 <section id="r-form-wrap" hidden>
 <p class="r-sample-badge" id="r-test" hidden>Sample visit. Nothing is recorded.</p>
-<p class="eyebrow" id="r-where"></p>
-<h1 class="sm" id="r-q">How was your visit?</h1>
+<div class="r-person"><div class="r-face"><img id="r-photo" alt="" hidden><span id="r-initial" aria-hidden="true"></span></div><div><p class="eyebrow" id="r-where"></p>
+<h1 class="sm" id="r-q">How was your visit?</h1></div></div>
 <form id="r-form">
 <fieldset class="stars"><legend class="small">Tap a rating</legend>
 <div class="r-stars" role="radiogroup">
@@ -426,7 +426,9 @@ write("rate/index.html", head("/rate/", "Rate your visit | Paywell", "Rate a vis
 </section>
 
 <section id="r-done" hidden>
-<h1 class="sm" id="r-done-h">Thank you!</h1>
+<div class="r-person"><div class="r-face"><img id="r-done-photo" alt="" hidden><span id="r-done-initial" aria-hidden="true"></span></div><div><p class="eyebrow" id="r-done-where"></p>
+<h1 class="sm" id="r-done-h">Thank you!</h1></div></div>
+<div class="r-gave"><p class="small" id="r-gave-to">Your rating</p><p class="r-gave-stars"><b id="r-gave-stars"></b><span id="r-gave-label"></span></p><blockquote id="r-gave-note" hidden></blockquote></div>
 <p class="lede" id="r-done-p"></p>
 <div class="callout" id="r-done-test" hidden>This was a sample, so nothing was recorded. When Paywell opens, the kiosk at the counter works the same way.</div>
 <p class="small" style="margin-top:20px">Ratings never lower anyone’s wage, earned pay or savings. <a href="/how-it-works/#safeguards">How ratings work</a></p>

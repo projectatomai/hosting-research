@@ -72,6 +72,12 @@
    "id": "takepay",
    "size": "1536x1024",
    "prompt": "A florist and a smiling customer at a flower shop counter, the customer paying on a slim countertop tablet kiosk with a card reader on a stand, no phones in hand, bouquets around them"
+  },
+  {
+   "site": "paywell.company",
+   "id": "team-maya",
+   "size": "1024x1024",
+   "prompt": "Friendly head-and-shoulders portrait of Maya, a dog groomer in her late twenties with a warm genuine smile, wearing a teal grooming smock, standing in a bright clean grooming salon softly blurred behind her, looking at the camera"
   }
  ]
 }

@@ -19,4 +19,15 @@ fieldset.stars{border:0;padding:0;margin:0 0 18px}
 .r-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .r-sample-badge{display:inline-block;background:var(--warn);color:var(--warn-fg);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
 .r-how{margin-top:40px}
-@media (max-width:560px){.r-stars b{min-width:118px;font-size:21px}}
+.r-person{display:flex;align-items:center;gap:20px;margin:6px 0 22px}
+.r-person h1{margin:0}
+.r-person .eyebrow{margin:0 0 6px}
+.r-face{flex:none;width:112px;height:112px;border-radius:50%;overflow:hidden;background:var(--tint);border:3px solid var(--card);box-shadow:0 6px 24px rgba(0,0,0,.18);display:grid;place-items:center}
+.r-face img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.r-face span{font-size:44px;font-weight:700;color:var(--ac)}
+.r-gave{border:2px solid var(--line);background:var(--card);border-radius:18px;padding:16px 20px;margin:0 0 18px}
+.r-gave .small{margin:0 0 6px}
+.r-gave-stars{display:flex;align-items:center;gap:14px;margin:0;font-size:19px;font-weight:600}
+.r-gave-stars b{color:var(--gold);font-size:28px;letter-spacing:3px}
+.r-gave blockquote{margin:12px 0 0;padding:0 0 0 14px;border-left:3px solid var(--ac);color:var(--fg);font-style:italic}
+@media (max-width:560px){.r-stars b{min-width:118px;font-size:21px}.r-face{width:84px;height:84px}.r-face span{font-size:34px}.r-person{gap:14px}}

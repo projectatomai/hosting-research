@@ -27,14 +27,14 @@ async function verify(env, token) {
   try { given = unb64u(s); } catch { return { error: 'This link doesn’t look right.' }; }
   let diff = given.length ^ good.length;
   for (let i = 0; i < good.length; i++) diff |= (given[i] | 0) ^ good[i];
-  if (diff) return { error: 'We couldn’t verify this link. Please use the link from your receipt, text or email.' };
+  if (diff) return { error: 'We couldn’t verify this link. Please start again from the kiosk at the counter.' };
   let v;
   try { v = JSON.parse(new TextDecoder().decode(unb64u(p))); } catch { return { error: 'This link doesn’t look right.' }; }
   if (!v.v || !v.p) return { error: 'This link doesn’t look right.' };
   if (v.x && Date.now() > v.x) return { error: 'This rating link has expired. Links work for 14 days after a visit.', expired: true };
   return { visit: v };
 }
-const pub = (v) => ({ brand: v.b || '', service: v.s || '', person: v.p, date: v.d || '', sample: !!v.t });
+const pub = (v) => ({ brand: v.b || '', service: v.s || '', person: v.p, photo: v.ph || '', date: v.d || '', sample: !!v.t });
 
 // Wallet vault (paywell.company/api/vault/*): keeps each person's wallet backup so they never write down recovery words.
 // The phone encrypts the backup with a key that only their passkey can produce (WebAuthn PRF), so we store a locked box
@@ -93,7 +93,7 @@ export async function paywellApi(request, env, path) {
   if (path === '/api/rate/sample' && request.method === 'GET') {
     if (isLive) return json({ error: 'not available' }, 404);
     const d = new Date();
-    const token = await sign(env, { v: 'sample-' + crypto.randomUUID().slice(0, 8), b: 'Sample visit', s: 'Dog grooming', p: 'Maya', d: d.toISOString().slice(0, 10), x: Date.now() + 14 * 864e5, t: 1 });
+    const token = await sign(env, { v: 'sample-' + crypto.randomUUID().slice(0, 8), b: 'Sample visit', s: 'Dog grooming', p: 'Maya', ph: '/img/team-maya.webp', d: d.toISOString().slice(0, 10), x: Date.now() + 14 * 864e5, t: 1 });
     return json({ token });
   }
   if (request.method !== 'POST') return json({ error: 'method' }, 405);
@@ -102,7 +102,7 @@ export async function paywellApi(request, env, path) {
   if (path === '/api/rate/code') {
     const code = String(body.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
     if (code.length < 6 || code.length > 16) return json({ error: 'Codes are 8 letters and numbers, like K7Q2-M9XA.' }, 400);
-    if (!isLive) return json({ error: 'Codes from real receipts start working when Paywell opens. Try the sample visit below.' }, 404);
+    if (!isLive) return json({ error: 'Visit codes start working when Paywell opens. Try the sample visit below.' }, 404);
     const row = await env.PAYWELL_DB.prepare('SELECT token FROM codes WHERE code=?').bind(code).first();
     return row ? json({ token: row.token }) : json({ error: 'We couldn’t find that code. Check it and try again.' }, 404);
   }
