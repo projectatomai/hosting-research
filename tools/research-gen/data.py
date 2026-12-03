@@ -251,7 +251,7 @@ SITES['clothworks.ai'] = dict(
   ])
 
 SITES['commongrocer.ai'] = dict(
-  intro="We are opening a grocery store that sells only our own products, grown and made on our own farms. Here is the public research on local food and food waste.",
+  intro="We are opening a grocery store that sells one choice of each food, grown and made on our own farms, with nothing added, in plain packs that are recycled and recyclable. Here is the public research behind each of those choices.",
   items=[
     ("Local foods", "USDA Economic Research Service", "", "https://www.ers.usda.gov/topics/food-markets-prices/local-foods",
      "The USDA tracks how farms sell food locally, through farmers markets, stores, restaurants and schools, and how those sales have grown."),
@@ -262,7 +262,7 @@ SITES['commongrocer.ai'] = dict(
     ("You want to reduce the carbon footprint of your food? Focus on what you eat, not whether your food is local", "Our World in Data", "2020", "https://ourworldindata.org/food-choice-vs-eating-local",
      "A clear chart-based explainer on where food's emissions actually come from, supporting the finding above."),
     ("Food loss and waste", "U.S. Department of Agriculture", "", "https://www.usda.gov/foodlossandwaste",
-     "The USDA estimates that 30 to 40 percent of the US food supply is wasted. Shorter supply chains and buying from farms we know can help cut that."),
+     "The USDA estimates that 30 to 40 percent of the US food supply is wasted. Shorter supply chains, growing our own food and stocking one choice of each can help cut that."),
   ])
 
 SITES['commonwakemarine.org'] = dict(
