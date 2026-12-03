@@ -7,7 +7,7 @@ SERVICES = {
     'freeshift': ('Freeshift', 'https://freeshift.ai/', 'hires people once and places them in part-time shifts, so we never run our own hiring office'),
     'paywell': ('Paywell', 'https://paywell.company/', 'pays everyone a guaranteed wage plus daily performance bonuses, and lets customers rate great service instead of tipping'),
     'clearmeadow': ('Clearmeadow', 'https://clearmeadow.ai/', 'gives everyone who works with us preventive health care at its clinics'),
-    'biolock': ('BioLock', 'https://moontrace.ai/', 'lets people sign in with a fingerprint or their face, with no passwords'),
+    'biolock': ('BioLock', 'https://biolock.dev/', 'lets people sign in with a fingerprint or their face, with no passwords'),
 }
 STAFFED = ['freeshift', 'paywell', 'clearmeadow']
 
@@ -99,3 +99,19 @@ for d in ['bucksley.ai', 'textley.ai', 'voxley.si', 'pulsecanvas.ai', 'jotley.ai
     M.setdefault(d, dict(costs=APP_COSTS, setup=APP_SETUP, services=[]))
 for d in ['brightiris.ai', 'chewandrinse.com', 'watchencyclopedia.org', 'brightpatchstories.com', 'neverwastv.com', 'airesourcepro.com']:
     M.setdefault(d, dict(costs=MEDIA_COSTS, setup=MEDIA_SETUP, services=[]))
+
+# BioLock (biolock.dev, built by its own thread): sign-in with a fingerprint or face, no passwords.
+from plans import PLANS as _P, N as _N
+_P.setdefault('biolock.dev', dict(status='In use for sign-in on our sites, and open for anyone to adopt.',
+    about=['BioLock lets people sign in with a fingerprint or their face. There are no passwords, codes or keys to lose.',
+           'It uses the secure chip already in phones and computers, so the fingerprint or face never leaves the device. Sites only ever see a public key.'],
+    how=[('Register', 'Your device makes a key pair; the site keeps only the public half.'), ('Sign in', 'Touch or look at your device to unlock the private key.'),
+         ('Verify', 'The site checks a signed challenge.'), ('Recover', 'Add a second device so losing one never locks you out.')],
+    org=None, decided=['Fingerprint or face only: no passwords, no QR codes, no USB keys.', 'Built on the open web standard for sign-in.'],
+    next=['More sites adopting it.']))
+M['biolock.dev'] = dict(costs=['Our own time to build and test.', 'Web hosting.', 'Security reviews.'],
+    setup=[('Use the open standard', 'Every modern browser and phone already supports it.'), ('Store only public keys', 'Nothing secret ever sits on your server.'),
+           ('Require a second device', 'So people can recover without passwords.'), ('Publish your code', 'So anyone can check it.')],
+    services=['paywell', 'freeshift', 'clearmeadow'])
+from plans import EARN as _E
+_E.setdefault('biolock.dev', 'BioLock is free and open. It is kept going by the sites and services that sign people in with it.')
