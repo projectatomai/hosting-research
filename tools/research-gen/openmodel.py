@@ -80,6 +80,8 @@ add('swapwell.ai', ['Parts and prototypes.', 'Testing and certification.', 'Repa
     STAFFED + ['biolock'])
 add('rollwell.ai', ['Engineering and prototypes.', 'Crash testing and certification.', 'A factory.', 'Charging sites.', 'Part-time pay and bonuses.'],
     [('Design a simple car', 'Few parts, built to be repaired.'), ('Prove it is safe', 'Crash tests and certification before any sale.'), ('Build a small factory', 'Grow carefully.'), ('Publish everything', 'Designs, specs and test results.')])
+add('roofwell.ai', ['Trucks, ladders, fall protection gear and tools.', 'Roofing materials.', 'State roofing and electrical licenses, permits and inspections.', 'Insurance and workers\' compensation.', 'Part-time pay and bonuses.'],
+    [('Get licensed', 'A state-certified roofing contractor qualifies the company; add an electrical contractor for batteries.'), ('Train for safety', 'Fall protection and heat safety come first.'), ('Build every roof the strong way', 'Sealed deck, ring-shank nails, strong edges.'), ('Add solar and batteries', 'Apply to become a certified installer once your roofs are solid.')])
 add('stridewell.ai', ['Engineering and prototypes.', 'Clinical testing and clearance.', 'Fitting clinics.', 'Part-time pay and bonuses.'],
     [('Work with clinicians', 'Every leg is fitted by a professional.'), ('Prototype and test', 'With real users, safely.'), ('Get clearance', 'Medical devices need approval before use.'), ('Make it repairable', 'Parts that can be tuned and replaced.')])
 add('fieldofwhy.ai', ['A learning space.', 'Teacher pay and bonuses.', 'Computers and project materials.', 'Insurance.'],

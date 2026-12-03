@@ -216,6 +216,11 @@ P = {
   'A young woman at a cafe table picking up a work shift on her phone, coffee beside her, relaxed, the phone screen not readable',
   'A small staffing team planning the week together around a big table in a bright converted warehouse office, laptops with blurred screens, collaborative',
   'Close-up of a hand holding a phone with a blurred calendar-like grid of colorful blocks, a backpack strap on the shoulder, travel mood'],
+ 'roofwell.ai': [
+  'A roofing crew in safety harnesses laying synthetic underlayment over a sealed plywood roof deck on a Florida home, morning light, candid',
+  "Close-up of taped seams on plywood roof sheathing with rows of ring-shank nails, a roofer's gloved hand pressing the tape",
+  'Roofers and an electrician reviewing a roof plan together at a truck tailgate beside a Florida ranch home, palm trees',
+  'Close-up of new metal drip edge and starter shingles along a roof edge, sealed and neatly nailed'],
  'rollwell.ai': [
   'A sage-green compact electric hatchback with a clean rounded shape driving on a Texas country road at golden hour, no badges or text',
   'An engineer testing a gray electric car battery module on a lab bench with cables and a cooling plate, bright lab',

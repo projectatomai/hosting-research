@@ -593,6 +593,7 @@ EARN = {
     'everbuilt.ai': 'Families buy an Everbuilt home the way they would any house. Because we make every part ourselves in one factory, with no middle layers and almost no waste, more of what they pay goes into the house. Parts and modules can be swapped or remade later, so a home keeps its value for a very long time.',
     'platewell.ai': 'Guests pay on our website, from their own phone, for meals in the dining room, drive-through pickups and delivery. No cash or cards change hands at the restaurant. Because one kitchen cooks for all three, and we buy directly from partner farms instead of through layers of distributors and apps, more of what guests pay goes to the food and to the people who make it.',
     'freeshift.ai': 'Each partner company pays Freeshift an hourly rate for the hours our team works there. That rate covers wages, payroll taxes, workers\' compensation, the daily bonuses and health care, with a small margin to run the company. Team members never pay anything to join.',
+    'roofwell.ai': 'Homeowners pay for each new roof, repair or install. Roofs bring repeat work for the life of the home: storm-season checks, repairs and, later, solar and batteries.',
     'stridewell.ai': 'Stridewell plans to earn from each leg it builds and fits, and from service and parts over the life of the leg. Public and private health plans usually pay for prosthetic legs when a clinician shows they are needed.',
     'clothworks.ai': 'Clothworks sells its own clothes directly. Take-back returns become yarn for new clothes, which lowers what new material costs over time.',
     'laceless.ai': 'Laceless sells its own shoes directly. Returned shoes are ground into material for new soles and foam.',
@@ -636,3 +637,17 @@ NO_TEAM = _NO_CAREERS | {'bucksley.ai', 'textley.ai', 'jobley.ai', 'voxley.si', 
 # The `org` data stays here for reference only; it is never rendered. No-managers wording lives on Careers.
 for _d in PLANS:
     PLANS[_d]['org'] = None
+
+PLANS['roofwell.ai'] = dict(
+    status='Getting ready. Roofwell is forming in Bradenton, Florida, and is not booking jobs yet. We are working toward becoming a Tesla Certified Installer and are not one today.',
+    about=['Roofwell builds and repairs roofs in and around Bradenton, Florida: shingle, standing-seam metal, tile and low-slope roofs, plus storm hardening and after-storm repairs.',
+           'Every new roof is built to the FORTIFIED Roof method: a sealed roof deck, ring-shank nails and stronger edges. We are working toward installing Tesla Solar Roof and Powerwall home batteries, and we post every step of that path in the open.'],
+    how=[('Inspect', 'Walk the roof and the attic, and photograph every problem.'),
+         ('Plan', 'Repair or replace, explained plainly with the photos.'),
+         ('Permit', 'Pull the permit and plan the storm upgrades Florida asks for.'),
+         ('Build', 'Tear off, seal the deck and install to our hurricane method.'),
+         ('Inspect again', 'Building inspections, plus our own photo checklist.'),
+         ('Care', 'Storm-season checks and fast repairs for the life of the roof.')],
+    org=N('Roofwell', N('Roofing crews'), N('Repairs and storm response'), N('Electrical and batteries'), N('Solar roof'), N('Inspections and estimates'), N('Trucks, tools and materials')),
+    decided=['Roofs first: solar is built into the roof, not bolted on.', 'Every new roof built to the FORTIFIED Roof method.', 'Fall protection on every roof, every day.', 'Never claim Tesla certification before Tesla lists us.', 'Recycle torn-off shingles and metal where a recycler is in reach.', 'Based in Bradenton, Florida.', 'All methods public domain.'],
+    next=['Form the company in Florida.', 'Bring a Florida Certified Roofing Contractor and a Certified Electrical Contractor onto the team as qualifiers.', 'Insurance and workers\' compensation.', 'Apply to Tesla and pass its Powerwall training.', 'First roofs in Bradenton.'])

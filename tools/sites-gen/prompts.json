@@ -1957,6 +1957,115 @@
    "size": "1536x1024",
    "prompt": "an industrial designer's desk seen from above with marker and pencil concept sketches of small electric vehicles on paper: a city pod, a shuttle, a pickup, side views and top views, a sage-green marker and a coffee cup, morning light",
    "common": "Photorealistic automotive editorial photograph, natural light, true-to-life detail. No text, no words, no letters, no logos, no badges, no brand marks, no license plate text, no watermarks."
+  },
+  {
+   "site": "roofwell.ai",
+   "id": "hero",
+   "size": "1536x1024",
+   "prompt": "a roofing crew of three in bright safety harnesses tied to roof anchors finishing a new gray architectural shingle roof on a single-story Florida home at sunrise, palm trees, clear sky, candid, wide view"
+  },
+  {
+   "site": "roofwell.ai",
+   "id": "reroof",
+   "size": "1536x1024",
+   "prompt": "two roofers in harnesses rolling out gray synthetic underlayment over a plywood roof deck with taped seams on a Florida home, bright morning"
+  },
+  {
+   "site": "roofwell.ai",
+   "id": "deck",
+   "size": "1536x1024",
+   "prompt": "close-up of plywood roof sheathing with blue self-adhered tape over every seam and neat rows of ring-shank nails, a gloved hand pressing the tape down"
+  },
+  {
+   "site": "roofwell.ai",
+   "id": "repair",
+   "size": "1536x1024",
+   "prompt": "a roofer in a harness replacing metal flashing around a plumbing vent pipe on a shingle roof, close and candid"
+  },
+  {
+   "site": "roofwell.ai",
+   "id": "inspection",
+   "size": "1536x1024",
+   "prompt": "a roof inspector in a harness photographing shingles and flashing with a phone on a Florida home roof, blue sky"
+  },
+  {
+   "site": "roofwell.ai",
+   "id": "shingle",
+   "size": "1536x1024",
+   "prompt": "a single-story Florida ranch home with a brand new charcoal architectural shingle roof, palm trees and a green lawn, afternoon light"
+  },
+  {
+   "site": "roofwell.ai",
+   "id": "metal",
+   "size": "1536x1024",
+   "prompt": "a coastal Florida home with a new light gray standing-seam metal roof, palm trees, blue sky"
+  },
+  {
+   "site": "roofwell.ai",
+   "id": "tile",
+   "size": "1536x1024",
+   "prompt": "a Florida home with a new terracotta concrete tile roof, tidy landscaping and palm trees, warm light"
+  },
+  {
+   "site": "roofwell.ai",
+   "id": "crew",
+   "size": "1536x1024",
+   "prompt": "a roofing crew working safely on a steep roof with harnesses, ropes and roof anchors, one worker passing up shingles from a tied-off ladder"
+  },
+  {
+   "site": "roofwell.ai",
+   "id": "storm",
+   "size": "1536x1024",
+   "prompt": "a roofer securing a blue tarp with wooden battens over a damaged section of a shingle roof after a storm, cloudy sky, Florida neighborhood"
+  },
+  {
+   "site": "roofwell.ai",
+   "id": "solar-roof",
+   "size": "1536x1024",
+   "prompt": "a modern Florida home with a sleek, uniform dark glass solar tile roof that looks like one smooth roof, golden hour, palm trees, no visible logos"
+  },
+  {
+   "site": "roofwell.ai",
+   "id": "solar-install",
+   "size": "1536x1024",
+   "prompt": "roofers in harnesses installing dark glass solar roof tiles in neat rows on a sloped roof, close and candid, sunny day"
+  },
+  {
+   "site": "roofwell.ai",
+   "id": "powerwall",
+   "size": "1536x1024",
+   "prompt": "a sleek white rectangular home battery mounted on a clean light gray garage wall next to a small gray gateway box, a bicycle and tidy shelves nearby, no logos",
+   "common": "Premium product photography, photorealistic, soft natural light, true-to-life materials. No text, no words, no letters, no logos, no brand marks, no watermarks."
+  },
+  {
+   "site": "roofwell.ai",
+   "id": "electrician",
+   "size": "1536x1024",
+   "prompt": "a licensed electrician in safety glasses wiring a backup gateway next to a home main electrical panel in a garage"
+  },
+  {
+   "site": "roofwell.ai",
+   "id": "meter",
+   "size": "1536x1024",
+   "prompt": "an electrician checking a home electric meter and disconnect switch on the outside wall of a Florida house"
+  },
+  {
+   "site": "roofwell.ai",
+   "id": "training",
+   "size": "1536x1024",
+   "prompt": "a roofing and electrical crew in a bright training room gathered around a workbench with glass solar roof tiles and a white home battery, an instructor explaining"
+  },
+  {
+   "site": "roofwell.ai",
+   "id": "team",
+   "size": "1536x1024",
+   "prompt": "a diverse roofing crew taking a shaded water break beside their work truck and a ladder rack on a hot sunny Florida day, smiling, candid"
+  },
+  {
+   "site": "roofwell.ai",
+   "id": "recycle",
+   "size": "1536x1024",
+   "prompt": "a roll-off container filled only with torn-off asphalt shingles next to a Florida home under re-roof, roofers tossing shingles from the roof edge into it"
   }
  ]
 }

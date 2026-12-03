@@ -1,0 +1,141 @@
+{
+ "updated": "December 2, 2026",
+ "steps": [
+  [
+   "done",
+   "Dec 2, 2026",
+   "Publish our plan in the open",
+   "This page. Anyone can copy the whole path, step by step."
+  ],
+  [
+   "done",
+   "Dec 2, 2026",
+   "Research Tesla's installer program and state rules",
+   "We read Tesla's public installer pages and training guide, Florida's contractor rules, Washington's contractor and electrical rules, and NABCEP's certification rules. Sources are linked at the bottom."
+  ],
+  [
+   "now",
+   "Started Dec 2, 2026",
+   "Form the company in Florida",
+   "Register Roofwell with the Florida Division of Corporations (Sunbiz), get a federal employer ID number (EIN), and get local tax receipts from the City of Bradenton and Manatee County. A Florida contractor license can only be issued to a registered company."
+  ],
+  [
+   "now",
+   "Started Dec 2, 2026",
+   "Bring a state-licensed qualifier onto the team",
+   "In Florida, a state-certified contractor must qualify the company. Tesla Solar Roof is a roof, so we qualify through a Certified Roofing Contractor. Wiring a Powerwall and tying a system into the house is electrical work, so we also need a Certified Electrical Contractor on the team. Getting your own license takes about four years of trade experience (at least one as a foreman, with college credit able to replace some), two state exams (trade knowledge, plus finance and law), a credit check or a finance course, fingerprints, and proof of insurance."
+  ],
+  [
+   "todo",
+   "",
+   "Get insurance in place",
+   "General liability coverage at or above the state minimum, and workers' compensation for every crew member. Tesla's partners commonly carry more than the state minimum."
+  ],
+  [
+   "todo",
+   "",
+   "Train the crew and start NABCEP",
+   "Florida and Tesla's public pages don't require NABCEP, but it's the industry's main skill standard. Crew members start with the NABCEP PV Associate exam. Our lead installer works toward PV Installation Professional: 58 hours of advanced training, OSHA 10, and six project credits in a lead role (a Board Eligible route lets you pass the exam first and finish projects within three years). Battery leads work toward Energy Storage Installation Professional, which needs OSHA 30."
+  ],
+  [
+   "todo",
+   "",
+   "Apply to Tesla",
+   "Apply on Tesla's partner page. After review, Tesla sets up a Partner Portal account and an account manager, and we install the Tesla One app used for quotes, orders and installs."
+  ],
+  [
+   "todo",
+   "",
+   "Pass Tesla's training",
+   "Powerwall: pass the Powerwall 3 exam for installers with 80% or higher before installing or commissioning a Powerwall 3. Solar Roof: our roofing crew completes Tesla's Solar Roof training after our first Solar Roof sale. Free virtual sessions, like the monthly Powerwall 3 field intro, help along the way."
+  ],
+  [
+   "todo",
+   "",
+   "First install, inspected and commissioned",
+   "Pull the permit, install, pass the local inspection, and commission the system in Tesla One."
+  ],
+  [
+   "todo",
+   "",
+   "Listed as a Tesla Certified Installer",
+   "When Tesla lists us in its installer finder, we'll say so here. Until then, we are not a Tesla Certified Installer."
+  ]
+ ],
+ "timeline": "Our rough estimate, from today: forming the company takes one to two weeks. Licensing through an existing licensed qualifier takes one to three months in Florida. Tesla's review takes a few weeks, and training runs monthly. A realistic total is three to six months. Getting a license from scratch, without an experienced qualifier, takes years.",
+ "washington": "If we open in the Seattle area, the Tesla steps stay the same, but the state steps change. Register as a contractor with the Department of Labor and Industries (L&I), which needs a state tax account (UBI), a surety bond and liability insurance. Get an electrical contractor license, which needs a certified electrical administrator or master electrician assigned to the company and an electrical contractor bond; L&I says decisions take 8 to 10 weeks. All electrical work must be done by certified electricians (general 01, or residential 02 for homes).",
+ "sources": [
+  [
+   "Partner with Tesla",
+   "Tesla",
+   "https://www.tesla.com/partner-with-tesla",
+   "What Tesla offers its Certified Installers and the link to apply."
+  ],
+  [
+   "Energy training information",
+   "Tesla Energy Library",
+   "https://energylibrary.tesla.com/docs/Public/Directory/en-us/GUID-FE8456DA-DF78-42F2-BF19-EA8BD7F5728E.html",
+   "Tesla's own list of installer qualification requirements, training formats and course schedule."
+  ],
+  [
+   "Find a Tesla Certified Installer",
+   "Tesla",
+   "https://www.tesla.com/support/certified-installers",
+   "The public installer finder where certified partners are listed."
+  ],
+  [
+   "Certified Solar Contractor application (individual)",
+   "Florida DBPR",
+   "https://www2.myfloridalicense.com/pro/cilb/documents/CILB5O_Certified_Contractor_Individual_Solar.pdf",
+   "Florida's official form: experience routes, insurance, credit and fingerprint rules."
+  ],
+  [
+   "Certified Solar Contractor application (qualifying a company)",
+   "Florida DBPR",
+   "https://www2.myfloridalicense.com/pro/cilb/documents/CILB6O_Certified_Contractor_Qualifying_Business_Solar.pdf",
+   "How a licensed contractor qualifies a company in Florida."
+  ],
+  [
+   "Certified Roofing Contractor",
+   "Florida DBPR",
+   "https://www2.myfloridalicense.com/construction-industry/",
+   "Florida's construction licensing home, including the Certified Roofing Contractor license."
+  ],
+  [
+   "Florida Statutes, Chapter 489",
+   "Florida Legislature",
+   "https://flsenate.gov/Laws/Statutes/2025/Chapter489/All",
+   "The law that defines contractor license types, including solar and electrical."
+  ],
+  [
+   "Register as a contractor",
+   "Washington L&I",
+   "https://www.lni.wa.gov/licensing-permits/contractors/register-as-a-contractor/",
+   "Washington's bond, insurance and registration rules for contractors."
+  ],
+  [
+   "Electrical contractor license",
+   "Washington L&I",
+   "https://www.lni.wa.gov/licensing-permits/electrical/electrical-licensing-exams-education/electrical-contractor",
+   "What a Washington electrical contractor needs: administrator or master, bond and application."
+  ],
+  [
+   "WAC 296-46B-920",
+   "Washington Administrative Code",
+   "https://www.law.cornell.edu/regulations/washington/WAC-296-46B-920",
+   "Washington's electrician certificate types and what each may do."
+  ],
+  [
+   "Board Eligible PV Installation Professional",
+   "NABCEP",
+   "https://www.nabcep.org/certifications/board-eligible-pv-installation-professional/",
+   "How to take the NABCEP installer exam before finishing project experience."
+  ],
+  [
+   "NABCEP certifications",
+   "NABCEP",
+   "https://www.nabcep.org/enroll-now/",
+   "Requirements for PV Associate, PV Installation Professional and Energy Storage Installation Professional."
+  ]
+ ]
+}
