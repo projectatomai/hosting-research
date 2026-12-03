@@ -106,12 +106,12 @@ _P.setdefault('biolock.dev', dict(status='In use for sign-in on our sites, and o
     about=['BioLock lets people sign in with a fingerprint or their face. There are no passwords, codes or keys to lose.',
            'It uses the secure chip already in phones and computers, so the fingerprint or face never leaves the device. Sites only ever see a public key.'],
     how=[('Register', 'Your device makes a key pair; the site keeps only the public half.'), ('Sign in', 'Touch or look at your device to unlock the private key.'),
-         ('Verify', 'The site checks a signed challenge.'), ('Recover', 'Add a second device so losing one never locks you out.')],
+         ('Verify', 'The site checks a signed challenge.'), ('Add a device', 'A one-time 10-minute link, opened on the new device, adds it.')],
     org=None, decided=['Fingerprint or face only: no passwords, no QR codes, no USB keys.', 'Built on the open web standard for sign-in.'],
     next=['More sites adopting it.']))
 M['biolock.dev'] = dict(costs=['Our own time to build and test.', 'Web hosting.', 'Security reviews.'],
     setup=[('Use the open standard', 'Every modern browser and phone already supports it.'), ('Store only public keys', 'Nothing secret ever sits on your server.'),
-           ('Require a second device', 'So people can recover without passwords.'), ('Publish your code', 'So anyone can check it.')],
+           ('Offer a one-time add-a-device link', 'A 10-minute link, opened on the new device, adds it. Losing one device never locks anyone out.'), ('Publish your code', 'So anyone can check it.')],
     services=['paywell', 'freeshift', 'clearmeadow'])
 from plans import EARN as _E
 _E.setdefault('biolock.dev', 'BioLock is free and open. It is kept going by the sites and services that sign people in with it.')
