@@ -188,8 +188,17 @@ def nf(t):
     return shell(t, f'Not found | {t["name"]}', 'Page not found.', body)
 
 
+KEEP = re.compile(r'<section data-pay-cash="1".*?</section>', re.S)
+
+
 def write(path, text):
+    """Write a page, keeping blocks other tools add later (the pay-cash note) in front of </main>."""
     os.makedirs(os.path.dirname(path), exist_ok=True)
+    if os.path.exists(path) and '</main>' in text:
+        old = open(path).read()
+        kept = [m for m in KEEP.findall(old) if m not in text]
+        if kept:
+            text = text.replace('</main>', ''.join(kept) + '</main>', 1)
     with open(path, 'w') as fh:
         fh.write(text)
 
