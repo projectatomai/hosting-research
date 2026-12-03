@@ -366,10 +366,10 @@ EVEN = dict(domain="evenharbor.ai", name="Evenharbor",
 
 # ---------------------------------------------------------------- Carryspan
 def carryspan_body(s):
-    return f"""<section class="hero"><div><p class="eyebrow">Shipping and logistics, starting in Costa Rica</p><h1>From your door to theirs, by sea, air or road.</h1>
+    return f"""<section class="hero"><div><p class="eyebrow">Shipping and logistics, starting in Bradenton, Florida</p><h1>From your door to theirs, by sea, air or road.</h1>
 <p class="lede">Carryspan picks up, ships and delivers: door-to-door service, ocean freight, air cargo and travel logistics, handled by one team that follows every shipment from start to finish.</p>
-<div class="btns"><a class="btn" href="#services">What we carry</a><a class="btn ghost" href="#costarica">Starting in Costa Rica</a></div></div>
-{img(s,'hero','A container ship loaded with colorful containers at a tropical Costa Rican port at sunrise, green hills behind', prio=True)}</section>
+<div class="btns"><a class="btn" href="#services">What we carry</a><a class="btn ghost" href="#bradenton">Starting in Bradenton</a></div></div>
+{img(s,'hero','A container ship loaded with colorful containers at a sunny port at sunrise', prio=True)}</section>
 
 <section class="sec" id="services"><h2>What we carry</h2><p class="sub">One partner for the whole trip, whether it's a single box, a full container or a family's move.</p>
 <div class="tiles">
@@ -387,18 +387,18 @@ def carryspan_body(s):
 <div class="step"><h3>We pick it up</h3><p>Packed, labeled and collected from your door, with the paperwork taken care of.</p></div>
 <div class="step"><h3>It arrives</h3><p>Delivered to the door on the other end, with updates the whole way.</p></div></div></section>
 
-<section class="sec" id="costarica"><div class="split"><div><h2>Starting in Costa Rica</h2>
-<p>We're starting where we can do the most good, fast. Instead of buying a ship on day one, Carryspan is partnering with an established cargo operator in Costa Rica that already sails the routes.</p>
+<section class="sec" id="bradenton"><div class="split"><div><h2>Starting in Bradenton, Florida</h2>
+<p>We're starting where we can do the most good, fast. Instead of buying a ship on day one, Carryspan is partnering with an established cargo operator that already runs the routes, close to Port Manatee and Tampa Bay.</p>
 <p>That lets us focus on what we do best: the pickup, the paperwork, the tracking and the delivery, and getting every shipment there on time.</p>
 <div class="pills"><span class="pill">Proven ships and crews</span><span class="pill">Existing routes</span><span class="pill">Door-to-door on both ends</span></div></div>
-{img(s,'costarica','Shipping containers stacked at a Costa Rican Pacific port with palm trees and mountains in the background')}</div></section>
+{img(s,'costarica','Shipping containers stacked at a sunny port with palm trees')}</div></section>
 
 <section class="sec" id="customs"><div class="split flip"><div><h2>Paperwork handled</h2>
 <p>Customs forms, import rules and shipping documents can stop a shipment cold. Our team prepares and checks them before anything leaves, so nothing gets stuck at the border.</p>
 <p>If something changes along the way, we tell you right away and fix it.</p></div>
 {img(s,'customs','A logistics coordinator reviewing shipping documents at a desk beside a window overlooking a port')}</div></section>
 
-<section class="sec"><div class="band"><div><h2>Built to grow</h2><p>Costa Rica is our first lane. As we grow, we'll add more routes, more partners and, one day, our own ships and aircraft.</p><p>Every new lane will work the same way: one team, one door-to-door promise.</p></div>
+<section class="sec"><div class="band"><div><h2>Built to grow</h2><p>Bradenton is where we start. As we grow, we'll add more routes, more partners and, one day, our own ships and aircraft.</p><p>Every new lane will work the same way: one team, one door-to-door promise.</p></div>
 {img(s,'horizon','A container ship on the open ocean at golden hour heading toward the horizon')}</div></section>
 
 <section class="sec" id="promise"><h2>Our promise</h2><div class="cards">
@@ -406,13 +406,13 @@ def carryspan_body(s):
 <div class="card"><h3>Careful handling</h3><p>Every box packed and moved like it's our own.</p></div>
 <div class="card"><h3>Straight answers</h3><p>Honest timing, clear updates and no surprises.</p></div>
 <div class="card"><h3>On time</h3><p>We plan for the delays before they happen.</p></div></div></section>
-<p class="note">Carryspan is getting ready to launch its first Costa Rica lanes.</p>"""
+<p class="note">Carryspan is getting ready to launch its first lanes from Bradenton, Florida.</p>"""
 
 CARRY = dict(domain="carryspan.ai", name="Carryspan",
     title="Carryspan | Shipping and logistics, door to door",
-    desc="Carryspan handles door-to-door pickup and delivery, ocean freight, air cargo and travel logistics, starting with Costa Rica.",
-    llms="Carryspan is a shipping and logistics company: door-to-door pickup and delivery, ocean freight, air cargo, storage and travel logistics. It is starting in Costa Rica by partnering with an established cargo operator instead of buying a ship, and is getting ready to launch its first lanes.",
-    nav=[("services", "Services"), ("how", "How it works"), ("costarica", "Costa Rica"), ("promise", "Promise")],
+    desc="Carryspan handles door-to-door pickup and delivery, ocean freight, air cargo and travel logistics, starting in Bradenton, Florida.",
+    llms="Carryspan is a shipping and logistics company: door-to-door pickup and delivery, ocean freight, air cargo, storage and travel logistics. It is starting in Bradenton, Florida, by partnering with an established cargo operator instead of buying a ship, and is getting ready to launch its first lanes.",
+    nav=[("services", "Services"), ("how", "How it works"), ("bradenton", "Bradenton"), ("promise", "Promise")],
     icon="<svg viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='#c2541c'/><path d='M5 18h22l-3 6H8z' fill='#fff3e8'/><rect x='9' y='12' width='5' height='5' rx='.6' fill='#fff3e8'/><rect x='15' y='12' width='5' height='5' rx='.6' fill='#ffd2ad'/><rect x='15' y='7' width='5' height='4.5' rx='.6' fill='#fff3e8'/></svg>",
     c=dict(bg="#faf6f1", fg="#211812", mut="#685b52", card="#ffffff", line="#ebe1d6", a="#c2541c", aT="#ffffff", soft="#f3e6da",
            dbg="#14100d", dfg="#f5eee8", dmut="#b3a69b", dcard="#1d1814", dline="#30271f", da="#f39a63", daT="#14100d", dsoft="#2a2019"),

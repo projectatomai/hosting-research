@@ -222,15 +222,15 @@ PLANS['sidestreetmakers.com'] = dict(
     next=['Finish the Lowline chair prototype.', 'Set up the shop.'])
 
 PLANS['commongrocer.ai'] = dict(
-    status='Getting ready to open. Our first store is planned for University Park, Florida.',
+    status='Getting ready to open. Our first store is planned for the Seattle area, starting in Gig Harbor, Washington.',
     about=['Common Grocer is a grocery store that sells only its own products, sourced directly from local farmers: produce, meats, dairy, bakery and pantry goods. High-quality food with no middle steps.',
-           'We buy straight from farms around University Park, Lakewood Ranch, Sarasota and Manatee County, so food is fresher and more of what you spend goes to the people who grow it.'],
+           'We buy straight from farms around Gig Harbor, the Key Peninsula, Pierce County and Kitsap County, so food is fresher and more of what you spend goes to the people who grow it.'],
     how=[('Partner', 'We work directly with local farmers and set clear quality standards.'),
          ('Source', 'Food comes straight from the farm to our store.'),
          ('Label', 'Everything we sell carries our own label.'),
          ('Stock', 'Small, fresh deliveries keep waste low.')],
     org=N('Common Grocer', N('Store circle', N('Produce'), N('Meat and dairy'), N('Bakery'), N('Pantry'), N('Front of store')), N('Farmer partnerships'), N('Quality and food safety')),
-    decided=['Only our own products, never other brands.', 'Direct from local farmers.', 'First store in University Park, Florida.'],
+    decided=['Only our own products, never other brands.', 'Direct from local farmers.', 'First store in Gig Harbor, Washington.'],
     next=['Sign our first farmer partners.', 'Choose the store site.'])
 
 PLANS['rootwardgardens.ai'] = dict(
@@ -367,15 +367,15 @@ PLANS['hellolightwell.com'] = dict(
     next=['First prototype fixtures.'])
 
 PLANS['carryspan.ai'] = dict(
-    status='Starting in Costa Rica by contracting an existing cargo operator.',
+    status='Starting in Bradenton, Florida, by contracting an existing cargo operator.',
     about=['Carryspan is a shipping and logistics company: door-to-door pickup and delivery, ocean freight, air cargo and travel logistics.',
-           'We start in Costa Rica by working with an established cargo operator rather than buying ships or planes, so we can learn the routes and serve people well from day one.'],
+           'We start in Bradenton, Florida, by working with an established cargo operator rather than buying ships or planes, so we can learn the routes and serve people well from day one.'],
     how=[('Pick up', 'We collect at your door.'),
          ('Consolidate', 'Shipments are grouped to move efficiently by sea or air.'),
          ('Clear', 'We handle customs paperwork.'),
          ('Deliver', 'Door-to-door delivery, tracked the whole way.')],
     org=N('Carryspan', N('Operations', N('Pickup and delivery'), N('Ocean freight'), N('Air cargo')), N('Customs'), N('Travel logistics'), N('Carrier partners')),
-    decided=['Costa Rica first.', 'Contract an existing operator, do not buy a ship.'],
+    decided=['Bradenton, Florida first.', 'Contract an existing operator, do not buy a ship.'],
     next=['Choose the first carrier partner.'])
 
 PLANS['commonwakemarine.org'] = dict(

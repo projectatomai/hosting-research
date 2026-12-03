@@ -65,16 +65,12 @@ SITES['calendarley.ai'] = dict(
   ])
 
 SITES['carryspan.ai'] = dict(
-  intro="We are planning door-to-door shipping, ocean and air freight, starting with Costa Rica. These are the public sources we study to plan routes honestly.",
+  intro="We are planning door-to-door shipping, ocean and air freight, starting in Bradenton, Florida. These are the public sources we study to plan routes honestly.",
   items=[
     ("Review of Maritime Transport 2024", "UNCTAD", "2024", "https://unctad.org/publication/review-maritime-transport-2024",
      "The UN's yearly review of world shipping tracks cargo volumes, port performance and the effect of chokepoints. The 2024 edition focused on disruption in the Red Sea and the Panama Canal and how longer routes ripple into delays."),
     ("Logistics Performance Index 2023", "World Bank", "2023", "https://lpi.worldbank.org/report",
      "The World Bank compares how easily goods move through 139 countries. A key finding is that reliability, not raw speed, drives good logistics, and that most delays happen in ports and at borders rather than at sea."),
-    ("Moín Container Terminal", "APM Terminals", "", "https://www.apmterminals.com/en/moin",
-     "Costa Rica's deep-water container terminal on the Caribbean coast near Limón opened in 2019 and handles large ships and refrigerated cargo such as bananas and pineapples, connecting the country with Europe, North America and Asia."),
-    ("Moín Container Terminal reaches one million TEUs", "APM Terminals", "2019", "https://www.apmterminals.com/en/news/news-releases/2019/191213-moin-container-terminal-reaches-1-million-te-us",
-     "Within its first year the terminal moved a million twenty-foot container units, a sign of how much of Costa Rica's trade now runs through one modern port."),
     ("2023 IMO Strategy on Reduction of GHG Emissions from Ships", "International Maritime Organization", "2023", "https://www.imo.org/en/OurWork/Environment/Pages/2023-IMO-Strategy-on-Reduction-of-GHG-Emissions-from-Ships.aspx",
      "Shipping nations agreed to reach net-zero greenhouse gas emissions from international shipping by or around 2050, with checkpoints in 2030 and 2040. Any new shipping service should plan for cleaner fuels from the start."),
   ])

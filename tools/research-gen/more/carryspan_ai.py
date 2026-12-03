@@ -1,17 +1,13 @@
 GROUPS = [
-    ("Costa Rica: trade, roads and customs", [
-        ("OECD Economic Surveys: Costa Rica 2025, maximising trade benefits", "OECD", "2025", "https://www.oecd.org/en/publications/oecd-economic-surveys-costa-rica-2025_048cf07b-en/full-report/maximising-trade-benefits_25f4db8b",
-         "This chapter of the OECD's country review looks at how Costa Rica can gain more from trade, including smoother border procedures and better transport links. It points to logistics and infrastructure as limits on how fast goods move. That is the ground a new shipping service has to work on."),
-        ("A bird's eye view of Costa Rica's transport infrastructure", "OECD Economics Department Working Paper", "2016", "https://www.oecd.org/economics/a-bird-eye-view-of-costa-rica-s-transport-infrastructure_5jlswbwvwqjf-en",
-         "An OECD paper reviewing Costa Rica's roads, ports and airports. It found that congested roads around the Central Valley and slow project delivery raise transport times and costs. Route planning has to allow for these bottlenecks."),
-        ("Costa Rica country commercial guide: customs regulations", "U.S. International Trade Administration", "", "https://trade.gov/country-commercial-guides/costa-rica-customs-regulations",
-         "A public agency guide to how goods clear customs in Costa Rica, including the documents needed and the role of licensed customs brokers. It is a practical checklist for door-to-door shipments."),
-        ("Country conditions for mailing: Costa Rica", "U.S. Postal Service, International Mail Manual", "", "https://pe.usps.com/TEXT/imm/ce_014.htm",
-         "The postal service lists what can and cannot be mailed to Costa Rica, along with customs forms and size limits. Restricted and prohibited items apply to courier shipments too."),
-        ("Trade Facilitation Agreement database: Costa Rica", "World Trade Organization, TFA Database", "", "https://tfadatabase.org/en/members/costa-rica/pdf",
-         "Tracks Costa Rica's progress putting the WTO Trade Facilitation Agreement into practice, such as advance rulings, electronic payments and faster release of goods. These reforms shape how quickly parcels can clear the border."),
-        ("Small packages, big risks: who should pay the cost of customs control", "Delfino.cr", "2026", "https://delfino.cr/2026/11/paquetes-pequenos-grandes-riesgos-quien-debe-pagar-el-costo-del-control-aduanero-parte-iii",
-         "Spanish-language reporting and analysis on the rise of small online-order parcels entering Costa Rica and the strain they place on customs checks. It shows that rules for small imports are still changing, so a courier must keep up with them."),
+    ("Bradenton: Port Manatee and Florida freight", [
+        ("Port Manatee", "Florida Ports Council", "", "https://flaports.org/ports/port-manatee/",
+         "The state ports group's profile of Port Manatee, the deep-water port next to Bradenton on Tampa Bay. It handles containers, refrigerated produce, bulk and general cargo, and is the closest seaport to where we start."),
+        ("2025-2029 Seaport Mission Plan", "Florida Ports Council", "2025", "https://flaports.org/2025-2029-seaport-mission-plan/",
+         "Florida's five-year plan for its seaports: cargo volumes, planned projects and what each port is building. It shows where capacity is growing and which lanes are busiest."),
+        ("Freight Mobility and Trade Plan", "Florida Department of Transportation", "", "https://fdot.gov/rail/plandevel/freight-mobility-and-trade-plan",
+         "The state's plan for moving freight by road, rail, sea and air, including the trouble spots and the investments meant to fix them. Route planning out of Bradenton has to fit this network."),
+        ("Port Manatee project adds space for refrigerated cargo", "The Packer", "", "https://www.thepacker.com/news/transportation/port-manatee-project-adds-space-refrigerated-cargo",
+         "Trade reporting on Port Manatee adding room for refrigerated cargo such as fresh produce. Cold storage close to the dock matters for any door-to-door service carrying food."),
     ]),
     ("Canals, chokepoints and on-time ships", [
         ("Drought behind Panama Canal's 2023 shipping disruption unlikely without El Nino", "Carbon Brief", "2024", "https://www.carbonbrief.org/drought-behind-panama-canals-2023-shipping-disruption-unlikely-without-el-nino/",
