@@ -124,6 +124,11 @@ async function route({ request, env, next, waitUntil }) {
   if (host.endsWith('.pages.dev') && PREVIEWS[host.split('.')[0]]) host = PREVIEWS[host.split('.')[0]];
   // Local testing: `wrangler pages dev --binding DEV_HOST=tradenook.ai` serves that site on localhost.
   if (host === 'localhost' && env.DEV_HOST) host = env.DEV_HOST;
+  // Public compensation pages were retired. Keep old bookmarks useful.
+  if (/^\/fair-pay\/?$/.test(url.pathname) && !['clearmeadow.ai', 'cypressinbloom.com'].includes(host)) {
+    url.pathname = host === 'paywell.site' ? '/how-it-works/' : '/careers/';
+    return Response.redirect(url.toString(), 301);
+  }
   // Pureloo moved from a whole toilet to a bidet attachment (2026-12-02): old pages point to the new ones.
   if (host === 'pureloo.ai' && /^\/(toilet|installation)\/?$/.test(url.pathname)) {
     url.pathname = url.pathname.startsWith('/toilet') ? '/bidet/' : '/setup/';

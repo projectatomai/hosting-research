@@ -85,15 +85,11 @@ def code_links(domain):
             f'<a href="https://branchwell.ai/{org}" rel="noopener">Everything else we publish</a>')
 
 
-PAY = ('Hire people part-time and pay $100 for every hour they report, taxes included, no questions asked. Let them work as much or as little '
-       'as they want, up to 39 hours a week, and take days off whenever they want. Pay a bonus every day, automatically, '
-       'that grows with how well each person does, based on customer ratings. No tipping. Mail pay in cash, in $100 bills, '
-       'with a pay record showing hours and taxes withheld, and round every payment up to the next $100, cash or Bitcoin. '
-       'If pay is lost or never arrives, send another automatically, no questions asked.')
+PAY = ''
 SELF = ('No managers. The people doing the work decide together, rate each other openly, and grow through three levels: '
         'Explorer, Builder and Guide. Levels show experience, not rank. Everyone jumps in wherever the work is.')
 SHARED = ('Shared services you can use, or replace with your own: <a href="https://paywell.site" rel="noopener">Paywell</a> '
-          'for hourly pay, daily bonuses and ratings, <a href="https://freeshift.ai" rel="noopener">Freeshift</a> to find '
+          'for team feedback, <a href="https://freeshift.ai" rel="noopener">Freeshift</a> to find '
           'people, <a href="https://clearmeadow.ai" rel="noopener">Clearmeadow</a> for team health care, and '
           '<a href="https://biolock.dev" rel="noopener">BioLock</a> for fingerprint or face sign-in.')
 
@@ -129,7 +125,7 @@ def steps_place(d, g, p):
     s.append(('Set up your space and equipment', ul([e(x) for x in g['equip']])))
     s.append(('Make it yourselves', f'<p>{e(g["make"])}</p><p>Make or do what you sell yourselves instead of reselling other brands. '
               'That keeps quality in your own hands and every step open to improve.</p>'))
-    s.append(('Build your team', f'<p>{e(PAY)}</p><p>{e(SELF)}</p><p class="note">{SHARED}</p>'))
+    s.append(('Build your team', f'<p>{e(SELF)}</p><p class="note">{SHARED}</p>'))
     how = p.get('how') or []
     if how:
         s.append(('Run it day to day', '<p>Here is how we run it. Start here, then improve on it:</p>'
@@ -152,7 +148,6 @@ def steps_software(d, g, p):
          ('Pick your name and put it online', f'<p>You don\'t need to ask us, and you don\'t need to call it {e(name)}. '
           'Host it anywhere, on any domain, in any country. Change anything you like.</p>'),
          ('Keep it honest', '<p>Keep it free of ads and tracking, keep people\'s data private, and say plainly what works and what doesn\'t yet.</p>'),
-         ('Pay your team well', f'<p>{PAY}</p>'),
          ('Share back', '<p>Put your changes on <a href="https://branchwell.ai" rel="noopener">Branchwell</a> so anyone can build on them, '
           'the same way you built on ours.</p>')]
     return s
@@ -167,7 +162,6 @@ def steps_guide(d, g, p):
          ('Make it yours', f'<p>You don\'t need to ask us, and you don\'t need to call it {e(name)}. Translate it, add your own '
           'local sources, and fit it to the people you serve.</p>'),
          ('Check every claim', '<p>Back every claim with strong research and keep your source list in your own code. Say plainly when the evidence is weak, and update pages when research changes.</p>'),
-         ('Pay your team well', f'<p>{PAY}</p>'),
          ('Put it online', '<p>Host it anywhere, on any domain, in any country. No ads, no tracking.</p>'),
          ('Share back', '<p>Publish what you add in the public domain, and put your files on '
           '<a href="https://branchwell.ai" rel="noopener">Branchwell</a> so the next person can start further ahead.</p>')]
