@@ -88,6 +88,7 @@ def apply():
     s=p.read_text().replace('Here\'s exactly what we use, what we don\'t, and why.', 'What we’re testing, and what will appear on each package.')
     s=s.replace('A little cane sugar or honey in a few drinks, with the grams on the front.', 'Cane sugar in the cola and lemonade test recipes; amounts are not finalized.')
     s=s.replace('Added caffeine. Only the caffeine that\'s naturally in tea.', 'Added caffeine or energy-drink blends. Coffee and black tea naturally contain caffeine.')
+    s=s.replace("Added caffeine. Only the caffeine that&#x27;s naturally in tea.", "Added caffeine or energy-drink blends. Coffee and black tea naturally contain caffeine.")
     s=replace_section(s,r'(<section[^>]*id="sugar"[^>]*>.*?<p>).*?</p>',re.search(r'<section[^>]*id="sugar"[^>]*>.*?<p>',s,re.S).group()+'We’re comparing lower-sugar recipes by taste. The label will show total and added sugars separately; the front will use the drink name and required retail information only.</p>')
     s=replace_section(s,r'(<section[^>]*id="water"[^>]*>.*?<h2>).*?</h2>.*?</p>',re.search(r'<section[^>]*id="water"[^>]*>.*?<h2>',s,re.S).group()+'Start with water</h2><p>Plain water is the baseline. Lemon sparkling water and black iced tea are the unsweetened recipes in the first lineup. <a href="/research/#beverage-research">Read the beverage research</a>.</p>')
     p.write_text(s)
