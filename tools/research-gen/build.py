@@ -225,7 +225,10 @@ if __name__ == '__main__':
         if domain == 'moontrace.ai':
             continue  # separate Pages project, built on the Mac (see README)
         build(domain, site)
-    # keep the "open your own branch" note on every home page (tools/branch-gen)
+    import subprocess
+    # step-by-step "Start your own" guide at <domain>/start/ (tools/start-gen), linked from the band below
+    subprocess.run([sys.executable, os.path.join(HERE, '..', 'start-gen', 'build.py'), *sorted(only)], check=False)
+    # keep the "Start your own" note on every home page (tools/branch-gen)
     import subprocess
     subprocess.run([sys.executable, os.path.join(HERE, '..', 'branch-gen', 'build.py'), *sorted(only)], check=False)
     # every subpage keeps its site's own header, nav, theme and footer (tools/site-shell): always last
