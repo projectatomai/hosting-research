@@ -1,4 +1,20 @@
 GROUPS = [
+    ("Moving homes: rules, rights and safe lifting", [
+        ("Protect Your Move: consumer rights", "Federal Motor Carrier Safety Administration", "", "https://www.fmcsa.dot.gov/protect-your-move/consumer-rights",
+         "The federal guide to what people moving between states are owed: a written estimate, an inventory, a bill of lading and a way to file claims. Any mover crossing state lines has to register with this agency."),
+        ("Your Rights and Responsibilities When You Move (49 CFR Part 375, Appendix A)", "Legal Information Institute, Cornell Law School", "", "https://www.law.cornell.edu/cfr/text/49/part-375/appendix-A",
+         "The full text of the federal booklet every interstate household mover must hand customers. It explains estimates, liability for loss or damage, and how disputes are handled."),
+        ("Florida Statutes, Chapter 507: Household Moving Services", "Florida Legislature", "2024", "https://www.flsenate.gov/Laws/Statutes/2024/Chapter507/All",
+         "Florida's law for movers working inside the state: registration, written estimates and contracts, insurance and the rights of the people being moved."),
+        ("Rule 5J-15.001, Florida Administrative Code", "Florida Department of Agriculture and Consumer Services", "", "https://flrules.org/gateway/ruleNo.asp?id=5J-15.001",
+         "The state rule that puts mover registration into practice, including the forms and records a household mover keeps."),
+        ("Household Moving Services Registration Package Guide", "Florida Department of Agriculture and Consumer Services", "", "https://ccmedia.fdacs.gov/content/download/116043/file/Household-Moving-Services-Registration-Package-Guide.pdf",
+         "A step-by-step guide to registering as a household mover in Florida: what to file, what insurance to carry and what to show customers."),
+        ("Work Practices Guide for Manual Lifting", "National Institute for Occupational Safety and Health", "1981", "https://stacks.cdc.gov/view/cdc/209417",
+         "The classic NIOSH guide to safe lifting, the basis for how heavy loads, reach and frequency are limited at work. Movers lift all day, so training and team lifts matter."),
+        ("CPS historical geographic mobility and migration graphs", "U.S. Census Bureau", "", "https://www.census.gov/library/visualizations/time-series/demo/historic.html",
+         "The Census Bureau's long-run charts of how many Americans move each year and how far. Fewer people move than decades ago, but millions still do every year."),
+    ]),
     ("Bradenton: Port Manatee and Florida freight", [
         ("Port Manatee", "Florida Ports Council", "", "https://flaports.org/ports/port-manatee/",
          "The state ports group's profile of Port Manatee, the deep-water port next to Bradenton on Tampa Bay. It handles containers, refrigerated produce, bulk and general cargo, and is the closest seaport to where we start."),

@@ -119,7 +119,7 @@
    "site": "carryspan.ai",
    "id": "hero",
    "size": "1536x1024",
-   "prompt": "A container ship loaded with colorful containers at a tropical Costa Rican port at sunrise, green hills behind"
+   "prompt": "A container ship loaded with colorful containers at a sunny Gulf Coast port at sunrise, flat land and palm trees"
   },
   {
    "site": "carryspan.ai",
@@ -2156,6 +2156,54 @@
    "id": "quiet",
    "size": "1536x1024",
    "prompt": "a calm bright Florida living room with large impact windows and afternoon light, a person reading on the sofa"
+  },
+  {
+   "site": "carryspan.ai",
+   "id": "bradenton",
+   "size": "1536x1024",
+   "prompt": "Shipping containers stacked at a flat, sunny Gulf Coast port on a wide bay, palm trees and calm water, Florida"
+  },
+  {
+   "site": "carryspan.ai",
+   "id": "moving-hero",
+   "size": "1536x1024",
+   "prompt": "Two friendly movers in plain navy shirts carrying a wrapped sofa up a ramp into a clean white moving truck outside a family home, morning light"
+  },
+  {
+   "site": "carryspan.ai",
+   "id": "moving-pack",
+   "size": "1536x1024",
+   "prompt": "A mover carefully wrapping dishes in packing paper and placing them into a sturdy box on a kitchen counter, neatly labeled boxes nearby"
+  },
+  {
+   "site": "carryspan.ai",
+   "id": "moving-house",
+   "size": "1536x1024",
+   "prompt": "Movers carrying furniture and boxes out of a house to a moving truck in the driveway, organized and careful"
+  },
+  {
+   "site": "carryspan.ai",
+   "id": "moving-tv",
+   "size": "1536x1024",
+   "prompt": "Two movers carefully carrying a large flat-screen TV wrapped in a padded blanket out of a living room"
+  },
+  {
+   "site": "carryspan.ai",
+   "id": "moving-unpack",
+   "size": "1536x1024",
+   "prompt": "A mover unpacking boxes and placing books on shelves in a bright new living room, a family smiling in the background"
+  },
+  {
+   "site": "carryspan.ai",
+   "id": "moving-furnish",
+   "size": "1536x1024",
+   "prompt": "A finished, freshly set up living room in a new home with furniture arranged, rug laid, lamps on and art hung, a mover adjusting the last cushion"
+  },
+  {
+   "site": "carryspan.ai",
+   "id": "moving-truck",
+   "size": "1536x1024",
+   "prompt": "A clean, unmarked white moving truck driving along a sunny coastal road with palm trees"
   }
  ]
 }

@@ -366,13 +366,21 @@ EVEN = dict(domain="evenharbor.ai", name="Evenharbor",
 
 # ---------------------------------------------------------------- Carryspan
 def carryspan_body(s):
-    return f"""<section class="hero"><div><p class="eyebrow">Shipping and logistics, starting in Bradenton, Florida</p><h1>From your door to theirs, by sea, air or road.</h1>
-<p class="lede">Carryspan picks up, ships and delivers: door-to-door service, ocean freight, air cargo and travel logistics, handled by one team that follows every shipment from start to finish.</p>
-<div class="btns"><a class="btn" href="#services">What we carry</a><a class="btn ghost" href="#bradenton">Starting in Bradenton</a></div></div>
-{img(s,'hero','A container ship loaded with colorful containers at a sunny port at sunrise', prio=True)}</section>
+    return f"""<section class="hero"><div><p class="eyebrow">Moving, shipping and logistics, starting in Bradenton, Florida</p><h1>From your door to theirs, by sea, air or road.</h1>
+<p class="lede">Carryspan picks up, ships and delivers: full home moves, door-to-door service, ocean freight, air cargo and travel logistics, handled by one team that follows every shipment from start to finish.</p>
+<div class="btns"><a class="btn" href="/moving/">Moving</a><a class="btn ghost" href="#services">What we carry</a><a class="btn ghost" href="#bradenton">Starting in Bradenton</a></div></div>
+{img(s,'hero','A container ship loaded with colorful containers at a sunny Gulf Coast port at sunrise', prio=True)}</section>
+
+<section class="sec" id="moving"><div class="split"><div><h2>Moving, start to finish</h2>
+<p>Our own movers, on staff, move whole homes, a few pieces of furniture, or a single TV. Anything you want picked up and taken somewhere, we'll move it, anywhere you want it to go.</p>
+<p>We do it end to end: we pack everything professionally, move it, unpack it at the new place, and can set up and furnish the new home so it's ready to live in.</p>
+<div class="pills"><span class="pill">Movers on staff</span><span class="pill">Full packing</span><span class="pill">Unpacking</span><span class="pill">Furnishing</span><span class="pill">Single items too</span></div>
+<div class="btns" style="margin-top:18px"><a class="btn" href="/moving/">See how moving works</a></div></div>
+{img(s,'moving-hero','Two movers carrying a wrapped sofa up a ramp into a clean white moving truck outside a family home')}</div></section>
 
 <section class="sec" id="services"><h2>What we carry</h2><p class="sub">One partner for the whole trip, whether it's a single box, a full container or a family's move.</p>
 <div class="tiles">
+<div class="d">{img(s,'moving-house','Movers carrying furniture and boxes out of a house to a moving truck')}<div class="t"><h3>Home and furniture moving</h3><p>Whole homes, single rooms, furniture or one item, packed, moved and unpacked by our own movers.</p></div></div>
 <div class="d">{img(s,'pickup','A delivery driver picking up neatly packed boxes from the front door of a house, a clean white van behind')}<div class="t"><h3>Door-to-door pickup and delivery</h3><p>We collect from your door, handle every step in between, and deliver to theirs.</p></div></div>
 <div class="d">{img(s,'ocean','A large container ship sailing on calm blue ocean water, seen from above')}<div class="t"><h3>Ocean freight</h3><p>Full containers and shared space on ships, for goods that need to travel far.</p></div></div>
 <div class="d">{img(s,'air','Cargo pallets being loaded into the nose of a freight airplane on an airport apron at dusk')}<div class="t"><h3>Air cargo</h3><p>Fast air shipping for urgent, fragile and high-value goods.</p></div></div>
@@ -391,7 +399,7 @@ def carryspan_body(s):
 <p>We're starting where we can do the most good, fast. Instead of buying a ship on day one, Carryspan is partnering with an established cargo operator that already runs the routes, close to Port Manatee and Tampa Bay.</p>
 <p>That lets us focus on what we do best: the pickup, the paperwork, the tracking and the delivery, and getting every shipment there on time.</p>
 <div class="pills"><span class="pill">Proven ships and crews</span><span class="pill">Existing routes</span><span class="pill">Door-to-door on both ends</span></div></div>
-{img(s,'costarica','Shipping containers stacked at a sunny port with palm trees')}</div></section>
+{img(s,'bradenton','Shipping containers stacked at a flat, sunny Gulf Coast port with palm trees')}</div></section>
 
 <section class="sec" id="customs"><div class="split flip"><div><h2>Paperwork handled</h2>
 <p>Customs forms, import rules and shipping documents can stop a shipment cold. Our team prepares and checks them before anything leaves, so nothing gets stuck at the border.</p>
@@ -408,11 +416,58 @@ def carryspan_body(s):
 <div class="card"><h3>On time</h3><p>We plan for the delays before they happen.</p></div></div></section>
 <p class="note">Carryspan is getting ready to launch its first lanes from Bradenton, Florida.</p>"""
 
+MOVING_CSS = """<style>.mv{max-width:1180px;margin:0 auto}.mv .lede{max-width:760px}.mv .steps .step h3{margin-top:0}.mv-src li{margin:.5em 0}.mv-src a{word-break:break-word}</style>"""
+
+def moving_page(s):
+    return MOVING_CSS + f"""<div class="mv"><section class="hero"><div><p class="eyebrow">Moving, starting in Bradenton, Florida</p><h1>We pack it, move it, unpack it and set it up.</h1>
+<p class="lede">Carryspan movers are on our own staff. We move whole houses, apartments, furniture and single items, like a TV, a piano or a couch, from anywhere to anywhere you want. If you want it picked up and taken somewhere, we'll move it.</p>
+<div class="btns"><a class="btn" href="#how">How a move works</a><a class="btn ghost" href="#what">What we move</a></div></div>
+{img(s,'moving-hero','Two movers carrying a wrapped sofa up a ramp into a clean white moving truck outside a family home', prio=True)}</section>
+
+<section class="sec" id="how"><h2>End to end, one team</h2><p class="sub">The same crew follows your move from the first box to the last picture on the wall.</p>
+<div class="steps"><div class="step"><h3>1. Walk-through</h3><p>We look at what's moving, in person or by video, and plan the day, the truck and the crew.</p></div>
+<div class="step"><h3>2. Professional packing</h3><p>We bring the boxes, paper and padding and pack everything: dishes, clothes, books, art and electronics, each box labeled by room.</p></div>
+<div class="step"><h3>3. The move</h3><p>Furniture is wrapped and protected, loaded carefully, and driven by our own team, across town or across the country.</p></div>
+<div class="step"><h3>4. Unpacking</h3><p>At the new place we unpack every box, put things away where you want them and take the packing away.</p></div>
+<div class="step"><h3>5. Furnishing</h3><p>We assemble beds and tables, place furniture, hang art and curtains, mount TVs and set the home up so it's ready to live in.</p></div></div></section>
+
+<section class="sec"><div class="split"><div><h2>Packed like it's ours</h2>
+<p>Good packing is most of a safe move. Fragile things are wrapped one by one, heavy things go in small boxes, and every box is labeled with its room so unpacking is fast.</p>
+<p>You can have us pack the whole home, or just the hard parts like the kitchen and the art.</p></div>
+{img(s,'moving-pack','A mover wrapping dishes in packing paper and placing them into a labeled box')}</div></section>
+
+<section class="sec" id="what"><h2>What we move</h2><div class="tiles">
+<div class="d">{img(s,'moving-house','Movers carrying furniture and boxes out of a house to a moving truck')}<div class="t"><h3>Whole homes</h3><p>Houses and apartments, every room, packed and unpacked.</p></div></div>
+<div class="d">{img(s,'moving-tv','Two movers carrying a large TV wrapped in a padded blanket')}<div class="t"><h3>Single items</h3><p>A TV, a couch, a dresser or a piano, picked up and taken where you want it.</p></div></div>
+<div class="d">{img(s,'moving-truck','A clean white moving truck on a sunny coastal road with palm trees')}<div class="t"><h3>Anywhere</h3><p>Across the street, across the state or across the country, with ocean and air freight for moves overseas.</p></div></div>
+</div></section>
+
+<section class="sec"><div class="split flip"><div><h2>Unpacked and furnished</h2>
+<p>Most movers stop at the door. We keep going: we unpack, set up the furniture and help furnish the new home, so the first night feels like home, not a pile of boxes.</p>
+<div class="pills"><span class="pill">Beds and tables assembled</span><span class="pill">Furniture placed</span><span class="pill">Art and TVs hung</span><span class="pill">Packing taken away</span></div></div>
+{img(s,'moving-furnish','A freshly set up living room in a new home with furniture arranged and lamps on')}</div></section>
+
+<section class="sec"><div class="split"><div><h2>Our promise on every move</h2>
+<p>Our movers are our own team, not day labor we've never met. They're trained to lift safely, protect floors and walls, and treat your things carefully.</p>
+<p>We follow the rules that protect people who move: Florida's household mover registration for moves inside the state, and federal registration and consumer protections for moves between states.</p></div>
+{img(s,'moving-unpack','A mover placing books on shelves in a bright new living room')}</div></section>
+
+<section class="sec"><h2>The research behind it</h2><p class="sub">The public rules and studies we build our moving service on. More on our <a href="/research/">Research</a> page.</p>
+<ul class="mv-src">
+<li><a href="https://www.fmcsa.dot.gov/protect-your-move/consumer-rights" rel="noopener" target="_blank">Protect Your Move: consumer rights</a>, Federal Motor Carrier Safety Administration. What people moving between states are entitled to.</li>
+<li><a href="https://www.law.cornell.edu/cfr/text/49/part-375/appendix-A" rel="noopener" target="_blank">Your Rights and Responsibilities When You Move (49 CFR Part 375, Appendix A)</a>. The federal booklet every interstate mover must give customers.</li>
+<li><a href="https://www.flsenate.gov/Laws/Statutes/2024/Chapter507/All" rel="noopener" target="_blank">Florida Statutes, Chapter 507: Household Moving Services</a>. Florida's law for movers working inside the state.</li>
+<li><a href="https://flrules.org/gateway/ruleNo.asp?id=5J-15.001" rel="noopener" target="_blank">Rule 5J-15.001, Florida Administrative Code</a>. The state rule behind mover registration.</li>
+<li><a href="https://stacks.cdc.gov/view/cdc/209417" rel="noopener" target="_blank">Work Practices Guide for Manual Lifting</a>, NIOSH. The research basis for lifting safely.</li>
+</ul></section></div>"""
+
 CARRY = dict(domain="carryspan.ai", name="Carryspan",
     title="Carryspan | Shipping and logistics, door to door",
-    desc="Carryspan handles door-to-door pickup and delivery, ocean freight, air cargo and travel logistics, starting in Bradenton, Florida.",
-    llms="Carryspan is a shipping and logistics company: door-to-door pickup and delivery, ocean freight, air cargo, storage and travel logistics. It is starting in Bradenton, Florida, by partnering with an established cargo operator instead of buying a ship, and is getting ready to launch its first lanes.",
-    nav=[("services", "Services"), ("how", "How it works"), ("bradenton", "Bradenton"), ("promise", "Promise")],
+    desc="Carryspan moves homes and furniture end to end, and handles door-to-door pickup and delivery, ocean freight, air cargo and travel logistics, starting in Bradenton, Florida.",
+    llms="Carryspan is a moving, shipping and logistics company: full home and furniture moving with movers on staff (packing, moving, unpacking and furnishing), door-to-door pickup and delivery, ocean freight, air cargo, storage and travel logistics. It is starting in Bradenton, Florida, by partnering with an established cargo operator instead of buying a ship, and is getting ready to launch its first lanes.",
+    nav=[("moving", "Moving"), ("services", "Services"), ("how", "How it works"), ("bradenton", "Bradenton"), ("promise", "Promise")],
+    foot='<a href="/moving/">Moving</a> <span aria-hidden="true">·</span> ',
+    extra=[("moving", "Moving | Carryspan", "Carryspan movers pack, move, unpack and furnish: whole homes, furniture or a single TV, anywhere you want it to go.", moving_page)],
     icon="<svg viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='#c2541c'/><path d='M5 18h22l-3 6H8z' fill='#fff3e8'/><rect x='9' y='12' width='5' height='5' rx='.6' fill='#fff3e8'/><rect x='15' y='12' width='5' height='5' rx='.6' fill='#ffd2ad'/><rect x='15' y='7' width='5' height='4.5' rx='.6' fill='#fff3e8'/></svg>",
     c=dict(bg="#faf6f1", fg="#211812", mut="#685b52", card="#ffffff", line="#ebe1d6", a="#c2541c", aT="#ffffff", soft="#f3e6da",
            dbg="#14100d", dfg="#f5eee8", dmut="#b3a69b", dcard="#1d1814", dline="#30271f", da="#f39a63", daT="#14100d", dsoft="#2a2019"),

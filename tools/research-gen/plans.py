@@ -367,16 +367,17 @@ PLANS['hellolightwell.com'] = dict(
     next=['First prototype fixtures.'])
 
 PLANS['carryspan.ai'] = dict(
-    status='Starting in Bradenton, Florida, by contracting an existing cargo operator.',
-    about=['Carryspan is a shipping and logistics company: door-to-door pickup and delivery, ocean freight, air cargo and travel logistics.',
+    status='Starting in Bradenton, Florida: home moving with our own movers, and shipping through an existing cargo operator.',
+    about=['Carryspan is a moving, shipping and logistics company: full home and furniture moving with our own movers (packing, moving, unpacking and furnishing), door-to-door pickup and delivery, ocean freight, air cargo and travel logistics.',
            'We start in Bradenton, Florida, by working with an established cargo operator rather than buying ships or planes, so we can learn the routes and serve people well from day one.'],
-    how=[('Pick up', 'We collect at your door.'),
+    how=[('Move', 'Our movers pack, move, unpack and set up whole homes or single items.'),
+         ('Pick up', 'We collect at your door.'),
          ('Consolidate', 'Shipments are grouped to move efficiently by sea or air.'),
          ('Clear', 'We handle customs paperwork.'),
          ('Deliver', 'Door-to-door delivery, tracked the whole way.')],
-    org=N('Carryspan', N('Operations', N('Pickup and delivery'), N('Ocean freight'), N('Air cargo')), N('Customs'), N('Travel logistics'), N('Carrier partners')),
-    decided=['Bradenton, Florida first.', 'Contract an existing operator, do not buy a ship.'],
-    next=['Choose the first carrier partner.'])
+    org=N('Carryspan', N('Moving', N('Packing'), N('Moving crews'), N('Unpacking and furnishing')), N('Operations', N('Pickup and delivery'), N('Ocean freight'), N('Air cargo')), N('Customs'), N('Travel logistics'), N('Carrier partners')),
+    decided=['Bradenton, Florida first.', 'Movers on our own staff, end to end: pack, move, unpack, furnish.', 'Contract an existing operator, do not buy a ship.'],
+    next=['Register as a Florida household mover.', 'Choose the first carrier partner.'])
 
 PLANS['commonwakemarine.org'] = dict(
     status='In design. Nothing is on the water and we offer no trips or rentals.',
