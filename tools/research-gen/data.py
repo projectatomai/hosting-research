@@ -811,6 +811,34 @@ SITES['stormwell.ai'] = dict(
      "The National Hurricane Center's checklist for getting a home ready before a storm, including protecting windows and doors early."),
   ])
 
+SITES['reformwell.ai'] = dict(
+  intro="Reformwell is an organization model for prisons built around release and a good life afterward. Here is the public research behind it: education and job training, mental health and addiction care, restorative justice, humane conditions, safe staffing, the limits on solitary confinement, and reentry housing and jobs, all in our own words.",
+  items=[
+    ("Evaluating the Effectiveness of Correctional Education: A Meta-Analysis", "RAND Corporation", "2013", "https://www.rand.org/pubs/research_reports/RR266.html",
+     "The largest review of prison education studies. People who took part in education inside had 43 percent lower odds of returning to prison than those who did not, and 13 percent higher odds of finding work after release. The benefits held from basic reading to college and job training."),
+    ("Recidivism of Prisoners Released in 34 States in 2012: A 5-Year Follow-Up Period", "U.S. Bureau of Justice Statistics", "2021", "https://bjs.ojp.gov/library/publications/recidivism-prisoners-released-34-states-2012-5-year-follow-period-2012-2017",
+     "Followed people released from state prisons for five years. About 7 in 10 were arrested again, and close to half went back to prison for a new crime or for breaking the rules of their release. Most re-arrests happened in the first year."),
+    ("United Nations Standard Minimum Rules for the Treatment of Prisoners (the Nelson Mandela Rules)", "United Nations Office on Drugs and Crime", "2015", "https://www.unodc.org/documents/justice-and-prison-reform/Brochure_on_the_UN_SMRs.pdf",
+     "The world's baseline rules for prisons: dignity for every prisoner, health care equal to what the community gets, education, work, family contact and religious freedom. They define solitary confinement as 22 hours or more a day without meaningful human contact and ban it beyond 15 days in a row. Our separation rules stay inside these limits."),
+    ("Association of Restrictive Housing During Incarceration With Mortality After Release", "JAMA Network Open", "2019", "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2752350",
+     "Studied more than 200,000 people released from one state's prisons. People who spent any time in solitary confinement were more likely to die in the first year after release, especially from suicide, homicide and, in the first two weeks, opioid overdose. Isolation does lasting harm."),
+    ("Postincarceration Fatal Overdoses After Implementing Medications for Addiction Treatment in a Statewide Correctional System", "JAMA Psychiatry", "2018", "https://pubmed.ncbi.nlm.nih.gov/29450443/",
+     "When one state began offering all three approved medicines for opioid addiction to everyone in its prisons and jails, and linked people to care after release, overdose deaths among people recently released fell by about 60 percent within a year."),
+    ("Release from Prison: A High Risk of Death for Former Inmates", "New England Journal of Medicine", "2007", "https://pubmed.ncbi.nlm.nih.gov/17215533/",
+     "Found that in the first two weeks after release, people leaving prison were nearly 13 times more likely to die than other residents, mostly from drug overdose. It is why our care continues past the prison door."),
+    ("Restorative Justice Conferencing Using Face-to-Face Meetings of Offenders and Victims: Effects on Offender Recidivism and Victim Satisfaction", "Campbell Systematic Reviews", "2013", "https://doaj.org/article/a8fe1c7e7bc84b10b7739295a7d9f09d",
+     "A review of controlled trials of face-to-face restorative meetings. They modestly reduced repeat offending, with larger effects for violent crime, and victims who took part were much more satisfied and less fearful than victims whose cases went the usual way."),
+    ("The Positive Effects of Cognitive-Behavioral Programs for Offenders: A Meta-Analysis", "Journal of Experimental Criminology", "2005", "https://link.springer.com/doi/10.1007/s11292-005-3541-7",
+     "Combined 58 studies of cognitive behavioral therapy for people convicted of crimes. On average it cut reoffending by about a quarter, and the best-run programs, especially those focused on anger control and solving problems with others, did even better."),
+    ("The Effects of Prison Visitation on Offender Recidivism", "Minnesota Department of Corrections", "2011", "https://www.ojp.gov/ncjrs/virtual-library/abstracts/effects-prison-visitation-offender-recidivism",
+     "Followed more than 16,000 people released from one state's prisons. Those who were visited were less likely to be convicted of a new felony and less likely to be sent back for breaking supervision rules, and more visits, and visits from more people, helped more."),
+    ("Handbook on Dynamic Security and Prison Intelligence", "United Nations Office on Drugs and Crime", "2015", "https://icclr.org/publications/handbook-on-dynamic-security-and-prison-intelligence",
+     "Explains dynamic security: keeping prisons safe through positive relationships, constant staff contact and purposeful activity, rather than walls, locks and force alone. It is the base of our small-safety-team, many-staff approach."),
+    ("Risk-Need-Responsivity Model for Offender Assessment and Rehabilitation", "Public Safety Canada", "2007", "https://www.publicsafety.gc.ca/cnt/rsrcs/pblctns/rsk-nd-rspnsvty/index-en.aspx",
+     "Sets out the three rules behind most effective rehabilitation: focus the most help on the people at highest risk, work on the needs that actually drive crime, and deliver it in ways each person can learn from."),
+    ("Housing as a Platform for Formerly Incarcerated Persons", "Justice Quarterly", "2014", "https://krimdok.uni-tuebingen.de/Record/1885476019",
+     "Evaluated a state program that gave people with high needs housing and support for their first months out of prison. Participants had fewer new convictions and fewer returns to prison for new crimes than similar people without housing help."),
+  ])
 SITES['lenswell.ai'] = dict(
   intro="We design and build cameras, lenses and image sensors in Taylor, Texas, and every camera shoots 4K at 24 or 60 frames a second. Here is the public research behind our work: optics and optical glass, lens design and making, image sensors, video standards, image processing and camera security, all in our own words.",
   items=[

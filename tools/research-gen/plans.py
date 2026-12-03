@@ -581,6 +581,7 @@ PLANS['rollwell.ai'] = dict(
 
 # ---------------------------------------------------------------- how each one sustains itself (no prices)
 EARN = {
+    'reformwell.ai': 'Reformwell would be funded only through contracts with public agencies, and would ask to be paid for results after release, such as fewer returns to prison and stable housing and jobs, never for keeping beds full. Nothing is ever charged to residents or their families.',
     'lenswell.ai': 'Lenswell plans to earn from each camera, lens and camera module it makes and sells, and from parts and repairs over the long life of each one. One shared sensor, one lens system and shared parts across every camera keep them affordable.',
     'glintwell.ai': 'Glintwell sells nothing and runs no ads. Every model we finish, and everything we learn making it, is free for anyone to use.',
     'rollwell.ai': 'Rollwell plans to earn from each car it builds and sells, and from parts and service over the long life of each car. Sharing one platform and its parts across every car keeps costs down; charging is planned to stay free.',
@@ -675,6 +676,19 @@ PLANS['stormwell.ai'] = dict(
     org=N('Stormwell', N('Install crews'), N('Survey and estimates'), N('Service and storm response'), N('Trucks, tools and materials')),
     decided=['Protect every opening, including the garage door.', 'Only impact-tested products with Florida Product Approval.', 'Install exactly as the product was tested.', 'Fall protection and two-person lifts on every job.', 'Based in Bradenton, Florida.', 'All methods public domain.'],
     next=['Form the company in Florida.', 'Bring a Florida-licensed contractor onto the team as qualifier.', 'Insurance and workers\' compensation.', 'Finish our own shutter, window and door designs.', 'First homes in Bradenton.'])
+
+PLANS['reformwell.ai'] = dict(
+    status='An organization model. Reformwell runs no facility and holds no contracts or licenses; it could only operate under a public contract and public oversight.',
+    about=['Reformwell is a model for running prisons around release: care for the mind, learning that leads to work, restorative justice, humane conditions and a real path home.',
+           'Staff are mostly social workers and mental health and addiction clinicians, with a small unarmed safety team. Every resident has a private room with no bars, everything they need is free, and AI handles the paperwork while people make every decision about people.'],
+    how=[('Arrive', 'A welcome, a full health check and a private room.'),
+         ('Plan', 'A release plan written with each resident in the first weeks.'),
+         ('Heal', 'Free mental health and addiction care at any time.'),
+         ('Learn and work', 'School, college, trades and paid work.'),
+         ('Repair', 'Voluntary restorative justice with people who were harmed.'),
+         ('Go home', 'Housing, a job, health care and a mentor on the day of release.')],
+    decided=['The goal is release, not life-long confinement.', 'Mostly social workers and clinicians; a small safety team; no weapons inside.', 'Private rooms with real doors, no bars, no cameras inside rooms.', 'Free care, food, essentials and family calls; no commissary.', 'Open faith practice for every faith and for none.', 'Separation within international limits: never more than 15 days in a row.', 'AI for operations; people decide about people.', 'Only under public contract and oversight, paid for results, not beds.', 'All designs and research public domain.'],
+    next=['Publish the full model and research.', 'Write the standards for staffing, rooms, separation and AI.', 'Design a first small campus and a transition home.', 'Talk with public agencies about a pilot under their oversight.'])
 
 PLANS['lenswell.ai'] = dict(
     status='Just starting. No Lenswell camera, lens or sensor is built yet.',
