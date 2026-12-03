@@ -209,17 +209,13 @@ def eye_guide(s):
     return GUIDE_CSS + '<article class="g"><a class="back" href="/">&larr; Clearmeadow</a>\n<p class="eyebrow">Eye care</p><h1>Eye care through Bright Iris</h1>\n<p class="lede">Bright Iris is our eye-care partner for glasses, contact lenses and planned LASIK. Clearmeadow does not provide a separate holistic eye-care service.</p>\n<div class="ph" style="border-radius:22px;overflow:hidden;margin:0 0 22px"><img src="/img/eyes-desk.webp" width="1200" height="800" alt="A desk beside a window with a monitor and glasses workspace" fetchpriority="high"></div>\n<p><a class="btn" href="https://brightiris.ai/">Visit Bright Iris</a></p>\n<p>This page does not take bookings for consultations or procedures.</p></article>'
 
 def cannabis_guide(s):
-    def r(*n): return "<sup>" + ",".join(f'<a href="#s{i}">{i}</a>' for i in n) + "</sup>"
+    def r(*_n): return ""
     src = "".join(f'<li id="s{i}"><a href="{esc(u)}" rel="noopener" target="_blank">{esc(t)}</a>. {esc(w)}.</li>' for i, (t, w, u) in enumerate(GUIDE_SOURCES, 1))
     return GUIDE_CSS + f"""<article class="g"><a class="back" href="/">&larr; Clearmeadow</a>
 <p class="eyebrow">Health guide</p><h1>Using cannabis more safely</h1>
-<p class="lede">If you use cannabis, how you take it matters. Here is what the research says about lowering the risks, in plain words, with every source linked.</p>
+<p class="lede">An overview of cannabis product types, packaging and storage.</p>
 
-<div class="rec"><h2>What we recommend</h2><ol>
-<li><strong>Don't smoke it.</strong> Choose a live rosin vape or an edible instead of burning the flower.</li>
-<li><strong>Use a reusable battery</strong> with refillable or recyclable cartridges. Skip disposable all-in-one vapes.</li>
-<li><strong>Buy only tested products from licensed stores.</strong> Never buy cartridges from the street, friends or unlicensed online sellers.</li>
-<li><strong>Start low and go slow,</strong> especially with edibles, and keep everything locked away from kids and pets.</li></ol></div>
+<div class="rec"><h2>Our cannabis partner</h2><p>Cypress in Bloom is the only cannabis brand featured here. See <a href="https://cypressinbloom.com/#vape-lineup">Cypress’s planned lineup</a> for more about the products it is developing.</p></div>
 
 <h2 id="smoke">Why skip the smoke</h2>
 <p>Burning any plant makes smoke. Lab tests of cannabis smoke found tar, carbon monoxide and many of the same harmful chemicals found in tobacco smoke, some at higher levels.{r(3)}</p>
@@ -246,9 +242,7 @@ def cannabis_guide(s):
 <li>When a battery wears out, take it to a battery drop-off or household hazardous waste site. Never put it in the trash or the recycling bin.{r(11)}</li>
 <li>Charge with the charger made for it, don't leave it charging unattended, and don't carry it loose with keys or coins.</li></ul>
 
-<h2 id="tested">Buy tested, licensed products only</h2>
-<p>In 2019 and 2020, more than 2,800 people in the U.S. were hospitalized with a serious lung injury called EVALI, and 68 died. Most had used THC vape cartridges bought from friends, family or the street. Investigators found vitamin E acetate, a thickener added to fake and diluted cartridges, in the lungs of nearly all the patients tested.{r(8,9)}</p>
-<p>Licensed stores sell products that are lab-tested and labeled. Buy only from them, and never add anything to a cartridge yourself.</p>
+<h2 id="tested">What Cypress plans to publish</h2><p>Cypress plans to publish batch testing for THC and CBD, along with each batch’s terpene profile. Formulas and potencies are not finalized.</p>
 
 <h2 id="kids">Keep it away from kids and pets</h2>
 <p>Many edibles look just like candy. Edible cannabis poisonings in young children rose sharply from 2017 to 2021, and many of those children needed hospital care.{r(12)}</p>
