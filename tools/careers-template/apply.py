@@ -85,7 +85,7 @@ def careers_main(name, roles, has_fair_pay, domain=""):
              ("paywell.site", "Paywell", "Pay and ratings", "Your hourly pay, your daily bonus and every rating, in one place you can see."),
              ("freeshift.ai", "Freeshift", "Work anywhere we work", "Hired once, you can pick up shifts on any of our teams in any city we serve.")]
     cards = "".join(f'<div><h3>{t}</h3><p>{d}</p><p class="ct-small"><a href="{"/" if dm == domain else "https://" + dm + "/"}">{nm}</a></p></div>' for dm, nm, t, d in PERKS)
-    perks = f'<section><h2>Taken care of</h2><p>Everyone on our team gets these, free.</p><div class="ct-cards ct-perks">{cards}</div></section>'
+    perks = f'<section><h2>Taken care of</h2><p>Our benefits plan includes free food while you work here. Free lodging, a car and electronics are planned for later, for the duration of employment.</p><div class="ct-cards ct-perks">{cards}</div></section>'
     return f"""{CSS}
 <section><span class="ct-eyebrow">Careers</span><h1>Join our team</h1>
 <p class="ct-lede">We're looking for builders, or those aspiring to become one, to join our team at {n}. No résumé needed. Tell us your name, your email and what you'd like to do, and we'll get back to you.</p>
