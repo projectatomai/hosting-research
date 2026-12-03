@@ -649,9 +649,9 @@ PLANS['roofwell.ai'] = dict(
          ('Permit', 'Pull the permit and plan the storm upgrades Florida asks for.'),
          ('Build', 'Tear off, seal the deck and install to our hurricane method.'),
          ('Inspect again', 'Building inspections, plus our own photo checklist.'),
-         ('Care', 'Storm-season checks and fast repairs for the life of the roof.')],
+         ('Care', 'Checks and repairs for the life of the roof, October through May.')],
     org=N('Roofwell', N('Roofing crews'), N('Repairs and storm response'), N('Electrical and batteries'), N('Solar roof'), N('Inspections and estimates'), N('Trucks, tools and materials')),
-    decided=['Roofs first: solar is built into the roof, not bolted on.', 'Every new roof built to the FORTIFIED Roof method.', 'Fall protection on every roof, every day.', 'Never claim Tesla certification before Tesla lists us.', 'Recycle torn-off shingles and metal where a recycler is in reach.', 'Based in Bradenton, Florida.', 'All methods public domain.'],
+    decided=['Roofs first: solar is built into the roof, not bolted on.', 'Every new roof built to the FORTIFIED Roof method.', 'Fall protection on every roof, every day.', 'No roofing in the four hottest months (June to September); roofers move to factory work with the same pay.', 'Never claim Tesla certification before Tesla lists us.', 'Recycle torn-off shingles and metal where a recycler is in reach.', 'Based in Bradenton, Florida.', 'All methods public domain.'],
     next=['Form the company in Florida.', 'Bring a Florida Certified Roofing Contractor and a Certified Electrical Contractor onto the team as qualifiers.', 'Insurance and workers\' compensation.', 'Apply to Tesla and pass its Powerwall training.', 'First roofs in Bradenton.'])
 
 PLANS['stormwell.ai'] = dict(

@@ -38,6 +38,7 @@ S = dict(domain="roofwell.ai", name="Roofwell", icon=ICON,
     desc="Roofwell is a roofing company in Bradenton, Florida: new roofs, repairs and storm hardening, built to the strongest standards, and working toward installing Tesla Solar Roof and Powerwall.",
     careers=("We're building a roofing team in Bradenton, Florida: roofers and crew leads, roof repair technicians, electricians and solar installers, "
              "roof inspectors, estimators, schedulers, and people who keep trucks, tools and materials moving. "
+             "We roof October through May; in the four hottest months, June through September, our roofers move to factory work with the same pay. "
              "Open now: a Florida Certified Roofing Contractor and a Florida Certified Electrical Contractor to qualify our company with the state. "
              "Tell us what you do and how we can reach you."))
 
@@ -79,6 +80,7 @@ OUT = os.path.join(ROOT, S["domain"])
 FEATS = [
     ("Roofs built for hurricanes", "We build every new roof to the FORTIFIED Roof method: a sealed roof deck, ring-shank nails, stronger edges. It is the extra work that keeps water out when shingles blow off."),
     ("Every kind of roof", "Shingle, standing-seam metal, concrete and clay tile, and low-slope roofs, installed by our own crews."),
+    ("Off the roof in summer", "We roof October through May. In the four hottest months our crews do factory work instead, with the same pay."),
     ("Repairs that last", "Leaks, flashing, vents, soft decking and storm damage, fixed at the cause, with photos of what we found."),
     ("Solar you walk on", "We are working toward installing Tesla Solar Roof: a whole roof where the solar is the tiles themselves."),
     ("Power when the grid is down", "We are working toward installing Powerwall, a home battery that keeps the lights and fridge on through outages."),
@@ -104,7 +106,12 @@ def home():
 {src(("FORTIFIED Roof", "https://fortifiedhome.org/roof/"), ("Sealed roof decks and storm damage (JLC)", "https://www.jlconline.com/how-to/how-fortified-roof-sealed-roof-decks-may-help-reduce-storm-damage/"))}</section>
 <section class="sec split"><div>{img("inspection", "A roof inspector photographing shingles and flashing on a Florida roof")}</div><div><h2>Photos first, then a plan</h2><p>Every job starts on the roof, not on the phone. We walk it, photograph every problem, check the deck from the attic and show you exactly what we saw. Then we tell you plainly whether you need a repair or a new roof.</p><a class="btn ghost" href="/roofing/">How we roof</a></div></section>
 <section class="sec split flip"><div>{img("training", "A roofing crew in a training session at a workbench with solar roof tiles and a home battery")}</div><div><h2>Our path to Tesla certification, in public</h2><p>We post every step we take toward becoming a Tesla Certified Installer: forming the company, bringing licensed qualifiers onto the team, insurance, training and our first install. Anyone can follow the same path.</p><a class="btn" href="/progress/">See our progress</a></div></section>
-<section class="sec"><div class="band"><div><h2>Fair pay. No tipping.</h2><p>Everyone at Roofwell works part-time and is paid by the hour, with a Bitcoin bonus every day for great work, funded by us.</p><a class="btn" href="/fair-pay/">How our pay works</a></div>{img("team", "A roofing crew taking a shaded water break beside their truck")}</div></section>"""
+<section class="sec split" id="seasons"><div><h2>We take the hottest months off the roof</h2>
+<p>Florida roofs are dangerous in high summer: roof surfaces get far hotter than the air, and heat illness is a real risk for roofers. So we don't put crews on roofs during the four hottest months, June through September. We roof from October through May.</p>
+<p>Nobody is laid off. During those months our roofers move to factory work, indoors, with the same hourly pay and daily bonus, through <a href="https://freeshift.ai/">Freeshift</a>, which places our team in shifts all year.</p>
+<p>Before June we check every roof we have built and finish open jobs, so homes go into summer ready.</p>
+{src(("OSHA: heat exposure", "https://www.osha.gov/heat-exposure"))}</div>{img("team", "A roofing crew taking a shaded water break beside their truck")}</section>
+<section class="sec"><div class="band"><div><h2>Fair pay. No tipping.</h2><p>Everyone at Roofwell works part-time and is paid by the hour, with a Bitcoin bonus every day for great work, funded by us.</p><a class="btn" href="/fair-pay/">How our pay works</a></div>{img("crew", "A roofing crew working safely with harnesses and roof anchors")}</div></section>"""
     write(os.path.join(OUT, "index.html"), pg("Roofwell | Roofing in Bradenton, Florida", S["desc"], body, "/"))
 
 
@@ -125,7 +132,7 @@ def roofing():
 </div></section>
 <section class="sec split flip" id="repair"><div>{img("repair", "A roofer replacing flashing around a vent on a shingle roof")}</div><div><h2>Repairs</h2>
 <p>Most leaks start at flashing, vents, valleys or a few lifted shingles, not in the middle of the roof. We find the cause, show you a photo of it, and fix that, not just the stain on the ceiling.</p>
-<ul class="ticks" style="grid-template-columns:1fr"><li>Leaks, flashing, valleys, vents and skylights</li><li>Missing or lifted shingles and cracked tiles</li><li>Soft deck sections</li><li>After-storm checks with photos you can send your insurer</li><li>Emergency tarping after a storm</li></ul></div></section>
+<ul class="ticks" style="grid-template-columns:1fr"><li>Leaks, flashing, valleys, vents and skylights</li><li>Missing or lifted shingles and cracked tiles</li><li>Soft deck sections</li><li>After-storm checks with photos you can send your insurer</li><li>Emergency tarping after a storm, October through May</li></ul></div></section>
 <section class="sec" id="storm"><h2>Storm hardening</h2><p class="sub">The upgrades that do the most for a roof in a hurricane, and that Florida insurers ask about.</p><div class="cards">
 <div class="card"><h3>Sealed roof deck</h3><p>A secondary water barrier that keeps rain out if the roof covering is torn away.</p></div>
 <div class="card"><h3>Stronger roof-to-wall ties</h3><p>Hurricane clips and straps that hold the roof onto the walls.</p></div>
@@ -139,6 +146,7 @@ def roofing():
 {src(("Florida Statutes, Chapter 489", "https://flsenate.gov/Laws/Statutes/2025/Chapter489/All"), ("s. 553.844, F.S.", "https://www.flsenate.gov/Laws/Statutes/2025/553.844"), ("Re-roof inspections (Hillsborough County)", "https://hcfl.gov/businesses/hillsgovhub/submittal-requirements-and-checklists/miscellaneous-checklists-and-submittal-requirements/re-roof-inspection-information"))}</div>{img("crew", "A roofing crew working safely with harnesses and roof anchors")}</section>
 <section class="sec"><h2>Questions</h2>
 <details><summary>Can I book a roof today?</summary><p>Not yet. We are forming the company and bringing a state-certified roofing contractor onto the team. We will open for jobs once we are licensed and insured.</p></details>
+<details><summary>Do you roof in the summer?</summary><p>No. We don't put crews on roofs in June, July, August or September, the four hottest months. Our roofers do factory work in those months instead. We roof October through May.</p></details>
 <details><summary>Repair or replace?</summary><p>If the deck is sound and the damage is limited, a repair is usually right. We show you photos and tell you plainly which one we would choose for our own home.</p></details>
 <details><summary>What happens to my old roof?</summary><p>Where a shingle recycler is within reach, torn-off shingles go there to be made into paving instead of a landfill. Metal always goes to scrap recycling.</p></details></section>"""
     write(os.path.join(OUT, "roofing", "index.html"), pg("Roofing | Roofwell", "Roofwell builds new shingle, metal and tile roofs to the FORTIFIED Roof method, fixes leaks and storm damage, and hardens Florida homes against hurricanes.", body, "/roofing/"))
@@ -246,7 +254,7 @@ DESIGNS = [
     ("safety", "crew", "Crew safety", "Every roof, every day", [
         "Fall protection on every roof: anchors, harnesses and lifelines, or guardrails, per OSHA's residential rules.",
         "Ladders tied off and extended above the roof edge.",
-        "Heat plan: water, shade and rest breaks on a schedule, earlier starts in summer, and new crew members eased in over their first days.",
+        "No roofing June through September, the four hottest months; crews move to factory work. The rest of the year: water, shade and rest breaks on a schedule, early starts on warm days, and new crew members eased in over their first days.",
         "Stop work for lightning and high wind."],
      "Check: daily tailgate talk and a written fall protection plan for each job.",
      [("OSHA: fall protection in residential construction", "https://www.osha.gov/residential-fall-protection"), ("OSHA: heat exposure", "https://www.osha.gov/heat-exposure")]),
