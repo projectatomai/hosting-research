@@ -94,6 +94,9 @@ add('moontrace.ai', ['Hardware engineering and prototypes.', 'Software for the a
     [('Build a prototype', 'One button, a small screen.'), ('Make the agent careful', 'It asks before acting.'), ('Test privately', 'With people who rely on calls every day.'), ('Certify before sale', 'Radio and safety rules first.')])
 add('projectatom.ai', ['Web hosting.', 'Volunteer time.', 'Materials for open designs.'],
     [('Pick a problem', 'One thing people need.'), ('Build it in the open', 'Publish as you go.'), ('Invite help', 'Anyone can join.'), ('Share everything', 'Public domain.')], [])
+add('becomeapro.ai', ['Our own time to research, write and check every lesson.', 'Web hosting.', 'Drawings and diagrams.'],
+    [('Pick a field you know', 'Start with one trade or profession you can teach well.'), ('Read the research', 'Use public sources and link every one.'),
+     ('Write it plainly', 'One useful skill per lesson, in plain words, with something to practice.'), ('Publish and keep it current', 'Fix mistakes in public and date every update.')], [])
 add('protomota.com', ['Our own time.', 'Web hosting.', 'Computers and software.'],
     [('Start small', 'One useful app or site.'), ('Use safe tools', 'Memory-safe languages where possible.'), ('Publish what you learn', 'Help the next person.'), ('Keep it simple', 'Fewer parts, fewer bugs.')], [])
 
@@ -101,7 +104,7 @@ for d in ['bucksley.ai', 'textley.ai', 'voxley.si', 'pulsecanvas.ai', 'jotley.ai
           'clearwake.ai', 'cyclical.systems', 'groundroom.ai', 'calendarley.ai', 'quillflow.ai', 'makeaclip.ai', 'plainsearch.ai',
           'skillfarm.ai', 'jobley.ai']:
     M.setdefault(d, dict(costs=APP_COSTS, setup=APP_SETUP, services=[]))
-for d in ['brightiris.ai', 'chewandrinse.com', 'watchencyclopedia.org', 'brightpatchstories.com', 'neverwastv.com', 'airesourcepro.com']:
+for d in ['brightiris.ai', 'chewandrinse.com', 'watchencyclopedia.org', 'brightpatchstories.com', 'neverwastv.com']:
     M.setdefault(d, dict(costs=MEDIA_COSTS, setup=MEDIA_SETUP, services=[]))
 
 # BioLock (biolock.dev, built by its own thread): sign-in with a fingerprint or face, no passwords.

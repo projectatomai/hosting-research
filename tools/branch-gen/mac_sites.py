@@ -24,7 +24,7 @@ SITES.update({
  'opentalon.ai': ('Start your own', 'Anyone can start their own OpenTalon without asking us, and can ship it under a different name. ' + PD, False),
  'glimmertoday.ai': ('Start your own', 'Anyone can start their own Glimmer without asking us, and can run it under a different name. ' + PD, False),
  'lumengesso.com': ('Open your own studio', 'Anyone can start their own Lumen & Gesso, in their own town, without asking us, and can give it a different name. ' + PD, False),
- 'airesourcepro.com': ('Start your own', 'Anyone can start their own AI Resource Pro without asking us, and can give it a different name. ' + PD, False),
+ 'becomeapro.ai': ('Start your own', 'Anyone can start their own Become a Pro without asking us, and can give it a different name. ' + PD, False),
 })
 if __name__ == '__main__':
     d = sys.argv[1]

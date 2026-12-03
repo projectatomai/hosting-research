@@ -520,11 +520,12 @@ PLANS.update({
         [('Find', 'Search skills by what you want done.'), ('Read', 'Every skill shows its full instructions.'), ('Convert', 'Turn a skill into the format your agent uses.'), ('Share', 'Publish your own for anyone to use.')],
         ['Catalog', 'Converters', 'Review and safety', 'Research'],
         ['Every skill is readable in full.', 'Free to use and share.'], ['More agent formats.']),
-    'airesourcepro.com': APP('AI Resource Pro', 'Free to use.',
-        ['AI Resource Pro teaches practical AI through free tutorials and videos, from first steps to building real tools.'],
-        [('Pick a track', 'Choose a learning path that fits.'), ('Learn', 'Short written tutorials with videos.'), ('Build', 'Make something real at each step.'), ('Save', 'Keep tutorials to come back to.')],
-        ['Tutorials', 'Videos', 'Site and accounts', 'Research'],
-        ['Free tutorials, no paywall.', 'Learn by building.'], ['More tracks and videos.']),
+    'becomeapro.ai': APP('Become a Pro', 'Free to use.',
+        ['Become a Pro is a free learning organization that teaches the useful skills of every trade and profession: the trades, knowledge work, English, math and teaching.',
+         'Every lesson is plain text you can read on any device, written to be practiced, not just read.'],
+        [('Pick a field', 'Choose the trade or profession you want to learn.'), ('Read the lesson', 'Short, plain-text lessons that explain one useful skill at a time.'), ('Practice', 'Try the skill yourself with the exercise at the end.'), ('Save lessons', 'Keep the lessons you want to come back to.')],
+        ['Lessons', 'Fields', 'Site', 'Research'],
+        ['Free, with no ads.', 'We never sell anyone\'s data.', 'Plain-text lessons anyone can read.'], ['More fields and lessons.']),
     'lumengesso.com': APP('Lumen & Gesso', 'Taking commissions.',
         ['Lumen & Gesso makes custom pet portraits in a choice of painterly styles, from a photo you send.'],
         [('Send a photo', 'Share a clear picture of your pet.'), ('Choose a style', 'Pick from eight painterly looks.'), ('Review', 'See a proof and ask for changes.'), ('Receive', 'Get the finished portrait.')],
@@ -635,7 +636,7 @@ def copy_steps(name, plan):
 # "how we organize ourselves" section. Hiring brands only (same idea as tools/careers-template/no_careers.txt).
 _NO_CAREERS = {l.strip() for l in open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', 'careers-template', 'no_careers.txt')) if l.strip() and not l.startswith('#')}
 NO_TEAM = _NO_CAREERS | {'bucksley.ai', 'textley.ai', 'jobley.ai', 'voxley.si', 'pulsecanvas.ai', 'jotley.ai', 'inkspring.ai',
-                         'skillfarm.ai', 'airesourcepro.com', 'plainsearch.ai', 'glimmertoday.ai', 'opentalon.ai'}
+                         'skillfarm.ai', 'becomeapro.ai', 'plainsearch.ai', 'glimmertoday.ai', 'opentalon.ai'}
 # Brad 2026-12-02 (later, HARD): NO research page ever shows teams, org charts or who is behind it.
 # "There's nobody behind this. This is all everybody's work. This doesn't belong to anybody."
 # The `org` data stays here for reference only; it is never rendered. No-managers wording lives on Careers.

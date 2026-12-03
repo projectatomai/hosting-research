@@ -19,7 +19,7 @@ PLAN_CSS = re.sub(r'\s*\n\s*', '', PLAN_CSS)
 
 MODULES = [  # (repo, path, export suffix, domain, name)
     ('jotley-site', 'src/app/research/plan.ts', '', 'jotley.ai', 'Jotley'),
-    ('airesource-pro-site', 'src/app/research/plan.ts', '', 'airesourcepro.com', 'AI Resource Pro'),
+    ('airesource-pro-site', 'src/app/research/plan.ts', '', 'becomeapro.ai', 'Become a Pro'),
     ('lumengesso', 'app/research/plan.ts', '', 'lumengesso.com', 'Lumen & Gesso'),
     ('inkspring-website', 'src/researchPlan.ts', '', 'inkspring.ai', 'Inkspring'),
     ('protomota-com', 'lib/research-plans.js', '_ATOM', 'projectatom.ai', 'Project ATOM'),

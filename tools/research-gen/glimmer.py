@@ -57,7 +57,7 @@ def collect(protomota):
     for d, (_, name, s) in APPS.items():
         out[d] = (name, s['intro'], [tuple(x) for x in s['items']])
     names = {'jotley.ai': 'Jotley', 'inkspring.ai': 'Inkspring', 'skillfarm.ai': 'Skillfarm',
-             'airesourcepro.com': 'AI Resource Pro', 'lumengesso.com': 'Lumen & Gesso', 'moontrace.ai': 'Moontrace', 'hellolightwell.com': 'Lightwell', 'sunlaid.com': 'Sunlaid', 'plainsearch.ai': 'PlainSearch'}
+             'becomeapro.ai': 'Become a Pro', 'lumengesso.com': 'Lumen & Gesso', 'moontrace.ai': 'Moontrace', 'hellolightwell.com': 'Lightwell', 'sunlaid.com': 'Sunlaid', 'plainsearch.ai': 'PlainSearch'}
     for d, s in EXTRA.items():
         out[d] = (names.get(d, d), s['intro'], [tuple(x) for x in s['items']])
     if protomota:
@@ -71,6 +71,10 @@ def collect(protomota):
     return {d: v for d, v in out.items() if d not in SKIP}
 
 
+# Renamed sites keep their Glimmer post id so the post updates in place.
+OLD_IDS = {'becomeapro.ai': 'airesourcepro.com'}
+
+
 def q(s):
     return "'" + str(s).replace("'", "''") + "'"
 
@@ -82,7 +86,7 @@ def sql(sites):
     index = []
     for d in sorted(sites):
         name, intro, items = sites[d]
-        pid = str(uuid.uuid5(NS, d))
+        pid = str(uuid.uuid5(NS, OLD_IDS.get(d, d)))
         body = [intro, '']
         pt = plan_text(d, name)
         if pt:

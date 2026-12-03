@@ -92,8 +92,8 @@ EXTRA = {
    ]
   ]
  },
- "airesourcepro.com": {
-  "intro": "Public research on how AI tools change real work.",
+ "becomeapro.ai": {
+  "intro": "Public research on how people learn useful skills.",
   "items": [
    [
     "The 2025 AI Index Report",
