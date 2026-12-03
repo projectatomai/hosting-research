@@ -2,79 +2,79 @@
  "common": "Photorealistic editorial photograph, natural light, warm and welcoming, real working people with natural diverse appearances, true-to-life detail, shallow depth of field. No text, no words, no letters, no numbers, no logos, no readable screens, no watermarks.",
  "items": [
   {
-   "site": "paywell.company",
+   "site": "paywell.site",
    "id": "hero",
    "size": "1536x1024",
    "prompt": "A smiling dog groomer in a teal apron taking a short break in a bright grooming salon, glancing at her phone with quiet satisfaction, a fluffy dog on the table behind her"
   },
   {
-   "site": "paywell.company",
+   "site": "paywell.site",
    "id": "rate",
    "size": "1536x1024",
    "prompt": "A smiling customer at a cafe counter tapping a large star button on a slim countertop tablet kiosk on a stand, her phone away in her bag, a friendly barista behind the counter smiling, warm shop interior softly blurred"
   },
   {
-   "site": "paywell.company",
+   "site": "paywell.site",
    "id": "crew",
    "size": "1536x1024",
    "prompt": "A diverse home-repair crew of four in work clothes having a cheerful morning huddle beside a service van in a sunny suburban driveway"
   },
   {
-   "site": "paywell.company",
+   "site": "paywell.site",
    "id": "payday",
    "size": "1536x1024",
    "prompt": "A plumber sitting on the tailgate of a work truck at golden hour, looking at a phone and smiling, toolbox beside him"
   },
   {
-   "site": "paywell.company",
+   "site": "paywell.site",
    "id": "learn",
    "size": "1536x1024",
    "prompt": "A woman with curly hair at a sunny kitchen table writing notes with a pen in an open paper notebook, a mug of coffee, a bowl of fruit and a vase of wildflowers beside her. No phone, no laptop, no devices anywhere in the scene. Calm, focused, warm morning light"
   },
   {
-   "site": "paywell.company",
+   "site": "paywell.site",
    "id": "spend",
    "size": "1536x1024",
    "prompt": "A person tapping a phone to a card reader to pay at a neighborhood coffee shop counter, barista smiling"
   },
   {
-   "site": "paywell.company",
+   "site": "paywell.site",
    "id": "secure",
    "size": "1536x1024",
    "prompt": "A small fireproof document box open on a wooden shelf, holding a folded paper card and a stainless steel plate, soft home lighting"
   },
   {
-   "site": "paywell.company",
+   "site": "paywell.site",
    "id": "dispute",
    "size": "1536x1024",
    "prompt": "Two coworkers sitting together at a small table in a bright break room, one listening carefully while the other explains, mugs of coffee, respectful and calm"
   },
   {
-   "site": "paywell.company",
+   "site": "paywell.site",
    "id": "checkin",
    "size": "1536x1024",
    "prompt": "Two coworkers at a cafe counter after closing, a smiling barista tapping on her phone while her coworker wipes the counter and smiles at her. The camera sees the phone from behind: only the plain dark back of the phone with its camera lenses faces the camera, nothing printed or shown on the back, no screen visible from this side. Warm evening light"
   },
   {
-   "site": "paywell.company",
+   "site": "paywell.site",
    "id": "open",
    "size": "1536x1024",
    "prompt": "Three friendly coworkers smiling together at a laptop on a rustic wooden table in a bright plant-filled workshop. The camera sees the laptop from behind: only the plain, solid, matte gray back of its lid faces the camera, with nothing on it and no screen visible. An open notebook with a hand-drawn diagram of circles and arrows and a pen lies on the table, beside a mug of tea, soft daylight"
   },
   {
-   "site": "paywell.company",
+   "site": "paywell.site",
    "id": "keys",
    "size": "1536x1024",
    "prompt": "A smiling woman with curly hair in a tan coat at a city bus stop in the morning, looking down at a phone held in front of her face. The camera sees the phone from behind: only the plain dark back of the phone faces the camera, no screen visible from this side. Commuters and a bus softly blurred behind her"
   },
   {
-   "site": "paywell.company",
+   "site": "paywell.site",
    "id": "takepay",
    "size": "1536x1024",
    "prompt": "A florist and a smiling customer at a flower shop counter, the customer paying on a slim countertop tablet kiosk with a card reader on a stand, no phones in hand, bouquets around them"
   },
   {
-   "site": "paywell.company",
+   "site": "paywell.site",
    "id": "team-maya",
    "size": "1024x1024",
    "prompt": "Friendly head-and-shoulders portrait of Maya, a dog groomer in her late twenties with a warm genuine smile, wearing a teal grooming smock, standing in a bright clean grooming salon softly blurred behind her, looking at the camera"

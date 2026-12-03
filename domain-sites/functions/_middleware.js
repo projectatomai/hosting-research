@@ -15,6 +15,7 @@ const ALIASES = {
   'lumenandgesso.com': 'lumengesso.com',
   'noctvrne.si': 'noctvrne.ai',
   'protomota.ai': 'protomota.com',
+  'paywell.company': 'paywell.site', // Paywell moved to paywell.site (Brad, 2026-12-03)
 };
 
 // Every site's code lives in its own company account on Branchwell (Brad, 2026-12-02): <company>/website.
@@ -29,7 +30,7 @@ const SOURCE = {
   'hellolightwell.com': 'lightwell', 'homeandroad.ai': 'homeandroad', 'homegrove.ai': 'homegrove',
   'jobley.ai': 'jobley', 'kindpaw.ai': 'kindpaw', 'laceless.ai': 'laceless',
   'makeaclip.ai': 'makeaclip', 'moontrace.ai': 'moontrace',
-  'paywell.company': 'paywell', 'petgrove.ai': 'petgrove', 'platewell.ai': 'platewell', 'pulsecanvas.ai': 'pulsecanvas',
+  'paywell.site': 'paywell', 'petgrove.ai': 'petgrove', 'platewell.ai': 'platewell', 'pulsecanvas.ai': 'pulsecanvas',
   'pureloo.ai': 'pureloo', 'rollwell.ai': 'rollwell', 'roofwell.ai': 'roofwell', 'stormwell.ai': 'stormwell', 'rootwardgardens.ai': 'rootwardgardens',
   'stridewell.ai': 'stridewell', 'sunlaid.com': 'sunlaid', 'swapwell.ai': 'swapwell', 'textley.ai': 'textley',
   'tradenook.ai': 'tradenook', 'vexley.ai': 'vexley', 'voxley.si': 'voxley',
@@ -101,7 +102,7 @@ async function route({ request, env, next }) {
     url.pathname = url.pathname.startsWith('/toilet') ? '/bidet/' : '/setup/';
     return Response.redirect(url.toString(), 301);
   }
-  if (host === 'paywell.company') {
+  if (host === 'paywell.site') {
     if (/^\/api\/(rate|vault|app|chain)\//.test(url.pathname)) return paywellApi(request, env, url.pathname);
     if (/^\/r\/[A-Za-z0-9_.-]+\/?$/.test(url.pathname)) url.pathname = '/rate/';
   }

@@ -1,4 +1,4 @@
-// Paywell customer-rating API (paywell.company/api/rate/*). No accounts, no cookies.
+// Paywell customer-rating API (paywell.site/api/rate/*). No accounts, no cookies.
 // A rating link carries a signed token: base64url(JSON visit) + "." + base64url(HMAC-SHA256 truncated to 12 bytes).
 // Test mode (default): signs with a public test key, accepts sample links, and records nothing.
 // Live mode needs PAYWELL_LIVE=1, a secret PAYWELL_LINK_KEY and a D1 binding PAYWELL_DB (see tools/paywell-gen/schema.sql).
@@ -36,7 +36,7 @@ async function verify(env, token) {
 }
 const pub = (v) => ({ brand: v.b || '', service: v.s || '', person: v.p, photo: v.ph || '', date: v.d || '', sample: !!v.t });
 
-// Wallet vault (paywell.company/api/vault/*): keeps each person's wallet backup so they never write down recovery words.
+// Wallet vault (paywell.site/api/vault/*): keeps each person's wallet backup so they never write down recovery words.
 // The phone encrypts the backup with a key that only their BioLock key can produce (WebAuthn PRF), so we store a locked box
 // we cannot open. `auth` is a second value from the same BioLock key; we keep only its SHA-256, and it is needed to read,
 // replace or delete the box. Needs only the D1 binding PAYWELL_DB.

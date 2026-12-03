@@ -1,8 +1,8 @@
-# Builds the static pages of domain-sites/paywell.company (not the app or rate pages, which are hand-written).
+# Builds the static pages of domain-sites/paywell.site (not the app or rate pages, which are hand-written).
 # python3 tools/paywell-gen/build.py
 import os, html
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "domain-sites", "paywell.company")
-D = "https://paywell.company"
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "domain-sites", "paywell.site")
+D = "https://paywell.site"
 LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f3d2e"/><circle cx="16" cy="14.5" r="8.5" fill="#e0a526"/><circle cx="16" cy="14.5" r="6.6" fill="none" stroke="#0f3d2e" stroke-opacity=".35" stroke-width="1"/><path d="M16 9.6l1.5 3.1 3.4.5-2.5 2.4.6 3.4-3-1.6-3 1.6.6-3.4-2.5-2.4 3.4-.5z" fill="#0f3d2e"/><path d="M8.5 25.5c2.2 1.6 4.7 2.4 7.5 2.4s5.3-.8 7.5-2.4" fill="none" stroke="#7fd1a3" stroke-width="2.2" stroke-linecap="round"/></svg>'
 FAV = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f3d2e'/%3E%3Ccircle cx='16' cy='14.5' r='8.5' fill='%23e0a526'/%3E%3Ccircle cx='16' cy='14.5' r='6.6' fill='none' stroke='%230f3d2e' stroke-opacity='.35' stroke-width='1'/%3E%3Cpath d='M16 9.6l1.5 3.1 3.4.5-2.5 2.4.6 3.4-3-1.6-3 1.6.6-3.4-2.5-2.4 3.4-.5z' fill='%230f3d2e'/%3E%3Cpath d='M8.5 25.5c2.2 1.6 4.7 2.4 7.5 2.4s5.3-.8 7.5-2.4' fill='none' stroke='%237fd1a3' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E"
 NAV = [("/how-it-works/", "How it works"), ("/fair-pay/", "Fair pay"), ("/learn/", "Bitcoin basics"), ("/rate/", "Rate a visit"), ("/app/", "Team app"), ("/open/", "Open code")]
@@ -469,9 +469,9 @@ SRC = [
  ("domain-sites/functions/paywell-app.js", "paywell-app.js", "Team app server: BioLock sign‑up and sign‑in (WebAuthn checked on our server), teams, setup links, daily check-ins, scores, daily bonus math, chat, rating links, and the test-network Bitcoin proxy."),
  ("domain-sites/functions/paywell-api.js", "paywell-api.js", "Customer rating links (signed, one use, 14 days) and the wallet vault that stores a BioLock-locked backup we cannot open."),
  ("tools/paywell-gen/schema.sql", "schema.sql", "The whole database: teams, people, BioLock keys, sessions, check-ins, ratings, chat, vault."),
- ("domain-sites/paywell.company/app/app.js", "app.js", "The team app in the browser: screens, BioLock sign-in, wallet lock (PRF + HKDF + AES‑GCM), check-ins, payments, chat."),
+ ("domain-sites/paywell.site/app/app.js", "app.js", "The team app in the browser: screens, BioLock sign-in, wallet lock (PRF + HKDF + AES‑GCM), check-ins, payments, chat."),
  ("tools/paywell-gen/app-src/wallet-src.js", "wallet-src.js", "The wallet: BIP39 words, BIP84 addresses, building and signing payments, QR codes. Built with audited open libraries (@scure)."),
- ("domain-sites/paywell.company/assets/rate.js", "rate.js", "The customer rating page."),
+ ("domain-sites/paywell.site/assets/rate.js", "rate.js", "The customer rating page."),
  ("tools/paywell-gen/bonus_diagram.html", "bonus_diagram.html", "The daily bonus diagram used on this site and on every brand’s fair pay page."),
  ("tools/paywell-gen/logo.svg", "logo.svg", "Our logo: a gold coin with a rating star, over a smile."),
  ("tools/paywell-gen/build.py", "build.py", "Builds every page of this website."),

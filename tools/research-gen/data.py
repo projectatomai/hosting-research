@@ -419,7 +419,7 @@ SITES['neverwastv.com'] = dict(
      "A replication study from Raymond Mar's lab on the links between how much fiction people take in and how well they understand others."),
   ])
 
-SITES['paywell.company'] = dict(
+SITES['paywell.site'] = dict(
   intro="Paywell pays a guaranteed wage plus a daily Bitcoin bonus, replaces tips with ratings, and signs people in with BioLock only. These are the public sources behind each part of that design: pay law, taxes, money rules, reviews, fairness and the technology. Our summaries are public domain (CC0); each source belongs to its authors. Nothing here is legal or tax advice.",
   items=[
     ("Tipping culture in America: public sees a changed landscape", "Pew Research Center", "2023", "https://www.pewresearch.org/2023/11/09/tipping-culture-in-america-public-sees-a-changed-landscape/",

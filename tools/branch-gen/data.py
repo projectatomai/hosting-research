@@ -70,7 +70,7 @@ SITES = {
    'Anyone can start their own Noctvrne without asking us, and can give it a different name. ' + PD, False),
  'otherworldvision.com': ('Start your own',
    'Anyone can start their own Otherworld Vision without asking us, and can give it a different name. ' + PD, False),
- 'paywell.company': ('Start your own',
+ 'paywell.site': ('Start your own',
    'Anyone can start their own Paywell without asking us, and can give it a different name. ' + PD, False),
  'pureloo.ai': ('Start your own',
    'Anyone can start their own Pureloo, making bidets where they live, without asking us. Keep our name or choose your own. ' + PD, False),

@@ -289,7 +289,7 @@ PLANS['homeandroad.ai'] = dict(
     decided=['Florida first, auto and home first.', 'Plain-English policies.'],
     next=['Florida approval of our name and forms.'])
 
-PLANS['paywell.company'] = dict(
+PLANS['paywell.site'] = dict(
   status="Working today in test mode: BioLock keys, teams, daily check-ins, rating links, take payment, a test-network wallet and team chat. No real money moves yet.",
   about=[
     "Paywell is an open pay and ratings platform for teams, with no tipping. Every role is part-time and paid by the hour. Team members work as much or as little as they want, up to 39 hours a week, and take days off whenever they want. Team members earn at least the legal minimum wage through normal payroll, on the same payday every time, plus a daily performance bonus paid out automatically in Bitcoin and handled as wages, with normal withholding.",
@@ -605,7 +605,7 @@ EARN = {
     'groundroom.ai': 'Groundroom is free while it is a design project. How it will sustain itself is still being decided.',
     'evenharbor.ai': 'Like any community bank, Evenharbor will earn mainly from the difference between the interest it earns on loans to neighbors and local shops and the interest it pays on deposits, plus ordinary account services. Starting capital comes from investors who buy shares, and new banks usually take a few years to break even.',
     'homeandroad.ai': 'Like any insurer, Home & Road collects premiums from policyholders, pays claims, and invests reserves held for future claims. Helping customers prevent losses keeps claims and premiums down.',
-    'paywell.company': 'Companies that use Paywell would pay a small service fee for running pay, check-ins, ratings and team chat. Bonuses are always funded by the company, never by customers, and anyone may run their own free copy of the open code.',
+    'paywell.site': 'Companies that use Paywell would pay a small service fee for running pay, check-ins, ratings and team chat. Bonuses are always funded by the company, never by customers, and anyone may run their own free copy of the open code.',
     'cypressinbloom.com': 'The store earns from selling licensed cannabis products and our own Cypress One battery, under Washington rules. Team members earn steady pay plus performance bonuses.',
     'sunlaid.com': 'Sunlaid is in design and earns nothing yet. Homeowners will pay for each roof, battery array or carport we install, and for service afterward.',
     'hellolightwell.com': 'Lightwell plans to sell its own fixtures directly. It is still a concept.',

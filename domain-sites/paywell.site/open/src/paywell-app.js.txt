@@ -1,4 +1,4 @@
-// Paywell team app API (paywell.company/api/app/* and /api/chain/*). Open source, public domain.
+// Paywell team app API (paywell.site/api/app/* and /api/chain/*). Open source, public domain.
 //
 // TEST MODE: everything works for real (BioLock key accounts, teams, setup links, customer ratings, peer reviews,
 // scores, tiers, daily bonus amounts, team chat, a Bitcoin wallet on the signet test network) but no real money
@@ -7,8 +7,8 @@
 // Sign-in is BioLock only (WebAuthn). We store each BioLock key's public key, never a password.
 // Needs the D1 binding PAYWELL_DB (schema: tools/paywell-gen/schema.sql).
 
-const RP_ID = 'paywell.company';
-const ORIGINS = ['https://paywell.company'];
+const RP_ID = 'paywell.site';
+const ORIGINS = ['https://paywell.site'];
 const TIERS = { 1: { name: 'Explorer', shares: 1 }, 2: { name: 'Builder', shares: 1.5 }, 3: { name: 'Guide', shares: 2 } };
 const START_SCORE = 70;          // new team members start here until reviews come in
 const TEST_SHARE_CENTS = 1000;   // test teams: one bonus share is worth $10 a day (sample value, no money moves)
@@ -296,7 +296,7 @@ export async function appApi(request, env, path) {
       if (n.n >= 50) throw new Error('Test teams can have up to 50 people.');
       const token = rid(18);
       await db.prepare('INSERT INTO setup (token, org, name, tier, exp, used, created) VALUES (?,?,?,?,?,?,?)').bind(token, p.org, name, tier, Date.now() + 864e5, 0, Date.now()).run();
-      return json({ url: 'https://paywell.company/app/#setup=' + token, expires: Date.now() + 864e5 });
+      return json({ url: 'https://paywell.site/app/#setup=' + token, expires: Date.now() + 864e5 });
     }
     // Change a teammate's tier (the team's guide; written notice is the live rule).
     if (path === '/api/app/tier' && method === 'POST') {
@@ -311,7 +311,7 @@ export async function appApi(request, env, path) {
       const org = await db.prepare('SELECT name FROM orgs WHERE id=?').bind(p.org).first();
       const service = clean(b.service, 60) || 'Visit';
       const token = await signVisit(env, { v: 'v-' + rid(9), b: org.name, s: service, p: p.name, pid: p.id, d: day(Date.now()), x: Date.now() + 14 * 864e5 });
-      return json({ url: 'https://paywell.company/r/' + token });
+      return json({ url: 'https://paywell.site/r/' + token });
     }
     // Peer review: one per teammate per day, never yourself, kept private from the person reviewed.
     if (path === '/api/app/peer' && method === 'POST') {

@@ -20,7 +20,7 @@ SITES = {
     'fieldofwhy.ai': 'fieldofwhy', 'groundroom.ai': 'groundroom', 'homeandroad.ai': 'homeandroad',
     'homegrove.ai': 'homegrove', 'swapwell.ai': 'swapwell', 'jotkey.ai': 'jotkey', 'stridewell.ai': 'stridewell', 'rollwell.ai': 'rollwell', 'roofwell.ai': 'roofwell', 'stormwell.ai': 'stormwell', 'freeshift.ai': 'freeshift', 'platewell.ai': 'platewell', 'everbuilt.ai': 'everbuilt', 'pureloo.ai': 'pureloo', 'kindpaw.ai': 'kindpaw', 'laceless.ai': 'laceless',
     'makeaclip.ai': 'makeaclip', 'neverwastv.com': 'neverwastv', 'noctvrne.ai': 'noctvrne',
-    'otherworldvision.com': 'otherworldvision', 'paywell.company': 'paywell', 'petgrove.ai': 'petgrove',
+    'otherworldvision.com': 'otherworldvision', 'paywell.site': 'paywell', 'petgrove.ai': 'petgrove',
     'quillflow.ai': 'quillflow', 'rootwardgardens.ai': 'rootwardgardens', 'tradenook.ai': 'tradenook',
     'trendii.ai': 'trendii', 'vexley.ai': 'vexley', 'watchencyclopedia.org': 'watchencyclopedia',
 }

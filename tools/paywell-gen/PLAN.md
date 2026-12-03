@@ -1,18 +1,18 @@
 # Paywell plan
 
-Status 2026-12-02: Paygrove was renamed Paywell and merged with the old Paywell starter. Live at https://paywell.company with a
+Status 2026-12-02: Paygrove was renamed Paywell and merged with the old Paywell starter. Live at https://paywell.site with a
 **working test-mode web app** (/app/): BioLock keys, teams, setup links, daily check-ins, rating links, take payment, signet wallet
 locked by BioLock key, team chat. Test coins only; no real money moves.
 
 Where things live
-- Site: `domain-sites/paywell.company/` (pages built by `tools/paywell-gen/build.py`; then research-gen, site-shell,
+- Site: `domain-sites/paywell.site/` (pages built by `tools/paywell-gen/build.py`; then research-gen, site-shell,
   careers-template, visitor-welcome). Logo `tools/paywell-gen/logo.svg`. Open code page `/open/` copies the sources.
 - App API: `domain-sites/functions/paywell-app.js` (/api/app/*, /api/chain/*); rating + vault API `paywell-api.js`
-  (/api/rate/*, /api/vault/*); routed in `_middleware.js` for host paywell.company. `/r/<token>` serves the rating page.
+  (/api/rate/*, /api/vault/*); routed in `_middleware.js` for host paywell.site. `/r/<token>` serves the rating page.
 - D1 `paywell` (schema.sql) bound as `PAYWELL_DB` in Pages production. Rating links stay in test-key mode until
   `PAYWELL_LIVE=1` + secret `PAYWELL_LINK_KEY`; app team visits are recorded already (no money).
 - Wallet bundle source: `tools/paywell-gen/app-src/wallet-src.js` (esbuild IIFE of @scure/btc-signer 1.5.0, bip39 1.5.4,
-  bip32 1.6.2, qrcode-generator 1.4.4) -> `domain-sites/paywell.company/app/wallet.js`.
+  bip32 1.6.2, qrcode-generator 1.4.4) -> `domain-sites/paywell.site/app/wallet.js`.
 - `apps/paygrove-android` is retired (websites-only rule, 2026-12-02); kept only as reference.
 
 ## Pay model (Brad 2026-12-02)
@@ -29,7 +29,7 @@ Where things live
   FICA. Nothing is hidden from payroll.
 - Bonus never below 0; only today's unpaid bonus can change. Never touches wages, earned pay, wallet balances or paid bonuses.
   Disputes within 14 days, paused while reviewed, decision in 5 business days by someone outside the team; ties go to the team member.
-- Diagram: paywell.company home + /how-it-works; shared snippet tools/paywell-gen/bonus_diagram.html on every brand fair-pay page
+- Diagram: paywell.site home + /how-it-works; shared snippet tools/paywell-gen/bonus_diagram.html on every brand fair-pay page
   (Petgrove, Homegrove, Pureloo, Clothworks).
 
 ## Signup: where the Bitcoin goes (Brad 2026-12-02)
@@ -60,14 +60,14 @@ Where things live
 ## Paywell Android app: person-to-person Bitcoin by tapping phones (built 2026-12-02)
 - Code: apps/paywell-android (Kotlin, Compose, BDK 3.2.0). CI: .github/workflows/paywell-android.yml builds the APK and an emulator smoke test; APK + screenshots on release `paywell-android-test`. Move to its own repo (projectatomai/paywell) when one can be created.
 - Wallet backup locked by the BioLock key (Brad 2026-12-02): nobody writes down recovery words. On create, the app makes a BioLock key
-  (Credential Manager, RP ID paywell.company until paywell.company is ours) with the WebAuthn PRF extension.
+  (Credential Manager, RP ID paywell.site until paywell.site is ours) with the WebAuthn PRF extension.
   HKDF(PRF) gives an AES-256-GCM key that encrypts the wallet words on the phone, plus an access value whose SHA-256 the server keeps.
   The locked box goes to D1 `vault` via POST /api/vault/save|get|delete (30 calls / 10 min per IP). We can't open it: non-custodial.
   New phone: sign in with the synced BioLock key, fetch, decrypt. No BioLock key/PRF available: wallet still works, Home shows "Backup is off".
   assetlinks.json (served by paywell-api.js) pins the committed TEST signing key app/paywell-test.keystore; swap for a private release key at launch.
   Daily use: words also kept on the phone under an Android Keystore key. Face/fingerprint to open and to confirm every payment.
 - Signet only (test coins, no value) while TEST_MODE = true. Mainnet needs the checks below.
-- Tap to pay: the payee's phone emulates an NFC Forum Type 4 tag (HostApduService) holding https://paywell.company/pay?u=<BIP21>&r=<rating link>. The payer's app reads it in reader mode, shows dollars first, confirms with face/fingerprint, sends. A phone without the app (including iPhone, which reads NFC URL tags natively) opens paywell.company/pay and pays from any wallet. QR shows the same link.
+- Tap to pay: the payee's phone emulates an NFC Forum Type 4 tag (HostApduService) holding https://paywell.site/pay?u=<BIP21>&r=<rating link>. The payer's app reads it in reader mode, shows dollars first, confirms with face/fingerprint, sends. A phone without the app (including iPhone, which reads NFC URL tags natively) opens paywell.site/pay and pays from any wallet. QR shows the same link.
 - After paying, if the request carries a rating link, the payer is asked to rate (company-funded bonus, never a tip).
 - Next: Lightning for instant small payments (e.g. LDK Node) so the payee sees "paid" in seconds; iPhone app with Apple's NFC entitlement; mainnet switch.
 
@@ -75,7 +75,7 @@ Where things live
 - Token = base64url(JSON {v visit id, b brand, s service, p first name, d date, x expiry}) + "." + HMAC-SHA256 (12 bytes).
 - One rating per visit (D1 primary key), 14-day expiry, honeypot, IP hashed with the secret for fraud review.
 - Delivery: QR on receipts, SMS, email. Short receipt codes map to tokens in the `codes` table.
-- Brand sites (Petgrove, Homegrove, Pureloo, MyFabrics) link `https://paywell.company/rate`, `/fair-pay`, `/learn`.
+- Brand sites (Petgrove, Homegrove, Pureloo, MyFabrics) link `https://paywell.site/rate`, `/fair-pay`, `/learn`.
 
 ## Mobile apps (next, via app-factory once money flows are approved)
 - The web app at /app/ is the single source of the UI and works now on any phone (add to home screen).

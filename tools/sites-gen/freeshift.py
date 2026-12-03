@@ -4,7 +4,7 @@
 Images: domain-sites/freeshift.ai/img/*.webp from tools/sites-gen/gen.py freeshift.ai (prompts.json).
 Shell, CSS, fair pay and careers come from grove.py (the shared multi-page template).
 Freeshift = our shared staffing company (HQ Gig Harbor, WA near Seattle; Brad moved it from Austin 2026-12-02): hires once, places people at every company we staff.
-Brad 2026-12-02: it uses Paywell (paywell.company) and our holistic clinics (Clearmeadow: health, eye care, gym),
+Brad 2026-12-02: it uses Paywell (paywell.site) and our holistic clinics (Clearmeadow: health, eye care, gym),
 so this site names and links both (an exception to the independent-brands rule)."""
 import os, re
 
@@ -32,9 +32,9 @@ S = dict(domain="freeshift.ai", name="Freeshift", icon=ICON,
     nav=[("/how-it-works/", "How it works"), ("/anywhere/", "Work anywhere"), ("/companies/", "For companies"), ("/health/", "Health")],
     desc="Freeshift is a staffing company that hires you once, then lets you work at any of the companies we staff, in any city we serve, whenever you want. Part-time, paid by the hour, with a Bitcoin bonus every day.",
     careers="We're hiring people for every kind of work the companies we staff do: clinics, grocery stores, restaurants, home services, workshops, pet care, shipping and offices, plus recruiters, payroll and onboarding specialists and consultants for our own team.",
-    llms="Freeshift is a staffing and consulting company headquartered in Gig Harbor, Washington. It hires each person once as an hourly employee and places them at many companies, in any city and country it serves. Team members start and stop work whenever they want, pick their own shifts, move between companies and cities freely, and work part-time up to 39 hours a week across all companies combined. They are paid by the hour at or above minimum wage, plus a Bitcoin bonus every day, paid automatically, with no tipping. Pay, shifts and ratings run on Paywell (paywell.company). Health care, eye care and a gym come through Clearmeadow holistic clinics (clearmeadow.ai). Sign-in uses BioLock only. Freeshift is opening now; shifts open as the companies we staff open.")
+    llms="Freeshift is a staffing and consulting company headquartered in Gig Harbor, Washington. It hires each person once as an hourly employee and places them at many companies, in any city and country it serves. Team members start and stop work whenever they want, pick their own shifts, move between companies and cities freely, and work part-time up to 39 hours a week across all companies combined. They are paid by the hour at or above minimum wage, plus a Bitcoin bonus every day, paid automatically, with no tipping. Pay, shifts and ratings run on Paywell (paywell.site). Health care, eye care and a gym come through Clearmeadow holistic clinics (clearmeadow.ai). Sign-in uses BioLock only. Freeshift is opening now; shifts open as the companies we staff open.")
 
-PAYWELL = '<a href="https://paywell.company/" rel="noopener">Paywell</a>'
+PAYWELL = '<a href="https://paywell.site/" rel="noopener">Paywell</a>'
 CLEARMEADOW = '<a href="https://clearmeadow.ai/" rel="noopener">Clearmeadow</a>'
 PRE = '<p class="notice"><b>Opening now.</b> Freeshift is starting in Gig Harbor, Washington, near Seattle. Shifts open as the companies we staff open in each city.</p>'
 

@@ -385,7 +385,7 @@ document.addEventListener('submit', async (e) => {
       const visit = await api('/api/app/visit', { service: $('#tfor').value || 'Payment' });
       const btcAmt = dollars && price ? (dollars / price).toFixed(8).replace(/0+$/, '').replace(/\.$/, '') : '';
       const bip21 = 'bitcoin:' + addr + (btcAmt ? '?amount=' + btcAmt : '') + ($('#tfor').value ? (btcAmt ? '&' : '?') + 'label=' + encodeURIComponent($('#tfor').value) : '');
-      const link = 'https://paywell.company/pay/?u=' + encodeURIComponent(bip21) + '&r=' + encodeURIComponent(visit.url);
+      const link = 'https://paywell.site/pay/?u=' + encodeURIComponent(bip21) + '&r=' + encodeURIComponent(visit.url);
       $('#tbox').innerHTML = '<div class="tile center"><h3>' + (dollars ? usd(Math.round(dollars * 100)) : 'Any amount') + '</h3><div class="qrbox">' + PWW.qrSvg(link) + '</div><p>Ask them to scan this with their phone camera. It opens the payment, then asks them to rate the visit. No tip.</p>' +
         ('NDEFReader' in window ? '<button class="btn o sm" type="button" id="nfcw" data-link="' + esc(link) + '">Write to an NFC tag</button> ' : '') + '<button class="btn o sm" type="button" data-copy="' + esc(link) + '">Copy link</button><p class="small" id="nfcmsg"></p></div>';
       btn.disabled = false; return;

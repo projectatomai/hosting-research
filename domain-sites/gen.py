@@ -19,7 +19,7 @@ SITES = {
    lede="We're building a free, open encyclopedia of films, shows and videos, with clear sources for every entry.",
    points=[("Free to read","Open to everyone, no account needed."),("Sourced","Every entry shows where its facts come from."),("Built together","Anyone can suggest corrections and new entries.")],
    note="Watch Encyclopedia is coming soon.", apply=True),
- "paywell.company": dict(name="Paywell", accent="#2d6a4f", tag="Coming soon.",
+ "paywell.site": dict(name="Paywell", accent="#2d6a4f", tag="Coming soon.",
    lede="We're building Paywell. Check back soon to see what we're making.", points=[], note="", apply=True),
  "makeaclip.ai": dict(name="Make a Clip", accent="#c2410c", tag="Make a clip in seconds.",
    lede="We're building a simple, free tool for turning a moment from your video into a clip you can share.",
