@@ -1,58 +1,49 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>Research · Privacy</title><meta content="How Privacy works, how it is organized and how anyone can start their own, plus the public research behind it, with links to every source." name="description"/><meta content="Research · Privacy" property="og:title"/><meta content="How Privacy works, how it is organized and how anyone can start their own, plus the public research behind it, with links to every source." property="og:description"/><meta content="https://calendarley.ai/research/" property="og:url"/>
-<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%233b6fb6'/%3E%3C/svg%3E" rel="icon"/><style>*{box-sizing:border-box}:root{--a:#3b6fb6;--bg:#fbfaf7;--fg:#1c1b19;--mut:#5f5b54;--card:#fff;--line:#e7e3db}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research · Privacy</title><meta name="description" content="How Privacy works, how it is organized and how anyone can start their own, plus the public research behind it, with links to every source."><meta property="og:title" content="Research · Privacy"><meta property="og:description" content="How Privacy works, how it is organized and how anyone can start their own, plus the public research behind it, with links to every source."><meta property="og:url" content="https://calendarley.ai/research/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%233b6fb6'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}:root{--a:#3b6fb6;--bg:#fbfaf7;--fg:#1c1b19;--mut:#5f5b54;--card:#fff;--line:#e7e3db}
 @media (prefers-color-scheme:dark){:root{--bg:#121211;--fg:#f2efe9;--mut:#aaa59b;--card:#1b1b19;--line:#2c2b28}}
 body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
 .wrap{max-width:960px;margin:0 auto;padding:0 20px}header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
 .brand{display:flex;gap:10px;align-items:center;font-weight:700;font-size:19px;color:var(--fg);text-decoration:none}
 .dot{width:26px;height:26px;border-radius:50%;background:var(--a);box-shadow:0 0 18px color-mix(in srgb,var(--a) 55%,transparent)}
-.hero{padding:64px 0 40px}h1{font-size:clamp(36px,6vw,60px);line-height:1.08;margin:0 0 18px;letter-spacing:-.02em}
-.lede{font-size:20px;color:var(--mut);max-width:640px;margin:0 0 28px}.btn{display:inline-block;padding:14px 26px;border-radius:999px;background:var(--a);color:#fff;text-decoration:none;font-weight:700;font-size:18px}
-.btn.ghost{background:none;color:var(--fg);border:2px solid var(--line);margin-left:8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;padding:8px 0 40px}
+.hero{padding:72px 0 48px}h1{font-size:clamp(36px,6vw,60px);line-height:1.08;margin:0 0 18px;letter-spacing:-.02em}
+.lede{font-size:20px;color:var(--mut);max-width:640px;margin:0 0 28px}.btn{display:inline-block;padding:12px 22px;border-radius:999px;background:var(--a);color:#fff;text-decoration:none;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;padding:8px 0 48px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}.card h2{font-size:19px;margin:0 0 6px}.card p{margin:0;color:var(--mut)}
-.steps{padding:8px 0 24px}.steps h2{font-size:28px;margin:0 0 12px}.steps ol{margin:0;padding-left:22px;font-size:18px}.steps li{margin:0 0 8px}
-.page{max-width:760px;padding:20px 0 48px}.page h1{font-size:clamp(32px,5vw,48px)}.page h2{font-size:24px;margin:28px 0 8px}.page p{font-size:18px}
-footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mut);font-size:14px;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
-footer a{color:var(--mut)}</style>
-<link href="/assets/visitor-odometer.v1.css" rel="stylesheet"/><script defer="" src="/assets/visitor-odometer.v1.js"></script><link href="/research/research.css" rel="stylesheet"/><style id="site-shell">
-.sp{max-width:760px;margin:0 auto;padding:48px 20px 72px;box-sizing:border-box}
-.sp h1{font-size:clamp(34px,5.5vw,52px);line-height:1.08;margin:0 0 18px}
-.sp h2{font-size:clamp(22px,3vw,28px);line-height:1.2;margin:36px 0 10px}
-.sp p,.sp li{font-size:18px;line-height:1.65}.sp p{margin:0 0 14px}.sp a{color:inherit;text-decoration:underline;text-underline-offset:3px}
-.sp .lede{font-size:20px;opacity:.85}
-main.cr,main.rs{padding-top:48px}.cr-home{display:none!important}
-header.top.solid{position:relative}
-</style></head><body><div class="wrap"><header><a class="brand" href="/"><span class="dot"></span>Calendarley</a><nav class="ct-nav" style="margin-left:auto"><a class="btn" href="/app/" style="font-size:15px;padding:9px 18px">Open</a></nav></header><main class="cr rs" data-site-shell="1" id="main">
-
-<header class="rs-hero has-img"><div class="rs-hero-text"><p class="rs-eyebrow">Research</p><h1>Research</h1><p class="rs-intro">We are building a calm calendar. Here is the public research on planning, time and follow-through that shapes how we think about it.</p><p class="rs-lede">Everything about how Privacy works is on this page: the steps, what we have decided, and how to start your own. Then the public research behind it, in our own words.</p></div><figure class="rs-hero-fig"><img alt="A calm desk with a paper planner" decoding="async" fetchpriority="high" src="/research/img/hero.webp"/></figure></header>
-<nav aria-label="On this page" class="rs-jump"><a href="#how">How it works</a><a href="#costs">What it costs</a><a href="#setup">How to set one up</a><a href="#copy">Start your own</a><a href="#sources">The research</a></nav>
+.note{color:var(--mut);font-size:15px;padding-bottom:40px}footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mut);font-size:14px;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
+footer a{color:var(--mut)}section.priv{padding:40px 0}</style><link rel="stylesheet" href="/research/research.css">
+</head><body><div class="wrap">
+<header><a class="brand" href="/"><span class="dot"></span>Calendarley</a><nav class="ct-nav" style="margin-left:auto"></nav></header>
+<main class="cr rs" id="main">
+<a class="cr-home" href="/">&larr; Privacy</a>
+<header class="rs-hero has-img"><div class="rs-hero-text"><p class="rs-eyebrow">Research</p><h1>Research</h1><p class="rs-intro">We are building a calm calendar. Here is the public research on planning, time and follow-through that shapes how we think about it.</p><p class="rs-lede">Everything about how Privacy works is on this page: the steps, what we have decided, and how to start your own. Then the public research behind it, in our own words.</p></div><figure class="rs-hero-fig"><img src="/research/img/hero.webp" alt="A calm desk with a paper planner" fetchpriority="high" decoding="async"></figure></header>
+<nav class="rs-jump" aria-label="On this page"><a href="#how">How it works</a><a href="#costs">What it costs</a><a href="#setup">How to set one up</a><a href="#copy">Start your own</a><a href="#sources">The research</a></nav>
 <div class="rs-glance"><div><b>3</b><span>steps from start to finish</span></div><div><b>22</b><span>research findings</span></div><div><b>Free</b><span>to copy and share</span></div></div>
-<section aria-labelledby="plan" class="rs-plan">
-<h2 class="rs-h2" id="plan">Our organization model: how Privacy works</h2>
+<section class="rs-plan" aria-labelledby="plan">
+<h2 id="plan" class="rs-h2">Our organization model: how Privacy works</h2>
 <p class="rs-status"><strong>Where we are:</strong> Coming soon.</p>
-<div class="rs-split"><div><p>Calendarley is a simple, private calendar that keeps your days clear: fewer meetings crammed in, more room for focus and rest.</p></div><figure class="rs-fig"><img alt="Close-up of a simple wall calendar with blank squares and a pencil" decoding="async" loading="lazy" src="/research/img/detail.webp"/></figure></div>
+<div class="rs-split"><div><p>Calendarley is a simple, private calendar that keeps your days clear: fewer meetings crammed in, more room for focus and rest.</p></div><figure class="rs-fig"><img src="/research/img/detail.webp" alt="Close-up of a simple wall calendar with blank squares and a pencil" loading="lazy" decoding="async"></figure></div>
 <h3 class="rs-h3" id="how">How it works</h3><ol class="rs-flow">
 <li><b>Plan</b><span>Add what matters.</span></li>
 <li><b>Protect</b><span>Keep time for focus and rest.</span></li>
 <li><b>Follow through</b><span>Gentle reminders, never nagging.</span></li>
 </ol>
-<div class="rs-split rs-flip"><div><h3 class="rs-h3" id="earn">How it pays for itself</h3><p>It is free, with no ads and no selling of anyone's data. It belongs to everyone, and anyone can help build it.</p></div><figure class="rs-fig"><img alt="A person taking a walk break in a park during the day" decoding="async" loading="lazy" src="/research/img/how.webp"/></figure></div>
+<div class="rs-split rs-flip"><div><h3 class="rs-h3" id="earn">How it pays for itself</h3><p>It is free, with no ads and no selling of anyone&#x27;s data. It belongs to everyone, and anyone can help build it.</p></div><figure class="rs-fig"><img src="/research/img/how.webp" alt="A person taking a walk break in a park during the day" loading="lazy" decoding="async"></figure></div>
 <div class="rs-cols"><div class="rs-card"><h3 class="rs-h3" id="costs">What it costs to run</h3><ul class="rs-bullets rs-arrows"><li>Our own time to design, build and test each release.</li><li>Web hosting for the site and downloads.</li><li>Developer memberships with the app stores we publish on.</li><li>Test devices.</li></ul></div><div class="rs-card"><h3 class="rs-h3" id="setup">How to set one up</h3><ol class="rs-bullets rs-num"><li><b>Get the code.</b> Every line is open. Download it and build it on your own computer.</li><li><b>Make it yours.</b> Change the name, the look and anything else you like.</li><li><b>Publish.</b> Sign it with your own developer account and share it.</li><li><b>Keep it free.</b> No ads and no selling of data: that is what keeps people trusting it.</li></ol></div></div>
 <div class="rs-cols"><div class="rs-card"><h3 class="rs-h3">What we've decided</h3><ul class="rs-bullets rs-checks"><li>Private by default.</li></ul></div><div class="rs-card"><h3 class="rs-h3">What comes next</h3><ul class="rs-bullets rs-arrows"><li>First version of the app.</li></ul></div></div>
 <h3 class="rs-h3" id="copy">Start your own</h3><p>Nothing here is secret. Anyone can copy how Privacy works and open their own version.</p><ol class="rs-steps">
 <li><b>Read this page</b><span>Everything about how Privacy works is here and in the public sources below. Our designs, specs and plans are public domain.</span></li>
 <li><b>Pick your name and place</b><span>Choose your own name and where you will start. You do not need to ask us, and you do not need to call it Privacy.</span></li>
-<li><b>Follow the steps</b><span>Run it the way the "How it works" steps describe, then improve on it.</span></li>
+<li><b>Follow the steps</b><span>Run it the way the &quot;How it works&quot; steps describe, then improve on it.</span></li>
 <li><b>Share back</b><span>Publish what you learn, so the next person can start further ahead.</span></li>
 </ol></section>
 <h2 class="rs-h2" id="sources">The research</h2>
 <p class="rs-note">Everything below is public research we have read and put in our own words. It is free to copy and share. Nothing here is medical, legal or financial advice.</p>
-<nav aria-label="Research topics" class="rs-jump rs-topics"><a href="#t0">Key sources <small>4</small></a><a href="#t1">Meetings: fewer, shorter, with gaps <small>2</small></a><a href="#t2">Interruptions and focus <small>2</small></a><a href="#t3">Breaks and switching off <small>4</small></a><a href="#t4">Plans, loose ends and peace of mind <small>4</small></a><a href="#t5">Timing the day and keeping rhythm <small>4</small></a><a href="#t6">Time off and vacations <small>2</small></a></nav>
+<nav class="rs-jump rs-topics" aria-label="Research topics"><a href="#t0">Key sources <small>4</small></a><a href="#t1">Meetings: fewer, shorter, with gaps <small>2</small></a><a href="#t2">Interruptions and focus <small>2</small></a><a href="#t3">Breaks and switching off <small>4</small></a><a href="#t4">Plans, loose ends and peace of mind <small>4</small></a><a href="#t5">Timing the day and keeping rhythm <small>4</small></a><a href="#t6">Time off and vacations <small>2</small></a></nav>
 <h3 class="rs-h3 rs-topic" id="t0">Key sources</h3>
 <ol class="rs-list">
-<li class="rs-item" id="s1"><p>Across 94 studies, people who decided in advance when and where they would act ("if it is 7 am, I will walk") reached their goals far more often than people who only set the goal.</p></li>
+<li class="rs-item" id="s1"><p>Across 94 studies, people who decided in advance when and where they would act (&quot;if it is 7 am, I will walk&quot;) reached their goals far more often than people who only set the goal.</p></li>
 <li class="rs-item" id="s2"><p>A public research summary explaining how simple if-then plans help people turn intentions into action, from health habits to everyday tasks.</p></li>
 <li class="rs-item" id="s3"><p>People reliably underestimate how long their own tasks will take, even when they remember past delays. Leaving honest buffers in a calendar is one of the simplest fixes.</p></li>
 <li class="rs-item" id="s4"><p>When people batched their email into a few checks a day instead of checking constantly, they felt less stressed. Fewer interruptions leave more room for the day you planned.</p></li>
@@ -77,7 +68,7 @@ header.top.solid{position:relative}
 <h3 class="rs-h3 rs-topic" id="t4">Plans, loose ends and peace of mind</h3>
 <ol class="rs-list">
 <li class="rs-item" id="s13"><p>Unfinished goals tend to keep popping into mind and distract people. In these experiments, simply making a specific plan for when and how to do the task reduced that intrusion, even before the task was done. Writing a task into a calendar may free attention for the present.</p></li>
-<li class="rs-item" id="s14"><p>Surveys across several countries and a small field experiment found that people who used resources to free up time, such as handing off disliked chores, reported greater life satisfaction. The point for planning is that time felt as one's own matters for well-being.</p></li>
+<li class="rs-item" id="s14"><p>Surveys across several countries and a small field experiment found that people who used resources to free up time, such as handing off disliked chores, reported greater life satisfaction. The point for planning is that time felt as one&#x27;s own matters for well-being.</p></li>
 <li class="rs-item" id="s15"><p>This accepted paper studies what feeling short of time is actually like for people and how it relates to stress and well-being. It is useful for designing a calendar that helps days feel less crowded, not just more efficient.</p></li>
 <li class="rs-item" id="s16"><p>A university article on research into time poverty, the chronic sense of having too much to do and too little time. It summarizes why the feeling is common and some evidence-based ways to ease it.</p></li>
 </ol>
@@ -94,4 +85,6 @@ header.top.solid{position:relative}
 <li class="rs-item" id="s22"><p>University researchers describe their work on how taking vacations relates to health, including risk factors for heart and metabolic disease. It supports planning real time off rather than leaving it to chance.</p></li>
 </ol>
 <p class="rs-updated">Updated December 2026.</p>
-</main><footer><span><a href="/research/">Research</a></span></footer></div></body></html>
+</main>
+<footer><span>Calendarley</span></footer>
+</div></body></html>
