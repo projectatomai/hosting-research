@@ -212,7 +212,7 @@
   let waiting = 0;
   async function loadRequests() {
     const B = S.booking; if (!B.inbox) return [];
-    const j = await api('requests', { inbox: B.inbox.id, key: B.inbox.key });
+    const j = await api('list', { inbox: B.inbox.id, key: B.inbox.key });
     const list = [];
     for (const r of j.requests) { try { list.push({ ...r, body: await Seal.open(r.blob, B.inbox.priv) }); } catch { list.push({ ...r, body: null }); } }
     waiting = list.filter((r) => r.status === 'waiting' && r.body).length;

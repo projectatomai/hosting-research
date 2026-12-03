@@ -78,7 +78,7 @@
   async function send(req) {
     const blob = await Seal.seal(req, P.k);
     const hp = K.$('input[name=website]');
-    const r = await fetch('/api/request', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ inbox: P.x, blob, website: hp ? hp.value : '' }) });
+    const r = await fetch('/api/send', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ inbox: P.x, blob, website: hp ? hp.value : '' }) });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || !j.id) throw new Error(j.error || 'Could not send. Try again.');
     keep([{ id: j.id, s: req.s, d: req.d, t: req.t, at: Date.now() }, ...mine()]);

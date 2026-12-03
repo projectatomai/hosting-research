@@ -67,7 +67,7 @@ export async function calendarleyApi(request, env, url) {
     return json({ ok: true, made: true });
   }
 
-  if (path === 'request') { // a visitor drops a sealed request
+  if (path === 'send') { // a visitor drops a sealed request
     if (!ID.test(b.inbox || '') || typeof b.blob !== 'string' || b.blob.length < 40 || b.blob.length > 8000 || !/^[A-Za-z0-9_.-]+$/.test(b.blob)) return json({ error: 'bad request' }, 400);
     if (b.website) return json({ ok: true, id: rid() }); // honeypot
     const box = await db.prepare('SELECT id FROM inbox WHERE id = ?').bind(b.inbox).first();
@@ -82,7 +82,7 @@ export async function calendarleyApi(request, env, url) {
 
   if (!(await owner(db, b.inbox, b.key))) return json({ error: 'not yours' }, 403);
 
-  if (path === 'requests') { // the owner reads their inbox
+  if (path === 'list') { // the owner reads their inbox
     await db.batch([
       db.prepare('DELETE FROM req WHERE inbox = ? AND updated < ?').bind(b.inbox, now - KEEP_DAYS * 864e5),
       db.prepare('UPDATE inbox SET seen = ? WHERE id = ?').bind(now, b.inbox),
