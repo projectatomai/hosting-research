@@ -142,7 +142,7 @@ JOURNEY = flow(["Arrive", "Plan", "Heal", "Learn", "Repair", "Earn trust", "Home
 DAY = flow(["Morning", "Learning", "Midday", "Work", "Afternoon", "Evening"],
            ["Breakfast cooked|on site", "Classes and|trade training", "Lunch together", "Paid jobs that|build skills", "Counseling,|groups, exercise", "Family calls,|faith, free time"])
 
-SEPARATION = flow(["Rule broken", "Safe now", "Within 24 hours", "Every day", "Back home"],
+SEPARATION = flow(["Rule broken", "Safe now", "Within 24 hours", "Every day", "Rejoin"],
                   ["Staff step in,|calm it down", "Move to the|separate unit", "Written reason|and a hearing", "Clinician visit,|time out, review", "Return as soon|as it is safe"])
 
 RISK = ('<svg viewBox="0 0 1000 300" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif">'
