@@ -1,4 +1,4 @@
-// Open tools kit: shared by every open tool (Calendarley, Tillwell, Stockley, Shiftley, Bookley, Crewley, Shopwell).
+// Open tools kit: shared by every open tool (Calendarley, Tillwell, Stockley, Rosterley, Bookley, Crewwell, Storewell).
 // Everything stays in this browser (IndexedDB). Export and import plain JSON any time. Public domain (Unlicense).
 (function () {
   'use strict';
