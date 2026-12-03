@@ -209,7 +209,7 @@ SRC = [
 def build(s, out):
     paths = []
     # ---- home ----
-    home = f"""{CSS}<section class="hero"><div><span class="eyebrow">{N}</span><h1>The bidet that fits any toilet. No plumbing.</h1>
+    home = f"""{CSS}<section class="hero"><div><span class="eyebrow">Taylor, Texas · Made in the USA</span><h1>The bidet that fits any toilet. No plumbing.</h1>
 <p class="lede">{N} turns the toilet you already have into a bidet. The seat bolts on where your old seat was. A slim tank stands behind the toilet with its own water and swappable batteries. No pipes to cut, no outlet to add, nothing to call a plumber for.</p>
 {STATUS}<div class="btns"><a class="btn" href="/bidet/">See the bidet</a><a class="btn ghost" href="/open-specs/">Open specs</a></div></div>{img("hero", "A Pureloo bidet seat on an ordinary toilet, with its slim tank unit standing beside it", True)}</section>
 <section class="sec"><div class="facts">
@@ -408,9 +408,9 @@ def main():
              c=dict(bg="#f6f9fa", fg="#0f1b22", mut="#55656e", card="#ffffff", line="#dde7eb", a="#0f6e8c", aT="#f6f9fa", soft="#e2eff3",
                     dbg="#0b1216", dfg="#e9f1f4", dmut="#9fb1b9", dcard="#111b21", dline="#1f2d35", da="#7fd0e3", daT="#0b1216", dsoft="#14242c"),
              nav=[("/bidet/", "The bidet"), ("/how-it-works/", "How it works"), ("/setup/", "Setup"), ("/care/", "Care and parts"), ("/concepts/", "Concepts"), ("/open-specs/", "Open specs")],
-             desc=f"{N} turns any toilet into a bidet with no plumbing: a seat that bolts on, a slim tank with its own water, and swappable batteries. Every part replaceable. Open design.",
-             careers="We're building a team of industrial designers, mechanical, electrical and firmware engineers, battery specialists, testers and builders. Tell us what you do and how we can reach you.",
-             llms=f"{N} is designing a bidet attachment for almost any toilet that needs no plumbing and no outlet: a bidet seat that bolts on in place of the existing seat, a slim tank unit that stands behind the toilet with its own 7 liter refillable water bottle, pump and on-demand warm-water cell, and two swappable 90 Wh lithium iron phosphate battery packs with a USB-C dock. Self-rinsing stainless nozzle, seat sensor, one tactile dial, no app. Every part removable and replaceable. All designs public domain (CC0). In design; not for sale yet.")
+             desc=f"{N}, based in Taylor, Texas, turns any toilet into a bidet with no plumbing: a seat that bolts on, a slim tank with its own water, and swappable batteries. Every part replaceable. Open design.",
+             careers="Join our team in Taylor, Texas. We're building a team of industrial designers, mechanical, electrical and firmware engineers, battery specialists, testers and builders. Tell us what you do and how we can reach you.",
+             llms=f"{N} (Taylor, Texas) is designing a bidet attachment for almost any toilet that needs no plumbing and no outlet: a bidet seat that bolts on in place of the existing seat, a slim tank unit that stands behind the toilet with its own 7 liter refillable water bottle, pump and on-demand warm-water cell, and two swappable 90 Wh lithium iron phosphate battery packs with a USB-C dock. Self-rinsing stainless nozzle, seat sensor, one tactile dial, no app. Every part removable and replaceable. All designs public domain (CC0). In design; not for sale yet.")
     out = os.path.join(G.ROOT, s["domain"])
     # images: generated concept images live in tools/pureloo-gen/img; copy the site's set in
     src = os.path.join(HERE, "img")
@@ -435,6 +435,11 @@ def main():
             pre = m.group(1)
             t = t.replace(m.group(0), m.group(0)[:m.group(0).index("<a ")] + f'<a href="{pre}concepts/">Concepts</a><a href="{pre}open-specs/">Open specs</a><a href="{pre}research/">Research</a>' + m.group(0)[m.group(0).index("<a "):], 1)
             open(f, "w").write(t)
+    for f in glob.glob(os.path.join(out, "**", "*.html"), recursive=True):  # footer: home base
+        t = open(f).read()
+        n = t.replace(f"<footer><span>{N}</span>", f"<footer><span>{N} · Taylor,&nbsp;Texas</span>")
+        if n != t:
+            open(f, "w").write(n)
     print("built", s["domain"], len(paths) + 3, "pages")
 
 
