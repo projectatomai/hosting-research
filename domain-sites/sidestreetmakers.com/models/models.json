@@ -1,0 +1,475 @@
+{
+ "line": "furniture",
+ "title": "Side Street Makers furniture line",
+ "site": "sidestreetmakers.com",
+ "license": "Unlicense (public domain)",
+ "status": "Our own designs, in development. Not for sale yet.",
+ "items": [
+  {
+   "id": "lanai-lounge-chair",
+   "name": "Lanai lounge chair",
+   "cat": "Outdoor seating",
+   "where": "both",
+   "round": false,
+   "line": "furniture",
+   "dims_in": {
+    "w": 32.0,
+    "d": 33.0,
+    "h": 28.37
+   },
+   "footprint_ft": {
+    "w": 2.667,
+    "d": 2.75
+   },
+   "materials": [
+    "316 stainless steel",
+    "Chalk white recycled-plastic lumber",
+    "Charcoal outdoor cushion cover"
+   ],
+   "cut_list": [
+    {
+     "qty": 2,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      26.5,
+      5,
+      3.5
+     ]
+    },
+    {
+     "qty": 1,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      26.5,
+      5,
+      1
+     ]
+    },
+    {
+     "qty": 1,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      26.5,
+      15,
+      5
+     ]
+    },
+    {
+     "qty": 2,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      21,
+      5,
+      1.5
+     ]
+    },
+    {
+     "qty": 2,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      5,
+      3.5,
+      1
+     ]
+    }
+   ],
+   "note": "A low, angled seat with wide arms and a thick removable cushion. Bolted boards, so any part can be replaced.",
+   "glb": "https://sidestreetmakers.com/models/lanai-lounge-chair.glb",
+   "dxf": "https://sidestreetmakers.com/models/lanai-lounge-chair.dxf",
+   "svg": "https://sidestreetmakers.com/models/lanai-lounge-chair.svg",
+   "parts": 18,
+   "triangles": 504
+  },
+  {
+   "id": "lanai-loveseat",
+   "name": "Lanai loveseat",
+   "cat": "Outdoor seating",
+   "where": "both",
+   "round": false,
+   "line": "furniture",
+   "dims_in": {
+    "w": 59.0,
+    "d": 33.0,
+    "h": 28.37
+   },
+   "footprint_ft": {
+    "w": 4.917,
+    "d": 2.75
+   },
+   "materials": [
+    "316 stainless steel",
+    "Chalk white recycled-plastic lumber",
+    "Charcoal outdoor cushion cover"
+   ],
+   "cut_list": [
+    {
+     "qty": 2,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      53.5,
+      5,
+      3.5
+     ]
+    },
+    {
+     "qty": 1,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      53.5,
+      5,
+      1
+     ]
+    },
+    {
+     "qty": 1,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      53.5,
+      15,
+      5
+     ]
+    },
+    {
+     "qty": 2,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      21,
+      5,
+      1.5
+     ]
+    },
+    {
+     "qty": 2,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      5,
+      3.5,
+      1
+     ]
+    }
+   ],
+   "note": "Two deep seats with the same low profile and replaceable boards.",
+   "glb": "https://sidestreetmakers.com/models/lanai-loveseat.glb",
+   "dxf": "https://sidestreetmakers.com/models/lanai-loveseat.dxf",
+   "svg": "https://sidestreetmakers.com/models/lanai-loveseat.svg",
+   "parts": 20,
+   "triangles": 528
+  },
+  {
+   "id": "lanai-coffee-table",
+   "name": "Lanai coffee table",
+   "cat": "Tables",
+   "where": "both",
+   "round": false,
+   "line": "furniture",
+   "dims_in": {
+    "w": 40.0,
+    "d": 21.65,
+    "h": 14.5
+   },
+   "footprint_ft": {
+    "w": 3.333,
+    "d": 1.804
+   },
+   "materials": [
+    "Chalk white recycled-plastic lumber",
+    "Stone gray recycled-plastic lumber"
+   ],
+   "cut_list": [
+    {
+     "qty": 7,
+     "material": "Stone gray recycled-plastic lumber",
+     "size_in": [
+      40,
+      5,
+      1
+     ]
+    },
+    {
+     "qty": 1,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      30,
+      13.5,
+      5
+     ]
+    }
+   ],
+   "note": "A low gray slatted top on a solid white base.",
+   "glb": "https://sidestreetmakers.com/models/lanai-coffee-table.glb",
+   "dxf": "https://sidestreetmakers.com/models/lanai-coffee-table.dxf",
+   "svg": "https://sidestreetmakers.com/models/lanai-coffee-table.svg",
+   "parts": 8,
+   "triangles": 96
+  },
+  {
+   "id": "flat-pack-side-table",
+   "name": "Flat-pack side table",
+   "cat": "Tables",
+   "where": "both",
+   "round": false,
+   "line": "furniture",
+   "dims_in": {
+    "w": 18.0,
+    "d": 17.8,
+    "h": 19.77
+   },
+   "footprint_ft": {
+    "w": 1.5,
+    "d": 1.483
+   },
+   "materials": [
+    "Chalk white recycled-plastic lumber"
+   ],
+   "cut_list": [
+    {
+     "qty": 2,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      19,
+      16,
+      5
+     ]
+    },
+    {
+     "qty": 5,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      18,
+      5,
+      0.75
+     ]
+    }
+   ],
+   "note": "Two slotted boards cross to make the base. Ships flat, assembles without tools.",
+   "glb": "https://sidestreetmakers.com/models/flat-pack-side-table.glb",
+   "dxf": "https://sidestreetmakers.com/models/flat-pack-side-table.dxf",
+   "svg": "https://sidestreetmakers.com/models/flat-pack-side-table.svg",
+   "parts": 7,
+   "triangles": 84
+  },
+  {
+   "id": "lowline-chair",
+   "name": "Lowline chair",
+   "cat": "Outdoor seating",
+   "where": "both",
+   "round": false,
+   "line": "furniture",
+   "dims_in": {
+    "w": 32.5,
+    "d": 30.84,
+    "h": 27.61
+   },
+   "footprint_ft": {
+    "w": 2.708,
+    "d": 2.57
+   },
+   "materials": [
+    "316 stainless steel",
+    "Chalk white recycled-plastic lumber",
+    "Charcoal outdoor cushion cover"
+   ],
+   "cut_list": [
+    {
+     "qty": 2,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      27,
+      5,
+      1.5
+     ]
+    },
+    {
+     "qty": 6,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      25,
+      5,
+      0.75
+     ]
+    },
+    {
+     "qty": 3,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      25,
+      5,
+      4.5
+     ]
+    },
+    {
+     "qty": 2,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      21,
+      5,
+      1.5
+     ]
+    },
+    {
+     "qty": 2,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      5,
+      4.5,
+      1
+     ]
+    },
+    {
+     "qty": 2,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      5,
+      3.5,
+      1.5
+     ]
+    }
+   ],
+   "note": "An Adirondack in how it sits, not how it looks. Low seat, gentle recline, easy arms, straight back boards.",
+   "glb": "https://sidestreetmakers.com/models/lowline-chair.glb",
+   "dxf": "https://sidestreetmakers.com/models/lowline-chair.dxf",
+   "svg": "https://sidestreetmakers.com/models/lowline-chair.svg",
+   "parts": 27,
+   "triangles": 612
+  },
+  {
+   "id": "lowline-leg-rest",
+   "name": "Lowline leg rest",
+   "cat": "Outdoor seating",
+   "where": "both",
+   "round": false,
+   "line": "furniture",
+   "dims_in": {
+    "w": 24.0,
+    "d": 20.0,
+    "h": 16.3
+   },
+   "footprint_ft": {
+    "w": 2.0,
+    "d": 1.667
+   },
+   "materials": [
+    "Chalk white recycled-plastic lumber",
+    "Charcoal outdoor cushion cover"
+   ],
+   "cut_list": [
+    {
+     "qty": 5,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      24,
+      5,
+      0.75
+     ]
+    },
+    {
+     "qty": 2,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      21,
+      5,
+      3.5
+     ]
+    },
+    {
+     "qty": 4,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      12.5,
+      5,
+      1.5
+     ]
+    },
+    {
+     "qty": 2,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      5,
+      3.5,
+      1.5
+     ]
+    }
+   ],
+   "note": "A matching leg rest with a fitted cushion.",
+   "glb": "https://sidestreetmakers.com/models/lowline-leg-rest.glb",
+   "dxf": "https://sidestreetmakers.com/models/lowline-leg-rest.dxf",
+   "svg": "https://sidestreetmakers.com/models/lowline-leg-rest.svg",
+   "parts": 14,
+   "triangles": 168
+  },
+  {
+   "id": "lowline-bed-queen",
+   "name": "Lowline bed, queen",
+   "cat": "Indoors",
+   "where": "home",
+   "round": false,
+   "line": "furniture",
+   "dims_in": {
+    "w": 64.0,
+    "d": 84.0,
+    "h": 20.8
+   },
+   "footprint_ft": {
+    "w": 5.333,
+    "d": 7.0
+   },
+   "materials": [
+    "Mattress cover",
+    "Solid oak"
+   ],
+   "cut_list": [
+    {
+     "qty": 2,
+     "material": "Solid oak",
+     "size_in": [
+      61,
+      8,
+      5
+     ]
+    },
+    {
+     "qty": 14,
+     "material": "Solid oak",
+     "size_in": [
+      61,
+      5,
+      0.75
+     ]
+    },
+    {
+     "qty": 2,
+     "material": "Solid oak",
+     "size_in": [
+      8,
+      5,
+      1.5
+     ]
+    },
+    {
+     "qty": 1,
+     "material": "Solid oak",
+     "size_in": [
+      5.5,
+      5,
+      1.5
+     ]
+    },
+    {
+     "qty": 6,
+     "material": "Solid oak",
+     "size_in": [
+      5,
+      3,
+      2
+     ]
+    }
+   ],
+   "note": "A low solid platform bed with our own memory foam mattress. Nothing glued, every part replaceable.",
+   "glb": "https://sidestreetmakers.com/models/lowline-bed-queen.glb",
+   "dxf": "https://sidestreetmakers.com/models/lowline-bed-queen.dxf",
+   "svg": "https://sidestreetmakers.com/models/lowline-bed-queen.svg",
+   "parts": 26,
+   "triangles": 312
+  }
+ ]
+}

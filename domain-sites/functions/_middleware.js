@@ -80,8 +80,20 @@ function finish(res, host, path) {
   return rw.transform(res);
 }
 
+// Our product models and catalogs (/models/, /designer/catalog.json) load into the Home and Garden Designer
+// from any of our sites and from the desktop app, so they are readable cross-origin.
+const OPEN_DATA = /^\/(models\/[A-Za-z0-9._-]+\.(glb|json|dxf|svg)|designer\/catalog\.json)$/;
+
 export async function onRequest(ctx) {
   const u = new URL(ctx.request.url);
+  if (OPEN_DATA.test(u.pathname)) {
+    if (ctx.request.method === 'OPTIONS') return new Response(null, { status: 204, headers: { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, HEAD, OPTIONS' } });
+    const res = await route(ctx);
+    const out = new Response(res.body, res);
+    out.headers.set('access-control-allow-origin', '*');
+    out.headers.set('cache-control', 'public, max-age=3600');
+    return out;
+  }
   return finish(await route(ctx), u.hostname.toLowerCase(), u.pathname);
 }
 

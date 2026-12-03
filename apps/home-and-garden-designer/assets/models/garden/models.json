@@ -1,0 +1,828 @@
+{
+ "line": "garden",
+ "title": "Rootward Gardens garden line",
+ "site": "rootwardgardens.ai",
+ "license": "Unlicense (public domain)",
+ "status": "Our own designs, in development. Not for sale yet.",
+ "items": [
+  {
+   "id": "round-pot-10",
+   "name": "Round pot, 10 in",
+   "cat": "Pots and planters",
+   "where": "both",
+   "round": true,
+   "line": "garden",
+   "dims_in": {
+    "w": 10.28,
+    "d": 10.28,
+    "h": 8.8
+   },
+   "footprint_ft": {
+    "w": 0.857,
+    "d": 0.857
+   },
+   "materials": [
+    "Terracotta-color recycled composite"
+   ],
+   "cut_list": [],
+   "note": "A classic tapered pot with a rolled lip and a drain hole. Fits herbs, succulents and small houseplants.",
+   "glb": "https://rootwardgardens.ai/models/round-pot-10.glb",
+   "dxf": "https://rootwardgardens.ai/models/round-pot-10.dxf",
+   "svg": "https://rootwardgardens.ai/models/round-pot-10.svg",
+   "parts": 2,
+   "triangles": 624
+  },
+  {
+   "id": "round-pot-14",
+   "name": "Round pot, 14 in",
+   "cat": "Pots and planters",
+   "where": "both",
+   "round": true,
+   "line": "garden",
+   "dims_in": {
+    "w": 14.34,
+    "d": 14.34,
+    "h": 12.32
+   },
+   "footprint_ft": {
+    "w": 1.195,
+    "d": 1.195
+   },
+   "materials": [
+    "Terracotta-color recycled composite"
+   ],
+   "cut_list": [],
+   "note": "Our everyday pot for a 3-gallon plant, inside or out.",
+   "glb": "https://rootwardgardens.ai/models/round-pot-14.glb",
+   "dxf": "https://rootwardgardens.ai/models/round-pot-14.dxf",
+   "svg": "https://rootwardgardens.ai/models/round-pot-14.svg",
+   "parts": 2,
+   "triangles": 624
+  },
+  {
+   "id": "round-pot-20",
+   "name": "Round pot, 20 in",
+   "cat": "Pots and planters",
+   "where": "both",
+   "round": true,
+   "line": "garden",
+   "dims_in": {
+    "w": 20.49,
+    "d": 20.49,
+    "h": 17.6
+   },
+   "footprint_ft": {
+    "w": 1.707,
+    "d": 1.707
+   },
+   "materials": [
+    "Sand-color recycled composite"
+   ],
+   "cut_list": [],
+   "note": "Big enough for a small citrus, a palm or a fiddle-leaf fig.",
+   "glb": "https://rootwardgardens.ai/models/round-pot-20.glb",
+   "dxf": "https://rootwardgardens.ai/models/round-pot-20.dxf",
+   "svg": "https://rootwardgardens.ai/models/round-pot-20.svg",
+   "parts": 2,
+   "triangles": 624
+  },
+  {
+   "id": "round-pot-28",
+   "name": "Patio pot, 28 in",
+   "cat": "Pots and planters",
+   "where": "both",
+   "round": true,
+   "line": "garden",
+   "dims_in": {
+    "w": 28.69,
+    "d": 28.69,
+    "h": 24.64
+   },
+   "footprint_ft": {
+    "w": 2.39,
+    "d": 2.39
+   },
+   "materials": [
+    "Slate-color recycled composite"
+   ],
+   "cut_list": [],
+   "note": "A statement pot for a patio, porch or entry. Holds a 15-gallon plant.",
+   "glb": "https://rootwardgardens.ai/models/round-pot-28.glb",
+   "dxf": "https://rootwardgardens.ai/models/round-pot-28.dxf",
+   "svg": "https://rootwardgardens.ai/models/round-pot-28.svg",
+   "parts": 2,
+   "triangles": 624
+  },
+  {
+   "id": "tall-planter-16",
+   "name": "Tall cylinder planter",
+   "cat": "Pots and planters",
+   "where": "both",
+   "round": true,
+   "line": "garden",
+   "dims_in": {
+    "w": 16.0,
+    "d": 16.0,
+    "h": 28
+   },
+   "footprint_ft": {
+    "w": 1.333,
+    "d": 1.333
+   },
+   "materials": [
+    "Slate-color recycled composite"
+   ],
+   "cut_list": [],
+   "note": "Tall and narrow for entryways and hallways. 16 in across, 28 in tall.",
+   "glb": "https://rootwardgardens.ai/models/tall-planter-16.glb",
+   "dxf": "https://rootwardgardens.ai/models/tall-planter-16.dxf",
+   "svg": "https://rootwardgardens.ai/models/tall-planter-16.svg",
+   "parts": 2,
+   "triangles": 432
+  },
+  {
+   "id": "cube-planter-18",
+   "name": "Slat cube planter, 18 in",
+   "cat": "Pots and planters",
+   "where": "both",
+   "round": false,
+   "line": "garden",
+   "dims_in": {
+    "w": 18.0,
+    "d": 18.0,
+    "h": 18.0
+   },
+   "footprint_ft": {
+    "w": 1.5,
+    "d": 1.5
+   },
+   "materials": [
+    "Chalk white recycled-plastic lumber"
+   ],
+   "cut_list": [
+    {
+     "qty": 8,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      18,
+      5,
+      4.5
+     ]
+    },
+    {
+     "qty": 8,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      5,
+      4.5,
+      1.5
+     ]
+    }
+   ],
+   "note": "Built from the same recycled-plastic lumber as our raised beds, with stainless screws. Never rots.",
+   "glb": "https://rootwardgardens.ai/models/cube-planter-18.glb",
+   "dxf": "https://rootwardgardens.ai/models/cube-planter-18.dxf",
+   "svg": "https://rootwardgardens.ai/models/cube-planter-18.svg",
+   "parts": 17,
+   "triangles": 204
+  },
+  {
+   "id": "window-box-36",
+   "name": "Window box, 36 in",
+   "cat": "Pots and planters",
+   "where": "both",
+   "round": false,
+   "line": "garden",
+   "dims_in": {
+    "w": 36.0,
+    "d": 9.0,
+    "h": 8.0
+   },
+   "footprint_ft": {
+    "w": 3.0,
+    "d": 0.75
+   },
+   "materials": [
+    "Chalk white recycled-plastic lumber"
+   ],
+   "cut_list": [
+    {
+     "qty": 4,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      36,
+      5,
+      4.0
+     ]
+    },
+    {
+     "qty": 4,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      5,
+      4.0,
+      1.5
+     ]
+    }
+   ],
+   "note": "Sits on a railing bracket or a sill. Herbs by the kitchen window.",
+   "glb": "https://rootwardgardens.ai/models/window-box-36.glb",
+   "dxf": "https://rootwardgardens.ai/models/window-box-36.dxf",
+   "svg": "https://rootwardgardens.ai/models/window-box-36.svg",
+   "parts": 9,
+   "triangles": 108
+  },
+  {
+   "id": "self-watering-30",
+   "name": "Self-watering planter",
+   "cat": "Pots and planters",
+   "where": "both",
+   "round": false,
+   "line": "garden",
+   "dims_in": {
+    "w": 30.0,
+    "d": 12.0,
+    "h": 13.5
+   },
+   "footprint_ft": {
+    "w": 2.5,
+    "d": 1.0
+   },
+   "materials": [
+    "Chalk white recycled-plastic lumber",
+    "Slate-color recycled composite"
+   ],
+   "cut_list": [
+    {
+     "qty": 6,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      30,
+      5,
+      4.0
+     ]
+    },
+    {
+     "qty": 6,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      5,
+      4.0,
+      1.5
+     ]
+    }
+   ],
+   "note": "A hidden water tank under the soil and a fill tube. Water about once a week.",
+   "glb": "https://rootwardgardens.ai/models/self-watering-30.glb",
+   "dxf": "https://rootwardgardens.ai/models/self-watering-30.dxf",
+   "svg": "https://rootwardgardens.ai/models/self-watering-30.svg",
+   "parts": 15,
+   "triangles": 296
+  },
+  {
+   "id": "raised-bed-4x8",
+   "name": "Raised bed, 4 x 8 ft",
+   "cat": "Beds and growing",
+   "where": "yard",
+   "round": false,
+   "line": "garden",
+   "dims_in": {
+    "w": 96.0,
+    "d": 48.4,
+    "h": 11.0
+   },
+   "footprint_ft": {
+    "w": 8.0,
+    "d": 4.033
+   },
+   "materials": [
+    "316 stainless steel",
+    "Cedar-tone recycled-plastic lumber"
+   ],
+   "cut_list": [
+    {
+     "qty": 4,
+     "material": "Cedar-tone recycled-plastic lumber",
+     "size_in": [
+      96,
+      5.5,
+      5
+     ]
+    },
+    {
+     "qty": 4,
+     "material": "Cedar-tone recycled-plastic lumber",
+     "size_in": [
+      11,
+      5,
+      3.5
+     ]
+    },
+    {
+     "qty": 4,
+     "material": "Cedar-tone recycled-plastic lumber",
+     "size_in": [
+      5.5,
+      5,
+      1.5
+     ]
+    }
+   ],
+   "note": "Two boards high (11 in) with corner posts and stainless bolts. Holds about 1 cubic yard of soil.",
+   "glb": "https://rootwardgardens.ai/models/raised-bed-4x8.glb",
+   "dxf": "https://rootwardgardens.ai/models/raised-bed-4x8.dxf",
+   "svg": "https://rootwardgardens.ai/models/raised-bed-4x8.svg",
+   "parts": 17,
+   "triangles": 204
+  },
+  {
+   "id": "raised-bed-4x4",
+   "name": "Raised bed, 4 x 4 ft",
+   "cat": "Beds and growing",
+   "where": "yard",
+   "round": false,
+   "line": "garden",
+   "dims_in": {
+    "w": 48.0,
+    "d": 48.4,
+    "h": 11.0
+   },
+   "footprint_ft": {
+    "w": 4.0,
+    "d": 4.033
+   },
+   "materials": [
+    "316 stainless steel",
+    "Cedar-tone recycled-plastic lumber"
+   ],
+   "cut_list": [
+    {
+     "qty": 4,
+     "material": "Cedar-tone recycled-plastic lumber",
+     "size_in": [
+      48,
+      5.5,
+      5
+     ]
+    },
+    {
+     "qty": 4,
+     "material": "Cedar-tone recycled-plastic lumber",
+     "size_in": [
+      11,
+      5,
+      3.5
+     ]
+    },
+    {
+     "qty": 4,
+     "material": "Cedar-tone recycled-plastic lumber",
+     "size_in": [
+      5.5,
+      5,
+      1.5
+     ]
+    }
+   ],
+   "note": "A small square bed for herbs and greens.",
+   "glb": "https://rootwardgardens.ai/models/raised-bed-4x4.glb",
+   "dxf": "https://rootwardgardens.ai/models/raised-bed-4x4.dxf",
+   "svg": "https://rootwardgardens.ai/models/raised-bed-4x4.svg",
+   "parts": 17,
+   "triangles": 204
+  },
+  {
+   "id": "raised-bed-2x6",
+   "name": "Raised bed, 2 x 6 ft",
+   "cat": "Beds and growing",
+   "where": "yard",
+   "round": false,
+   "line": "garden",
+   "dims_in": {
+    "w": 72.0,
+    "d": 24.4,
+    "h": 11.0
+   },
+   "footprint_ft": {
+    "w": 6.0,
+    "d": 2.033
+   },
+   "materials": [
+    "316 stainless steel",
+    "Cedar-tone recycled-plastic lumber"
+   ],
+   "cut_list": [
+    {
+     "qty": 4,
+     "material": "Cedar-tone recycled-plastic lumber",
+     "size_in": [
+      72,
+      5.5,
+      5
+     ]
+    },
+    {
+     "qty": 4,
+     "material": "Cedar-tone recycled-plastic lumber",
+     "size_in": [
+      11,
+      5,
+      3.5
+     ]
+    },
+    {
+     "qty": 4,
+     "material": "Cedar-tone recycled-plastic lumber",
+     "size_in": [
+      5.5,
+      5,
+      1.5
+     ]
+    }
+   ],
+   "note": "Narrow enough to reach across from one side. Fits along a fence or a patio.",
+   "glb": "https://rootwardgardens.ai/models/raised-bed-2x6.glb",
+   "dxf": "https://rootwardgardens.ai/models/raised-bed-2x6.dxf",
+   "svg": "https://rootwardgardens.ai/models/raised-bed-2x6.svg",
+   "parts": 17,
+   "triangles": 204
+  },
+  {
+   "id": "compost-bin",
+   "name": "Compost bin, 3 ft",
+   "cat": "Beds and growing",
+   "where": "yard",
+   "round": false,
+   "line": "garden",
+   "dims_in": {
+    "w": 36.0,
+    "d": 36.0,
+    "h": 36.5
+   },
+   "footprint_ft": {
+    "w": 3.0,
+    "d": 3.0
+   },
+   "materials": [
+    "Stone gray recycled-plastic lumber"
+   ],
+   "cut_list": [
+    {
+     "qty": 4,
+     "material": "Stone gray recycled-plastic lumber",
+     "size_in": [
+      36,
+      5,
+      3.5
+     ]
+    },
+    {
+     "qty": 6,
+     "material": "Stone gray recycled-plastic lumber",
+     "size_in": [
+      36,
+      5.5,
+      5
+     ]
+    },
+    {
+     "qty": 5,
+     "material": "Stone gray recycled-plastic lumber",
+     "size_in": [
+      29,
+      5.5,
+      5
+     ]
+    },
+    {
+     "qty": 12,
+     "material": "Stone gray recycled-plastic lumber",
+     "size_in": [
+      5.5,
+      5,
+      1.5
+     ]
+    }
+   ],
+   "note": "Slatted for air, with front boards that lift out to turn and empty.",
+   "glb": "https://rootwardgardens.ai/models/compost-bin.glb",
+   "dxf": "https://rootwardgardens.ai/models/compost-bin.dxf",
+   "svg": "https://rootwardgardens.ai/models/compost-bin.svg",
+   "parts": 28,
+   "triangles": 336
+  },
+  {
+   "id": "trellis-6ft",
+   "name": "Trellis panel, 6 ft",
+   "cat": "Beds and growing",
+   "where": "both",
+   "round": false,
+   "line": "garden",
+   "dims_in": {
+    "w": 24.0,
+    "d": 1.93,
+    "h": 72.0
+   },
+   "footprint_ft": {
+    "w": 2.0,
+    "d": 0.16
+   },
+   "materials": [
+    "Chalk white recycled-plastic lumber"
+   ],
+   "cut_list": [
+    {
+     "qty": 2,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      72,
+      5,
+      1.5
+     ]
+    },
+    {
+     "qty": 3,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      62,
+      5,
+      1.25
+     ]
+    },
+    {
+     "qty": 9,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      21,
+      5,
+      1.25
+     ]
+    }
+   ],
+   "note": "For coral honeysuckle, passion vine and climbing beans. Set the posts 12 in deep.",
+   "glb": "https://rootwardgardens.ai/models/trellis-6ft.glb",
+   "dxf": "https://rootwardgardens.ai/models/trellis-6ft.dxf",
+   "svg": "https://rootwardgardens.ai/models/trellis-6ft.svg",
+   "parts": 14,
+   "triangles": 168
+  },
+  {
+   "id": "arbor",
+   "name": "Garden arbor",
+   "cat": "Garden goods",
+   "where": "yard",
+   "round": false,
+   "line": "garden",
+   "dims_in": {
+    "w": 68.0,
+    "d": 26.0,
+    "h": 86.25
+   },
+   "footprint_ft": {
+    "w": 5.667,
+    "d": 2.167
+   },
+   "materials": [
+    "Chalk white recycled-plastic lumber"
+   ],
+   "cut_list": [
+    {
+     "qty": 4,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      84,
+      5,
+      3.5
+     ]
+    },
+    {
+     "qty": 2,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      68,
+      5.5,
+      5
+     ]
+    },
+    {
+     "qty": 25,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      5,
+      1.5,
+      1.5
+     ]
+    }
+   ],
+   "note": "A walk-through arch with slatted sides for climbing vines. 7 ft tall.",
+   "glb": "https://rootwardgardens.ai/models/arbor.glb",
+   "dxf": "https://rootwardgardens.ai/models/arbor.dxf",
+   "svg": "https://rootwardgardens.ai/models/arbor.svg",
+   "parts": 31,
+   "triangles": 372
+  },
+  {
+   "id": "plant-stand",
+   "name": "Three-step plant stand",
+   "cat": "Pots and planters",
+   "where": "both",
+   "round": false,
+   "line": "garden",
+   "dims_in": {
+    "w": 30.0,
+    "d": 12.0,
+    "h": 30.0
+   },
+   "footprint_ft": {
+    "w": 2.5,
+    "d": 1.0
+   },
+   "materials": [
+    "Chalk white recycled-plastic lumber"
+   ],
+   "cut_list": [
+    {
+     "qty": 3,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      30,
+      5,
+      0.75
+     ]
+    },
+    {
+     "qty": 2,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      30,
+      5,
+      1.5
+     ]
+    },
+    {
+     "qty": 2,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      20,
+      5,
+      1.5
+     ]
+    },
+    {
+     "qty": 2,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      10,
+      5,
+      1.5
+     ]
+    },
+    {
+     "qty": 2,
+     "material": "Chalk white recycled-plastic lumber",
+     "size_in": [
+      5,
+      1.5,
+      1.5
+     ]
+    }
+   ],
+   "note": "Three shelves stepped back so every plant gets light.",
+   "glb": "https://rootwardgardens.ai/models/plant-stand.glb",
+   "dxf": "https://rootwardgardens.ai/models/plant-stand.dxf",
+   "svg": "https://rootwardgardens.ai/models/plant-stand.svg",
+   "parts": 11,
+   "triangles": 132
+  },
+  {
+   "id": "birdbath",
+   "name": "Birdbath",
+   "cat": "Garden goods",
+   "where": "yard",
+   "round": true,
+   "line": "garden",
+   "dims_in": {
+    "w": 20.0,
+    "d": 20.0,
+    "h": 26
+   },
+   "footprint_ft": {
+    "w": 1.667,
+    "d": 1.667
+   },
+   "materials": [
+    "Sand-color recycled composite"
+   ],
+   "cut_list": [],
+   "note": "A shallow bowl with a gentle slope so small birds can wade in. Rinse and refill every few days.",
+   "glb": "https://rootwardgardens.ai/models/birdbath.glb",
+   "dxf": "https://rootwardgardens.ai/models/birdbath.dxf",
+   "svg": "https://rootwardgardens.ai/models/birdbath.svg",
+   "parts": 3,
+   "triangles": 1008
+  },
+  {
+   "id": "bee-house",
+   "name": "Native bee house",
+   "cat": "Garden goods",
+   "where": "yard",
+   "round": false,
+   "line": "garden",
+   "dims_in": {
+    "w": 9.0,
+    "d": 8.0,
+    "h": 58.77
+   },
+   "footprint_ft": {
+    "w": 0.75,
+    "d": 0.667
+   },
+   "materials": [
+    "Cedar-tone recycled-plastic lumber",
+    "Sand-color recycled composite"
+   ],
+   "cut_list": [
+    {
+     "qty": 1,
+     "material": "Cedar-tone recycled-plastic lumber",
+     "size_in": [
+      48,
+      5,
+      3.5
+     ]
+    },
+    {
+     "qty": 2,
+     "material": "Cedar-tone recycled-plastic lumber",
+     "size_in": [
+      10.0,
+      8,
+      5
+     ]
+    },
+    {
+     "qty": 2,
+     "material": "Cedar-tone recycled-plastic lumber",
+     "size_in": [
+      10.0,
+      5,
+      1.5
+     ]
+    },
+    {
+     "qty": 1,
+     "material": "Cedar-tone recycled-plastic lumber",
+     "size_in": [
+      10,
+      5,
+      5
+     ]
+    },
+    {
+     "qty": 1,
+     "material": "Cedar-tone recycled-plastic lumber",
+     "size_in": [
+      9,
+      5,
+      0.75
+     ]
+    }
+   ],
+   "note": "Nesting tubes for gentle solitary bees that pollinate gardens. Mount facing morning sun.",
+   "glb": "https://rootwardgardens.ai/models/bee-house.glb",
+   "dxf": "https://rootwardgardens.ai/models/bee-house.dxf",
+   "svg": "https://rootwardgardens.ai/models/bee-house.svg",
+   "parts": 19,
+   "triangles": 228
+  },
+  {
+   "id": "rain-barrel",
+   "name": "Rain barrel, 50 gal",
+   "cat": "Garden goods",
+   "where": "yard",
+   "round": true,
+   "line": "garden",
+   "dims_in": {
+    "w": 23.0,
+    "d": 23.9,
+    "h": 36.6
+   },
+   "footprint_ft": {
+    "w": 1.917,
+    "d": 1.992
+   },
+   "materials": [
+    "316 stainless steel",
+    "Moss green recycled composite",
+    "Slate-color recycled composite"
+   ],
+   "cut_list": [],
+   "note": "Catches roof water for the garden. Screened lid keeps mosquitoes out.",
+   "glb": "https://rootwardgardens.ai/models/rain-barrel.glb",
+   "dxf": "https://rootwardgardens.ai/models/rain-barrel.dxf",
+   "svg": "https://rootwardgardens.ai/models/rain-barrel.svg",
+   "parts": 3,
+   "triangles": 636
+  }
+ ]
+}

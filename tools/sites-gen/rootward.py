@@ -10,6 +10,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 _src = open(os.path.join(HERE, "grove.py")).read()
 exec(_src[:_src.index("# ---------- Homegrove ----------")])  # esc, CSS, img, page, rel, write, fair_pay, careers, CAREERS_JS
 
+import importlib.util as _iu
+_spec = _iu.spec_from_file_location("pm_pages", os.path.join(HERE, "..", "product-models", "pages.py"))
+PM = _iu.module_from_spec(_spec); _spec.loader.exec_module(PM)
+import json as _json
+
 D = "rootwardgardens.ai"
 ICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#2f6a3a"/>'
         '<path d="M24 26V12" stroke="#f8f5ec" stroke-width="3.2" stroke-linecap="round"/>'
@@ -33,7 +38,7 @@ def img(name, alt, prio=False):
 S = dict(domain=D, name="Rootward Gardens", icon=ICON,
     c=dict(bg="#f8f5ec", fg="#1b2418", mut="#58614f", card="#fffdf6", line="#e3dfce", a="#2f6a3a", aT="#ffffff", soft="#e6eed8",
            dbg="#0f140e", dfg="#eef1e6", dmut="#a8b19c", dcard="#171d15", dline="#283023", da="#9bd28a", daT="#0f140e", dsoft="#1d2619"),
-    nav=[("/garden-center/", "Garden center"), ("/plants/", "Plants"), ("/design/", "Design"), ("/landscaping/", "Landscaping"), ("/pest-control/", "Pest control"), ("/designs/", "Open designs")],
+    nav=[("/garden-center/", "Garden center"), ("/plants/", "Plants"), ("/design/", "Design"), ("/landscaping/", "Landscaping"), ("/pest-control/", "Pest control"), ("/designer/", "Designer"), ("/models/", "Our products"), ("/designs/", "Open designs")],
     desc="Rootward Gardens is a one-stop garden company: a garden center with plants and trees, full garden design, landscaping and installation, steady care, and natural-first pest and rodent control for the yard and the home. Starting in Bradenton, Florida, and growing nationwide.",
     careers="We're building a team of growers, garden center crew, garden designers, planting and build crews, irrigation and tree care specialists, pest and rodent care specialists, delivery drivers and more. Tell us what you do and how we can reach you.",
     llms="Rootward Gardens is a one-stop garden company getting ready to open. First location: a garden center planned for Bradenton, Florida, with plans to grow nationwide. What it does: sells plants, trees, palms, soil, mulch and pots; designs full gardens; installs landscapes (planting, trees, irrigation, paths, patios, lighting); cares for gardens through the seasons; and offers natural-first pest and rodent control in the yard and around the home, inside and out, built on integrated pest management, sealing and trapping, with no rodent poisons. Not open or booking work yet. Pest control in Florida requires a state license, which we are working toward. Self-organized team with no managers, part-time hourly pay, daily bonuses, no tipping. Designs, plant lists, specs and research are public domain (CC0).")
@@ -172,6 +177,9 @@ def home():
 <a class="d" href="/design/#styles">{img("shade", "A shade garden under live oaks with ferns, coontie and a bench")}<div class="t"><h3>Shade gardens</h3><p>Ferns, coontie and a quiet bench under the oaks.</p></div></a>
 <a class="d" href="/design/#styles">{img("raingarden", "A rain garden swale with iris and native grasses after a shower")}<div class="t"><h3>Rain gardens</h3><p>Low spots planted to soak up summer storms.</p></div></a>
 </div></section>
+<section class="sec split"><div><div class="ph"><img src="/designer/plan.webp" width="1440" height="900" alt="The Home and Garden Designer showing a front yard plan" loading="lazy"></div></div><div><span class="eyebrow">Home and Garden Designer</span><h2>Plan it before you plant it</h2>
+<p>Lay out your yard, garden or home with only the plants and products we carry. See each plant at its real size, now and fully grown, get plain-English checks, and turn it all in 3D. Free, open source, in your browser or on your computer.</p>
+<div class="btns"><a class="btn" href="/designer/app/">Open the designer</a><a class="btn ghost" href="/designer/">Learn more</a></div></div></section>
 <section class="sec"><h2>Why Rootward</h2><p class="sub">Rootward means growing toward the roots. We care most about the part of a garden you cannot see: soil, roots and water.</p>
 {cards(WHY)}</section>
 <section class="sec split flip"><div>{img("pollinator", "Monarch and zebra longwing butterflies on native flowers")}</div><div><h2>A yard can be habitat</h2>
@@ -343,6 +351,7 @@ def design():
 <section class="sec split"><div>{img("plan", "A hand-drawn colored landscape plan with a scale ruler and pencils")}</div><div><h2>What you get</h2>
 {ticks(["A scaled plan of your whole yard", "A plant list with names, sizes and counts", "Where each plant goes and how big it will grow", "An irrigation layout that waters beds by need", "Paths, patios, edging and lighting, where wanted", "A first-year care calendar written for your garden", "A written quote for the work before anything starts"])}
 <p>For most home gardens our own designers draw the plan. Where a project calls for a licensed landscape architect, a licensed one will prepare and sign those drawings.</p></div></section>
+<section class="sec"><div class="band"><div><h2>Try it yourself first</h2><p>Our free Home and Garden Designer lets you lay out your own yard with the plants and products we carry, see how big everything will grow and turn it in 3D. Bring your plan to us, or plant it yourself.</p><a class="btn" href="/designer/">Open the Home and Garden Designer</a></div><div class="ph"><img src="/designer/3d.webp" width="1440" height="900" alt="A front yard plan shown in 3D" loading="lazy"></div></div></section>
 <section class="sec" id="styles"><h2>Gardens we love to design</h2><p class="sub">Most yards mix two or three of these.</p><div class="tiles">{st}</div></section>
 <section class="sec split flip"><div>{img("frontyard", "A finished Florida-friendly front yard with native beds and a small lawn")}</div><div><h2>The nine principles we design by</h2>
 <p>In Florida, we follow the University of Florida's nine Florida-Friendly Landscaping principles. In other regions we follow the same ideas with local plants and local rules.</p>
@@ -486,6 +495,18 @@ def flow_svg():
 </svg><figcaption>Everything runs through the garden center. Plants come in, plans are drawn there, crews load out from there, and what care visits teach us about which plants thrive comes back to the growers. Not to scale.</figcaption></figure>"""
 
 
+BUYING = [
+    "Quality first: well made, built to last and worth what it costs.",
+    "Honest labels: what it is, where it came from and how to use it safely.",
+    "Fair work: made by people who are paid and treated fairly, with no forced or child labor.",
+    "Care for the land: grown and made with care for soil, water, wildlife and animals.",
+    "Clean plants: grown by registered nurseries, inspected, and free of pests and disease.",
+    "Never invasive: no plant listed as invasive where we sell it.",
+    "Safe: meets every safety rule that applies, with the gentlest product that does the job.",
+    "Repairable where it can be: parts we can replace instead of throwing the whole thing away.",
+]
+
+
 def how():
     body = f"""<section class="hero"><div><span class="eyebrow">How we work</span><h1 class="sm">One team for the whole garden</h1>
 <p class="lede">Most yards are served by five companies that never talk: a nursery, a designer, an installer, a lawn crew and a pest company. Rootward is all five, working from one plan. Here is how it runs, how it keeps going and how we organize ourselves.</p>{PRE}</div>
@@ -502,6 +523,9 @@ def how():
 {cards([("Garden center circle", "Runs the benches, the bulk yard, the till and the classes."), ("Growing circle", "Propagates, pots up, scouts for pests and checks roots."), ("Design circle", "Walks yards, draws plans and writes plant lists."), ("Planting and build circle", "Plants, digs, lays paths and sets trees."), ("Water circle", "Designs, installs and tunes irrigation."), ("Tree care circle", "Plants, prunes and checks on trees and palms."), ("Garden care circle", "Looks after gardens through the seasons."), ("Pest and rodent care circle", "Inspects, seals, traps and treats, natural first."), ("Delivery circle", "Loads, drives and places every order.")])}
 <p class="sub" style="margin-top:24px">Anyone can join a circle, pick up an open role or start something new. Teammates and customers rate the work, and nobody's pay hangs on one person's opinion. Our three tiers, Explorer, Builder and Guide, show experience, not rank: Guides teach, nobody gives orders. A few roles exist because the law requires them, such as the certified operator a pest control license needs. Those roles carry legal duties. They do not manage the team.</p>
 <div class="btns"><a class="btn" href="/careers/">Join our team</a><a class="btn ghost" href="/fair-pay/">How our pay works</a></div></section>
+<section class="sec" id="buying-standard"><h2>Our buying standard</h2><p class="sub">Besides the products we design and make ourselves, we buy from any reasonable, ethical maker or grower, big or small, whose goods are truly good. Every plant and product we carry has to meet the same standard.</p>
+{ticks(BUYING, one=False)}
+<p class="sub" style="margin-top:8px">If something we carry stops meeting this standard, we stop carrying it.</p></section>
 <section class="sec split flip"><div>{img("workshop", "Neighbors learning to pot plants at a garden center class")}</div><div><h2>Starting in Bradenton, growing nationwide</h2>
 <p>We start with one garden center in Bradenton, Florida, and the crews that work out of it. Then we open more, town by town, across the country. Every garden center gets its own plant list for its own climate, its own local licenses and its own team, with the same open plans behind it.</p>
 <p>You do not have to wait for us. Everything we know is published, and anyone can open their own branch.</p><a class="btn ghost" href="/designs/">See the open designs</a></div></section>"""
@@ -604,8 +628,57 @@ def designs():
     write(os.path.join(OUT, "designs", "index.html"), pg("Open designs | Rootward Gardens", "Rootward Gardens' open plans: the garden center, tree planting spec, regional plant lists, copy-ready garden plans, water-wise irrigation, natural-first pest care, poison-free rodent control and the care calendar. Public domain.", body, "/designs/"))
 
 
+# ---------------------------------------------------------------- our products (garden line) and the designer
+def products():
+    man = _json.load(open(os.path.join(OUT, "models", "models.json")))
+    body = PM.models_body(man, "garden", "Every pot, planter, raised bed and garden piece we make, as a turnable 3D model and a CAD drawing with a cut list. Download them, change them, build your own. They also load straight into the Home and Garden Designer.",
+                          '<p><a class="btn" href="/designer/">Try them in the Home and Garden Designer</a></p>')
+    body = '<section class="sec" style="border-top:0;padding-top:24px">' + body + "</section>"
+    write(os.path.join(OUT, "models", "index.html"), pg("Our products: 3D models and CAD drawings | Rootward Gardens",
+          "Rootward Gardens' own pots, planters, raised beds and garden goods as open 3D models and CAD drawings. Public domain.", body, "/models/"))
+
+
+DL = [("linux", "home-and-garden-designer-linux-x86_64.tar.gz", ".tar.gz, 64-bit"),
+      ("win", "home-and-garden-designer-windows-x64.zip", ".zip, 64-bit"),
+      ("mac", "home-and-garden-designer-mac.zip", ".zip, universal")]
+
+DL_JS = """<script>(()=>{const ua=navigator.userAgent,box=document.getElementById('dl-main');if(!box)return;
+const k=/Windows/.test(ua)?'win':/Macintosh|Mac OS/.test(ua)?'mac':/Android|iPhone|iPad/.test(ua)?'phone':/Linux|X11|CrOS/.test(ua)?'linux':'';
+const a=box.querySelector('a[data-k="'+k+'"]');
+if(a){a.classList.remove('ghost');a.textContent='Download for this computer';box.prepend(a);}
+else{const p=document.createElement('p');p.className='notice';p.textContent=k==='phone'?'On a phone or tablet, use the designer right in your browser.':'A download for this computer is coming soon. The designer works in your browser today.';box.prepend(p);}})();</script>"""
+
+
+def designer():
+    have = [(k, f, t) for k, f, t in DL if os.path.exists(os.path.join(OUT, "designer", "downloads", f))]
+    links = "".join(f'<a class="btn ghost" data-k="{k}" href="/designer/downloads/{f}" download>Download ({t})</a>' for k, f, t in have)
+    feats = [
+        ("Only what we carry", "Every plant, ground cover, pot, bed and piece of furniture in it is something we grow, make or carry. Nothing to fall in love with that you cannot get."),
+        ("Real sizes, now and later", "See each plant on planting day, in three years and fully grown, so nothing ends up crowded against the house."),
+        ("Checks in plain English", "It tells you when plants will crowd, when a sun lover sits in shade, when a big tree is too close to the house, and what is not safe for pets."),
+        ("Walk around it in 3D", "Turn the whole plan in 3D. Our own products show up from their real 3D models."),
+        ("Yard, garden or home", "Plan a front yard, a backyard, a balcony or a living room full of houseplants."),
+        ("Your list, ready", "A plant and product list with counts and mulch and sod amounts. No prices; every job gets a written quote."),
+    ]
+    body = f"""<section class="hero"><div><span class="eyebrow">Home and Garden Designer</span><h1 class="sm">Plan it before you plant it.</h1>
+<p class="lede">Lay out your yard, garden or home with only the plants and products we grow, make and carry. See every plant at its real size, now and fully grown, then turn the whole plan in 3D.</p>
+<div class="btns"><a class="btn" href="/designer/app/">Open the designer</a><a class="btn ghost" href="#download">Download it</a></div>
+<p class="notice" style="margin-top:22px"><b>Free and open source.</b> Your plan stays on your device. Nothing is sent anywhere.</p></div>
+<div class="ph"><img src="/designer/plan.webp" width="1440" height="900" alt="The designer showing a Florida-friendly front yard plan with palms, a magnolia, flower beds, a shell path and a driveway" fetchpriority="high"></div></section>
+<section class="sec"><h2>What it does</h2>{cards(feats)}</section>
+<section class="sec split flip"><div><div class="ph"><img src="/designer/3d.webp" width="1440" height="900" alt="The same front yard shown in 3D with the house, palms, flower beds and lawn" loading="lazy"></div></div><div><h2>See it in 3D</h2>
+<p>Switch to 3D to turn the plan and look at it from any side. Plants grow when you move from planting day to fully grown, and our own pots, planters, beds and furniture appear from the same 3D models we publish.</p>
+<a class="btn ghost" href="/models/">See our products</a></div></section>
+<section class="sec" id="download"><h2>Download</h2><p class="sub">The same designer runs on your computer, even offline. It checks our site for new plants and products when it can.</p>
+<div class="btns" id="dl-main">{links}<a class="btn ghost" href="/designer/app/">Open it in your browser</a></div>{DL_JS}</section>
+<section class="sec"><h2>Open source</h2><p class="sub">The designer is written in Rust and released into the public domain. The plant list it uses is a plain file anyone can read, and every product model is free to download.</p>
+<div class="btns"><a class="btn ghost" href="/designer/catalog.json">The catalog file</a><a class="btn ghost" href="/models/models.json">The product list</a></div></section>"""
+    write(os.path.join(OUT, "designer", "index.html"), pg("Home and Garden Designer | Rootward Gardens",
+          "Plan your yard, garden or home with only the plants and products we carry. Real plant sizes now and fully grown, plain-English checks, a 3D view and a shopping list. Free and open source.", body, "/designer/"))
+
+
 # ---------------------------------------------------------------- shared pages
-ALLP = ["/", "/garden-center/", "/plants/", "/design/", "/landscaping/", "/pest-control/", "/how-we-work/", "/designs/", "/fair-pay/", "/careers/", "/privacy/"]
+ALLP = ["/", "/garden-center/", "/plants/", "/design/", "/landscaping/", "/pest-control/", "/how-we-work/", "/designer/", "/models/", "/designs/", "/fair-pay/", "/careers/", "/privacy/"]
 
 
 def shared():
@@ -625,7 +698,7 @@ def shared():
 
 
 if __name__ == "__main__":
-    home(); center(); plants(); design(); landscaping(); pest(); how(); designs(); shared()
+    home(); center(); plants(); design(); landscaping(); pest(); how(); designs(); products(); designer(); shared()
     print("built", D)
     import subprocess as _sp, sys as _sys, pathlib as _pl
     _sp.run([_sys.executable, str(_pl.Path(__file__).resolve().parents[2] / "tools/visitor-welcome/apply.py")], check=True)
