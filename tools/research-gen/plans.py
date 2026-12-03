@@ -224,15 +224,15 @@ PLANS['sidestreetmakers.com'] = dict(
 PLANS['commongrocer.ai'] = dict(
     status='Getting ready to open. Our first store is planned for the Seattle area, starting in Gig Harbor, Washington.',
     about=['Common Grocer is a grocery store that sells only its own products, grown and made on our own farms: produce, meats, dairy, bakery and pantry goods. High-quality food with no middle steps.',
-           'We sell one choice of each food: one milk, one rice, one bread, one soda. Nothing is added: no pesticides, no growth hormones, no preservatives and no added chemicals, from the seed to the shelf. Our packs carry no branding. They are plain black on white with the name of the food, a big recycling symbol, how to recycle the pack in big letters, and the ingredients. Every container is made with recycled material and can be recycled again.',
+           'We sell one choice of each food: one milk, one rice, one bread, one soda. Nothing is added: no pesticides, no growth hormones, no preservatives and no added chemicals, from the seed to the shelf. Our packs carry no branding. The plain black-on-white front says what the food is. Ingredients and recycling instructions go on the information panel. Every container is made with recycled material and can be recycled again.',
            'We are looking to buy farmland around Gig Harbor, the Key Peninsula, Pierce County and Kitsap County. Our own team farms it, so food is fresher and the people who grow it are on our team. Every animal on our farms is treated like family, even the ones we raise for food: ethically raised and ethically put down.'],
     how=[('Farm', 'We farm our own land and set clear quality standards.'),
          ('Harvest', 'Food goes straight from our fields to our store.'),
-         ('Pack', 'One choice of each food in a plain pack: the name, a recycling symbol, how to recycle it and the ingredients.'),
+         ('Pack', 'One choice of each food in a plain pack. The front names the food; the back or side explains what is in it and how to recycle the pack.'),
          ('Stock', 'Small, fresh deliveries keep waste low.'),
          ('Return', 'Every container can come back to the store. Glass is washed and filled again.')],
     org=N('Common Grocer', N('Store circle', N('Produce'), N('Meat and dairy'), N('Bakery'), N('Pantry'), N('Front of store')), N('Our farms'), N('Quality and food safety')),
-    decided=['Only our own products, never other brands.', 'Grown on our own farms.', 'One choice of each product.', 'No pesticides, no growth hormones, no preservatives, no added chemicals.', 'No branding: plain black on white packs that say how to recycle them.', 'Every container is recycled and recyclable. No plastic containers.', 'Oats are our one grain.', 'Every animal is treated like family, ethically raised and ethically put down.', 'First store in Gig Harbor, Washington.'],
+    decided=['Only our own products, never other brands.', 'Grown on our own farms.', 'One choice of each product.', 'No pesticides, no growth hormones, no preservatives, no added chemicals.', 'No branding: plain food names on the front and recycling directions on the information panel.', 'Every container is recycled and recyclable. No plastic containers.', 'Oats are our one grain.', 'Every animal is treated like family, ethically raised and ethically put down.', 'First store in Gig Harbor, Washington.'],
     next=['Buy our first farmland.', 'Choose the store site.', 'Have our farms certified organic.', 'Make the first run of plain packs.'])
 
 PLANS['rootwardgardens.ai'] = dict(

@@ -71,41 +71,36 @@ def wrap(text, width):
 
 
 def label_svg(p):
-    """One drawing: FRONT (name, recycling symbol, how to recycle) and BACK (ingredients, what the pack is made of, legal facts box)."""
+    """Show the name-only design front, with space reserved for mandatory quantity."""
     W, H, G = 300, 420, 20
     name = p['name']; parts = name.split(' ') if len(name) > 10 else [name]
     longest = max(len(x) for x in parts)
     fs = min(76, 262 / (0.72 * longest))
-    o = [f'<svg class="lbl" viewBox="0 0 {W * 2 + G} {H}" role="img" aria-label="Label design for {e(name.title())}: front and back">']
+    o = [f'<svg class="lbl" viewBox="0 0 {W * 2 + G} {H}" role="img" aria-label="Concept label for {e(name.title())}: product name on front, ingredients and recycling on back">']
     o.append(f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="6" fill="#fff" stroke="#000" stroke-width="2"/>')
-    y = 30 + fs * 0.8
+    y = 208 - (len(parts) - 1) * fs * 0.49 + fs * 0.32
     for part in parts:
-        o.append(f'<text x="{W / 2}" y="{y:.0f}" text-anchor="middle" font-size="{fs:.0f}" {FONT} letter-spacing="-1">{e(part)}</text>'); y += fs * 0.95
-    top = y - fs * 0.95 + 14
-    steps = [ln for s in p['c']['steps'] for ln in wrap(s, 21)]
-    sfs = 19; sh = len(steps) * (sfs + 5)
-    room = H - 22 - sh - top
-    r = min(74, room / 2 - 6)
-    o.append(recycle_svg_paths(W / 2, top + room / 2 + r * 0.12, r, r * 0.3))
-    ys = H - 22 - sh + sfs
-    for ln in steps:
-        o.append(f'<text x="{W / 2}" y="{ys:.0f}" text-anchor="middle" font-size="{sfs}" {FONT}>{e(ln)}</text>'); ys += sfs + 5
-    # back
+        o.append(f'<text x="{W / 2}" y="{y:.0f}" text-anchor="middle" font-size="{fs:.0f}" {FONT} letter-spacing="-1">{e(part)}</text>'); y += fs * 0.98
+    o.append(f'<text x="{W / 2}" y="384" text-anchor="middle" font-size="12" font-family="Helvetica,Arial,sans-serif" fill="#444">Net quantity reserved here</text>')
+    # Informational panel. Draft quantities and nutrition are not shown.
     x0 = W + G
     o.append(f'<rect x="{x0 + 1}" y="1" width="{W - 2}" height="{H - 2}" rx="6" fill="#fff" stroke="#000" stroke-width="2"/>')
-    o.append(f'<text x="{x0 + 22}" y="46" font-size="17" {FONT} letter-spacing="1.5">INGREDIENTS</text>')
-    ing = wrap(', '.join(p['ingredients']).upper() + '.', 15)
-    ifs = 30 if len(ing) <= 4 else (25 if len(ing) <= 6 else 21)
-    if ifs < 30: ing = wrap(', '.join(p['ingredients']).upper() + '.', 18 if ifs == 25 else 21)
-    yi = 46 + ifs + 8
+    o.append(f'<text x="{x0 + 22}" y="41" font-size="15" {FONT} letter-spacing="1.1">INGREDIENTS</text>')
+    ing = wrap(', '.join(p['ingredients']).upper() + '.', 23)
+    ifs = 20 if len(ing) <= 5 else 17
+    if ifs < 20: ing = wrap(', '.join(p['ingredients']).upper() + '.', 27)
+    yi = 73
     for ln in ing:
-        o.append(f'<text x="{x0 + 22}" y="{yi:.0f}" font-size="{ifs}" {FONT} letter-spacing="-.5">{e(ln)}</text>'); yi += ifs + 4
-    o.append(f'<text x="{x0 + 22}" y="{H - 118}" font-size="13" {FONT} letter-spacing="1.2">THIS PACK</text>')
-    for j, ln in enumerate(wrap(p['c']['made'].upper() + '.', 26)):
-        o.append(f'<text x="{x0 + 22}" y="{H - 98 + j * 18}" font-size="15" {FONT}>{e(ln)}</text>')
-    o.append(f'<rect x="{x0 + 20}" y="{H - 62}" width="{W - 40}" height="42" rx="4" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="5 4"/>')
-    o.append(f'<text x="{x0 + W / 2}" y="{H - 44}" text-anchor="middle" font-size="11" font-family="Helvetica,Arial,sans-serif" font-weight="600" fill="#000">FACTS THE LAW REQUIRES</text>')
-    o.append(f'<text x="{x0 + W / 2}" y="{H - 29}" text-anchor="middle" font-size="10.5" font-family="Helvetica,Arial,sans-serif" fill="#000">Weight, nutrition, date, where it was made</text>')
+        o.append(f'<text x="{x0 + 22}" y="{yi:.0f}" font-size="{ifs}" {FONT}>{e(ln)}</text>'); yi += ifs + 4
+    o.append(recycle_svg_paths(x0 + W - 36, 245, 15, 4.4))
+    o.append(f'<text x="{x0 + 22}" y="238" font-size="13" {FONT} letter-spacing="1.1">HOW TO RECYCLE</text>')
+    for j, ln in enumerate(wrap(p['c']['made'].upper() + '.', 33)):
+        o.append(f'<text x="{x0 + 22}" y="{257 + j * 13}" font-size="10" {FONT}>{e(ln)}</text>')
+    steps = [ln for step in p['c']['steps'] for ln in wrap(step, 33)]
+    for j, ln in enumerate(steps):
+        o.append(f'<text x="{x0 + 22}" y="{289 + j * 14}" font-size="11" {FONT}>{e(ln)}</text>')
+    o.append(f'<rect x="{x0 + 20}" y="368" width="{W - 40}" height="32" rx="4" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="5 4"/>')
+    o.append(f'<text x="{x0 + W / 2}" y="388" text-anchor="middle" font-size="11" font-family="Helvetica,Arial,sans-serif" fill="#000">Space for required product information</text>')
     o.append('</svg>')
     return ''.join(o)
 
@@ -116,12 +111,17 @@ def has(rel):
 
 
 def pack_img(p, lazy=True):
-    rel = f'/img/line/{p["id"]}.webp'
-    alt = f'A plain white {p["c"]["name"].lower()} printed in black with the word {p["name"].title()} and a large recycling symbol'
-    if has(rel):
-        return f'<img src="{rel}" width="1024" height="1024" alt="{e(alt)}"{" loading=\"lazy\"" if lazy else ""}>'
-    return f'<div class="pk-draw" role="img" aria-label="{e(alt)}"><b>{e(p["name"])}</b>{recycle_icon(96)}</div>'
-
+    stem = f'/img/line/{p["id"]}'
+    current = stem + '-name.webp'
+    lazy_attr = ' loading="lazy"' if lazy else ''
+    alt = f'{p["c"]["name"]} concept with the word {p["name"].title()} and no branding'
+    if has(current):
+        return f'<img src="{current}" width="627" height="627" alt="{e(alt)}"{lazy_attr}>'
+    legacy = stem + '.webp'
+    if has(legacy):
+        alt = f'Earlier {p["c"]["name"].lower()} concept for {p["name"].title()}, with a front recycling mark'
+        return f'<img src="{legacy}" width="1024" height="1024" alt="{e(alt)}"{lazy_attr}>'
+    return f'<div class="pk-draw" role="img" aria-label="{e(alt)}"><b>{e(p["name"])}</b></div>'
 
 def steps_html(c):
     return '<ol class="how">' + ''.join(f'<li>{e(s)}</li>' for s in c['steps']) + '</ol>'
@@ -235,8 +235,8 @@ PAGELIST = [  # (file, path, title, description)
   'A grocery store opening in Gig Harbor, Washington. We grow our own food on our own farms, sell one choice of each product with nothing added, and pack it in plain recyclable containers.'),
  ('products', '/products/', 'One of each | Common Grocer',
   'One milk, one rice, one bread, one soda. Every product we sell, with its ingredients and how to recycle its pack.'),
- ('packaging', '/packaging/', 'No branding, just how to recycle it | Common Grocer',
-  'Every pack is plain black on white: the name of the food, a big recycling symbol, how to recycle it and the ingredients. Every container is recycled and recyclable.'),
+ ('packaging', '/packaging/', 'Plain packaging | Common Grocer',
+  'No branding on the front. See food-name label concepts, ingredients and how to recycle each container.'),
  ('standard', '/standard/', 'Nothing added | Common Grocer',
   'No pesticides, no growth hormones, no preservatives and no added chemicals in anything we sell, from the seed to the shelf.'),
  ('animals', '/animals/', 'Our animals are family | Common Grocer',

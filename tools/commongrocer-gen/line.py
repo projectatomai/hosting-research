@@ -1,7 +1,7 @@
 """Common Grocer's one-choice line: one plain pack per food. Edit here, then run build.py.
 
 Rules (Brad, 2026-12-03): one choice per product, never varieties. No branding on any pack: black on white,
-the food's name, a big recycling symbol, how to recycle it in big letters, and the ingredients. Every container is
+the food's name and required front information. Ingredients and recycling details go on the information panel. Every container is
 made with recycled material and is recyclable; never a non-recyclable container. Nothing added to the food:
 no pesticides, growth hormones, preservatives or added chemicals.
 """

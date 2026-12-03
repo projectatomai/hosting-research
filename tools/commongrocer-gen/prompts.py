@@ -1,9 +1,8 @@
-"""Image prompts for the Common Grocer line. Pack photos carry the food's name and a recycling symbol only."""
+"""Image prompts for the Common Grocer line. Pack photo concepts carry the food's name only."""
 from line import products
 
 PACK = ('Studio product photograph of {what}. Printed on {where} in solid black: {word} "{name}" in very large, bold, '
-        'uppercase, clean sans-serif letters, spelled exactly "{name}", and directly below it one very large solid black '
-        'universal recycling symbol (three chasing arrows in a triangle). That is the only printing: no other words, no small '
+        'uppercase, clean sans-serif letters, spelled exactly "{name}", with no recycling symbol. That is the only printing: no other words, no small '
         'print, no logo, no brand name, no barcode, no pictures of food, no color anywhere on the pack. Plain, generic, honest packaging. '
         'One single product, centered, front view, on a seamless soft light gray background with a gentle shadow, soft even daylight, '
         'photorealistic, sharp focus, square composition with space around the product.')
@@ -19,9 +18,9 @@ SCENES = {
  'soil': 'Close-up of two hands cupping dark, crumbly, living soil with an earthworm above a vegetable bed, clover and small flowers growing between the rows of greens',
  'field': 'A vegetable field on a small farm with rows of greens and carrots, a strip of wildflowers along the edge with bees, fine insect netting over one row, no machinery, soft daylight',
  'return': 'Inside the bright entrance of a small grocery store, a tidy return station of three plain white metal bins side by side, each marked only with one large black recycling symbol, holding empty clear glass bottles and jars, uncrushed white cans, and flattened white paper bags, wooden floor',
- 'pantry': 'A wooden grocery shelf holding one neat row each of plain matte white paper bags, plain white boxes and clear glass jars with plain white labels, every pack marked only with one large black recycling symbol and nothing else, just one kind of each product, lots of calm open space',
- 'dairy': 'A clean grocery cooler shelf with clear glass milk bottles wearing plain white labels marked only with one large black recycling symbol, white molded paper egg cartons, and glass jars of butter and yogurt with plain white labels, nothing else',
- 'aisle': 'A calm, short grocery aisle with wide wooden shelves, each section holding just one product in plain white packs marked only with large black recycling symbols, generous empty space between sections, warm light, no shoppers',
+ 'pantry': 'A wooden grocery shelf holding one neat row each of plain matte white paper bags, plain white boxes and clear glass jars with plain white labels, each pack with one plain black name for its contents and nothing else, just one kind of each product, lots of calm open space',
+ 'dairy': 'A clean grocery cooler shelf with clear glass milk bottles wearing plain white labels reading MILK only, white molded paper egg cartons, and glass jars of butter and yogurt with plain white labels, nothing else',
+ 'aisle': 'A calm, short grocery aisle with wide wooden shelves, each section holding just one product in plain white packs labeled only with the food name, generous empty space between sections, warm light, no shoppers',
 }
 
 
