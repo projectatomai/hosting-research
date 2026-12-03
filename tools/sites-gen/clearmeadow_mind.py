@@ -473,22 +473,7 @@ HUB_SOURCES = [
 
 
 def hub_body():
-    cards = ''.join(card(t) for t in TOPICS)
-    return f"""{CSS}<section class="mh"><a class="crumb" href="/">&larr; Home</a>
-<p class="eyebrow" style="display:block;margin-top:18px">Mental health awareness</p><h1>Understanding what people experience.</h1>
-<div class="hero-img"><img src="/mental-health/img/hero.webp" width="1200" height="800" alt="Two friends on a park bench, one listening closely to the other" fetchpriority="high"></div>
-<p class="lede">Mental health is health. More than a billion people worldwide live with a mental health condition, and about 1 in 5 US adults has one in a given year.{ref(1,2)} Most can be helped, and the sooner the better.</p>
-<p>On these pages we explain changes in mood, thinking and behavior in plain words, with everyday examples.</p>
-<h2>Explore by experience</h2><div class="mhgrid">{cards}</div>
-<h2>Our approach</h2>
-<p>We pay attention to what people are experiencing instead of assigning mental-health diagnoses.</p><p>Clearmeadow advocates community-based support now. Our long-term goal is to replace stand-alone psychiatric institutions with support in people’s own communities.</p>
-<h2>Reflection and connection</h2>
-<p>For everyday reflection, explore <a href="https://faithwell.ai/">Faithwell</a> or <a href="https://glimmertoday.ai/">Glimmer</a>. These are not crisis services.</p>
-<p><a href="/mental-health/suicide-prevention/">Suicide prevention: warning signs and what to do</a></p>
-<h2>Everyday habits that protect your mind</h2>
-<p>Sleep, movement, daylight, time with people and less alcohol all support mental health. See our <a href="/prevention/mind/">mind and connection guide</a>.{ref(3)}</p>
-{PD}</section>"""
-
+    return CSS + '<section class="mh"><a class="crumb" href="/">&larr; Home</a>\n<p class="eyebrow" style="display:block;margin-top:18px">Clearmeadow</p>\n<h1>Mental health and everyday life</h1>\n<div class="hero-img"><img src="/mental-health/img/hero.webp" width="1200" height="800" alt="Two people talking on a park bench" fetchpriority="high"></div>\n<p class="lede">We focus on what people are experiencing and how it affects their lives, without assigning diagnoses or labels.</p>\n<h2>Community-based support</h2>\n<p>Clearmeadow advocates community-based support now. Our long-term goal is to replace stand-alone psychiatric institutions with support in people’s own communities.</p>\n<h2>Reflection and connection</h2>\n<p>Explore <a href="https://faithwell.ai/">Faithwell</a> for reflection and community, and <a href="https://glimmertoday.ai/">Glimmer</a> for conversation. They are not emergency services.</p>\n<p>Clearmeadow does not recommend medications. Our partner <a href="https://cypressinbloom.com/">Cypress in Bloom</a> is separate from Clearmeadow’s care.</p>\n</section>'
 
 def topic_body(t):
     nav = ''.join(card(o) for o in TOPICS if o["slug"] != t["slug"])
@@ -502,24 +487,14 @@ def topic_body(t):
 
 def build_mind(s, page, write, join):
     out = s["_out"]
-    write(join(out, "mental-health", "index.html"), page(s, "Mental health awareness | Clearmeadow",
-          "Clearmeadow’s mental health library: changes in mood, thinking and behavior, described without assigning labels to people.",
+    write(join(out, "mental-health", "index.html"), page(s, "Mental health | Clearmeadow",
+          "Clearmeadow’s approach to mental health, community-based support and reflection.",
           hub_body(), "/mental-health/"))
+    redirect = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="https://clearmeadow.ai/mental-health/"><meta http-equiv="refresh" content="0;url=/mental-health/"><title>Mental health | Clearmeadow</title></head><body><a href="/mental-health/">Clearmeadow mental-health overview</a></body></html>'
     for t in TOPICS:
-        write(join(out, "mental-health", t["slug"], "index.html"), page(s, f"{t['title']} | Clearmeadow", t["desc"], topic_body(t), f"/mental-health/{t['slug']}/"))
-    return ["/mental-health/"] + [f"/mental-health/{t['slug']}/" for t in TOPICS]
+        write(join(out, "mental-health", t["slug"], "index.html"), redirect)
+    return ["/mental-health/"]
 
 
 def text():
-    """Plain text of all pages, for llms.txt and Glimmer."""
-    import re
-    parts = []
-    for t in TOPICS:
-        b = re.sub(r'<sup>.*?</sup>', '', t["body"](ref))
-        b = re.sub(r'<(td)[^>]*>', ' | ', b)
-        b = re.sub(r'<(li|tr|p|h2|h3|div)[^>]*>', '\n', b)
-        b = html.unescape(re.sub(r'<[^>]+>', '', b))
-        b = re.sub(r'\n\s*\n+', '\n', b).strip()
-        src = '\n'.join(f'- {a} ({w}): {u}' for a, w, u in t["sources"])
-        parts.append(f"## {t['title']}\nhttps://clearmeadow.ai/mental-health/{t['slug']}/\n{b}\nSources:\n{src}")
-    return "\n\n".join(parts)
+    return "Clearmeadow’s approach to mental health: https://clearmeadow.ai/mental-health/"

@@ -8,7 +8,7 @@ SITES = {
  "clearmeadow.ai": dict(name="Clearmeadow", accent="#3f7d5c", tag="Community clinics, at no cost to you.",
    lede="We're planning no-cost community clinics where a small, caring team takes the time to understand the whole person.",
    points=[("Whole-person care","Time to listen, and care that looks at your whole life, not one symptom."),("No cost","Visits planned at no cost to patients."),("A team you know","Licensed physicians and nurses working directly with you, from check-in on.")],
-   note="Clearmeadow is in planning, and no clinic is open yet. In an emergency, call 911.", apply=True),
+   note="Clearmeadow is in planning, and no clinic is open yet.", apply=True),
  "rootwardgardens.ai": dict(name="Rootward Gardens", accent="#5b7a2e", tag="Gardens and landscapes that grow with you.",
    lede="We're building a landscape and garden company: plants and trees, thoughtful installation, delivery and steady care for yards and gardens.",
    points=[("Plants and trees","Healthy plants suited to where you live."),("Design and installation","Gardens and landscapes planned with you and built to last."),("Care that keeps going","Maintenance, plant care and tree care through the seasons.")],

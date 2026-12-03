@@ -24,7 +24,7 @@ ol.top{padding-left:24px}ol.top li{margin:10px 0}ol.top b{color:var(--fg)}
 
 PD = (f'<p class="pd">Our words on this page are public domain (<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener" target="_blank">CC0</a>). '
       'Copy, print and share them freely. Each linked source belongs to its authors; most US government sources are public domain too. '
-      f'This is general health information, not medical advice for you. Guidance changes, so check the linked source. In an emergency, call 911. Updated {UPDATED}.</p>')
+      f'This is general health information, not medical advice for you. Guidance changes, so check the linked source. Updated {UPDATED}.</p>')
 
 
 def src(*links):
@@ -116,7 +116,7 @@ TOPICS.append(("know-your-numbers", "Know your numbers", "Blood pressure, blood 
 "What blood pressure, blood sugar and cholesterol numbers mean, and the proven ways to improve them.",
 f"""<p class="lede">Heart disease is the leading cause of death in the US, and most of it builds quietly for years. A few simple numbers tell you a lot, long before you feel anything.</p>
 <h2>Blood pressure</h2>
-{table([("Normal", "Below 120 over below 80"), ("Elevated", "120 to 129 over below 80"), ("High, stage 1", "130 to 139, or 80 to 89"), ("High, stage 2", "140 or higher, or 90 or higher"), ("Get help now", "Above 180 over 120 with chest pain, shortness of breath, weakness or trouble speaking: call 911")], ("Reading", "What it means"))}
+{table([("Normal", "Below 120 over below 80"), ("Elevated", "120 to 129 over below 80"), ("High, stage 1", "130 to 139, or 80 to 89"), ("High, stage 2", "140 or higher, or 90 or higher"), ("Get help now", "Above 180 over 120 with chest pain, shortness of breath, weakness or trouble speaking are signs of a medical emergency")], ("Reading", "What it means"))}
 <p>Home checks with a validated cuff are a good way to see your true numbers. Sit quietly for five minutes, feet flat, arm supported at heart level.</p>
 <h2>Blood sugar</h2>
 {table([("Normal", "A1C below 5.7%, fasting glucose below 100 mg/dL"), ("Prediabetes", "A1C 5.7% to 6.4%, fasting glucose 100 to 125"), ("Diabetes", "A1C 6.5% or higher, fasting glucose 126 or higher")], ("Result", "Numbers"))}
@@ -210,8 +210,8 @@ f"""<p class="lede">Whole-person care means your mind and your relationships cou
 <li>Try slow breathing, stretching or quiet time to lower stress.</li>
 <li>Limit alcohol, which worsens anxiety and sleep.</li>
 <li>Notice changes that last more than two weeks: sadness, loss of interest, trouble sleeping, hopelessness. Ask for a screening.</li></ul>
-<div class="tip"><p>The <a href="/mental-health/suicide-prevention/">suicide prevention guide</a> covers warning signs and immediate-risk information.</p></div>
-{src(("US Surgeon General: our epidemic of loneliness and isolation (2023)", "https://www.hhs.gov/sites/default/files/surgeon-general-social-connection-advisory.pdf"), ("NIMH: caring for your mental health", "https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health"), ("CDC: about mental health", "https://www.cdc.gov/mental-health/about/index.html"), ("988 Lifeline", "https://988lifeline.org/"))}"""))
+<div class="tip"><p>Read about <a href="/mental-health/">Clearmeadow’s approach to mental health</a>.</p></div>
+{src(("US Surgeon General: our epidemic of loneliness and isolation (2023)", "https://www.hhs.gov/sites/default/files/surgeon-general-social-connection-advisory.pdf"), ("NIMH: caring for your mental health", "https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health"), ("CDC: about mental health", "https://www.cdc.gov/mental-health/about/index.html"))}"""))
 
 # ------------------------------------------------------------------ vaccines
 TOPICS.append(("vaccines", "Vaccines", "Protection that lasts, and where to check the current schedule.",
