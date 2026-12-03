@@ -221,6 +221,11 @@ P = {
   "Close-up of taped seams on plywood roof sheathing with rows of ring-shank nails, a roofer's gloved hand pressing the tape",
   'Roofers and an electrician reviewing a roof plan together at a truck tailgate beside a Florida ranch home, palm trees',
   'Close-up of new metal drip edge and starter shingles along a roof edge, sealed and neatly nailed'],
+ 'stormwell.ai': [
+  'An installer in a work shirt lowering a white roll-down hurricane shutter over a window on a Florida stucco home, palm trees, candid',
+  'Close-up of a laminated impact glass window corner showing the frame and anchors, a gloved hand checking a screw',
+  'Two installers carrying a large impact-rated sliding glass door toward a Florida home, bright morning, candid',
+  'A wind-rated garage door on a Florida ranch home with a technician checking the track anchors'],
  'rollwell.ai': [
   'A sage-green compact electric hatchback with a clean rounded shape driving on a Texas country road at golden hour, no badges or text',
   'An engineer testing a gray electric car battery module on a lab bench with cables and a cooling plate, bright lab',

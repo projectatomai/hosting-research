@@ -2066,6 +2066,96 @@
    "id": "recycle",
    "size": "1536x1024",
    "prompt": "a roll-off container filled only with torn-off asphalt shingles next to a Florida home under re-roof, roofers tossing shingles from the roof edge into it"
+  },
+  {
+   "site": "stormwell.ai",
+   "id": "hero",
+   "size": "1536x1024",
+   "prompt": "closed white aluminum roll-down hurricane shutters over the windows of a single-story Florida stucco home, dark gray storm clouds gathering, palm trees bending in the wind, late afternoon light, wide view"
+  },
+  {
+   "site": "stormwell.ai",
+   "id": "rolldown",
+   "size": "1536x1024",
+   "prompt": "a woman lowering a white roll-down hurricane shutter with a hand crank over a sliding glass door on a Florida home, calm afternoon, candid"
+  },
+  {
+   "site": "stormwell.ai",
+   "id": "windows",
+   "size": "1536x1024",
+   "prompt": "a Florida stucco home with new impact windows with slim white frames, lush tropical plants, bright sunny day, wide view"
+  },
+  {
+   "site": "stormwell.ai",
+   "id": "garage",
+   "size": "1536x1024",
+   "prompt": "a new white wind-rated insulated garage door on a Florida ranch home with palm trees and a clean driveway, bright morning"
+  },
+  {
+   "site": "stormwell.ai",
+   "id": "measure",
+   "size": "1536x1024",
+   "prompt": "an installer in a navy work shirt measuring a window opening on a Florida stucco home with a tape measure, holding a tablet, candid"
+  },
+  {
+   "site": "stormwell.ai",
+   "id": "panels",
+   "size": "1536x1024",
+   "prompt": "an installer fastening clear polycarbonate storm panels onto permanent wall anchors around a window of a Florida home with a cordless drill"
+  },
+  {
+   "site": "stormwell.ai",
+   "id": "team",
+   "size": "1536x1024",
+   "prompt": "a small installation crew of three in navy work shirts taking a shaded water break beside their white work van in a Florida neighborhood, laughing, candid"
+  },
+  {
+   "site": "stormwell.ai",
+   "id": "accordion",
+   "size": "1536x1024",
+   "prompt": "closed beige aluminum accordion hurricane shutters across a row of windows on a two-story Florida home, overcast sky"
+  },
+  {
+   "site": "stormwell.ai",
+   "id": "bahama",
+   "size": "1536x1024",
+   "prompt": "open Bahama-style hurricane shutters propped above the windows of a pastel Florida cottage with palm trees"
+  },
+  {
+   "site": "stormwell.ai",
+   "id": "fabric",
+   "size": "1536x1024",
+   "prompt": "a tan woven hurricane fabric screen anchored across a wide lanai opening of a Florida home"
+  },
+  {
+   "site": "stormwell.ai",
+   "id": "window-close",
+   "size": "1536x1024",
+   "prompt": "close-up of the corner of a laminated impact glass window showing the thick glass edge and white aluminum frame, soft light"
+  },
+  {
+   "site": "stormwell.ai",
+   "id": "slider",
+   "size": "1536x1024",
+   "prompt": "a wide impact-rated sliding glass door opening onto a Florida lanai with a pool beyond, bright afternoon"
+  },
+  {
+   "site": "stormwell.ai",
+   "id": "entry",
+   "size": "1536x1024",
+   "prompt": "an impact-rated front entry door with decorative glass on a Florida home, potted palms beside it"
+  },
+  {
+   "site": "stormwell.ai",
+   "id": "install",
+   "size": "1536x1024",
+   "prompt": "two installers setting a new impact window into a concrete block opening with anchors and sealant, one checking level, candid"
+  },
+  {
+   "site": "stormwell.ai",
+   "id": "quiet",
+   "size": "1536x1024",
+   "prompt": "a calm bright Florida living room with large impact windows and afternoon light, a person reading on the sofa"
   }
  ]
 }

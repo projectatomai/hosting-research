@@ -594,6 +594,7 @@ EARN = {
     'platewell.ai': 'Guests pay on our website, from their own phone, for meals in the dining room, drive-through pickups and delivery. No cash or cards change hands at the restaurant. Because one kitchen cooks for all three, and we buy directly from partner farms instead of through layers of distributors and apps, more of what guests pay goes to the food and to the people who make it.',
     'freeshift.ai': 'Each partner company pays Freeshift an hourly rate for the hours our team works there. That rate covers wages, payroll taxes, workers\' compensation, the daily bonuses and health care, with a small margin to run the company. Team members never pay anything to join.',
     'roofwell.ai': 'Homeowners pay for each new roof, repair or install. Roofs bring repeat work for the life of the home: storm-season checks, repairs and, later, solar and batteries.',
+    'stormwell.ai': 'Homeowners pay for each shutter, window, door or garage door job. Protected openings bring repeat work: storm-season checks, shutter service and more openings over time.',
     'stridewell.ai': 'Stridewell plans to earn from each leg it builds and fits, and from service and parts over the life of the leg. Public and private health plans usually pay for prosthetic legs when a clinician shows they are needed.',
     'clothworks.ai': 'Clothworks sells its own clothes directly. Take-back returns become yarn for new clothes, which lowers what new material costs over time.',
     'laceless.ai': 'Laceless sells its own shoes directly. Returned shoes are ground into material for new soles and foam.',
@@ -651,3 +652,17 @@ PLANS['roofwell.ai'] = dict(
     org=N('Roofwell', N('Roofing crews'), N('Repairs and storm response'), N('Electrical and batteries'), N('Solar roof'), N('Inspections and estimates'), N('Trucks, tools and materials')),
     decided=['Roofs first: solar is built into the roof, not bolted on.', 'Every new roof built to the FORTIFIED Roof method.', 'Fall protection on every roof, every day.', 'Never claim Tesla certification before Tesla lists us.', 'Recycle torn-off shingles and metal where a recycler is in reach.', 'Based in Bradenton, Florida.', 'All methods public domain.'],
     next=['Form the company in Florida.', 'Bring a Florida Certified Roofing Contractor and a Certified Electrical Contractor onto the team as qualifiers.', 'Insurance and workers\' compensation.', 'Apply to Tesla and pass its Powerwall training.', 'First roofs in Bradenton.'])
+
+PLANS['stormwell.ai'] = dict(
+    status='Getting ready. Stormwell is forming in Bradenton, Florida, and is not booking jobs yet.',
+    about=['Stormwell protects homes in and around Bradenton, Florida from hurricanes: hurricane shutters, impact windows and doors, and wind-rated garage doors.',
+           'Every product we install has passed the large-missile impact test and carries Florida Product Approval, and we install it exactly the way it was tested. We document every opening so homeowners can claim wind mitigation discounts.'],
+    how=[('Survey', 'Measure every opening and check the walls.'),
+         ('Plan', 'One plan for the whole house, explained plainly.'),
+         ('Permit', 'Pull the permit and order approved products.'),
+         ('Install', 'Anchored exactly as each product approval lists.'),
+         ('Inspect', 'Building inspection, plus our own photo checklist.'),
+         ('Care', 'Storm-season checks and shutter service for the life of the home.')],
+    org=N('Stormwell', N('Install crews'), N('Survey and estimates'), N('Service and storm response'), N('Trucks, tools and materials')),
+    decided=['Protect every opening, including the garage door.', 'Only impact-tested products with Florida Product Approval.', 'Install exactly as the product was tested.', 'Fall protection and two-person lifts on every job.', 'Based in Bradenton, Florida.', 'All methods public domain.'],
+    next=['Form the company in Florida.', 'Bring a Florida-licensed contractor onto the team as qualifier.', 'Insurance and workers\' compensation.', 'Choose approved shutter, window and door suppliers.', 'First homes in Bradenton.'])
