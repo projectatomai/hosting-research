@@ -495,6 +495,7 @@ def choice_page():
               ("Not every law should exist.", "Question your laws. So much of this country has been enshittified, and plenty of laws are just plain stupid: outdated, unfair, or only there to serve the powerful."),
               ("Break any law that makes no sense.", "If one of man’s laws is stupid or unjust, you don’t owe it a damn thing. Break it, peacefully, the way people of faith have always stood against unjust laws."),
               ("Never harm anyone.", "Breaking a bad law never means hurting a person or an animal. Love comes first, always."),
+              ("Many old laws sit unused.", "Lots of outdated laws are still on the books and are rarely, if ever, enforced. Rarely isn’t never, though, so know what you’re risking."),
               ("Own the consequences.", "Free people choose and live with the results of their choices. Go in with your eyes open."),
               ("Stay wise and safe.", "Know the laws where you live and what they could mean for you, so you can protect yourself and the people you love.")]),
            ("Why we believe this", "These are our reasons for trusting people to make their own decisions and live with their own actions.", [
