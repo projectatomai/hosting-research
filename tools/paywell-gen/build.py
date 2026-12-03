@@ -34,7 +34,7 @@ def head(path, title, desc, extra=""):
 '''
 
 FOOT = '''</main>
-<div class="wrap"><footer class="site">Paywell <span aria-hidden="true">·</span> <a href="/careers/">Careers</a></footer></div>
+<div class="wrap"><footer class="site">Paywell</footer></div>
 </body>
 </html>
 '''
@@ -538,6 +538,6 @@ write("pay/index.html", head("/pay/", "Pay | Paywell", "Pay with Bitcoin by tapp
 <script src="/assets/pay.js" defer></script>
 """ + FOOT)
 
-pages = ["/", "/how-it-works/", "/fair-pay/", "/learn/", "/rate/", "/app/", "/open/", "/research/", "/careers/", "/privacy/"]
+pages = ["/", "/how-it-works/", "/fair-pay/", "/learn/", "/rate/", "/app/", "/open/", "/research/", "/privacy/"]
 write("robots.txt", "User-agent: *\nAllow: /\nDisallow: /r/\n")
 print("built", ROOT)
