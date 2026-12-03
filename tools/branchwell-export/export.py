@@ -20,6 +20,8 @@ from build import more_groups  # noqa: E402
 
 
 # Never on Branchwell: Project ATOM itself, personal sites, and brands Brad asked to keep off (2026-12-02).
+# Never exported to public Branchwell research. Project ATOM's own site (projectatom.ai, from protomota-com)
+# is allowed on Branchwell only as a PRIVATE repo: atom/projectatom-site (Brad, 2026-12-03). Deploys stay on GitHub.
 KEEP_OFF = {'projectatom.ai', 'braddunlap.info', 'brightpatchstories.com', 'neverwastv.com', 'trendii.ai', 'quillflow.ai', 'otherworldvision.com', 'noctvrne.ai', 'jotkey.ai', 'champagnedamage.com', 'doctors.projectatom.ai'}
 
 
