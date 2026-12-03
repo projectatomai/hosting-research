@@ -1,4 +1,5 @@
 # Builds commonwakemarine.org (run from domain-sites/: python3 ../tools/commonwake-gen/build.py)
+# After regenerating research, careers, or start, run tools/sites-gen/commonwake-public-copy.py.
 import pathlib, html
 D = pathlib.Path("commonwakemarine.org")
 LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0b2a33"/><path d="M5 19c3 0 4-2.5 7-2.5s4 2.5 7 2.5 4-2.5 7-2.5v3c-3 0-4 2.5-7 2.5s-4-2.5-7-2.5-4 2.5-7 2.5z" fill="#5fd0c8"/><path d="M9 15l7-8 7 8z" fill="#f3efe6"/></svg>'
