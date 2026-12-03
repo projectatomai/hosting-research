@@ -23,7 +23,7 @@ ICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width
 S = dict(domain=DOMAIN, name=NAME, icon=ICON,
     c=dict(bg="#fbf7f0", fg="#2a1d12", mut="#6b5a4a", card="#ffffff", line="#ecdfcd", a="#8a4f1d", aT="#ffffff", soft="#f4e9d9",
            dbg="#17110b", dfg="#f4ece2", dmut="#bba996", dcard="#211910", dline="#3a2c1d", da="#f0b56a", daT="#17110b", dsoft="#2a2015"),
-    nav=[("/sermons/", "Daily sermon"), ("/prayer-groups/", "Prayer groups"), ("/giving/", "Giving"), ("/your-church/", "Your church")],
+    nav=[("/sermons/", "Daily sermon"), ("/prayer-groups/", "Prayer groups"), ("/giving/", "Giving"), ("/your-church/", "Your church"), ("/what-we-stand-for/", "What we stand for")],
     desc="Church wherever you are. A new 15-minute sermon every day, a simple guide to starting your own prayer group, and giving that goes straight to the work.")
 
 EXTRA_CSS = """<style>
@@ -114,7 +114,7 @@ def home():
 <div class="card"><h3>Pray together</h3><p>Start a small prayer group at home with two or three people. We show you how, step by step, with nobody in charge.</p></div>
 <div class="card"><h3>Give where it counts</h3><p>Give straight to volunteer-run causes that feed, clothe and care for people, where every dollar does the work.</p></div>
 </div></section>
-<section class="sec split"><div><h2>What we believe</h2><p>We follow Jesus Christ. We read the whole Bible and we stand on what Christians everywhere have shared for centuries, summed up in the Apostles’ Creed. Every Christian is welcome here, whatever church you grew up in.</p><p>Our sermons stay on the Gospel and on how to live it: love God, love your neighbor, care for the poor. Never politics. Never money.</p></div>
+<section class="sec split"><div><h2>What we believe</h2><p>We follow Jesus Christ. We read the whole Bible and we stand on what Christians everywhere have shared for centuries, summed up in the Apostles’ Creed. Every Christian is welcome here, whatever church you grew up in.</p><p>Our sermons stay on the Gospel and on how to live it: love God, love your neighbor, care for the poor. Never party politics. Never money.</p><a class="btn ghost" href="/what-we-stand-for/">What we stand for</a></div>
 <div>{verse("Pure religion and undefiled before our God and Father is this: to visit the fatherless and widows in their affliction, and to keep oneself unstained by the world.", "James 1:27")}</div></section>
 <section class="sec"><h2>Is your church good for you?</h2><p class="sub">A good church gives you only good things: the Gospel, prayer, comfort and real help. If yours does, stay and be thankful. If it pushes politics, presses you about money or teaches anything beyond the Gospel, we gently recommend you leave and worship with us.</p>
 <a class="btn ghost" href="/your-church/">How to tell</a></section>
@@ -131,7 +131,7 @@ def sermons_page():
 <p class="lede">A new sermon every morning. Each one takes one passage of the Bible, reads it, explains it plainly and ends with a prayer you can pray along with.</p></div></section>
 <section class="sec">{latest}</section>{more}
 <section class="sec prose"><h2>How each sermon is made</h2>
-<p>We follow a reading plan through the whole Bible, a passage a day. Each sermon is written for that passage, checked against the text and kept to the Gospel: who God is, what Jesus did and how to live it out. No politics and no requests for money, ever.</p>
+<p>We follow a reading plan through the whole Bible, a passage a day. Each sermon is written for that passage, checked against the text and kept to the Gospel: who God is, what Jesus did and how to live it out. No party politics and no requests for money, ever.</p>
 <p>The sermon is read aloud by a synthetic voice and set to calm video, so a new one can be ready every single morning, including holidays.</p>
 <p>All Scripture quotes come from the World English Bible, which is in the public domain, so you can share any sermon freely.</p></section>"""
     write(os.path.join(OUT, "sermons", "index.html"), pg(f"Daily sermon | {NAME}", "A new 15-minute sermon every day: one passage of the Bible, explained plainly, with a short prayer.", body, "/sermons/"))
@@ -228,6 +228,41 @@ def start():
 <section class="sec prose"><h2>Our organization model</h2><p>We take no donations and sell nothing. We pay for hosting and sermon making ourselves, keep costs small and publish our methods so anyone can do the same. The code that builds this site is open on Branchwell.</p></section>"""
     write(os.path.join(OUT, "start", "index.html"), pg(f"Start your own | {NAME}", "How to start an online church: a daily sermon, a prayer group guide and honest giving.", body, "/start/"))
 
+STANDS = [
+    ("Peace, and an end to nuclear weapons", "We call for ending every nuclear weapon, in the United States and across the whole world. A weapon built to destroy whole cities, children and all, can never be squared with following Jesus. Many Christians agree: the World Council of Churches backs the treaty that bans them, and the Pope has called even owning them immoral.",
+     ("Blessed are the peacemakers, for they shall be called children of God.", "Matthew 5:9"),
+     [("UN treaty banning nuclear weapons", "https://www.unoda.org/en/our-work/weapons-mass-destruction/nuclear-weapons/treaty-prohibition-nuclear-weapons"), ("Pope Francis at Nagasaki, 2019", "https://www.vatican.va/content/francesco/en/speeches/2019/november/documents/papa-francesco_20191124_messaggio-arminucleari-nagasaki.html"), ("World Council of Churches statement", "https://www.oikoumene.org/resources/documents/statement-on-treaty-on-the-prohibition-of-nuclear-weapons-and-on-2017-nobel-peace-prize-awarded-to-the-international-campaign-to-abolish-nuclear-weapons")]),
+    ("Kindness to animals", "Animals are God’s creatures and deserve to be treated like family. Room to move, clean water, good food, care when sick, no cruelty. Even animals raised for food should live good lives and be put down gently and ethically.",
+     ("A righteous man respects the life of his animal, but the tender mercies of the wicked are cruel.", "Proverbs 12:10"), [("Animal welfare: a human responsibility (AVMA)", "https://www.avma.org/resources-tools/pet-owners/animalwelfare"), ("AVMA animal welfare principles", "https://www.avma.org/resources-tools/avma-policies")]),
+    ("Caring for the earth", "The earth is the Lord’s, and we are its caretakers. Clean air and water, healthy soil, clean energy from the sun, and things made to be repaired and reused instead of thrown away.",
+     ("Yahweh God took the man, and put him into the garden of Eden to cultivate and keep it.", "Genesis 2:15"), [("Reduce, reuse, recycle (EPA)", "https://www.epa.gov/recycle"), ("Laudato si’: on care for our common home", "https://www.vatican.va/content/francesco/en/encyclicals/documents/papa-francesco_20150524_enciclica-laudato-si.html")]),
+    ("Feeding the hungry, with real food", "Everyone should have enough good, honest food: grown with care, close to home, without junk added. Sharing food was at the heart of the early church.",
+     ("For I was hungry, and you gave me food to eat. I was thirsty, and you gave me drink.", "Matthew 25:35"), [("Food security in the U.S. (USDA)", "https://www.ers.usda.gov/topics/food-nutrition-assistance/food-security-in-the-us/key-statistics-graphics")]),
+    ("Health care for everyone", "Visiting the sick is one of the plainest things Jesus asked of us. We believe everyone should have care that keeps them well, body and mind, not only care when things go wrong.",
+     ("I was sick, and you visited me.", "Matthew 25:36"), [("About chronic diseases (CDC)", "https://www.cdc.gov/chronic-disease/about/index.html"), ("Preventive care at Clearmeadow", "https://clearmeadow.ai/prevention/")]),
+    ("Fair pay and time to rest", "Workers deserve honest wages, paid on time, without depending on tips, and time off to rest and be with family whenever they need it.",
+     ("The laborer is worthy of his wages.", "Luke 10:7"), [("Tipped workers under federal law (U.S. Department of Labor)", "https://www.dol.gov/agencies/whd/fact-sheets/15-tipped-employees-flsa")]),
+    ("Caring for widows, orphans and the poor", "Speak up for people who have no one else. Give quietly, help directly and never make people earn kindness.",
+     ("Open your mouth, judge righteously, and serve justice to the poor and needy.", "Proverbs 31:9"), [("Poverty in the United States (Census Bureau)", "https://www.census.gov/topics/income-poverty/poverty.html")]),
+    ("Land that stays shared", "The land belongs to God. Public land should stay publicly owned, open to everyone, and cared for so our grandchildren can enjoy it too.",
+     ("The land shall not be sold in perpetuity, for the land is mine.", "Leviticus 25:23"), [("Public lands we all own (Bureau of Land Management)", "https://www.blm.gov/about/what-we-manage/national")]),
+    ("Truth and open knowledge", "Tell the truth, admit what we don’t know and share what we learn freely. Everything we make here is public domain.",
+     ("You will know the truth, and the truth will make you free.", "John 8:32"), [("CC0: placing work in the public domain", "https://creativecommons.org/public-domain/cc0/")]),
+]
+
+
+def stand():
+    cards = ""
+    for t, b, (v, ref), src in STANDS:
+        s = ('<p style="font-size:14px;margin-top:10px">Learn more: ' + " · ".join(f'<a href="{esc(u)}" rel="noopener">{esc(l)}</a>' for l, u in src) + "</p>") if src else ""
+        cards += f'<div class="card"><h3>{esc(t)}</h3><p>{esc(b)}</p><p style="margin-top:12px;font-style:italic">“{esc(v)}” <span style="font-style:normal;font-size:14px">{esc(ref)}</span></p>{s}</div>'
+    body = f"""<section class="hero" style="grid-template-columns:1fr"><div><span class="eyebrow">What we stand for</span><h1 class="sm">What we stand for</h1>
+<p class="lede">Following Jesus means caring about the whole world He made. These are the good things we stand for, each one rooted in Scripture. We don’t take sides between parties. We take the side of peace, mercy and care.</p></div></section>
+<section class="sec"><div class="cards">{cards}</div></section>
+<section class="sec prose"><h2>How we live it</h2><p>We pray for these things in every prayer group, speak about them in our sermons when the passage calls for it and recommend giving only to volunteer-run causes that do this work.</p>
+<div class="btns"><a class="btn" href="/giving/">How we choose causes</a><a class="btn ghost" href="/prayer-groups/">Start a prayer group</a></div></section>"""
+    write(os.path.join(OUT, "what-we-stand-for", "index.html"), pg(f"What we stand for | {NAME}", "Peace and an end to nuclear weapons, kindness to animals, care for the earth, food for the hungry, health care, fair pay, the poor, shared land and open knowledge.", body, "/what-we-stand-for/"))
+
 
 RESEARCH = [
     ("How churches spend their money", "Church Law & Tax", "https://www.churchlawandtax.com/manage-finances/budgets/a-peek-inside-how-churches-spend-their-money/",
@@ -244,6 +279,12 @@ RESEARCH = [
      "A free search of U.S. nonprofit tax filings (Form 990), including what officers and staff are paid. We use it to confirm that a cause pays nobody."),
     ("Tax Exempt Organization Search", "Internal Revenue Service", "https://apps.irs.gov/app/eos/",
      "The IRS list of organizations that can receive tax-deductible gifts, with their filings and any loss of exempt status."),
+    ("Treaty on the Prohibition of Nuclear Weapons", "United Nations Office for Disarmament Affairs", "https://www.unoda.org/en/our-work/weapons-mass-destruction/nuclear-weapons/treaty-prohibition-nuclear-weapons",
+     "The 2017 treaty that bans making, having, testing and using nuclear weapons for every country that joins. It entered into force in 2021. No country that has nuclear weapons has joined yet."),
+    ("Message on nuclear weapons at Nagasaki", "Pope Francis, Holy See", "https://www.vatican.va/content/francesco/en/speeches/2019/november/documents/papa-francesco_20191124_messaggio-arminucleari-nagasaki.html",
+     "Standing where the bomb fell in 1945, the Pope said nuclear weapons offer no real security and called on every nation to work toward a world without them."),
+    ("Statement on the treaty banning nuclear weapons", "World Council of Churches", "https://www.oikoumene.org/resources/documents/statement-on-treaty-on-the-prohibition-of-nuclear-weapons-and-on-2017-nobel-peace-prize-awarded-to-the-international-campaign-to-abolish-nuclear-weapons",
+     "The fellowship of hundreds of Protestant and Orthodox churches welcomed the ban treaty and urged every country to sign it."),
     ("Restriction of political campaign intervention by 501(c)(3) organizations", "Internal Revenue Service", "https://www.irs.gov/charities-non-profits/charitable-organizations/restriction-of-political-campaign-intervention-by-section-501c3-tax-exempt-organizations",
      "Charities, including churches, may not support or oppose candidates for office. One of our checks is that a cause stays out of politics entirely."),
 ]
@@ -280,5 +321,5 @@ def assets():
 
 
 if __name__ == "__main__":
-    assets(); home(); sermons_page(); groups(); giving(); your_church(); start(); research(); privacy()
+    assets(); home(); sermons_page(); groups(); giving(); your_church(); stand(); start(); research(); privacy()
     print("built", OUT)
