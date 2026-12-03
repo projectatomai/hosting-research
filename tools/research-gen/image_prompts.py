@@ -83,7 +83,7 @@ P = {
   'Close-up of ground recycled shoe foam granules beside a finished sole'],
  'commongrocer.ai': [
   'A bright neighborhood grocery aisle with fresh produce in simple wooden crates and plain unbranded packaging',
-  'A farmer handing a crate of tomatoes to a grocer at the back door of a small store',
+  'Grocery team members harvesting tomatoes in their own farm field',
   'Grocery team members stocking shelves and helping a shopper choose fruit',
   'Close-up of fresh bread loaves, eggs and greens on a market counter'],
  'rootwardgardens.ai': [

@@ -145,28 +145,28 @@ PLANS['everbuilt.ai'] = dict(
 PLANS['platewell.ai'] = dict(
     status='In planning. The first Platewell restaurant is not open yet.',
     about=['Platewell is a restaurant chain with three ways to eat: a sit-down dining room, a pickup-only drive-through and our own delivery. One kitchen in the middle of each restaurant cooks for all three, from scratch.', 'Guests order and pay ahead on our website, from their own phone. We take no cash and no cards at the restaurant. Our team works only inside the restaurant: nobody takes orders or payments outside, and the drive-through is pickup only.',
-           'Every cook, server, drive-through crew member and delivery driver works for Platewell. Nothing is outsourced and we never use delivery apps. All our food is made by Platewell or our partners, grown and raised by our partner farms and sourced locally.'],
-    how=[('Farms', 'Partner farms near each restaurant grow and raise our food, planned with our chefs before the season.'),
+           'Every cook, server, drive-through crew member and delivery driver works for Platewell. Nothing is outsourced and we never use delivery apps. All our food is made by Platewell, grown and raised on our own farms and sourced locally.'],
+    how=[('Farms', 'Our own farms near each restaurant grow and raise our food, planned with our chefs before the season.'),
          ('Kitchen', 'We bake, butcher, cook and make every sauce in our own all-electric kitchens.'),
          ('Dining room', 'Servers take orders on our open Order Pads and bring food on real plates; guests pay on their phone; no tipping.'),
          ('Drive-through', 'Pickup only: order and pay ahead on our website, drive up, and our team hands it out the window from inside.'),
          ('Delivery', 'Our own employee drivers in our own electric vehicles, only as far as food stays hot.'),
          ('Back to the farm', 'Scraps go back to our farms as compost; good surplus goes to food banks.')],
-    org=N('Platewell', N('Restaurants', N('Kitchen'), N('Dining room'), N('Pickup window'), N('Delivery drivers')), N('Website: ordering and payments'), N('Farm partners'), N('Menu and recipes'), N('Food safety'), N('Building and equipment')),
-    decided=['Every worker, including every driver, is a Platewell employee. Nothing outsourced.', 'No third-party delivery apps.', 'All food sourced locally from partner farms.', 'Cooked from scratch on electric kitchens; no deep fryers.', 'No tipping.', 'Staff work only inside the restaurant. Nobody takes orders outside.', 'Guests order and pay ahead on our website. No cash and no cards at the restaurant.', 'The drive-through is pickup only.', 'All plans and recipes public domain.'],
-    next=['Finish the menu in a test kitchen.', 'Sign the first partner farms.', 'Choose the first location.', 'Publish the full building and kitchen plans.', 'Test delivery zones and food temperatures.'])
+    org=N('Platewell', N('Restaurants', N('Kitchen'), N('Dining room'), N('Pickup window'), N('Delivery drivers')), N('Website: ordering and payments'), N('Our farms'), N('Menu and recipes'), N('Food safety'), N('Building and equipment')),
+    decided=['Every worker, including every driver, is a Platewell employee. Nothing outsourced.', 'No third-party delivery apps.', 'All food grown on our own farms, sourced locally.', 'Cooked from scratch on electric kitchens; no deep fryers.', 'No tipping.', 'Staff work only inside the restaurant. Nobody takes orders outside.', 'Guests order and pay ahead on our website. No cash and no cards at the restaurant.', 'The drive-through is pickup only.', 'All plans and recipes public domain.'],
+    next=['Finish the menu in a test kitchen.', 'Start our first farms.', 'Choose the first location.', 'Publish the full building and kitchen plans.', 'Test delivery zones and food temperatures.'])
 
 PLANS['freeshift.ai'] = dict(
-    status='Starting in Gig Harbor, Washington, near Seattle. We are setting up and will open shifts as our partner companies open.',
-    about=['Freeshift is a staffing and consulting company. We hire each person once, and they can then work at any of our partner companies, in any city where we operate, whenever they want.',
+    status='Starting in Gig Harbor, Washington, near Seattle. We are setting up and will open shifts as the companies we staff open.',
+    about=['Freeshift is a staffing and consulting company. We hire each person once, and they can then work at any of the companies we staff, in any city where we operate, whenever they want.',
            'Every team member is an hourly employee: part-time, up to 39 hours a week across every company combined, paid at least minimum wage, plus a Bitcoin bonus every day. Pay, shifts and ratings run on Paywell. Health care, eye care and the gym come through our holistic clinics.'],
     how=[('Join once', 'Sign up online: tax forms, a live video ID check and E-Verify, approved in minutes.'),
-         ('Pick shifts', 'Every open shift at every partner company shows up; tap to take one.'),
+         ('Pick shifts', 'Every open shift at every company we staff shows up; tap to take one.'),
          ('Work anywhere', 'Move cities or switch companies from your phone; your ratings and tier come with you.'),
          ('Get paid', 'Hourly wage every week, Bitcoin bonus every day, all through Paywell.'),
-         ('Companies pay us', 'Each partner company pays an hourly rate for the hours worked there, covering wages, taxes, insurance and bonuses.'),
-         ('Register everywhere', 'We register as the employer in each state and use local partners in other countries.')],
-    org=N('Freeshift', N('Team members', N('Explorer'), N('Builder'), N('Guide')), N('Partner companies'), N('Shift board on Paywell'), N('Payroll and taxes'), N('Workers\' compensation'), N('State and country registrations'), N('Consulting')),
+         ('Companies pay us', 'Each company we staff pays an hourly rate for the hours worked there, covering wages, taxes, insurance and bonuses.'),
+         ('Register everywhere', 'We register as the employer in each state and in each country we work in.')],
+    org=N('Freeshift', N('Team members', N('Explorer'), N('Builder'), N('Guide')), N('Companies we staff'), N('Shift board on Paywell'), N('Payroll and taxes'), N('Workers\' compensation'), N('State and country registrations'), N('Consulting')),
     decided=['One employer for everyone; nobody is a contractor.', 'Part-time only, up to 39 hours a week across all companies.', 'Start and stop anytime, move anywhere, switch companies freely.', 'Hourly pay plus a Bitcoin bonus every day. No tipping.', 'Headquarters in Gig Harbor, Washington.', 'BioLock sign-in only.'],
     next=['Form the company in Washington.', 'Choose a multi-state payroll provider and enroll in E-Verify.', 'Buy workers\' compensation coverage.', 'Register in Texas and Florida.', 'Open the shift board on Paywell.'])
 
@@ -182,7 +182,7 @@ PLANS['stridewell.ai'] = dict(
          ('Service', 'Parts are swapped and sockets adjusted for life.')],
     org=N('Stridewell', N('Prosthetic legs', N('Sockets'), N('Knees'), N('Ankles and feet')), N('Robotic legs'), N('Clinical team', N('Prosthetists'), N('Physical therapists')), N('Testing and quality'), N('Field workshops')),
     decided=['Legs, not wheelchairs.', 'Standard connectors so our parts work with any maker.', 'Every powered joint fails safe without power.', 'All designs public domain.'],
-    next=['Bench rigs for the socket and knee.', 'Structural tests to ISO 10328.', 'A first clinical partner for supervised trials.', 'A crutch-assisted robotic-legs prototype.'])
+    next=['Bench rigs for the socket and knee.', 'Structural tests to ISO 10328.', 'Supervised trials run by our own clinicians.', 'A crutch-assisted robotic-legs prototype.'])
 
 PLANS['clothworks.ai'] = dict(
     status='Products are concepts in development. Nothing is for sale yet.',
@@ -223,15 +223,15 @@ PLANS['sidestreetmakers.com'] = dict(
 
 PLANS['commongrocer.ai'] = dict(
     status='Getting ready to open. Our first store is planned for the Seattle area, starting in Gig Harbor, Washington.',
-    about=['Common Grocer is a grocery store that sells only its own products, sourced directly from local farmers: produce, meats, dairy, bakery and pantry goods. High-quality food with no middle steps.',
-           'We buy straight from farms around Gig Harbor, the Key Peninsula, Pierce County and Kitsap County, so food is fresher and more of what you spend goes to the people who grow it.'],
-    how=[('Partner', 'We work directly with local farmers and set clear quality standards.'),
-         ('Source', 'Food comes straight from the farm to our store.'),
+    about=['Common Grocer is a grocery store that sells only its own products, grown and made on our own farms: produce, meats, dairy, bakery and pantry goods. High-quality food with no middle steps.',
+           'We are looking to buy farmland around Gig Harbor, the Key Peninsula, Pierce County and Kitsap County. Our own team farms it, so food is fresher and the people who grow it are on our team. Every animal on our farms is treated like family, even the ones we raise for food: ethically raised and ethically put down.'],
+    how=[('Farm', 'We farm our own land and set clear quality standards.'),
+         ('Harvest', 'Food goes straight from our fields to our store.'),
          ('Label', 'Everything we sell carries our own label.'),
          ('Stock', 'Small, fresh deliveries keep waste low.')],
-    org=N('Common Grocer', N('Store circle', N('Produce'), N('Meat and dairy'), N('Bakery'), N('Pantry'), N('Front of store')), N('Farmer partnerships'), N('Quality and food safety')),
-    decided=['Only our own products, never other brands.', 'Direct from local farmers.', 'First store in Gig Harbor, Washington.'],
-    next=['Sign our first farmer partners.', 'Choose the store site.'])
+    org=N('Common Grocer', N('Store circle', N('Produce'), N('Meat and dairy'), N('Bakery'), N('Pantry'), N('Front of store')), N('Our farms'), N('Quality and food safety')),
+    decided=['Only our own products, never other brands.', 'Grown on our own farms.', 'Every animal is treated like family, ethically raised and ethically put down.', 'First store in Gig Harbor, Washington.'],
+    next=['Buy our first farmland.', 'Choose the store site.'])
 
 PLANS['rootwardgardens.ai'] = dict(
     status='Getting ready to open. Our first garden center is planned for Bradenton, Florida. We are not open or booking work yet.',
@@ -310,7 +310,7 @@ PLANS['paywell.company'] = dict(
     ["Team app (web)", [["Pay and daily bonus", []], ["Daily check-in", []], ["Customer rating links", []], ["Take payment", []], ["Wallet (BioLock-locked)", []], ["Team chat", []]]],
     ["Each company's team", [["Guides (2 shares)", []], ["Builders (1½ shares)", []], ["Explorers (1 share)", []]]],
     ["Fairness reviewers (disputes, outside the team)", []],
-    ["Licensed partners", [["Payroll provider", []], ["Bitcoin conversion provider", []]]],
+    ["Licensed services", [["Payroll provider", []], ["Bitcoin conversion provider", []]]],
   ]],
   decided=[
     "No tipping, ever. No tip screens, no tip jars.",
@@ -325,7 +325,7 @@ PLANS['paywell.company'] = dict(
     "All code, designs and the model are public domain.",
   ],
   next=[
-    "Licensed payroll and Bitcoin conversion partners, and state money rules, before any real money moves.",
+    "Licensed payroll and Bitcoin conversion, and state money rules, before any real money moves.",
     "First real teams at our own brands' locations.",
     "Disputes screen and fairness reviewer tools in the app.",
   ],
@@ -585,22 +585,22 @@ EARN = {
     'moontrace.ai': 'The Communicator is still in design. We will publish how it is made and sold here once that is decided.',
     'brightiris.ai': 'Bright Iris sells nothing and runs no ads. Everything it makes is free and belongs to everyone.',
     'chewandrinse.com': 'Chew & Rinse sells nothing and runs no ads. It is a free public guide.',
-    'clearmeadow.ai': 'Care is free to patients. The clinics are planned to be funded by partners and community support, with prevention keeping long-term costs low. The exact funding plan is still being decided, and we will publish it here when it is.',
+    'clearmeadow.ai': 'Care is free to patients. The clinics are planned to be funded by community support, with prevention keeping long-term costs low. The exact funding plan is still being decided, and we will publish it here when it is.',
     'kindpaw.ai': 'KindPaw will sell its own products directly, and sell spare parts so products last instead of being replaced.',
     'petgrove.ai': 'Families pay for daycare, grooming and overnight stays. Team members earn steady pay plus daily performance bonuses, paid out automatically from customer and teammate ratings, with no tipping.',
     'swapwell.ai': 'Homeowners, pool builders and technicians buy our products and spare modules, and we rebuild returned modules. Because parts last and come back, each product keeps earning through service instead of being replaced.',
     'homegrove.ai': 'Homeowners pay for each job and for ongoing maintenance plans. Because every trade is in-house, one company earns from the whole home instead of many contractors each taking a cut.',
     'pureloo.ai': 'Pureloo plans to earn from each bidet it sells, and from replacement parts and battery packs over the life of the product. Every part is sold on its own, and worn packs come back to be rebuilt or recycled.',
     'everbuilt.ai': 'Families buy an Everbuilt home the way they would any house. Because we make every part ourselves in one factory, with no middle layers and almost no waste, more of what they pay goes into the house. Parts and modules can be swapped or remade later, so a home keeps its value for a very long time.',
-    'platewell.ai': 'Guests pay on our website, from their own phone, for meals in the dining room, drive-through pickups and delivery. No cash or cards change hands at the restaurant. Because one kitchen cooks for all three, and we buy directly from partner farms instead of through layers of distributors and apps, more of what guests pay goes to the food and to the people who make it.',
-    'freeshift.ai': 'Each partner company pays Freeshift an hourly rate for the hours our team works there. That rate covers wages, payroll taxes, workers\' compensation, the daily bonuses and health care, with a small margin to run the company. Team members never pay anything to join.',
+    'platewell.ai': 'Guests pay on our website, from their own phone, for meals in the dining room, drive-through pickups and delivery. No cash or cards change hands at the restaurant. Because one kitchen cooks for all three, and we grow our own food instead of buying through layers of distributors and apps, more of what guests pay goes to the food and to the people who make it.',
+    'freeshift.ai': 'Each company we staff pays Freeshift an hourly rate for the hours our team works there. That rate covers wages, payroll taxes, workers\' compensation, the daily bonuses and health care, with a small margin to run the company. Team members never pay anything to join.',
     'roofwell.ai': 'Homeowners pay for each new roof, repair or install. Roofs bring repeat work for the life of the home: storm-season checks, repairs and, later, solar and batteries.',
     'stormwell.ai': 'Homeowners pay for each shutter, window, door or garage door job. Protected openings bring repeat work: storm-season checks, shutter service and more openings over time.',
     'stridewell.ai': 'Stridewell plans to earn from each leg it builds and fits, and from service and parts over the life of the leg. Public and private health plans usually pay for prosthetic legs when a clinician shows they are needed.',
     'clothworks.ai': 'Clothworks sells its own clothes directly. Take-back returns become yarn for new clothes, which lowers what new material costs over time.',
     'laceless.ai': 'Laceless sells its own shoes directly. Returned shoes are ground into material for new soles and foam.',
     'sidestreetmakers.com': 'Side Street Makers sells its furniture directly and sells replacement boards, bolts and cushions so each piece lasts a lifetime.',
-    'commongrocer.ai': 'Common Grocer earns the difference between what it pays farmers and what shoppers pay at the register. Selling only its own label and buying direct removes the middle steps, so quality stays high while prices stay low.',
+    'commongrocer.ai': 'Common Grocer earns the difference between what it costs to grow and make our food and what shoppers pay at the register. Growing our own food and selling only our own label removes the middle steps, so quality stays high while prices stay low.',
     'rootwardgardens.ai': 'Customers buy plants, trees, soil, mulch and pots at the garden center, and pay for garden designs, planting and building work, delivery, seasonal care plans, and pest and rodent care. Every job gets a written quote first. Because one team does all of it, a plant that struggles is our problem to fix, which is every reason to choose well and plant well.',
     'groundroom.ai': 'Groundroom is free while it is a design project. How it will sustain itself is still being decided.',
     'evenharbor.ai': 'Like any community bank, Evenharbor will earn mainly from the difference between the interest it earns on loans to neighbors and local shops and the interest it pays on deposits, plus ordinary account services. Starting capital comes from investors who buy shares, and new banks usually take a few years to break even.',
@@ -612,7 +612,7 @@ EARN = {
     'carryspan.ai': 'Customers pay for each shipment. In the start-up phase we contract space from an established cargo operator and earn the difference between that contract and what customers pay for door-to-door service.',
     'commonwakemarine.org': 'Commonwake Marine is in design and earns nothing yet. Electric boats and underwater robots are planned to be sold or chartered first; the cruise ship is the long-term project.',
     'tradenook.ai': 'Trades between neighbors are free. Items left at a nook on consignment are split between the person who brought them and the nook: 50-50 to start, rising to 55% and then 60% for the seller as their trust tier grows. The nook share keeps the nooks open.',
-    'fieldofwhy.ai': 'Learning is free for every learner. The centers are planned to be funded by partners and community support. The exact plan is still being decided.',
+    'fieldofwhy.ai': 'Learning is free for every learner. The centers are planned to be funded by community support. The exact plan is still being decided.',
 }
 DEFAULT_EARN = 'It is free, with no ads and no selling of anyone\'s data. It belongs to everyone, and anyone can help build it.'
 
@@ -666,4 +666,4 @@ PLANS['stormwell.ai'] = dict(
          ('Care', 'Storm-season checks and shutter service for the life of the home.')],
     org=N('Stormwell', N('Install crews'), N('Survey and estimates'), N('Service and storm response'), N('Trucks, tools and materials')),
     decided=['Protect every opening, including the garage door.', 'Only impact-tested products with Florida Product Approval.', 'Install exactly as the product was tested.', 'Fall protection and two-person lifts on every job.', 'Based in Bradenton, Florida.', 'All methods public domain.'],
-    next=['Form the company in Florida.', 'Bring a Florida-licensed contractor onto the team as qualifier.', 'Insurance and workers\' compensation.', 'Choose approved shutter, window and door suppliers.', 'First homes in Bradenton.'])
+    next=['Form the company in Florida.', 'Bring a Florida-licensed contractor onto the team as qualifier.', 'Insurance and workers\' compensation.', 'Finish our own shutter, window and door designs.', 'First homes in Bradenton.'])

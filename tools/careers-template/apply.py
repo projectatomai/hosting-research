@@ -81,9 +81,9 @@ def careers_main(name, roles, has_fair_pay, domain=""):
              ("commongrocer.ai", "Common Grocer", "Free groceries", "All your groceries are free."),
              ("platewell.ai", "Platewell", "Free meal delivery", "Real food delivered to you, free and unlimited."),
              ("paywell.company", "Paywell", "Pay and ratings", "Your hourly pay, your daily bonus and every rating, in one place you can see."),
-             ("freeshift.ai", "Freeshift", "Work anywhere we work", "Hired once, you can pick up shifts with our partner teams in any city we serve.")]
+             ("freeshift.ai", "Freeshift", "Work anywhere we work", "Hired once, you can pick up shifts on any of our teams in any city we serve.")]
     cards = "".join(f'<div><h3>{t}</h3><p>{d}</p><p class="ct-small"><a href="{"/" if dm == domain else "https://" + dm + "/"}">{nm}</a></p></div>' for dm, nm, t, d in PERKS)
-    perks = f'<section><h2>Taken care of</h2><p>Everyone on our team gets these, free, from the people we work with.</p><div class="ct-cards ct-perks">{cards}</div></section>'
+    perks = f'<section><h2>Taken care of</h2><p>Everyone on our team gets these, free.</p><div class="ct-cards ct-perks">{cards}</div></section>'
     return f"""{CSS}
 <section><span class="ct-eyebrow">Careers</span><h1>Join our team</h1>
 <p class="ct-lede">We're looking for people to join our team at {n}. No résumé needed. Tell us your name, your email and what you'd like to do, and we'll get back to you.</p>

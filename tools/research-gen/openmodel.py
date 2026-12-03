@@ -31,14 +31,14 @@ add('sidestreetmakers.com', ['Recycled-plastic lumber and stainless hardware.', 
     [('Find a lumber supplier', 'Buy solid recycled-plastic boards in standard sizes.'), ('Set up a small shop', 'A saw, drills and a clean bench are enough to start.'), ('Build from our drawings', 'Every board size and bolt is in the designs.'), ('Sell direct', 'Sell to neighbors and keep spare parts on hand.')])
 add('tradenook.ai', ['A neighborhood drop-off room with shelves and a photo corner.', 'Packing supplies and shipping.', 'Part-time pay and bonuses.', 'Web hosting for the trading site.'],
     [('Find a small room', 'A storefront or a spare room works.'), ('Take in goods on consignment', 'Neighbors bring things in; the split is 50-50 when they trade.'), ('List with a photo', 'Snap it, let the site write the listing, take the first fair offer.'), ('Hand off or ship', 'Meet face to face or pack and ship.')])
-add('clothworks.ai', ['Recycled polyester yarn and fabric.', 'Cut-and-sew work at partner mills.', 'Take-back shipping and recycling.', 'Part-time pay and bonuses.'],
+add('clothworks.ai', ['Recycled polyester yarn and fabric.', 'Cut-and-sew work in our own shop.', 'Take-back shipping and recycling.', 'Part-time pay and bonuses.'],
     [('Choose one fabric', 'Start with one recyclable fabric for everything.'), ('Make a few basics', 'Tees and long sleeves in a few colors.'), ('Take clothes back', 'Collect worn pieces and send them to be made into yarn again.'), ('Sell direct', 'No middle steps.')])
 add('laceless.ai', ['TPU and recycled foam.', 'Molds for soles and uppers.', 'Wear testing.', 'Take-back and grinding.', 'Part-time pay and bonuses.'],
     [('Pick one material', 'One recyclable plastic for the whole shoe.'), ('Make molds', 'Start with one walking shoe.'), ('Test on real feet', 'Walk, run and hike in them for months.'), ('Take shoes back', 'Grind returns into new soles.')])
 add('kindpaw.ai', ['Materials and molds.', 'Testing with real pets.', 'Spare parts stock.', 'Part-time pay and bonuses.'],
     [('Start with one problem', 'Clean water or a calm meal, for example.'), ('Design for cleaning and repair', 'Every part comes apart and can be replaced.'), ('Test with pets', 'Watch how animals really use it.'), ('Sell parts too', 'So nothing gets thrown away.')])
-add('commongrocer.ai', ['Store rent and utilities.', 'Food bought direct from farms.', 'Shelving, coolers and registers.', 'Part-time pay and bonuses.', 'Food safety checks.'],
-    [('Find farms near you', 'Buy direct, with fair standing orders.'), ('Rent a small store', 'One neighborhood, walkable.'), ('Sell one label', 'Your own plain label, no brand markups.'), ('Get your food permits', 'Local health rules come first.')])
+add('commongrocer.ai', ['Store rent and utilities.', 'Farmland, seed and animals.', 'Shelving, coolers and registers.', 'Part-time pay and bonuses.', 'Food safety checks.'],
+    [('Get farmland', 'Buy land near your store and farm it yourself.'), ('Rent a small store', 'One neighborhood, walkable.'), ('Sell one label', 'Your own plain label, no brand markups.'), ('Get your food permits', 'Local health rules come first.')])
 add('rootwardgardens.ai', ['Garden center lot and greenhouse.', 'Plants and trees from growers.', 'Trucks and tools.', 'Part-time pay and bonuses.', 'Licenses for pest control and landscaping.'],
     [('Grow or buy local plants', 'Pick plants suited to your climate.'), ('Open a small garden center', 'Plants, advice and delivery.'), ('Add design and care', 'Plan yards and keep them healthy through the seasons.'), ('Get licensed', 'Follow local rules for pest control and digging.')])
 add('evenharbor.ai', ['Starting capital from local investors.', 'A small neighborhood office.', 'Banking systems and security.', 'Audits and examinations.', 'Part-time pay and bonuses.'],
@@ -60,10 +60,10 @@ add('carryspan.ai', ['Moving trucks, dollies, pads and packing supplies.', 'Cont
 add('commonwakemarine.org', ['Design and engineering time.', 'Prototype boats and underwater robots.', 'Testing and certification.', 'Part-time pay and bonuses.'],
     [('Start small', 'Quiet electric boats and inspection robots first.'), ('Test in the water', 'Safety and certification before anything carries people.'), ('Publish the designs', 'So others can build and improve them.'), ('Work toward the big ship', 'Only with the right approvals.')])
 add('clearmeadow.ai', ['Clinic space and equipment.', 'Clinician and staff pay.', 'Medicines and supplies.', 'Licensing and malpractice coverage.'],
-    [('Find a small space', 'A storefront clinic in a neighborhood that needs one.'), ('Hire licensed clinicians', 'Prevention first: time with each patient.'), ('Get licensed', 'Follow your state health rules.'), ('Keep care free to patients', 'Fund it through partners and the teams it cares for.')],
+    [('Find a small space', 'A storefront clinic in a neighborhood that needs one.'), ('Hire licensed clinicians', 'Prevention first: time with each patient.'), ('Get licensed', 'Follow your state health rules.'), ('Keep care free to patients', 'Fund it through the teams it cares for.')],
     ['freeshift', 'paywell'])
 add('freeshift.ai', ['Recruiting and onboarding.', 'Payroll and insurance.', 'Scheduling software.', 'Training.'],
-    [('Hire once', 'Bring people on a single time, then place them anywhere.'), ('Partner with local teams', 'Shops and crews that need flexible help.'), ('Let people pick shifts', 'Part-time, any city you serve.'), ('Pay well', 'Guaranteed wage plus daily bonuses.')],
+    [('Hire once', 'Bring people on a single time, then place them anywhere.'), ('Staff your own teams', 'Shops and crews that need flexible help.'), ('Let people pick shifts', 'Part-time, any city you serve.'), ('Pay well', 'Guaranteed wage plus daily bonuses.')],
     ['paywell', 'clearmeadow'])
 add('petgrove.ai', ['A building with play rooms, suites and a yard.', 'Cleaning and safety gear.', 'Cameras for families.', 'Part-time pay and bonuses.', 'Licenses and insurance.'],
     [('Find a building', 'Room to play inside and a safe yard.'), ('Start with daycare', 'Then add grooming and overnight stays.'), ('Put cameras on', 'Families can watch any time.'), ('Get licensed', 'Follow local animal care rules.')])
@@ -73,8 +73,8 @@ add('pureloo.ai', ['Toilets and parts.', 'Installer training.', 'Service visits.
     [('Pick a reliable design', 'Easy to clean and repair.'), ('Train installers', 'Water and power done safely.'), ('Install and service', 'Visits over the life of each toilet.'), ('Stock parts', 'So repairs are quick.')])
 add('everbuilt.ai', ['A factory and tooling.', 'Recycled synthetic materials.', 'Testing and code approval.', 'Transport and site crews.', 'Part-time pay and bonuses.'],
     [('Start with one home design', 'Every part pre-cut and pre-assembled.'), ('Build a small factory', 'Panels, framing and systems made indoors.'), ('Get it approved', 'Test against local building codes first.'), ('Assemble on site', 'Nothing is cut on site.')])
-add('platewell.ai', ['Restaurant space and kitchen.', 'Food from partner farms.', 'Delivery vehicles.', 'Part-time pay and bonuses.', 'Food permits.'],
-    [('Find farms near you', 'Cook from scratch with what they grow.'), ('Open one restaurant', 'Dining room, pickup drive-through and delivery.'), ('Order ahead online', 'No cash, no waiting.'), ('Do everything in-house', 'Your own cooks and drivers.')])
+add('platewell.ai', ['Restaurant space and kitchen.', 'Our own farms.', 'Delivery vehicles.', 'Part-time pay and bonuses.', 'Food permits.'],
+    [('Get farmland', 'Cook from scratch with what they grow.'), ('Open one restaurant', 'Dining room, pickup drive-through and delivery.'), ('Order ahead online', 'No cash, no waiting.'), ('Do everything in-house', 'Your own cooks and drivers.')])
 add('swapwell.ai', ['Parts and prototypes.', 'Testing and certification.', 'Repair parts stock.', 'Part-time pay and bonuses.'],
     [('Start with one product', 'The lock or the pool system.'), ('Design for repair', 'Every module swaps out.'), ('Test and certify', 'Safety marks before sale.'), ('Publish the specs', 'Anyone can build or fix them.')],
     STAFFED + ['biolock'])

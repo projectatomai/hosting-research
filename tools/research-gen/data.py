@@ -251,7 +251,7 @@ SITES['clothworks.ai'] = dict(
   ])
 
 SITES['commongrocer.ai'] = dict(
-  intro="We are opening a grocery store that sells only our own products, grown and made with local farmers. Here is the public research on local food and food waste.",
+  intro="We are opening a grocery store that sells only our own products, grown and made on our own farms. Here is the public research on local food and food waste.",
   items=[
     ("Local foods", "USDA Economic Research Service", "", "https://www.ers.usda.gov/topics/food-markets-prices/local-foods",
      "The USDA tracks how farms sell food locally, through farmers markets, stores, restaurants and schools, and how those sales have grown."),
@@ -461,7 +461,7 @@ SITES['paywell.company'] = dict(
     ("Money services business definition", "FinCEN, U.S. Treasury", "", "https://www.fincen.gov/money-services-business-definition",
      "Who must register as a money services business. Converting dollars and Bitcoin is done only through licensed providers, never by Paywell itself."),
     ("Money Transmission Modernization Act", "Conference of State Bank Supervisors", "", "https://www.csbs.org/csbs-money-transmission-modernization-act-mtma",
-     "The model law many states use for licensing money transmitters, including virtual currency. It is why real money waits until licensed partners and state rules are in place."),
+     "The model law many states use for licensing money transmitters, including virtual currency. It is why real money waits until licenses and state rules are in place."),
     ("FTC announces final rule banning fake reviews and testimonials", "Federal Trade Commission", "2024", "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials",
      "The federal rule bans fake reviews, buying reviews and suppressing negative ones. Paywell ratings are never bought, never edited, and low ratings are checked, not hidden."),
     ("Web Authentication Level 3", "W3C", "", "https://www.w3.org/TR/webauthn-3/",
@@ -649,7 +649,7 @@ SITES['freeshift.ai'] = dict(
     ("Employer shared responsibility provisions", "Internal Revenue Service", "", "https://www.irs.gov/affordable-care-act/employers/employer-shared-responsibility-provisions",
      "Employers with 50 or more full-time-equivalent employees must offer health coverage to people averaging 30 or more hours a week, or may owe a payment. We track this rule as we grow."),
     ("Business and occupation (B&O) tax", "Washington State Department of Revenue", "", "https://dor.wa.gov/taxes-rates/business-occupation-tax",
-     "Washington has no personal income tax, but businesses pay a B&O tax on their gross receipts, not their profit. As a Washington company, what partner companies pay us is taxed this way, so we plan for it in every hourly rate."),
+     "Washington has no personal income tax, but businesses pay a B&O tax on their gross receipts, not their profit. As a Washington company, what the companies we staff pay us is taxed this way, so we plan for it in every hourly rate."),
     ("Paid Family and Medical Leave", "Washington State Employment Security Department", "", "https://paidleave.wa.gov/",
      "Washington workers can take paid leave for a new child, their own serious illness or a family member's, funded by premiums shared by workers and employers. Every Freeshift team member in Washington is covered."),
     ("Workers' compensation insurance", "Washington State Department of Labor & Industries", "", "https://lni.wa.gov/insurance/",
@@ -704,7 +704,7 @@ SITES['everbuilt.ai'] = dict(
      "A large factory builder that tried to own every step shut down in 2021. We do the same thing on purpose, so we grow slowly and keep one product line."),
   ])
 SITES['platewell.ai'] = dict(
-  intro="We are building a restaurant chain with a dining room, a pickup-only drive-through and our own delivery, cooked from scratch with food sourced locally from our partner farms. Here is the public research on food and health, food safety, restaurant and drive-through operations, delivery and local farms behind our plans. Guests order and pay ahead on our website, there is no cash at the restaurant, and our team works only inside. This is not medical advice.",
+  intro="We are building a restaurant chain with a dining room, a pickup-only drive-through and our own delivery, cooked from scratch with food grown on our own farms. Here is the public research on food and health, food safety, restaurant and drive-through operations, delivery and local farms behind our plans. Guests order and pay ahead on our website, there is no cash at the restaurant, and our team works only inside. This is not medical advice.",
   items=[
     ("Ultra-processed diets cause excess calorie intake and weight gain", "Hall et al., Cell Metabolism (NIH news release)", "2019", "https://www.nih.gov/news-events/news-releases/nih-study-finds-heavily-processed-foods-cause-overeating-weight-gain",
      "In a tightly controlled NIH study, 20 adults ate about 500 more calories a day and gained weight on an ultra-processed diet compared with a whole-food diet matched for sugar, fat, salt and fiber. It is a small study, but the clearest evidence yet that processing itself changes how much people eat. It is why we cook from whole foods."),

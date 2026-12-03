@@ -30,12 +30,12 @@ S = dict(domain="platewell.ai", name="Platewell", icon=ICON,
     c=dict(bg="#fbf8f1", fg="#1d2018", mut="#5d6355", card="#ffffff", line="#e7e2d4", a="#2e6b3f", aT="#ffffff", soft="#eff0e2",
            dbg="#11140f", dfg="#eef0e8", dmut="#a9b0a0", dcard="#191d16", dline="#2a3025", da="#8fd19e", daT="#11140f", dsoft="#20261c"),
     nav=[("/menu/", "Menu"), ("/restaurant/", "Dining room"), ("/drive-through/", "Drive-through"), ("/delivery/", "Delivery"), ("/farms/", "Farms"), ("/designs/", "Open designs")],
-    desc="Platewell is a restaurant chain with sit-down dining, a pickup-only drive-through and our own delivery. Order and pay ahead on our website. Real food cooked from scratch, sourced locally from our partner farms, made and delivered by our own team. Nothing is outsourced.",
-    careers="We're building a team of cooks, bakers, servers, hosts, drive-through crew, delivery drivers, dishwashers, farm partners, food safety specialists and more. Every one of them works for Platewell. Tell us what you do and how we can reach you.",
-    llms="Platewell is a restaurant chain in planning, with three ways to eat: a sit-down dining room, a pickup-only drive-through and its own delivery. Guests order and pay ahead on the Platewell website from their phone; there is no cash and no card payment at the restaurant, and our team works only inside the restaurant. Every cook, server, drive-through crew member and delivery driver is a Platewell employee; nothing is outsourced and we do not use third-party delivery apps. All food is made by Platewell or our partners and grown by our partner farms, sourced locally. Nothing is imported. Cooked from scratch on electric induction kitchens, with no tipping. The first restaurant is not open yet. Designs, recipes, plans and research are public domain (CC0).")
+    desc="Platewell is a restaurant chain with sit-down dining, a pickup-only drive-through and our own delivery. Order and pay ahead on our website. Real food cooked from scratch, grown on our own farms, made and delivered by our own team. Nothing is outsourced.",
+    careers="We're building a team of cooks, bakers, servers, hosts, drive-through crew, delivery drivers, dishwashers, food safety specialists and more. Every one of them works for Platewell. Tell us what you do and how we can reach you.",
+    llms="Platewell is a restaurant chain in planning, with three ways to eat: a sit-down dining room, a pickup-only drive-through and its own delivery. Guests order and pay ahead on the Platewell website from their phone; there is no cash and no card payment at the restaurant, and our team works only inside the restaurant. Every cook, server, drive-through crew member and delivery driver is a Platewell employee; nothing is outsourced and we do not use third-party delivery apps. All food is made by Platewell and grown on our own farms, sourced locally. Nothing is imported. Cooked from scratch on electric induction kitchens, with no tipping. The first restaurant is not open yet. Designs, recipes, plans and research are public domain (CC0).")
 
-PRE = '<p class="notice"><b>Coming soon.</b> Platewell is in planning. Our first restaurant is not open yet. We are writing the menu, designing the restaurant and drive-through, signing up partner farms and publishing everything as we go.</p>'
-OWN = '<p class="notice"><b>All Platewell, all the way.</b> Every cook, server, drive-through crew member and delivery driver works for Platewell. We do not outsource anything, and we do not use delivery apps. All our food is made by Platewell or our partners, grown by our partner farms and sourced locally. Nothing is imported, and nothing is made or grown overseas.</p>'
+PRE = '<p class="notice"><b>Coming soon.</b> Platewell is in planning. Our first restaurant is not open yet. We are writing the menu, designing the restaurant and drive-through, starting our own farms and publishing everything as we go.</p>'
+OWN = '<p class="notice"><b>All Platewell, all the way.</b> Every cook, server, drive-through crew member and delivery driver works for Platewell. We do not outsource anything, and we do not use delivery apps. All our food is made by Platewell and grown on our own farms, sourced locally. Nothing is imported, and nothing is made or grown overseas.</p>'
 
 EXTRA_CSS = """<style>
 .dz{border-top:1px solid var(--line);padding:56px 0}.dz:first-of-type{border-top:0}
@@ -111,7 +111,7 @@ SRC_QUITS = ("BLS: quits in accommodation and food services, 2026", "https://www
 # ---------------------------------------------------------------- home
 FEATS = [
     ("Cooked from scratch", "Stocks, sauces, dressings, breads and desserts are made in our own kitchens every day. If a dish needs it, we make it."),
-    ("Sourced locally", "Our vegetables, fruit, grains, eggs, dairy and meat are grown and raised by our partner farms, sourced locally. Nothing is imported and nothing comes from far away."),
+    ("Sourced locally", "Our vegetables, fruit, grains, eggs, dairy and meat are grown and raised on our own farms, sourced locally. Nothing is imported and nothing comes from far away."),
     ("Our own team, every step", "The cook who makes your food, the server who brings it, the crew at the window and the driver at your door all work for Platewell. Nothing is outsourced."),
     ("No delivery apps", "We deliver our own food in our own vehicles with our own drivers. We never hand your meal to an app or a stranger."),
     ("Pay ahead, on your phone", "Order and pay on our website. We take no cash and no cards at the restaurant, so nobody handles money at the window or the table."),
@@ -139,7 +139,7 @@ def home():
 {src(SRC_UPF, SRC_PLATE, SRC_SALT)}<a class="btn" href="/menu/">See the menu</a></div></section>
 <section class="sec"><h2>Why Platewell</h2><p class="sub">We want a restaurant where the food is good for you, the people who make it are treated well, and nobody in the chain is a stranger.</p>
 <div class="cards">{fc}</div></section>
-<section class="sec split flip"><div>{img("farm", "A farmer and a Platewell chef walking a row of greens on a small local farm in the morning")}</div><div><h2>Grown by our partner farms</h2><p>Every Platewell restaurant is matched with partner farms close by. We plan menus around what they grow, commit to buying ahead of the season, and share our plans with them openly.</p><p>All our food is made by Platewell or our partners, and it is all sourced locally. We do not import anything.</p><a class="btn ghost" href="/farms/">Meet the farms</a></div></section>
+<section class="sec split flip"><div>{img("farm", "A Platewell farmer and chef walking a row of greens on a small local farm in the morning")}</div><div><h2>Grown on our own farms</h2><p>Every Platewell restaurant is close to our own farms. Our chefs and growers plan the menu together before each season, and we share those plans openly.</p><p>All our food is made by Platewell, and it is all sourced locally. We do not import anything.</p><a class="btn ghost" href="/farms/">Meet the farms</a></div></section>
 <section class="sec split"><div>{img("ebike", "A Platewell delivery driver riding an electric cargo bike with an insulated food box down a quiet street")}</div><div><h2>Our drivers work for us</h2><p>Every Platewell delivery driver is a Platewell employee, trained in food safety, driving our own electric bikes and small electric cars. We only deliver as far as food stays hot, and we never hand an order to a delivery app.</p><a class="btn ghost" href="/delivery/">How delivery works</a></div></section>
 <section class="sec split flip"><div>{img("kitchen", "Cooks working an open induction kitchen line in a bright restaurant")}</div><div><h2>Open plans, anywhere</h2><p>Our recipes, floor plans, drive-through layout, kitchen line, delivery system and food safety plan are published in full and free to use. A cook with a dream in any town can build on them, with no license and no permission needed.</p><a class="btn" href="/designs/">See the open designs</a></div></section>
 <section class="sec"><div class="band"><div><h2>Fair pay. No tipping.</h2><p>Everyone at Platewell works part-time for a guaranteed wage plus Bitcoin bonuses for great work, funded by us.</p><a class="btn" href="/fair-pay/">How our pay works</a></div>{img("team", "A Platewell kitchen and service team standing together in a bright restaurant before opening")}</div></section>"""
@@ -152,7 +152,7 @@ def home():
 AL = lambda s: f'<span class="al">Contains: {esc(s)}</span>' if s else '<span class="al">Free of the nine major allergens</span>'
 MENU = [
     ("breakfast", "breakfast", "Breakfast", "Served from opening until late morning, in the dining room, at the window and by delivery.", [
-        ("Farm egg plate", "Two soft-scrambled eggs from our partner farms, roasted potatoes, sautéed greens and a slice of our sourdough.", "Eggs, wheat, milk"),
+        ("Farm egg plate", "Two soft-scrambled eggs from our own farms, roasted potatoes, sautéed greens and a slice of our sourdough.", "Eggs, wheat, milk"),
         ("Oat and berry bowl", "Steel-cut oats cooked slowly, berries in season, toasted seeds and a spoon of honey on the side.", ""),
         ("Morning wrap", "Eggs, black beans, peppers, cheddar and green salsa in a whole-wheat tortilla. Built for one hand, made for the drive-through.", "Eggs, wheat, milk"),
         ("Yogurt and fruit", "Thick plain yogurt, fruit from our farms and our own toasted oat granola.", "Milk, tree nuts"),
@@ -163,18 +163,18 @@ MENU = [
         ("Chicken and rice bowl", "Herb-roasted chicken, brown rice, charred broccoli, pickled onions and lemon tahini.", "Sesame"),
         ("Salmon bowl", "Seared salmon, sushi rice, cucumber, carrot, avocado, sesame and a ginger dressing.", "Fish, sesame, soy"),
         ("Bean and grain bowl", "Black beans, quinoa, roasted corn, tomatoes, greens and a smoky pepper sauce.", ""),
-        ("Steak and greens bowl", "Grass-fed steak from our partner ranches, potatoes, greens, roasted mushrooms and chimichurri.", ""),
+        ("Steak and greens bowl", "Grass-fed steak from our own ranches, potatoes, greens, roasted mushrooms and chimichurri.", ""),
     ]),
     ("plates", "plate", "Plates", "Sit-down dinners, also packed for the window and delivery.", [
         ("Roast chicken plate", "Half a chicken roasted on the bone, seasonal vegetables, mashed potatoes and pan juices.", "Milk"),
-        ("Fish of the day", "Whatever our partners catch or raise that week, simply cooked with lemon, olive oil and herbs, with grains and greens.", "Fish"),
+        ("Fish of the day", "Whatever fish we raise that week, simply cooked with lemon, olive oil and herbs, with grains and greens.", "Fish"),
         ("Braised beef", "Beef slowly braised with root vegetables and herbs, served over polenta.", "Milk"),
         ("Stuffed peppers", "Peppers filled with rice, beans, tomatoes and herbs, baked and finished with cheese or without.", "Milk (optional)"),
         ("Pasta of the season", "Pasta made in our kitchen with whatever vegetables are best that week, olive oil, garlic and parmesan.", "Wheat, eggs, milk"),
     ]),
     ("handhelds", "sandwich", "Sandwiches and wraps", "Made to eat with one hand, at the table or on the road. Bread baked in our own kitchens.", [
         ("Chicken sandwich", "Oven-crisped chicken, slaw, pickles and herb mayo on our soft whole-wheat bun.", "Wheat, eggs"),
-        ("Burger", "A grass-fed beef patty from our partner ranches, lettuce, tomato, onion and house sauce on our bun.", "Wheat, eggs, milk"),
+        ("Burger", "A grass-fed beef patty from our own ranches, lettuce, tomato, onion and house sauce on our bun.", "Wheat, eggs, milk"),
         ("Veggie burger", "A patty of beans, grains and roasted vegetables we make in house, with all the same fixings.", "Wheat"),
         ("Turkey and greens wrap", "Roasted turkey, greens, tomato, cucumber and lemon yogurt sauce in a whole-wheat wrap.", "Wheat, milk"),
         ("Grilled cheese and soup", "Our sourdough, sharp cheddar and a cup of tomato soup.", "Wheat, milk"),
@@ -197,7 +197,7 @@ MENU = [
         ("Seasonal vegetables", "Whatever our farms brought in, roasted or steamed.", ""),
         ("Sourdough and butter", "Baked in our kitchen each morning.", "Wheat, milk"),
         ("Slaw", "Cabbage, carrot and a light vinegar dressing.", ""),
-        ("Fruit cup", "Cut fruit from our partner farms.", ""),
+        ("Fruit cup", "Cut fruit from our own farms.", ""),
     ]),
     ("sweets", "sweets", "Sweets", "Small and made in house, with less sugar than most.", [
         ("Fruit crisp", "Fruit in season under an oat and butter crumble.", "Wheat, milk"),
@@ -209,8 +209,8 @@ MENU = [
         ("Filtered water, still or sparkling", "Poured at every table, handed out at every window.", ""),
         ("Fresh lemonade", "Lemons, water and a little cane sugar.", ""),
         ("Iced tea", "Brewed every morning, unsweetened.", ""),
-        ("Coffee and tea", "Brewed coffee and loose-leaf tea, with milk from our partner dairies.", "Milk (optional)"),
-        ("Milk", "Whole or low-fat, from our partner dairies.", "Milk"),
+        ("Coffee and tea", "Brewed coffee and loose-leaf tea, with milk from our own dairy.", "Milk (optional)"),
+        ("Milk", "Whole or low-fat, from our own dairy.", "Milk"),
     ]),
 ]
 
@@ -225,7 +225,7 @@ def menu():
         parts.append(f"""<section class="menu-sec" id="{k}"><div class="split{flip}"><div>{img(im, title + " at Platewell")}</div><div><span class="tag">Menu</span><h2>{esc(title)}</h2>{intro_p}</div></div>
 <div class="dish">{cards}</div></section>""")
     body = f"""<section class="hero"><div><span class="eyebrow">Menu</span><h1 class="sm">The Platewell menu</h1>
-<p class="lede">A short menu, cooked from scratch, that changes with what our partner farms grow. These are the dishes we are developing now. No prices yet, and the list will change as we test.</p>{PRE}
+<p class="lede">A short menu, cooked from scratch, that changes with what our farms grow. These are the dishes we are developing now. No prices yet, and the list will change as we test.</p>{PRE}
 <div class="jump">{jump}</div></div>
 {img("table", "A spread of Platewell dishes on a wooden table: a bowl, a roast chicken plate, a salad, soup and lemonade", True)}</section>
 {''.join(parts)}
@@ -237,7 +237,7 @@ def menu():
 <p>We share kitchens, so we cannot promise a dish is free of traces. If you have a serious allergy, tell us, and someone from the kitchen will walk you through what is safe.</p>
 <p>Calories will be posted on every menu board and online, as federal law requires for chains, and full nutrition for every dish will be published here.</p>
 {src(SRC_ALLERGY, SRC_SESAME, SRC_MENU)}</div></section>"""
-    write(os.path.join(OUT, "menu", "index.html"), pg("Menu | Platewell", "The Platewell menu: breakfast, bowls, plates, sandwiches, soups, salads, kids' plates, sides, sweets and drinks, cooked from scratch with locally sourced food from our partner farms.", body, "/menu/"))
+    write(os.path.join(OUT, "menu", "index.html"), pg("Menu | Platewell", "The Platewell menu: breakfast, bowls, plates, sandwiches, soups, salads, kids' plates, sides, sweets and drinks, cooked from scratch with food grown on our own farms.", body, "/menu/"))
 
 
 # ---------------------------------------------------------------- dining room
@@ -269,14 +269,14 @@ def restaurant():
 {src(SRC_ADA)}</section>
 <section class="sec">{floor_svg()}</section>
 <section class="sec split"><div>{img("counter", "A Platewell server bringing plates from the open kitchen counter to a table")}</div><div><h2>Service that knows the food</h2>
-<p>Our servers and hosts are Platewell employees who taste every dish and visit our partner farms. Ask where the carrots came from, and they will tell you.</p>
+<p>Our servers and hosts are Platewell employees who taste every dish and visit our farms. Ask where the carrots came from, and they will tell you.</p>
 <p>Your bill comes to your phone and you pay on our website. We take no cash and no cards at the restaurant, and there is no tip line and no tip screen. Our team earns a guaranteed wage and a daily bonus. If someone made your meal better, you can say so with a free rating.</p>
 <a class="btn ghost" href="/fair-pay/">How our pay works</a></div></section>
 <section class="sec split flip"><div>{img("patio", "A shaded Platewell patio with plants, wood tables and string lights in the evening")}</div><div><h2>Built to last and to run clean</h2>
-<ul class="ticks" style="grid-template-columns:1fr"><li>All-electric building: induction cooking, heat pumps, no gas lines</li><li>Big windows and daylight, warm LED light at night</li><li>Real plates, glasses and cutlery in the dining room</li><li>Food scraps composted with our partner farms</li><li>Solar on the roof and canopy where the site allows</li></ul>
+<ul class="ticks" style="grid-template-columns:1fr"><li>All-electric building: induction cooking, heat pumps, no gas lines</li><li>Big windows and daylight, warm LED light at night</li><li>Real plates, glasses and cutlery in the dining room</li><li>Food scraps composted on our own farms</li><li>Solar on the roof and canopy where the site allows</li></ul>
 <p>Researchers measuring commercial kitchens have found high levels of pollution from gas cooking, so our kitchens are electric from the start.</p>
 {src(SRC_GAS, SRC_GASEOS, SRC_WASTE)}</div></section>
-<section class="sec split"><div>{img("night", "A Platewell restaurant on a corner lot at dusk, with warm windows, a wood canopy over the drive-through and plants")}</div><div><h2>Where we will open</h2><p>We are looking at neighborhoods where good sit-down food is hard to find and where partner farms are close. Each restaurant sits on a corner lot with room for the drive-through lanes, parking, the delivery bay and a patio. We will announce the first location here when it is chosen.</p></div></section>"""
+<section class="sec split"><div>{img("night", "A Platewell restaurant on a corner lot at dusk, with warm windows, a wood canopy over the drive-through and plants")}</div><div><h2>Where we will open</h2><p>We are looking at neighborhoods where good sit-down food is hard to find and close to our own farms. Each restaurant sits on a corner lot with room for the drive-through lanes, parking, the delivery bay and a patio. We will announce the first location here when it is chosen.</p></div></section>"""
     write(os.path.join(OUT, "restaurant", "index.html"), pg("Dining room | Platewell", "The Platewell dining room: an open kitchen, every kind of table, quiet, step-free and welcoming to all, with no tipping. Plus the restaurant floor plan.", body, "/restaurant/"))
 
 
@@ -353,26 +353,25 @@ def delivery():
 
 # ---------------------------------------------------------------- farms
 def farms():
-    body = f"""<section class="hero"><div><span class="eyebrow">Farms</span><h1 class="sm">Grown by our partners, sourced locally</h1>
-<p class="lede">All our food is made by Platewell or our partners, and grown and raised by our partner farms near each restaurant. Vegetables, fruit, grains, eggs, dairy, meat and fish: sourced locally, every one. Nothing is imported.</p>{PRE}</div>
-{img("farm", "A farmer and a Platewell chef walking a row of greens on a small local farm in the morning", True)}</section>
+    body = f"""<section class="hero"><div><span class="eyebrow">Farms</span><h1 class="sm">Grown on our own farms</h1>
+<p class="lede">All our food is made by Platewell, and grown and raised on our own farms near each restaurant. Vegetables, fruit, grains, eggs, dairy, meat and fish: sourced locally, every one. Nothing is imported.</p>{PRE}</div>
+{img("farm", "A Platewell farmer and chef walking a row of greens on a small local farm in the morning", True)}</section>
 <section class="sec"><h2>How we work with farms</h2><div class="steps">
-<div class="step"><h3>Match</h3><p>Each restaurant is matched with partner farms close by, sized so they can supply it year-round.</p></div>
-<div class="step"><h3>Plan ahead</h3><p>Chefs and farmers plan the menu together before the season, so farms know what to plant and how much we will buy.</p></div>
-<div class="step"><h3>Commit</h3><p>We agree to buy ahead, in writing, so farmers are not left guessing at harvest.</p></div>
+<div class="step"><h3>Close by</h3><p>Each restaurant has our own farms close by, sized to supply it year-round.</p></div>
+<div class="step"><h3>Plan ahead</h3><p>Our chefs and growers plan the menu together before the season, so we know what to plant and how much.</p></div>
+<div class="step"><h3>Harvest</h3><p>We pick at peak season and bring it straight to the kitchen.</p></div>
 <div class="step"><h3>Deliver</h3><p>Farms deliver to our kitchens, or to a shared local food hub that gathers produce from several farms.</p></div>
 <div class="step"><h3>Use it all</h3><p>Whole animals, whole vegetables. Trim becomes stock, ugly fruit becomes crisp, and scraps go back to the farm as compost.</p></div></div>
 {src(SRC_HUB, SRC_LOCAL)}</section>
-<section class="sec split"><div>{img("market", "Crates of fresh carrots, greens, tomatoes and apples arriving at a restaurant's back door from a local farm truck")}</div><div><h2>What our partners grow</h2>
-<ul class="ticks" style="grid-template-columns:1fr"><li>Vegetables and herbs, planned with our chefs</li><li>Fruit in season, plus preserved fruit for winter</li><li>Wheat, oats and beans for our breads, bowls and soups</li><li>Eggs from hens with room to roam</li><li>Milk, yogurt and cheese from nearby dairies</li><li>Chicken, beef and pork raised on pasture by partner ranches</li><li>Fish from nearby waters or nearby fish farms</li></ul>
+<section class="sec split"><div>{img("market", "Crates of fresh carrots, greens, tomatoes and apples arriving at a restaurant's back door from a local farm truck")}</div><div><h2>What we grow</h2>
+<ul class="ticks" style="grid-template-columns:1fr"><li>Vegetables and herbs, planned with our chefs</li><li>Fruit in season, plus preserved fruit for winter</li><li>Wheat, oats and beans for our breads, bowls and soups</li><li>Eggs from hens with room to roam</li><li>Milk, yogurt and cheese from our own dairy</li><li>Chicken, beef and pork raised on our own pasture</li><li>Fish from our own fish farms</li></ul>
 <p>When something is out of season, we change the menu instead of shipping it in.</p></div></section>
 <section class="sec split flip"><div>{img("bread", "Loaves of sourdough and whole-wheat buns cooling on racks in a restaurant bakery corner")}</div><div><h2>Made by Platewell</h2>
-<p>We bake our own bread, make our own stocks, sauces, dressings, pickles and desserts, and butcher and portion our own meat in each kitchen. Where a partner makes it better, like cheese from a nearby dairy, we buy from that partner.</p>
+<p>We bake our own bread, make our own stocks, sauces, dressings, pickles and desserts, and butcher and portion our own meat in each kitchen.</p>
 <p>Nothing on our menu comes from a factory meal kit.</p></div></section>
 <section class="sec split"><div>{img("compost", "A farmer turning a compost pile with food scraps on a small farm, with vegetable rows behind")}</div><div><h2>Less waste</h2><p>The EPA ranks preventing wasted food first, then feeding people, then feeding animals, then composting. We plan menus to prevent waste, give good surplus food to local food banks where the law allows, and send scraps back to our farms as compost.</p>
-{src(SRC_WASTE)}</div></section>
-<section class="sec"><h2>Want to farm with us?</h2><p class="sub">If you grow or raise food and want to partner with a Platewell restaurant near you, send us a note on our careers page and tell us what you grow.</p><a class="btn" href="/careers/">Send a request</a></section>"""
-    write(os.path.join(OUT, "farms", "index.html"), pg("Farms | Platewell", "Platewell food is grown and raised by our partner farms and sourced locally. How we plan menus with farmers, buy ahead, bake and cook in house and cut waste.", body, "/farms/"))
+{src(SRC_WASTE)}</div></section>"""
+    write(os.path.join(OUT, "farms", "index.html"), pg("Farms | Platewell", "Platewell food is grown and raised on our own farms. How we plan menus with our growers, bake and cook in house and cut waste.", body, "/farms/"))
 
 
 # ---------------------------------------------------------------- open designs
@@ -440,13 +439,13 @@ DESIGNS = [
         "A reusable container trial for regular delivery guests."],
      "Plan: leak and heat tests on every container with every dish, and a check that each one is compostable where we open.",
      [SRC_PFAS, SRC_WASTE]),
-    ("farm-partners", "market", "Farm partnership model", "Sourcing", [
-        "Each restaurant is matched with partner farms nearby; all food sourced locally; nothing imported.",
-        "Seasonal menu planned with farmers before planting; written buy-ahead commitments.",
+    ("farm-partners", "market", "Our farms", "Sourcing", [
+        "Each restaurant has our own farms nearby; all food sourced locally; nothing imported.",
+        "Seasonal menu planned with our growers before planting.",
         "Shared local food hubs gather produce from several small farms into one delivery.",
         "Whole-animal and whole-vegetable cooking; scraps returned as compost.",
         "Farm visits for every new team member."],
-     "Plan: publish each restaurant's partner list, what each grows and how much of each dish comes from partners.",
+     "Plan: publish what each of our farms grows and which dishes it feeds.",
      [SRC_HUB, SRC_LOCAL, SRC_WASTE]),
     ("recipes", "sauces", "Open recipes", "Recipes", [
         "Every recipe on our menu will be published here in full: ingredients by weight, steps, cooking temperatures and allergens.",
@@ -473,7 +472,7 @@ def designs():
 <div class="jump">{jump}</div></div></section>
 {''.join(parts)}
 <section class="sec"><h2>Build on it</h2><p class="sub">Drawings, equipment lists, recipes and test results will be posted here as each plan matures. Use them, change them and share what you learn. Our designs and summaries are public domain (<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0</a>).</p><a class="btn" href="/research/">See the research</a></section>"""
-    write(os.path.join(OUT, "designs", "index.html"), pg("Open designs | Platewell", "Platewell's open plans for the restaurant building, kitchen line, pickup-only drive-through, Order Pad, delivery system, food safety plan, packaging, farm partnerships and recipes. Public domain.", body, "/designs/"))
+    write(os.path.join(OUT, "designs", "index.html"), pg("Open designs | Platewell", "Platewell's open plans for the restaurant building, kitchen line, pickup-only drive-through, Order Pad, delivery system, food safety plan, packaging, farms and recipes. Public domain.", body, "/designs/"))
 
 
 # ---------------------------------------------------------------- order pad
