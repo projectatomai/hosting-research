@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Cash pay note (Brad 2026-12-03): all pay is mailed in cash ($100 bills), rounded UP to the next $100 (cash or
-Bitcoin), and resent automatically if lost, no questions asked. Adds one block to every fair-pay page and to the
-Paywell and Freeshift pay pages. Idempotent (data-pay-cash). Run after the generators and site-shell.
+Bitcoin), and resent automatically if lost, no questions asked. Adds one block to every fair-pay page, the
+Paywell and Freeshift pay pages, and any start/ or research/ page whose generator does not already say it. Idempotent (data-pay-cash). Run after the generators and site-shell.
     python3 tools/pay-note/apply.py [domain ...]
 """
 import os, re, sys
@@ -29,6 +29,13 @@ def main():
         if only and d not in only: continue
         f = os.path.join(ROOT, d, 'fair-pay', 'index.html')
         if os.path.exists(f): targets.append(f)
+        # every site's guide and how-we-work page must say it too: add the block where a generator didn't
+        for sub in ('start', 'research'):
+            f = os.path.join(ROOT, d, sub, 'index.html')
+            if os.path.exists(f):
+                t = open(f, encoding='utf-8').read()
+                if 'data-pay-cash' in t or 'next $100' not in t:
+                    targets.append(f)
     targets += [os.path.join(ROOT, x) for x in EXTRA if (not only or x.split('/')[0] in only) and os.path.exists(os.path.join(ROOT, x))]
     n = 0
     for f in targets:
