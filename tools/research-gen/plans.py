@@ -455,9 +455,9 @@ PLANS['makeaclip.ai'] = dict(
 def app(status, about, how, decided, next_, teams=('Design', 'Engineering', 'Privacy and security')):
     return dict(status=status, about=about, how=how, decided=decided, next=next_, org=None, teams=teams)
 
-PLANS['calendarley.ai'] = dict(status='Coming soon.', about=['Calendarley is a simple, private calendar that keeps your days clear: fewer meetings crammed in, more room for focus and rest.'],
-    how=[('Plan', 'Add what matters.'), ('Protect', 'Keep time for focus and rest.'), ('Follow through', 'Gentle reminders, never nagging.')],
-    org=N('Calendarley', N('Design'), N('Engineering'), N('Privacy')), decided=['Private by default.'], next=['First version of the app.'])
+PLANS['calendarley.ai'] = dict(status='The first version works in your browser at calendarley.ai/app. Your data stays on your own device.', about=['Calendarley is a simple, private calendar with booking pages: plan your days, and let people pick an open time with one link.'],
+    how=[('Plan', 'Add events on the month view or the agenda; repeat them daily, weekly, monthly or yearly.'), ('Share', 'Turn on a booking page with your open hours and what people can book.'), ('Confirm', 'Each request arrives by email with a code; paste it and the visit lands on your calendar.')],
+    org=N('Calendarley', N('Design'), N('Engineering'), N('Privacy')), decided=['Private by default: data stays in your browser.', 'Standard calendar files in and out.', 'Free, no ads, no sign-up.'], next=['Sign in with BioLock and shared calendars for teams.', 'Instant booking without the email step.'])
 PLANS['quillflow.ai'] = dict(status='Coming soon.', about=['Quillflow is a calm, private place to write: journals, letters and drafts, kept on your own device.'],
     how=[('Open', 'A clean page, nothing in the way.'), ('Write', 'Your words stay yours.'), ('Keep', 'Easy to save, search and export.')],
     org=N('Quillflow', N('Design'), N('Engineering'), N('Privacy')), decided=['Private and calm.'], next=['First version of the app.'])
