@@ -356,11 +356,11 @@ def farms():
     body = f"""<section class="hero"><div><span class="eyebrow">Farms</span><h1 class="sm">Grown on our own farms</h1>
 <p class="lede">All our food is made by Platewell, and grown and raised on our own farms near each restaurant. Vegetables, fruit, grains, eggs, dairy, meat and fish: sourced locally, every one. Nothing is imported.</p>{PRE}</div>
 {img("farm", "A Platewell farmer and chef walking a row of greens on a small local farm in the morning", True)}</section>
-<section class="sec"><h2>How we work with farms</h2><div class="steps">
+<section class="sec"><h2>How our farms work</h2><div class="steps">
 <div class="step"><h3>Close by</h3><p>Each restaurant has our own farms close by, sized to supply it year-round.</p></div>
 <div class="step"><h3>Plan ahead</h3><p>Our chefs and growers plan the menu together before the season, so we know what to plant and how much.</p></div>
 <div class="step"><h3>Harvest</h3><p>We pick at peak season and bring it straight to the kitchen.</p></div>
-<div class="step"><h3>Deliver</h3><p>Farms deliver to our kitchens, or to a shared local food hub that gathers produce from several farms.</p></div>
+<div class="step"><h3>Deliver</h3><p>Our own trucks bring the harvest from our farms to our kitchens.</p></div>
 <div class="step"><h3>Use it all</h3><p>Whole animals, whole vegetables. Trim becomes stock, ugly fruit becomes crisp, and scraps go back to the farm as compost.</p></div></div>
 {src(SRC_HUB, SRC_LOCAL)}</section>
 <section class="sec split"><div>{img("market", "Crates of fresh carrots, greens, tomatoes and apples arriving at a restaurant's back door from a local farm truck")}</div><div><h2>What we grow</h2>
