@@ -115,7 +115,7 @@ P = {
   'A calm, upscale cannabis shop counter in Seattle with glass display jars, wood and plants, soft light, no people consuming',
   'A budtender explaining product labels to an adult customer across a wooden counter',
   'A small shop team restocking glass jars and organizing a tidy back room',
-  'Close-up of a plain reusable vape battery and a box of counter matchbooks on a wooden counter'],
+  'Concept render of the matte-black Cypress One battery with its small display and single button'],
  'sunlaid.com': [
   'A Florida home with dark solar panels on the roof under a bright sky',
   'Two installers mounting solar panels on a roof with safety harnesses',

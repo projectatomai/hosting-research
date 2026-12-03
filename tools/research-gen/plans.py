@@ -336,13 +336,13 @@ PLANS['paywell.site'] = dict(
 PLANS['cypressinbloom.com'] = dict(
     status='A planned independent cannabis storefront in Seattle, Washington. Not open, no sales.',
     about=['Cypress in Bloom plans a calm neighborhood cannabis store built around medical patients, aiming for Washington\'s medical endorsement so registered patients get trained help.',
-           'Our own battery, Cypress One, is a pocket-friendly 510 battery with one button, a small screen that shows battery and an estimate of what is left in the cartridge, and a fixed output with no settings to fiddle with. Washington does not allow cannabis stores to give away branded merchandise, so the only counter item will be our own matchbooks.'],
+           'Our own battery, Cypress One, is a pocket-friendly 510 battery with one button, a small screen that shows battery and an estimate of what is left in the cartridge, and a fixed output with no settings to fiddle with.'],
     how=[('License', 'Washington is not issuing new store licenses, so we plan to take over an existing license with state and city approval.'),
          ('Train', 'Staff learn the products and how to help medical patients.'),
          ('Track', 'Every product is tracked through the state system from farm to shelf.'),
          ('Keep it safe', 'Our battery is built by an established maker and safety tested before any sale.')],
     org=N('Cypress in Bloom', N('Store circle', N('Medical consultants'), N('Counter team'), N('Inventory and compliance')), N('Product design: Cypress One')),
-    decided=['Seattle, Washington, built around medical patients.', 'Cypress One battery: one button, small screen, matte black.', 'Matchbooks are the only counter giveaway.'],
+    decided=['Seattle, Washington, built around medical patients.', 'Cypress One battery: one button, small screen, matte black.'],
     next=['Find an existing Seattle store license to take over.', 'Paid battery samples and safety testing.'])
 
 PLANS['sunlaid.com'] = dict(
