@@ -540,7 +540,10 @@ def parks_page():
               ("No entry fees.", "No one should have to pay to stand on land that already belongs to all of us."),
               ("Everyone, not just citizens.", "Visitors from anywhere in the world are welcome. God’s creation has no border fee."),
               ("Supported by all of us.", "Fund the parks through everyone’s giving and public support, not tickets at the gate."),
-              ("Keep public land public.", "Never sell it off. Once it’s gone, it’s gone for good.")])],
+              ("Keep public land public.", "Never sell it off. Once it’s gone, it’s gone for good.")]),
+           ("Please, please go", "Please, please, please visit them.", [
+              ("Bring your dollars.", "Bring your money to our parks. Spend it there, give it there. They need it."),
+              ("Go soon.", "Don’t wait for someday. Pick a park and go.")])],
           "/parks/", "Visit your national parks, give to preserving parks and public land, and keep every park free for everyone, not just citizens.")
 
 
