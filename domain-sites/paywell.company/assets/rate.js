@@ -46,7 +46,7 @@ $('r-form').addEventListener('submit',function(e){
     $('r-done-h').textContent=j.effect==='review'?'Thanks for your honesty.':'Thank you!';
     $('r-done-p').textContent=msg;
     var st=+s.value,note=f.note.value.trim();face('r-done-',visit||{person:p});$('r-done-where').textContent=visit?where(visit):'';
-    $('r-gave-to').textContent='You gave '+p;$('r-gave-stars').textContent='★★★★★'.slice(0,st);$('r-gave-stars').setAttribute('aria-label',st+' out of 5 stars');$('r-gave-label').textContent=LABELS[st];
+    $('r-gave-to').textContent=(j.recorded?'Sent to ':'What you sent to ')+p+(note?': your rating and note':': your rating');$('r-gave-stars').textContent='★★★★★'.slice(0,st);$('r-gave-stars').setAttribute('aria-label',st+' out of 5 stars');$('r-gave-label').textContent=LABELS[st];
     $('r-gave-note').textContent=note?'“'+note+'”':'';$('r-gave-note').hidden=!note;$('r-done-test').hidden=!j.test;show('r-done');
   }).catch(function(){b.disabled=false;$('r-ferr').textContent='We couldn’t reach Paywell. Please try again.';});
 });
