@@ -8,3 +8,8 @@ routes = [
 ]
 [observability]
 enabled = true
+
+[[rules]]
+type = "Text"
+globs = ["**/*.txt"]
+fallthrough = true

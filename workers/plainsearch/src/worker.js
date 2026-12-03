@@ -2,6 +2,9 @@
 // Gemini with Google Search grounding finds and ranks pages; every result is
 // checked against the grounding sources or a live request before it is shown.
 
+import ODOMETER_CSS from "./visitor-odometer.v1.css.txt";
+import ODOMETER_JS from "./visitor-odometer.v1.js.txt";
+
 const MODELS_DEFAULT = ["gemini-3.5-flash-lite", "gemini-flash-latest"];
 const MAX_RESULTS = 10;
 const CACHE_SECONDS = 6 * 60 * 60;
@@ -22,6 +25,10 @@ export default {
         return new Response(FAVICON, { headers: { "content-type": "image/svg+xml", "cache-control": "public, max-age=86400" } });
       case "/favicon.ico":
         return Response.redirect(url.origin + "/favicon.svg", 302);
+      case "/assets/visitor-odometer.v1.css":
+        return asset(ODOMETER_CSS, "text/css; charset=utf-8");
+      case "/assets/visitor-odometer.v1.js":
+        return asset(ODOMETER_JS, "text/javascript; charset=utf-8");
       case "/robots.txt":
         return text("User-agent: *\nAllow: /\nDisallow: /api/\n");
       case "/opensearch.xml":
@@ -46,9 +53,13 @@ function html(body, status = 200) {
       "cache-control": "public, max-age=300",
       "x-content-type-options": "nosniff",
       "referrer-policy": "no-referrer",
-      "content-security-policy": "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+      "content-security-policy": "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://projectatom.ai; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
     },
   });
+}
+// The shared Project ATOM visitor counter, served from this Worker.
+function asset(body, type) {
+  return new Response(body, { headers: { "content-type": type, "cache-control": "public, max-age=3600" } });
 }
 function text(body) {
   return new Response(body, { headers: { "content-type": "text/plain; charset=utf-8" } });
@@ -349,7 +360,8 @@ li p{margin:0;color:var(--ink);opacity:.86}
 .skeleton li div:nth-child(1){width:30%}.skeleton li div:nth-child(2){width:70%;height:16px}.skeleton li div:nth-child(3){width:92%}
 @keyframes p{50%{opacity:.45}}
 .msg{padding:28px 0;color:var(--muted)}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 16px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 16px;word-spacing:.35em}footer a{word-spacing:normal}
+.home .visitor-welcome,.home .visitor-odometer{display:flex;justify-content:center}
 @media (max-width:560px){.top{flex-direction:column;align-items:stretch;gap:12px}.top .brand span{font-size:24px}.home .brand span{font-size:36px}button{padding:10px 16px}input{font-size:17px}}
 @media (prefers-reduced-motion:reduce){.skeleton li div{animation:none}}
 </style>
@@ -448,10 +460,12 @@ if (queued.length && !timer) timer = setTimeout(flush, 60);
 if (document.readyState === 'complete') setTimeout(start, 0);
 else window.addEventListener('load', function () { setTimeout(start, 0); });
 })();</script><!-- /no-orphans -->
+<link rel="stylesheet" href="/assets/visitor-odometer.v1.css"><script defer src="/assets/visitor-odometer.v1.js"></script>
 </head>
 <body>
 <main>
   <section class="home">
+    <div class="visitor-welcome" data-visitor-odometer data-visitor-site="plainsearch"></div>
     <a class="brand" href="/" aria-label="PlainSearch home">${FAVICON}<span>Plain<b>Search</b></span></a>
     <p class="tag">Real websites, ranked by how well they fit.</p>
     <form role="search" action="/" method="get"><input type="search" name="q" placeholder="Search the web" aria-label="Search the web" autocomplete="off" autofocus><button type="submit">Search</button></form>
@@ -463,7 +477,7 @@ else window.addEventListener('load', function () { setTimeout(start, 0); });
   <div class="meta" id="meta" aria-live="polite"></div>
   <ol id="results"></ol>
 </main>
-<footer>© PlainSearch · <a href="https://branchwell.ai/plainsearch/website/for<!--source-path-->" rel="noopener">Source</a></footer>
+<footer><a href="https://branchwell.ai/plainsearch/research" rel="noopener">Research</a> · <a href="https://branchwell.ai/plainsearch/website/for<!--source-path-->" rel="noopener">Source</a></footer>
 <script>
 (function(){
   var body=document.body, list=document.getElementById('results'), meta=document.getElementById('meta');
