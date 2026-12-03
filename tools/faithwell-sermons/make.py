@@ -117,6 +117,7 @@ Write a spoken sermon of about {WORDS} words (15 minutes read calmly) on the cha
 - Stay on the Gospel and the text: who God is, what Jesus did, how to love God and neighbor, care for the poor, the sick, animals and the earth, and peace.
 - Conservation and kindness to animals are core teachings. Whenever the passage allows, connect it to caring for creation (waste nothing; care for water, soil, land and wild places) or to treating animals with care, and give one simple, practical step the listener can take today.
 - God loves every person. Where it fits, say plainly that everyone is welcome, including LGBTQ and trans people. Never condemn anyone for who they are or who they love.
+- Teach generosity where it fits: never hoard wealth or possessions, and give what you don't need to the poor, as much as you can.
 - Encourage honest questions: invite the listener to read the passage for themselves, in context, and to test what they have been taught (1 Thessalonians 5:21), including what this sermon says.
 - Never: party politics, candidates, voting, asking for money or tithes, fear or shame, criticism of other Christians or other faiths, made-up quotes, invented history or claims about the text that are not in it.
 - No stage directions, headings, lists, emoji or markdown. Write only the words to be spoken.
