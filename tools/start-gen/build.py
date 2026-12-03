@@ -19,7 +19,7 @@ import plans  # noqa: E402
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', 'domain-sites'))
 SKIP_DIRS = {'assets', 'img', 'careers', 'privacy', 'research', 'start', 'app', 'functions'}
 # Subpages worth pointing to from the guide (designs, specs, how-it-works pages), in this order.
-USEFUL = ['designs', 'open-specs', 'open', 'how-it-works', 'how-we-work', 'how-we-plan', 'how-we-design', 'our-plan',
+USEFUL = ['designs', 'open-specs', 'how-it-works', 'how-we-work', 'how-we-plan', 'how-we-design', 'our-plan',
           'concepts', 'materials', 'factory', 'systems', 'platform', 'fair-pay', 'codes']
 SOURCE_ORG = {}  # domain -> Branchwell company, read from the site middleware so it never drifts
 _mw = open(os.path.join(ROOT, 'functions', '_middleware.js'), encoding='utf-8').read()
@@ -60,10 +60,13 @@ def title_of(path):
     return t or None
 
 
+EXTERNAL_ROOT = {}  # domain -> site folder, set by external.py
+
+
 def site_pages(domain):
     out = []
-    for slug in USEFUL:
-        p = os.path.join(ROOT, domain, slug, 'index.html')
+    for slug in USEFUL + ['home-lights', 'battery', 'mouse', 'keyboard', 'developer-kit', 'chips', 'open']:
+        p = os.path.join(EXTERNAL_ROOT.get(domain, os.path.join(ROOT, domain)), slug, 'index.html')
         if os.path.exists(p):
             t = title_of(p)
             if t: out.append(f'<a href="/{slug}/">{e(t)}</a>')
@@ -71,6 +74,9 @@ def site_pages(domain):
 
 
 def code_links(domain):
+    g = GUIDES.get(domain, {})
+    if g.get('code'):
+        return tuple(f'<a href="{u}" rel="noopener">{e(l)}</a>' for l, u in g['code'])
     org = SOURCE_ORG.get(domain)
     if domain in NO_SOURCE_YET or not org:
         return None
@@ -268,7 +274,8 @@ def product_html(x):
     steps = ''.join(f'<li><b>{e(a)}.</b> {e(b)}</li>' for a, b in x['steps'])
     more = ', '.join(f'<a href="{h}">{e(l)}</a>' for l, h in x.get('more', []))
     return (f'<section class="prod" id="{x["id"]}"><h2>{e(n)}</h2>'
-            f'<figure><img src="{x["img"]}" alt="{html.escape(x["alt"])}" loading="lazy" width="1200" height="800"></figure>'
+            ''
+            + (f'<figure><img src="{x["img"]}" alt="{html.escape(x["alt"])}" loading="lazy" width="1200" height="800"></figure>' if x.get('img') else '') +
             f'<p>{e(x["what"])}</p>'
             f'<h3>What it is made of</h3>{parts_svg(n, x["parts"])}<table>{parts}</table>'
             f'<h3>Tools you need</h3>{ul([e(t) for t in x["tools"]])}'
@@ -305,7 +312,7 @@ def build_page(d, g):
 
 def main(domains):
     for d in domains or sorted(GUIDES):
-        if d not in GUIDES or not os.path.exists(os.path.join(ROOT, d, 'index.html')):
+        if d not in GUIDES or GUIDES[d].get('external') or not os.path.exists(os.path.join(ROOT, d, 'index.html')):
             print('skip', d); continue
         os.makedirs(os.path.join(ROOT, d, 'start'), exist_ok=True)
         open(os.path.join(ROOT, d, 'start', 'index.html'), 'w', encoding='utf-8').write(page(d, GUIDES[d]))

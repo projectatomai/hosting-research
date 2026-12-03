@@ -232,3 +232,58 @@ PRODUCTS['homegrove.ai'] = [
       rules='Water treatment claims need independent certification, and installs need a licensed plumber.',
       more=[('Designs', '/designs/')]),
 ]
+
+# ---------------------------------------------------------------- Mac-hosted sites (built with external.py)
+PRODUCTS['moontrace.ai'] = [
+ dict(id='communicator', name='The Communicator', img='/assets/hardware/communicator-puck.webp', alt='The Communicator: a thick square puck with one button',
+      what='A thick square puck with one button. It sits on a desk or in a pocket and connects to the rest of our hardware.',
+      parts=[('Case', 'Two-part machined or molded shell'), ('One button', 'Large, tactile, sealed'), ('Main board', 'Processor, memory and radios'),
+             ('Microphone and speaker', 'Clear voice in both directions'), ('Battery', 'Rechargeable pack with protection circuit'), ('Charging', 'USB-C port and coil'), ('Light ring', 'Shows status')],
+      tools=['Electronics line or a board maker for the main board', 'Soldering and rework station', 'CNC or 3D printer for the case', 'Radio and battery test gear'],
+      steps=[('Get the files', 'Board, case and firmware files.'), ('Make the board', 'Have it made and add the listed parts.'), ('Make the case', 'Machine or print both halves.'),
+             ('Assemble', 'Fit board, battery, button, mic and speaker.'), ('Firmware', 'Flash the open firmware.'), ('Test', 'Run every test before use.')],
+      tests=['Battery charge, heat and fault tests', 'Radio range and approval tests', 'Button life and drop tests', 'Audio clarity'],
+      rules='Radio, battery and electrical safety approvals apply where you sell.', more=[]),
+ dict(id='mouse', name='Ergo Mouse', img=None, alt='',
+      what='An ergonomic mouse with a fingerprint reader for BioLock sign-in. The fingerprint is matched on the mouse itself and never leaves it.',
+      parts=[('Shell', 'Sculpted for a relaxed hand'), ('Fingerprint reader', 'Match-on-device secure sensor'), ('Sensor', 'Optical tracking sensor'),
+             ('Buttons and wheel', 'Long-life switches, metal wheel'), ('Main board', 'Controller and radio'), ('Battery', 'Rechargeable, USB-C'), ('Feet', 'Replaceable glide pads')],
+      tools=['Board maker and soldering station', '3D printer or molds for the shell', 'Click and wheel life tester', 'Fingerprint test set'],
+      steps=[('Shape', 'Sculpt and print the shell, test it in many hands.'), ('Board', 'Make the board with the reader and sensor.'), ('Assemble', 'Fit switches, wheel, battery and feet.'),
+             ('Firmware', 'Flash the open firmware.'), ('Pair', 'Pair with a computer and enroll a finger.'), ('Test', 'Run every test before use.')],
+      tests=['Fingerprints matched on the device only', 'Click and wheel life', 'Tracking accuracy on many surfaces', 'Battery and radio tests'],
+      rules='Radio and electrical safety approvals apply where you sell.', more=[('Ergo Mouse', '/mouse/')]),
+ dict(id='keyboard', name='Clicky Keyboard', img=None, alt='',
+      what='A mechanical keyboard without a number pad, with clear lettered keys and a satisfying click.',
+      parts=[('Case', 'Solid, with a gentle typing angle'), ('Plate', 'Holds every switch'), ('Switches', 'Mechanical, clicky, hot-swap'),
+             ('Keycaps', 'Lettered, durable legends'), ('Main board', 'Controller, USB-C'), ('Stabilizers', 'For the long keys'), ('Feet', 'Rubber, with tilt')],
+      tools=['Board maker and soldering station', 'Case machining or 3D printing', 'Switch puller and keycap puller', 'Key test software'],
+      steps=[('Board', 'Have the board made.'), ('Plate and case', 'Cut the plate and make the case.'), ('Switches', 'Press switches into the plate.'),
+             ('Stabilizers', 'Fit and lube the stabilizers.'), ('Keycaps', 'Fit the lettered keycaps.'), ('Firmware and test', 'Flash the open firmware and test every key.')],
+      tests=['Every key registers once and only once', 'Switch life', 'Legend wear', 'USB and electrical tests'],
+      rules='Electrical safety rules apply where you sell.', more=[('Clicky Keyboard', '/keyboard/')]),
+]
+
+PRODUCTS['hellolightwell.com'] = [
+ dict(id='eaveline', name='Eaveline roofline lights', img=None, alt='',
+      what='Permanent, full-color lights that sit hidden under the eaves. Pick a color scene on the Lightwell website or your own local hub, with no app.',
+      parts=[('Aluminum channel', 'Mounts under the eave, hides the lights'), ('Light pods', 'Full-color RGBW, sealed for outdoors'), ('Data and power cable', 'Runs pod to pod'),
+             ('Power supply', 'Low-voltage, outdoor-rated'), ('Controller', 'Runs scenes and talks to the hub'), ('End caps and clips', 'Weather seals and mounts')],
+      tools=['Electronics bench and soldering station', 'Saw for aluminum channel', 'Water spray test gear', 'Ladders and fall protection', 'Drill and outdoor fasteners'],
+      steps=[('Plan', 'Measure the roofline and plan the runs.'), ('Build pods', 'Build and seal the light pods.'), ('Cut channel', 'Cut channel to each run.'),
+             ('Wire', 'Wire pods, power supply and controller.'), ('Test on the wall', 'Run every scene on a test wall.'), ('Install', 'Mount under the eaves safely.'), ('Set scenes', 'Connect to the website or hub.')],
+      tests=['Water spray and outdoor temperature tests', 'Power supply and wiring safety', 'Every color and scene on every pod', 'A full season outdoors'],
+      rules='Outdoor lights and power supplies need electrical safety listing; some installs need a permit.', more=[('Home lights', '/home-lights/')]),
+]
+
+PRODUCTS['cypressinbloom.com'] = [
+ dict(id='cypress-one', name='Cypress One battery', img=None, alt='',
+      what='Our own soft-touch battery with one button and a small meter. The cartridge sits inside and a mouthpiece pops up when you need it.',
+      parts=[('Shell', 'Soft-touch pebble shape'), ('Cartridge bay', 'Cartridge sits inside, flat ring contacts'), ('Pop-up mouthpiece', 'Push latch, spring and damper'),
+             ('One button', 'Square, for power and release'), ('Meter', 'Small screen for charge and status'), ('Battery cell', 'Rechargeable, with protection circuit'), ('Controller', 'Steady, safe power and USB-C charging')],
+      tools=['Board maker and soldering station', 'Molds or 3D printer for the shell', 'Battery test bench', 'Spring and latch life tester'],
+      steps=[('Get the spec', 'Download the open cartridge and battery spec.'), ('Board', 'Make the controller board.'), ('Shell', 'Mold or print the shell and bay.'),
+             ('Mouthpiece', 'Fit the latch, spring and damper.'), ('Cell', 'Fit the cell with its protection circuit.'), ('Test', 'Run every test before use.')],
+      tests=['Battery charge, short-circuit and heat tests', 'Steady power to the cartridge', 'Latch and mouthpiece life', 'Drop tests'],
+      rules='Vape battery safety and local cannabis rules apply where you sell. Sell only where it is legal.', more=[('Battery', '/battery/')]),
+]

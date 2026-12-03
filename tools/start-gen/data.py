@@ -199,3 +199,37 @@ for d, n in [('brightiris.ai', 'Bright Iris'), ('chewandrinse.com', 'Chew & Rins
 
 # Code not on Branchwell yet (waiting on a go-ahead): the guide says the code is coming instead of linking it.
 NO_SOURCE_YET = {'cyclical.systems', 'sidestreetmakers.com'}
+
+# ---------------------------------------------------------------- sites outside atom-domain-sites
+# Built with tools/start-gen/external.py into each site's own repo or Mac folder (template = one of the site's own pages).
+# code = where the code lives on Branchwell (memory: apps at <company>/app, sites at <company>/website).
+def BW(org, *projects):
+    return [(f'The {p} code' if p not in ('research',) else 'The research files', f'https://branchwell.ai/{org}/{p}') for p in projects] + \
+           [('Everything else we publish', f'https://branchwell.ai/{org}')]
+
+for d, n, org in [('bucksley.ai', 'Bucksley', 'bucksley'), ('jobley.ai', 'Jobley', 'jobley'), ('textley.ai', 'Textley', 'textley'),
+                  ('graphley.ai', 'Graphley', 'graphley'), ('pulsecanvas.ai', 'PulseCanvas', 'pulsecanvas'), ('voxley.si', 'Voxley', 'voxley'),
+                  ('jotley.ai', 'Jotley', 'jotley'), ('inkspring.ai', 'Inkspring', 'inkspring'), ('opentalon.ai', 'OpenTalon', 'opentalon'),
+                  ('glimmertoday.ai', 'Glimmer', 'glimmer')]:
+    G(d, name=n, kind='software', external=True, code=BW(org, 'app', 'research'))
+
+G('plainsearch.ai', name='PlainSearch', kind='software', external=True, code=BW('plainsearch', 'website', 'research'))
+G('skillfarm.ai', name='Skillfarm', kind='software', external=True, code=BW('skillfarm', 'website', 'research'))
+
+G('moontrace.ai', name='Moontrace', kind='place', external=True, code=BW('moontrace', 'website', 'research'),
+  place='Start in an industrial building outside the city center, with room for an electronics line, a small machine shop and a test lab.',
+  rules=['Radio and electrical safety approvals for every device you sell', 'Product safety and labeling rules where you sell', 'Factory and workplace safety rules', 'Rules for chemicals and waste if you make chips or boards'],
+  equip=['An electronics assembly line: solder paste printer, pick-and-place machine, reflow oven', 'A small machine shop and 3D printers for cases', 'A test lab with power, radio and drop testing', 'Clean, well-lit benches for final assembly'],
+  make='We design and assemble our own hardware: the Communicator, the Ergo Mouse, the Clicky Keyboard and the computers they plug into. Every design is open.',
+  first='Build one device in small numbers, test every unit, and only then make more.')
+
+G('hellolightwell.com', name='Lightwell', kind='place', external=True, code=BW('lightwell', 'website', 'prototype', 'research'),
+  place='Start in a workshop with room for electronics benches, an extrusion cutting station and a wall to test lights on.',
+  rules=['Electrical safety listing for every light and power supply', 'Outdoor (wet location) rating for exterior lights', 'Electrical permits where installs need them', 'Radio rules for wireless control'],
+  equip=['Electronics benches and a soldering station', 'A cutting station for aluminum channel', 'A test wall or mock roofline', 'Power supply and water spray test gear', 'Ladders, fall protection and a work van for installs'],
+  make='We design and build our own full-color lights and control them from a website or a local hub, with no app.',
+  first='Light one roofline end to end, run it through a season, then build more.')
+
+G('cypressinbloom.com', name='Cypress', kind='place', external=True, code=BW('cypressinbloom', 'website', 'research'),
+  place=GUIDES['cypressinbloom.com']['place'], rules=GUIDES['cypressinbloom.com']['rules'], equip=GUIDES['cypressinbloom.com']['equip'],
+  make=GUIDES['cypressinbloom.com']['make'], first=GUIDES['cypressinbloom.com']['first'])
