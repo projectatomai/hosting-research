@@ -82,3 +82,5 @@ footer.site a{text-decoration:none}footer.site a:hover{text-decoration:underline
 .rank i{font-style:normal;width:36px;height:36px;border-radius:999px;background:var(--a);color:var(--on-a);display:grid;place-items:center;font-weight:800}
 .rank b{font-size:18px}.rank span{color:var(--mut);font-size:15px}
 @media (max-width:860px){.flow{grid-template-columns:1fr}.fop{font-size:24px;line-height:1}.fa{display:inline-block;transform:rotate(90deg)}.ranks{grid-template-columns:1fr}}
+
+td.nw{white-space:nowrap}
