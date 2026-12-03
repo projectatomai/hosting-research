@@ -127,6 +127,7 @@ MANTRA = [
     ("Give away what you don’t need.", "Give the things you own but don’t need to the poor, as much as you can."),
     ("Give to the work, not to overhead.", "Give straight to people in need, never to keep up a building."),
     ("A church should give only good.", "No politics, no money pressure, no fear or shame."),
+    ("Remember the seven deadly sins:", "pride, greed, lust, envy, gluttony, wrath and sloth. Practice humility, generosity, self-control, gratitude, moderation, patience and diligence."),
     ("Never party politics. Never asking for money.", ""),
 ]
 
@@ -515,8 +516,33 @@ def groups_page():
     write(os.path.join(OUT, "groups", "groups.js"), GROUPS_JS)
 
 
+def sins_page():
+    teach("The seven deadly sins", "A reminder",
+          "Pride, greed, lust, envy, gluttony, wrath and sloth. Christians have named these seven for more than 1,500 years because they quietly lead to so much else that goes wrong. Each one has a virtue that heals it. Here they are, plainly, so we can catch them in ourselves, not point at others.",
+          [("But the fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faith, gentleness, and self-control.", "Galatians 5:22-23")],
+          [("The seven, and what heals each one", "Look for them in your own heart first.", [
+              ("Pride:", "thinking you are better than others or don’t need God. Healed by humility: serving others and admitting when you are wrong."),
+              ("Greed:", "always wanting more money or things, and hoarding them. Healed by generosity: keep what you need and give the rest away."),
+              ("Lust:", "treating people as objects for your desire. Healed by self-control and respect for every person."),
+              ("Envy:", "resenting what others have. Healed by gratitude: thank God for what you have, and be glad for others."),
+              ("Gluttony:", "taking far more food, drink or anything else than you need. Healed by moderation: enough, and no waste."),
+              ("Wrath:", "anger that wants to hurt or get even. Healed by patience and forgiveness."),
+              ("Sloth:", "not caring, and leaving good undone. Healed by diligence: show up and do the good in front of you.")]),
+           ("Where the list comes from", "We question everything, so here is the honest history.", [
+              ("Not one verse.", "The Bible doesn’t list these seven together. Early Christian teachers drew them from Scripture: Evagrius in the 300s, then Pope Gregory the Great in the 500s."),
+              ("The Bible has its own list:", "Proverbs 6:16-19 names seven things the Lord hates, including pride, lying, hurting the innocent and stirring up trouble."),
+              ("Why it still helps.", "Each of the seven is warned against all through Scripture, and together they make a simple mirror to check your heart.")]),
+           ("Using the list well", "This is for growing, not for shame.", [
+              ("Check yourself, not others.", "Jesus warned about noticing the speck in someone else’s eye and missing the log in your own (Matthew 7:3)."),
+              ("Pick one at a time.", "Notice when it shows up this week, and practice its virtue instead."),
+              ("Talk it over", "honestly with your prayer group, and pray for each other."),
+              ("You are forgiven.", "Everyone falls short. God’s love is bigger than any sin. Get up and keep going.")])],
+          "/seven-deadly-sins/", "A reminder of the seven deadly sins (pride, greed, lust, envy, gluttony, wrath and sloth) and the virtue that heals each one.")
+
+
 def teachings():
     items = [("/love-for-all/", "Love for everyone", "LGBTQ and trans people are God’s children, made in His image, and fully welcome here."),
+             ("/seven-deadly-sins/", "The seven deadly sins", "Pride, greed, lust, envy, gluttony, wrath and sloth, and the virtue that heals each one."),
              ("/conservation/", "Conservation in everything", "Waste nothing. Care for water, energy, land, soil and wild places."),
              ("/animals/", "How we treat animals", "Pets, farm animals, working animals and wildlife: what they need from us."),
              ("/body/", "Listen to your body", "Body odor is a natural signal. Wash when your body tells you to, and always wash your hands."),
@@ -628,5 +654,5 @@ def assets():
 
 
 if __name__ == "__main__":
-    assets(); home(); sermons_page(); groups(); groups_page(); unlock_page(); giving(); your_church(); conservation(); animals(); body_page(); question_page(); love_page(); teachings(); stand(); start(); research(); privacy()
+    assets(); home(); sermons_page(); groups(); groups_page(); unlock_page(); giving(); your_church(); conservation(); animals(); body_page(); question_page(); love_page(); sins_page(); teachings(); stand(); start(); research(); privacy()
     print("built", OUT)
