@@ -1,0 +1,2 @@
+# sipwell.ai deep sweep: (title, publisher, year, url, our own summary). Only the summary is shown on the site.
+GROUPS = [('Juice safety', [('Small Entity Compliance Guide: Juice HACCP', 'U.S. Food and Drug Administration', '2024', 'https://www.fda.gov/regulatory-information/search-fda-guidance-documents/small-entity-compliance-guide-juice-haccp', 'A plain guide for small juice makers on writing a hazard plan, pasteurizing and keeping records.')])]

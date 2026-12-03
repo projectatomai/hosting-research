@@ -1,0 +1,2 @@
+# crumbwell.ai deep sweep: (title, publisher, year, url, our own summary). Only the summary is shown on the site.
+GROUPS = [('Raw flour', [('Uncooked flour: a hazardous ingredient', 'Penn State Extension', '2023', 'https://extension.psu.edu/uncooked-flour-a-hazardous-ingredient', "Flour comes from grain grown in fields and isn't treated to kill germs, so it should always be cooked. Wash hands and surfaces after handling it.")])]

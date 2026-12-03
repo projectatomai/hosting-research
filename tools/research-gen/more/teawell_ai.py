@@ -1,0 +1,2 @@
+# teawell.ai deep sweep: (title, publisher, year, url, our own summary). Only the summary is shown on the site.
+GROUPS = [('Brewing', [('Brewing practices to maximise levels of catechins in tea', 'University of Porto', '2011', 'https://repositorio-aberto.up.pt/bitstream/10216/20875/2/Brewing%20practices%20to%20maximise%20levels%20of%20catechins%20and%20other.pdf', 'Compared steeping times and temperatures and found that a few minutes in hot water releases most of the good compounds, while very long steeps mostly add bitterness.')])]

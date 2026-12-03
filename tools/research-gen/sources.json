@@ -9935,6 +9935,238 @@
    "url": "https://qwen.readthedocs.io/"
   }
  ],
+ "vinewell.ai": [
+  {
+   "title": "The Muscadine Grape",
+   "source": "University of Florida IFAS Extension",
+   "year": "2023",
+   "url": "https://edis.ifas.ufl.edu/publication/HS100"
+  },
+  {
+   "title": "Florida Grape Research",
+   "source": "University of Florida IFAS",
+   "year": "2019",
+   "url": "https://research.ifas.ufl.edu/media/researchifasufledu/docs/pdf/Grape-2019.pdf"
+  },
+  {
+   "title": "Wine Labeling",
+   "source": "U.S. Alcohol and Tobacco Tax and Trade Bureau",
+   "year": "2024",
+   "url": "https://www.ttb.gov/wine/wine-labeling"
+  },
+  {
+   "title": "What Is a Standard Drink?",
+   "source": "National Institute on Alcohol Abuse and Alcoholism",
+   "year": "2024",
+   "url": "https://www.niaaa.nih.gov/alcohols-effects-health/what-standard-drink"
+  },
+  {
+   "title": "Alcohol and Cancer Risk: The U.S. Surgeon General's Advisory",
+   "source": "U.S. Department of Health and Human Services",
+   "year": "2025",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40367254/"
+  },
+  {
+   "title": "Dietary Guidelines for Americans",
+   "source": "U.S. Departments of Agriculture and Health and Human Services",
+   "year": "2020",
+   "url": "https://www.dietaryguidelines.gov/"
+  },
+  {
+   "title": "Confined Spaces",
+   "source": "U.S. Occupational Safety and Health Administration",
+   "year": "2024",
+   "url": "https://www.osha.gov/confined-spaces"
+  },
+  {
+   "title": "National Helpline",
+   "source": "U.S. Substance Abuse and Mental Health Services Administration",
+   "year": "2024",
+   "url": "https://www.samhsa.gov/find-help/helplines/national-helpline"
+  },
+  {
+   "title": "Sulfites in wine: what they do and who is sensitive",
+   "source": "U.S. Food and Drug Administration",
+   "year": "2024",
+   "url": "https://www.fda.gov/food/food-additives-petitions/sulfites"
+  },
+  {
+   "title": "Direct shipment of wine (Florida Statutes 561.545)",
+   "source": "Florida Legislature",
+   "year": "2024",
+   "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0500-0599/0561/Sections/0561.545.html"
+  }
+ ],
+ "foldwell.ai": [
+  {
+   "title": "Pop-Up Geometry: The Mathematics Behind Pop-Up Cards",
+   "source": "Cambridge University Press",
+   "year": "2022",
+   "url": "https://www.cambridge.org/core/books/abs/popup-geometry/parallel-folds/47EC149622BF66F3A762B62FF53066A4"
+  },
+  {
+   "title": "A Geometric Study of V-Style Pop-Ups: Theories and Algorithms",
+   "source": "ACM Transactions on Graphics (SIGGRAPH)",
+   "year": "2011",
+   "url": "https://cg.cs.tsinghua.edu.cn/papers/vpopup.pdf"
+  },
+  {
+   "title": "Pop-Up Geometry (Horizons article)",
+   "source": "Richard Hammack, Virginia Commonwealth University",
+   "year": "2020",
+   "url": "https://richardhammack.github.io/reprints/Pop-UpGeometryHorizons.pdf"
+  },
+  {
+   "title": "Physics of Paper Engineering",
+   "source": "Georgia Institute of Technology",
+   "year": "2023",
+   "url": "https://paper.gatech.edu/index.php/kinetic-joy/physics-paper-engineering"
+  },
+  {
+   "title": "Paper and Paperboard: Material-Specific Data",
+   "source": "U.S. Environmental Protection Agency",
+   "year": "2024",
+   "url": "https://www.epa.gov/facts-and-figures-about-materials-waste-and-recycling/paper-and-paperboard-material-specific-data"
+  },
+  {
+   "title": "Methods for designing pop-up cards (U.S. patent 6,311,142, expired)",
+   "source": "U.S. Patent and Trademark Office",
+   "year": "2001",
+   "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6311142"
+  }
+ ],
+ "teawell.ai": [
+  {
+   "title": "Effect of brewing conditions on catechins and caffeine in tea",
+   "source": "Journal of Food Science and Technology",
+   "year": "2015",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4573099"
+  },
+  {
+   "title": "Hot Water Extraction of Antioxidants from Tea Leaves",
+   "source": "Molecules (open access)",
+   "year": "2023",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10095724/"
+  },
+  {
+   "title": "Spilling the Beans: How Much Caffeine Is Too Much?",
+   "source": "U.S. Food and Drug Administration",
+   "year": "2024",
+   "url": "https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much"
+  },
+  {
+   "title": "Tea",
+   "source": "National Center for Complementary and Integrative Health",
+   "year": "2024",
+   "url": "https://www.nccih.nih.gov/health/green-tea"
+  },
+  {
+   "title": "Hibiscus (Roselle)",
+   "source": "University of Florida IFAS Extension",
+   "year": "2022",
+   "url": "https://edis.ifas.ufl.edu/publication/MG318"
+  },
+  {
+   "title": "Current Good Manufacturing Practice, Hazard Analysis and Risk-Based Preventive Controls for Human Food",
+   "source": "U.S. Food and Drug Administration",
+   "year": "2024",
+   "url": "https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-final-rule-preventive-controls-human-food"
+  },
+  {
+   "title": "Brewing practices to maximise levels of catechins in tea",
+   "source": "University of Porto",
+   "year": "2011",
+   "url": "https://repositorio-aberto.up.pt/bitstream/10216/20875/2/Brewing%20practices%20to%20maximise%20levels%20of%20catechins%20and%20other.pdf"
+  }
+ ],
+ "crumbwell.ai": [
+  {
+   "title": "Food Code 2022",
+   "source": "U.S. Food and Drug Administration",
+   "year": "2022",
+   "url": "https://www.fda.gov/food/fda-food-code/food-code-2022"
+  },
+  {
+   "title": "Flour, Raw Food and Other Safety Facts",
+   "source": "U.S. Food and Drug Administration",
+   "year": "2024",
+   "url": "https://www.fda.gov/consumers/consumer-updates/flour-raw-food-and-other-safety-facts"
+  },
+  {
+   "title": "FASTER Act: Sesame Is the Ninth Major Food Allergen",
+   "source": "U.S. Food and Drug Administration",
+   "year": "2023",
+   "url": "https://www.fda.gov/food/food-allergies/faster-act-sesame-ninth-major-food-allergen"
+  },
+  {
+   "title": "Acrylamide Questions and Answers",
+   "source": "U.S. Food and Drug Administration",
+   "year": "2022",
+   "url": "https://www.fda.gov/food/process-contaminants-food/acrylamide-questions-and-answers"
+  },
+  {
+   "title": "Cottage Food Operations",
+   "source": "Florida Department of Agriculture and Consumer Services",
+   "year": "2024",
+   "url": "https://www.fdacs.gov/Business-Services/Food/Food-Establishments/Cottage-Food"
+  },
+  {
+   "title": "Reducing Wasted Food at Home and in Business",
+   "source": "U.S. Environmental Protection Agency",
+   "year": "2024",
+   "url": "https://www.epa.gov/sustainable-management-food/food-recovery-hierarchy"
+  },
+  {
+   "title": "Uncooked flour: a hazardous ingredient",
+   "source": "Penn State Extension",
+   "year": "2023",
+   "url": "https://extension.psu.edu/uncooked-flour-a-hazardous-ingredient"
+  }
+ ],
+ "sipwell.ai": [
+  {
+   "title": "Get the Facts: Sugar-Sweetened Beverages and Consumption",
+   "source": "U.S. Centers for Disease Control and Prevention",
+   "year": "2024",
+   "url": "https://www.cdc.gov/nutrition/data-statistics/sugar-sweetened-beverages-intake.html"
+  },
+  {
+   "title": "Dietary Guidelines for Americans",
+   "source": "U.S. Departments of Agriculture and Health and Human Services",
+   "year": "2020",
+   "url": "https://www.dietaryguidelines.gov/"
+  },
+  {
+   "title": "Added Sugars on the Nutrition Facts Label",
+   "source": "U.S. Food and Drug Administration",
+   "year": "2024",
+   "url": "https://www.fda.gov/food/nutrition-facts-label/added-sugars-nutrition-facts-label"
+  },
+  {
+   "title": "Juice HACCP Regulation (21 CFR Part 120)",
+   "source": "U.S. Food and Drug Administration",
+   "year": "2024",
+   "url": "https://www.fda.gov/food/guidance-documents-regulatory-information-topic/guidance-industry-questions-and-answers-juice-haccp-regulation"
+  },
+  {
+   "title": "Water and Healthier Drinks",
+   "source": "U.S. Centers for Disease Control and Prevention",
+   "year": "2024",
+   "url": "https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/index.html"
+  },
+  {
+   "title": "Aluminum: Material-Specific Data",
+   "source": "U.S. Environmental Protection Agency",
+   "year": "2024",
+   "url": "https://www.epa.gov/facts-and-figures-about-materials-waste-and-recycling/aluminum-material-specific-data"
+  },
+  {
+   "title": "Small Entity Compliance Guide: Juice HACCP",
+   "source": "U.S. Food and Drug Administration",
+   "year": "2024",
+   "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/small-entity-compliance-guide-juice-haccp"
+  }
+ ],
  "bucksley.ai": [
   {
    "title": "Economic Well-Being of U.S. Households in 2024",

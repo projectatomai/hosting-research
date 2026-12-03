@@ -921,3 +921,91 @@ SITES['glintwell.ai'] = dict(
     ("Kimi K2: Open Agentic Intelligence", "arXiv", "2025", "https://arxiv.org/abs/2507.20534",
      "A 1-trillion-parameter expert model with 32 billion active, trained on 15.5 trillion tokens with a matrix-orthogonalizing optimizer and a clipping fix that avoided any loss spike; post-trained with large-scale synthetic tool use."),
   ])
+
+
+SITES['vinewell.ai'] = dict(
+  intro="Vinewell makes wine and wine coolers in Bradenton, Florida, from heat-loving grapes and Florida fruit. Here is the public research behind how we work: warm-climate grapes, winemaking, labeling, alcohol and health, cellar safety and responsible selling, all in our own words.",
+  items=[
+    ("The Muscadine Grape", "University of Florida IFAS Extension", "2023", "https://edis.ifas.ufl.edu/publication/HS100",
+     "Muscadines are native to the Southeast and thrive in Florida's heat and humidity, where most European grapes fail. They resist Pierce's disease, a bacterial disease spread by insects that kills many bunch grapes in the South, and are grown for fresh fruit, juice and wine."),
+    ("Florida Grape Research", "University of Florida IFAS", "2019", "https://research.ifas.ufl.edu/media/researchifasufledu/docs/pdf/Grape-2019.pdf",
+     "Describes work breeding grapes for Florida, including bunch grapes that tolerate Pierce's disease and muscadines with better yield and flavor, so growers can make wine from vines that suit the climate."),
+    ("Wine Labeling", "U.S. Alcohol and Tobacco Tax and Trade Bureau", "2024", "https://www.ttb.gov/wine/wine-labeling",
+     "The federal rules for what a wine label must show: brand, class, alcohol content, net contents, who bottled it, the sulfite statement and the government health warning. Labels must be approved before wine is sold across state lines."),
+    ("What Is a Standard Drink?", "National Institute on Alcohol Abuse and Alcoholism", "2024", "https://www.niaaa.nih.gov/alcohols-effects-health/what-standard-drink",
+     "In the United States a standard drink has about 14 grams of pure alcohol: about 5 ounces of wine at 12 percent alcohol. Many glasses and drinks hold more than one standard drink, which is why we print the count on every bottle and can."),
+    ("Alcohol and Cancer Risk: The U.S. Surgeon General's Advisory", "U.S. Department of Health and Human Services", "2025", "https://pubmed.ncbi.nlm.nih.gov/40367254/",
+     "Alcohol is a leading preventable cause of cancer in the United States, linked to at least seven cancers including breast, colon and liver. Risk rises with every drink, and many people don't know it. The advisory asks for clearer warnings on labels."),
+    ("Dietary Guidelines for Americans", "U.S. Departments of Agriculture and Health and Human Services", "2020", "https://www.dietaryguidelines.gov/",
+     "Adults who choose to drink are advised to limit it to two drinks or fewer a day for men and one or fewer for women, on days alcohol is drunk. Drinking less is better for health than drinking more, and some people shouldn't drink at all."),
+    ("Confined Spaces", "U.S. Occupational Safety and Health Administration", "2024", "https://www.osha.gov/confined-spaces",
+     "Tanks and pits can trap dangerous gases. In wineries, fermentation fills tanks and low spots with carbon dioxide, which can kill without warning. Workers never enter a tank without testing the air and following a written entry plan."),
+    ("National Helpline", "U.S. Substance Abuse and Mental Health Services Administration", "2024", "https://www.samhsa.gov/find-help/helplines/national-helpline",
+     "A free, confidential, round-the-clock helpline for people and families facing alcohol or drug problems, giving referrals to treatment and support groups."),
+  ])
+
+SITES['foldwell.ai'] = dict(
+  intro="Foldwell makes pop-up greeting cards in Bradenton, Florida. Here is the public research behind how we work: the geometry of pop-ups, paper and recycling, and safe, low-waste making, all in our own words.",
+  items=[
+    ("Pop-Up Geometry: The Mathematics Behind Pop-Up Cards", "Cambridge University Press", "2022", "https://www.cambridge.org/core/books/abs/popup-geometry/parallel-folds/47EC149622BF66F3A762B62FF53066A4",
+     "A book that works out the math of pop-ups: why parallel folds open into boxes, how V-folds rise and turn, and the rules that let a pop-up close perfectly flat. It shows that a few folds, combined, can make almost any shape."),
+    ("A Geometric Study of V-Style Pop-Ups: Theories and Algorithms", "ACM Transactions on Graphics (SIGGRAPH)", "2011", "https://cg.cs.tsinghua.edu.cn/papers/vpopup.pdf",
+     "Researchers worked out exactly when a V-fold pop-up can open and close without tearing or colliding, and built a method to design them automatically from a 3D shape. It's the basis for designing pop-ups on a computer."),
+    ("Pop-Up Geometry (Horizons article)", "Richard Hammack, Virginia Commonwealth University", "2020", "https://richardhammack.github.io/reprints/Pop-UpGeometryHorizons.pdf",
+     "A short, friendly explanation of the geometry of pop-up cards, showing how simple cuts and folds turn a flat card into a standing shape."),
+    ("Physics of Paper Engineering", "Georgia Institute of Technology", "2023", "https://paper.gatech.edu/index.php/kinetic-joy/physics-paper-engineering",
+     "Explains how paper's stiffness and grain decide where it folds cleanly and where it cracks, and why scoring a fold first makes paper mechanisms last."),
+    ("Paper and Paperboard: Material-Specific Data", "U.S. Environmental Protection Agency", "2024", "https://www.epa.gov/facts-and-figures-about-materials-waste-and-recycling/paper-and-paperboard-material-specific-data",
+     "Paper and cardboard are the most recycled materials in U.S. household waste. Cards and envelopes without glitter, foil or plastic can go right into the recycling."),
+  ])
+
+SITES['teawell.ai'] = dict(
+  intro="Teawell blends and packs tea in Bradenton, Florida. Here is the public research behind how we work: brewing science, caffeine, tea and health, growing herbs and food safety, all in our own words.",
+  items=[
+    ("Effect of brewing conditions on catechins and caffeine in tea", "Journal of Food Science and Technology", "2015", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4573099",
+     "Tested how water temperature and steeping time change what comes out of tea leaves. Hotter water and longer steeps pull out more caffeine and more of the bitter, astringent compounds, which is why green tea tastes best brewed cooler and shorter."),
+    ("Hot Water Extraction of Antioxidants from Tea Leaves", "Molecules (open access)", "2023", "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10095724/",
+     "Measured how brewing time, temperature and the amount of leaf change the antioxidants in green, black and other teas, and found sensible brewing conditions that give a flavorful cup rich in them."),
+    ("Spilling the Beans: How Much Caffeine Is Too Much?", "U.S. Food and Drug Administration", "2024", "https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much",
+     "For healthy adults, about 400 milligrams of caffeine a day is not generally linked to harm. Tea usually has less caffeine than coffee, and herbal teas have none unless they include tea leaves."),
+    ("Tea", "National Center for Complementary and Integrative Health", "2024", "https://www.nccih.nih.gov/health/green-tea",
+     "Drinking green tea as a drink is generally safe for adults in normal amounts. Research on its health effects is mixed, so we make no health claims. Concentrated green tea extract pills have been linked to rare liver problems, which tea as a drink has not."),
+    ("Hibiscus (Roselle)", "University of Florida IFAS Extension", "2022", "https://edis.ifas.ufl.edu/publication/MG318",
+     "Roselle, the hibiscus used for tea, grows well in Florida as a warm-season crop. Its red calyxes are picked in the fall and dried for tea, jams and drinks."),
+    ("Current Good Manufacturing Practice, Hazard Analysis and Risk-Based Preventive Controls for Human Food", "U.S. Food and Drug Administration", "2024", "https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-final-rule-preventive-controls-human-food",
+     "The federal food safety rule for food plants, including those that pack tea and dried herbs: a written food safety plan, clean equipment, trained staff and checks for hazards like mold and contamination."),
+  ])
+
+SITES['crumbwell.ai'] = dict(
+  intro="Crumbwell is an online bakery in Bradenton, Florida that bakes to order and ships the same day. Here is the public research behind how we work: food safety for baked goods, allergens, raw flour, acrylamide, shipping and less waste, all in our own words.",
+  items=[
+    ("Food Code 2022", "U.S. Food and Drug Administration", "2022", "https://www.fda.gov/food/fda-food-code/food-code-2022",
+     "The national model rules for food businesses: wash hands, no bare hands on ready-to-eat food, keep sick workers home and know which foods need refrigeration. Baked goods without cream or custard fillings can safely stay at room temperature."),
+    ("Flour, Raw Food and Other Safety Facts", "U.S. Food and Drug Administration", "2024", "https://www.fda.gov/consumers/consumer-updates/flour-raw-food-and-other-safety-facts",
+     "Raw flour is not a ready-to-eat food. It has been linked to outbreaks of E. coli, and raw eggs can carry salmonella. Don't eat raw dough or batter; baking kills the germs."),
+    ("FASTER Act: Sesame Is the Ninth Major Food Allergen", "U.S. Food and Drug Administration", "2023", "https://www.fda.gov/food/food-allergies/faster-act-sesame-ninth-major-food-allergen",
+     "Since 2023 the United States counts nine major food allergens: milk, eggs, fish, shellfish, tree nuts, peanuts, wheat, soybeans and sesame. Packaged foods must list them, which we do on every box."),
+    ("Acrylamide Questions and Answers", "U.S. Food and Drug Administration", "2022", "https://www.fda.gov/food/process-contaminants-food/acrylamide-questions-and-answers",
+     "Acrylamide forms when starchy foods are baked, fried or toasted at high heat. Baking to a golden color rather than dark brown makes less of it."),
+    ("Cottage Food Operations", "Florida Department of Agriculture and Consumer Services", "2024", "https://www.fdacs.gov/Business-Services/Food/Food-Establishments/Cottage-Food",
+     "Explains which foods home bakers may sell without a license in Florida, and when a business must instead get a food permit and inspected kitchen, as a bakery that ships does."),
+    ("Reducing Wasted Food at Home and in Business", "U.S. Environmental Protection Agency", "2024", "https://www.epa.gov/sustainable-management-food/food-recovery-hierarchy",
+     "The best way to cut food waste is to make less extra in the first place, then give away what's safe and compost the rest. Baking to order does the first step."),
+  ])
+
+SITES['sipwell.ai'] = dict(
+  intro="Sipwell makes healthy drinks in Bradenton, Florida. Here is the public research behind how we work: sugary drinks and health, added sugar limits, juice safety, labels and less waste, all in our own words.",
+  items=[
+    ("Get the Facts: Sugar-Sweetened Beverages and Consumption", "U.S. Centers for Disease Control and Prevention", "2024", "https://www.cdc.gov/nutrition/data-statistics/sugar-sweetened-beverages-intake.html",
+     "Sugary drinks are a leading source of added sugar for Americans and are linked to weight gain, type 2 diabetes, heart disease, tooth decay and gout. Choosing water and unsweetened drinks is one of the simplest ways to cut sugar."),
+    ("Dietary Guidelines for Americans", "U.S. Departments of Agriculture and Health and Human Services", "2020", "https://www.dietaryguidelines.gov/",
+     "Keep added sugars under 10 percent of daily calories from age two on, and avoid them for babies. Most added sugar comes from drinks, so the guidelines point to water and unsweetened drinks."),
+    ("Added Sugars on the Nutrition Facts Label", "U.S. Food and Drug Administration", "2024", "https://www.fda.gov/food/nutrition-facts-label/added-sugars-nutrition-facts-label",
+     "Labels must show added sugars in grams and as a percent of the daily value of 50 grams, so people can tell natural sugar in fruit from sugar added in making."),
+    ("Juice HACCP Regulation (21 CFR Part 120)", "U.S. Food and Drug Administration", "2024", "https://www.fda.gov/food/guidance-documents-regulatory-information-topic/guidance-industry-questions-and-answers-juice-haccp-regulation",
+     "Juice makers must follow a written hazard plan and use a step, usually pasteurization, that cuts harmful germs by 100,000 times. Unpasteurized juice once caused serious outbreaks, which is why the rule exists."),
+    ("Water and Healthier Drinks", "U.S. Centers for Disease Control and Prevention", "2024", "https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/index.html",
+     "Water is the best choice for staying hydrated. Adding fruit, choosing sparkling water and carrying a water bottle are simple ways to drink less sugar."),
+    ("Aluminum: Material-Specific Data", "U.S. Environmental Protection Agency", "2024", "https://www.epa.gov/facts-and-figures-about-materials-waste-and-recycling/aluminum-material-specific-data",
+     "Aluminum cans are among the most recycled packages and can be remade into new cans again and again, which is why we use cans and glass and never plastic bottles."),
+  ])

@@ -256,3 +256,34 @@ G('hellolightwell.com', name='Lightwell', kind='place', external=True, code=BW('
 G('cypressinbloom.com', name='Cypress', kind='place', external=True, code=BW('cypressinbloom', 'website', 'research'),
   place=GUIDES['cypressinbloom.com']['place'], rules=GUIDES['cypressinbloom.com']['rules'], equip=GUIDES['cypressinbloom.com']['equip'],
   make=GUIDES['cypressinbloom.com']['make'], first=GUIDES['cypressinbloom.com']['first'])
+
+G('vinewell.ai', name='Vinewell', kind='place',
+  place='Start where grapes grow well, or near growers who sell them. You need room for a crush pad, tanks and a cool cellar.',
+  rules=['A federal winery permit', 'A state winery license', 'Approved labels before selling across state lines', 'Age checks on every sale and delivery', 'Each state\'s shipping rules'],
+  equip=['A crusher and a press', 'Small fermentation tanks with temperature control', 'Barrels', 'A small bottling and canning line', 'A lab bench to test sugar, acid and alcohol'],
+  make='We grow grapes that suit our climate, make wine and wine coolers from them, and bottle everything ourselves. Every method is written down and shared.',
+  first='Start with two or three wines and one wine cooler, made well.')
+G('foldwell.ai', name='Foldwell', kind='place',
+  place='A small studio is enough: room for a printer, a cutting machine and folding tables.',
+  rules=['A business license where you work', 'Only your own art: never copy another card maker', 'Mailing rules for envelope size and thickness'],
+  equip=['A good printer for card stock', 'A cutting and scoring machine', 'Bone folders and water-based glue', 'Recycled card stock and paper envelopes'],
+  make='We draw every card, engineer the pop-up, then cut, fold and mail it ourselves. Our folds and templates are public.',
+  first='Start with five designs for the biggest occasions: birthday, thanks, love, holidays and congratulations.')
+G('teawell.ai', name='Teawell', kind='place',
+  place='A small field for herbs and a clean room for drying, blending and packing.',
+  rules=['Food facility registration', 'A written food safety plan', 'Accurate labels with ingredients and allergens'],
+  equip=['A low-heat dryer', 'Scales and blending bins', 'A sealer and dated pouches or tins'],
+  make='We grow herbs, buy true tea direct, and blend and pack it all ourselves. Every recipe is in grams and shared.',
+  first='Start with one green, one black and two herbal teas.')
+G('crumbwell.ai', name='Crumbwell', kind='place',
+  place='A licensed, inspected kitchen. No storefront needed.',
+  rules=['A food permit and inspected kitchen', 'Food handler training for everyone', 'Labels with ingredients and allergens', 'Shipping rules for food'],
+  equip=['Ovens and a mixer', 'Scales, sheet pans and cooling racks', 'A sealer and paper packing'],
+  make='We bake everything from scratch to order and ship it the same day. Our recipes are public.',
+  first='Start with three bakes that travel well: a cookie, a brownie and a bread.')
+G('sipwell.ai', name='Sipwell', kind='place',
+  place='A small food plant with room for mixing tanks and a small filling line.',
+  rules=['Food facility registration', 'A written juice safety plan and pasteurization for juice drinks', 'Nutrition labels with added sugars'],
+  equip=['A juice press', 'Mixing tanks', 'A pasteurizer', 'A small bottling or canning line', 'A test bench for sugar and acidity'],
+  make='We press fruit, brew tea, mix, bottle and test every drink ourselves. Our recipes and methods are shared.',
+  first='Start with two sparkling waters and one unsweetened tea.')

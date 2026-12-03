@@ -1,0 +1,2 @@
+# foldwell.ai deep sweep: (title, publisher, year, url, our own summary). Only the summary is shown on the site.
+GROUPS = [('Making', [('Methods for designing pop-up cards (U.S. patent 6,311,142, expired)', 'U.S. Patent and Trademark Office', '2001', 'https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6311142', 'An older, now-expired patent that describes ways to lay out pop-up pieces so they open and close cleanly. Expired patents belong to everyone.')])]
