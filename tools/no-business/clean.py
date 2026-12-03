@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Never the word "business" on any site (Brad, 2026-12-03: "Remove any mentions of business anywhere in our site.
-In fact, never use those words again."). We say "open model" instead of "business model".
+In fact, never use those words again."). We say "organization model" instead of "business model" (Brad 2026-12-03: not open model, not company model).
 
 Rewrites visible text in built pages (text between tags, plus title/alt/aria-label/content attributes that people
 see or hear). URLs (href/src) are left alone: they are addresses, not our words.
@@ -14,7 +14,9 @@ SITES = os.path.normpath(os.path.join(HERE, '..', '..', 'domain-sites'))
 
 # Most specific first. Case is matched, then restored on the first letter.
 SWAPS = [
-    (r'business[- ]models?', 'open model'),
+    (r'certain business models involving', 'certain models involving'),
+    (r'business[- ]models?', 'organization model'),
+    (r'company[- ]models?', 'organization model'),
     (r'business and occupation \((?:B&amp;O|B&O)\) tax', 'B&O tax'),
     (r'business and occupation tax', 'B&O tax'),
     (r'Harvard Business School', 'Harvard HBS'),
