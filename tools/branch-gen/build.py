@@ -25,7 +25,7 @@ CSS = ('.branch-note{box-sizing:border-box;max-width:1180px;margin:48px auto;pad
        '.branch-note .bn-go{display:inline-block;margin-top:14px;padding:12px 24px;border-radius:999px;border:2px solid currentColor;color:inherit;font-weight:700;text-decoration:none}'
        '.branch-note .bn-go:hover{background:color-mix(in srgb,currentColor 12%,transparent)}')
 GUIDE_TEXT = 'See every step'
-GUIDE_HREF = '/start/'  # tools/start-gen builds it (commongrocer.ai: its own generator)
+GUIDE_HREF = '/start/'  # tools/start-gen builds it (commongrocer.ai: its own generator); button shows only once the page exists
 
 
 def no_widow(s):
@@ -59,7 +59,7 @@ def main(domains):
         if domain not in SITES or not os.path.exists(p):
             print('skip', domain); continue
         page = open(p).read()
-        has_guide = domain == 'commongrocer.ai' or os.path.exists(os.path.join(ROOT, domain, 'start', 'index.html'))
+        has_guide = os.path.exists(os.path.join(ROOT, domain, 'start', 'index.html'))
         new = inject(page, *SITES[domain], guide=GUIDE_HREF if has_guide else None)
         if new != page:
             open(p, 'w').write(new)
