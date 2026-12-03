@@ -670,6 +670,21 @@ def money_page():
 <section class="sec"><h2>Why we prefer Bitcoin</h2><p class="sub">Bitcoin is money that no bank or country controls. There will never be more than 21 million bitcoin, so no one can print more of it. You can hold it yourself, and send it to anyone in the world without asking permission.</p>
 {MONEY_SUPPLY}
 <div class="notice" style="margin-top:24px"><b>Be careful.</b> Bitcoin’s price swings wildly. It has fallen by more than 70% more than once and could fall again. Only put in what you can afford to lose. Learn before you buy. Never share your secret recovery words with anyone. Nobody from Faithwell will ever ask you for money or bitcoin.</div></section>
+<section class="sec"><h2>Hold your own Bitcoin, outside the banks</h2><p class="sub">Money isn’t the point of life, and you should never hoard it. But what you do save should be yours. A bank can freeze, fee or lose your money. Bitcoin you hold yourself, no bank can touch.</p>
+{ul([("Hold your own keys.", "Move your bitcoin off the exchange into a wallet only you control. If someone else holds the keys, it isn’t really yours."),
+     ("Write down your recovery words.", "On paper or metal, never in a photo, an email or the cloud. Keep a copy in a second safe place."),
+     ("Tell no one your words.", "Anyone who asks for them is a thief. No real helper will ever ask."),
+     ("Lose the words, lose the money.", "There is no bank to call and no reset button. That’s the price of freedom, so take it seriously."),
+     ("Start small and practice.", "Send a tiny amount back and forth until you’re sure you know what you’re doing."),
+     ("Watch out for scams.", "Guaranteed returns, ‘double your bitcoin’ and urgent messages are all bullshit."),
+     ("It still swings.", "Bitcoin can drop hard. Keep enough everyday cash for bills and only save what you can ride out.")])}</section>
+<section class="sec"><h2>Pay less tax, legally</h2><p class="sub">The tax code is built for people who know how to use it. You can use it too, as long as you keep it real and honest.</p>
+{ul([("Start a real small organization.", "If you do real work on the side, like fixing, making, growing, teaching or selling, you can set it up properly and keep its own books."),
+     ("Deduct real work costs.", "Tools, supplies, a share of your phone or vehicle used for the work, and other real costs of doing the work can lower your taxes."),
+     ("Personal stuff stays personal.", "Running your groceries, vacations or family bills through it is tax fraud, and it will bite you. Don’t."),
+     ("Use the accounts made for you.", "Retirement and health savings accounts can lower what you owe. Learn what fits you."),
+     ("Keep every receipt.", "If you can’t prove it, you can’t deduct it."),
+     ("Ask a tax preparer once.", "One honest conversation can save you money for years.")])}</section>
 <section class="sec"><h2>Stepping away, slowly</h2><p class="sub">No big leaps. Small, steady steps.</p>
 {ul([("Buy less.", "Before you buy, ask whether you need it. Repair, borrow and share instead."),
      ("Get out of debt.", "Pay off the highest-interest debt first. Avoid credit card balances and buy-now-pay-later."),
