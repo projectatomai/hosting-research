@@ -139,7 +139,7 @@ def plan_html(domain, name, imgs=None):
     if not p:
         return ''
     out = ['<section class="rs-plan" aria-labelledby="plan">',
-           f'<h2 id="plan" class="rs-h2">Our open model: how {e(name)} works</h2>',
+           f'<h2 id="plan" class="rs-h2">Our organization model: how {e(name)} works</h2>',
            f'<p class="rs-status"><strong>Where we are:</strong> {e(p["status"])}</p>']
     out.append(_split(''.join(f'<p>{e(t)}</p>' for t in p['about']), _fig(imgs, 'detail')))
     out.append('<h3 class="rs-h3" id="how">How it works</h3><ol class="rs-flow">')
@@ -175,7 +175,7 @@ def plan_text(domain, name):
     p = PLANS.get(domain)
     if not p:
         return ''
-    t = [f'## Our open model: how {name} works', '', f'**Where we are:** {p["status"]}', ''] + [x + '\n' for x in p['about']]
+    t = [f'## Our organization model: how {name} works', '', f'**Where we are:** {p["status"]}', ''] + [x + '\n' for x in p['about']]
     t += ['### How it works', ''] + [f'{i}. **{a}.** {b}' for i, (a, b) in enumerate(p['how'], 1)] + ['']
     t += ['### How it pays for itself', '', EARN.get(domain, DEFAULT_EARN), '']
     if p.get('org'):

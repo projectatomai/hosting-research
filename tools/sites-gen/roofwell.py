@@ -226,6 +226,16 @@ def progress():
 
 # ---------------------------------------------------------------- open methods
 DESIGNS = [
+    ("year", "team", "Our year: two seasons", "How we plan every year", [
+        "October through May: roofing season. Crews build and repair roofs, starting early on warm days.",
+        "June through September, the four hottest months: no one works on a roof. Roof surfaces get far hotter than the air, heat illness is a top danger for roofers, afternoon storms stop work almost daily, and hot shingles scuff and tear underfoot.",
+        "In May, before the break, we check every roof we built that year and finish every open job, so no house goes into summer half done.",
+        "In the summer months the same crew works indoors: meeting homeowners, booking fall inspections, estimates and sales, permits and scheduling, training and certifications (Tesla, NABCEP, safety), truck and tool upkeep, and improving these methods.",
+        "Pay does not change: the same hourly wage and the same daily bonus all year. Nobody is laid off or sent home.",
+        "Why it works: jobs booked in summer fill the roofing season from day one, crews come back rested and trained, and people who sell and plan the work understand it better than anyone.",
+        "Who we hire: sharp roofers who want to do more than roof. Everyone installs, sells, plans and learns."],
+     "Check: a written plan each May for the summer work, and a booked schedule for October before the break ends.",
+     [("OSHA: heat exposure", "https://www.osha.gov/heat-exposure"), ("OSHA: heat illness prevention", "https://www.osha.gov/heat/heat-index/heat-emergencies")]),
     ("roof", "deck", "Our hurricane roof", "Every new roof", [
         "Tear off to the deck. Replace damaged sheathing with plywood or OSB of matching thickness.",
         "Re-nail the deck with 8d ring-shank nails at 6 inches on center, edges and field, per the FORTIFIED Roof method.",
