@@ -96,8 +96,8 @@ def careers_main(name, roles, has_fair_pay, domain=""):
 <label for="cr-kind">What kind of work?</label>
 <select id="cr-kind" name="kind" required><option value="">Choose one</option><option value="tech">Tech: software, engineering, IT or data</option><option value="other">Everything else</option></select>
 <div id="cr-tech" class="ct-tech" hidden>
-<p class="ct-small">Tech roles need both: a GitHub or Branchwell profile, and your own website. We don't hire for tech roles without them.</p>
-<div class="ct-row"><div><label for="cr-github">GitHub or Branchwell profile</label><input id="cr-github" name="github" type="url" maxlength="300" placeholder="https://github.com/yourname" autocomplete="url"></div>
+<p class="ct-small">Tech roles need both: a Branchwell profile, and your own website. We don't hire for tech roles without them.</p>
+<div class="ct-row"><div><label for="cr-github">Branchwell profile</label><input id="cr-github" name="github" type="url" maxlength="300" placeholder="https://branchwell.ai/yourname" autocomplete="url"></div>
 <div><label for="cr-homepage">Your website</label><input id="cr-homepage" name="homepage" type="url" maxlength="300" placeholder="https://yourwebsite.com"></div></div></div>
 <label for="cr-request">Message</label>
 <textarea id="cr-request" name="request" required maxlength="4000" rows="6" placeholder="What work would you like to do with us?"></textarea>
@@ -174,10 +174,10 @@ if(!n){m.textContent='Please add your name.';return;}
 if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(em)){m.textContent='Please add a valid email.';return;}
 if(k&&!kind){m.textContent='Please choose what kind of work.';return;}
 if(kind==='tech'){gh=url(E['github'].value);hp=url(E['homepage'].value);
-if(!/^https:\\/\\/(www\\.)?(github\\.com|branchwell\\.ai)\\/[A-Za-z0-9_.-]+/i.test(gh.replace(/^http:/i,'https:'))){m.textContent='Tech roles need your GitHub or Branchwell profile link.';return;}
+if(!/^https:\\/\\/(www\\.)?(github\\.com|branchwell\\.ai)\\/[A-Za-z0-9_.-]+/i.test(gh.replace(/^http:/i,'https:'))){m.textContent='Tech roles need your Branchwell profile link.';return;}
 if(!/^https?:\\/\\/[^\\s\\/]+\\.[^\\s\\/]{2,}/i.test(hp)||/^https?:\\/\\/(www\\.)?(github\\.com|branchwell\\.ai)(\\/|$)/i.test(hp)){m.textContent='Tech roles need a link to your own website too.';return;}}
 if(!t){m.textContent='Please write a short message.';return;}
-var head='Name: '+n+'\\nEmail: '+em+(kind?'\\nKind of work: '+(kind==='tech'?'Tech':'Everything else'):'')+(gh?'\\nGitHub/Branchwell: '+gh:'')+(hp?'\\nWebsite: '+hp:'');
+var head='Name: '+n+'\\nEmail: '+em+(kind?'\\nKind of work: '+(kind==='tech'?'Tech':'Everything else'):'')+(gh?'\\nBranchwell: '+gh:'')+(hp?'\\nWebsite: '+hp:'');
 var b=f.querySelector('button');b.disabled=true;m.textContent='Sending…';
 fetch('/api/request',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({request:head+'\\n\\n'+t,name:n,email:em,message:t,kind:kind,github:gh,homepage:hp,site:location.hostname,website:E['website'].value})})
 .then(function(r){if(!r.ok)throw 0;f.reset();sync();m.textContent='Thanks. We got your note and will be in touch about joining our team.';})
