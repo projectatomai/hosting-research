@@ -756,6 +756,17 @@ def money_page():
      ("Consider stepping away", "from companies that go against your faith, or from the market altogether, slowly and with care."),
      ("Watch the costs.", "Selling can mean taxes and fees. Check before you move money, especially in retirement accounts."),
      ("Don’t chase.", "Getting rich quick is how people lose the most. Steady and simple is better.")])}</section>
+<section class="sec" id="short-selling" aria-labelledby="short-selling-heading"><h2 id="short-selling-heading">How short selling works</h2>
+<p class="sub">A short is a bet that a share price will fall. It isn’t ownership of the stock, and it isn’t a dependable way to earn money.</p>
+<ol>
+<li><strong>Borrow and sell.</strong> If a broker can locate shares to lend, the short seller borrows them through a margin account and sells them at the current price.</li>
+<li><strong>Buy back and return.</strong> Closing the short means buying the same number of shares and returning them. If the price fell, the difference is a gain before costs. If the price rose, the difference is a loss.</li>
+<li><strong>Count the costs and the risk.</strong> Borrowing fees can change, the short seller usually owes any dividends paid while the position is open, and the broker can require more collateral or close the position. There’s no fixed ceiling on losses if the stock keeps rising.</li>
+</ol>
+<p><strong>Example:</strong> A share is sold short at 100. Buying it back at 70 gains 30 before costs. Buying it back at 160 loses 60. At 250, the loss is 150, more than the original sale brought in.</p>
+<p>A conventional short only works if shares are available to borrow. It doesn’t let someone directly short a private company that has no publicly traded shares. Thinking a company is overvalued doesn’t guarantee its price will fall, or that it will fall before the broker closes the trade.</p>
+<p><strong>This explains the mechanics. It isn’t a recommendation to open a short position.</strong></p>
+</section>
 <section class="sec"><h2>Keep simple books</h2><p class="sub">You can’t steward what you don’t see. A notebook or a simple spreadsheet is enough.</p>
 <div class="steps">
 <div class="step"><h3>Write down every dollar</h3><p>Everything that comes in and everything that goes out, the day it happens.</p></div>
